@@ -187,7 +187,7 @@ function xmlEsc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-// 公開中停留所を通る全系統の一覧（系統名・公式カラー・通る公開停留所）をGTFSから算出する
+// 公開中停留所を通る全系統の一覧（系統名・公式カラー・通る公開停留所・担当営業所）をGTFSから算出する
 function buildRoutesList() {
   const stopByParent = new Map(config.stops.map((s) => [s.parentStopId, s]));
   const byRoute = gtfs.routesServingStops(config.stops.map((s) => s.parentStopId));
@@ -198,7 +198,16 @@ function buildRoutesList() {
       .filter(Boolean)
       .map((s) => ({ slug: s.slug, name: s.name, area: s.area || '' }));
     stops.sort((a, b) => config.stops.findIndex((s) => s.slug === a.slug) - config.stops.findIndex((s) => s.slug === b.slug));
-    out.push({ route: r.shortName, routeColor: r.color, routeTextColor: r.textColor, stops });
+    // 担当営業所は静的GTFS（trips.txt の jp_office_id → office_jp.txt）から算出する。
+    // 引けない系統は「その他」として扱えるよう、id 空文字のエントリを入れる。
+    const offices = gtfs.officesForRoute(r.shortName);
+    out.push({
+      route: r.shortName,
+      routeColor: r.color,
+      routeTextColor: r.textColor,
+      stops,
+      offices: offices.length ? offices : [{ id: '', name: 'その他' }],
+    });
   }
   out.sort((a, b) => a.route.localeCompare(b.route, 'ja'));
   return out;

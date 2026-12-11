@@ -215,6 +215,34 @@ footer.site { color: #9aa0a8; }
 .route-chip-link { text-decoration: none; display: inline-block; transition: filter .15s ease, transform .15s ease; }
 .route-chip-link:hover, .route-chip-link:active { filter: brightness(1.25); transform: translateY(-1px); }
 
+/* --- 系統から探す：営業所2段階UI（営業所カラーはこのUI専用のアクセント。系統チップは公式色のまま） --- */
+.depot-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+button.depot-chip {
+  font: inherit; cursor: pointer; text-align: left;
+  display: flex; align-items: center; gap: 9px;
+  background: #101014; color: #e8eaee; font-size: 15.5px;
+  border: 1px solid #33333c; border-left: 4px solid var(--dc, #9aa0a8); border-radius: 10px;
+  padding: 13px 14px;
+  transition: filter .15s ease, transform .15s ease;
+}
+button.depot-chip:hover, button.depot-chip:active { filter: brightness(1.35); transform: translateY(-1px); }
+.depot-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--dc, #9aa0a8); box-shadow: 0 0 9px var(--dc, #9aa0a8); }
+.depot-nm { flex: 1; }
+.depot-count { color: var(--dc, #9aa0a8); font-size: 12.5px; flex: none; }
+.depot-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 14px 0 0; }
+.depot-bar[hidden] { display: none; }
+.depot-back {
+  font: inherit; font-size: 13.5px; cursor: pointer;
+  border: 1px solid #454552; background: #141419; color: #d7dae0;
+  border-radius: 999px; padding: 8px 16px;
+}
+.depot-back:hover, .depot-back:active { border-color: var(--led-amber); color: #fff; }
+.depot-current { display: flex; align-items: center; gap: 9px; font-size: 1.05rem; color: var(--dc, #fff); }
+.depot-current::before {
+  content: ''; width: 10px; height: 10px; border-radius: 50%; flex: none;
+  background: var(--dc, #fff); box-shadow: 0 0 9px var(--dc, #fff);
+}
+
 /* --- 系統ページ --- */
 .route-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
 .route-title { font-size: clamp(22px, 5.4vw, 32px); margin: 0; }

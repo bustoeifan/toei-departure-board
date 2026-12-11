@@ -31,7 +31,11 @@
   <input id="stopSearch" class="stop-search" type="search" placeholder="停留所を検索（例：豊洲、浅草）" autocomplete="off">
   <div id="stopGroups"></div>
   <h2 class="area-title">系統から探す</h2>
-  <p class="lead">系統を選ぶと、その系統が通る停留所（このサイトで発車標が見られる停留所）の一覧が表示されます。</p>
+  <p class="lead">まず営業所を選んでください。その営業所の系統だけが表示されます。系統を選ぶと、その系統が通る停留所（このサイトで発車標が見られる停留所）の一覧が表示されます。</p>
+  <div id="depotBar" class="depot-bar" hidden>
+    <button id="depotBack" class="depot-back" type="button">← 営業所を選び直す</button>
+    <span id="depotCurrent" class="depot-current"></span>
+  </div>
   <div id="routeChips" class="route-chips"><div class="tab-none">読み込み中…</div></div>
   <div class="ad-slot" id="adSlot">広告スペース</div>
 </main>
@@ -98,25 +102,76 @@ fetch('/api/stops').then(r => r.json()).then(data => {
 <script>
 fetch('/api/routes').then(r => r.json()).then(data => {
   const wrap = document.getElementById('routeChips');
+  const bar = document.getElementById('depotBar');
+  const current = document.getElementById('depotCurrent');
   const routes = data.routes || [];
-  wrap.innerHTML = '';
-  if (!routes.length) {
-    wrap.innerHTML = '<div class="tab-none">系統情報を読み込めませんでした</div>';
-    return;
-  }
+  // 営業所カラー：固定パレット（20色）を office_id 昇順に決定的に割り当てる（自動採番）。
+  // 黒背景でも見分けやすい高彩度色のみを使う。あくまで営業所選択UI専用のアクセントで、
+  // 系統チップの公式GTFSカラーとは混ぜない。
+  const DEPOT_PALETTE = ['#ff5147', '#ffb000', '#3dff6e', '#38e1ff', '#c792ff', '#ff8ac2', '#ffa040', '#7ee787', '#4cc9f0', '#ffd166', '#06d6a0', '#f72585', '#90e0ef', '#e0aaff', '#f4a261', '#2ec4b6', '#e9c46a', '#ff7b54', '#8ac926', '#fab2ff'];
+  const OTHER_COLOR = '#9aa0a8';
+  // 営業所ごとに系統を集約する（1系統が複数営業所にまたがる場合は各営業所の下に表示する）
+  const depots = new Map(); // office id（'' は「その他」） -> { id, name, routes: [] }
   for (const r of routes) {
-    const a = document.createElement('a');
-    a.className = 'route-chip route-chip-link';
-    const color = r.routeColor || '#666666';
-    const textColor = r.routeTextColor || '#000';
-    // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
-    a.style.cssText = r.route === '都０５－１'
-      ? `background:transparent;border:2px solid ${color};color:${color}`
-      : `background:${color};color:${textColor}`;
-    a.href = `/route.html?route=${encodeURIComponent(r.route)}`;
-    a.textContent = r.route;
-    wrap.appendChild(a);
+    const offices = (r.offices && r.offices.length) ? r.offices : [{ id: '', name: 'その他' }];
+    for (const o of offices) {
+      if (!depots.has(o.id)) depots.set(o.id, { id: o.id, name: o.name || 'その他', routes: [] });
+      depots.get(o.id).routes.push(r);
+    }
   }
+  const depotList = [...depots.values()].sort((a, b) => {
+    if (a.id === '') return 1; // 「その他」は最後
+    if (b.id === '') return -1;
+    return a.id < b.id ? -1 : 1;
+  });
+  depotList.forEach((d, i) => { d.color = d.id === '' ? OTHER_COLOR : DEPOT_PALETTE[i % DEPOT_PALETTE.length]; });
+
+  // 第1段階：営業所の一覧（営業所カラーで色分け）
+  function showDepots() {
+    bar.hidden = true;
+    wrap.className = 'depot-chips';
+    wrap.innerHTML = '';
+    if (!depotList.length) {
+      wrap.innerHTML = '<div class="tab-none">系統情報を読み込めませんでした</div>';
+      return;
+    }
+    for (const d of depotList) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'depot-chip';
+      b.style.setProperty('--dc', d.color);
+      b.innerHTML = '<span class="depot-dot"></span><span class="depot-nm"></span><span class="depot-count"></span>';
+      b.querySelector('.depot-nm').textContent = d.name;
+      b.querySelector('.depot-count').textContent = `${d.routes.length}系統`;
+      b.addEventListener('click', () => showRoutes(d));
+      wrap.appendChild(b);
+    }
+  }
+
+  // 第2段階：選択した営業所の系統だけを、公式GTFSカラーのチップで表示する
+  function showRoutes(depot) {
+    bar.hidden = false;
+    current.style.setProperty('--dc', depot.color);
+    current.textContent = `${depot.name} の系統（${depot.routes.length}）`;
+    wrap.className = 'route-chips';
+    wrap.innerHTML = '';
+    for (const r of depot.routes) {
+      const a = document.createElement('a');
+      a.className = 'route-chip route-chip-link';
+      const color = r.routeColor || '#666666';
+      const textColor = r.routeTextColor || '#000';
+      // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
+      a.style.cssText = r.route === '都０５－１'
+        ? `background:transparent;border:2px solid ${color};color:${color}`
+        : `background:${color};color:${textColor}`;
+      a.href = `/route.html?route=${encodeURIComponent(r.route)}`;
+      a.textContent = r.route;
+      wrap.appendChild(a);
+    }
+  }
+
+  document.getElementById('depotBack').addEventListener('click', showDepots);
+  showDepots();
 }).catch(() => {
   document.getElementById('routeChips').innerHTML = '<div class="tab-none">系統情報を読み込めませんでした</div>';
 });

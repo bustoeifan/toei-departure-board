@@ -57,15 +57,18 @@ class GtfsData {
     this.parentOf = new Map();      // stop_id -> parent_station
     this.departuresByStop = new Map(); // child stop_id -> [{ tripId, seq, depSec }]
     this.tripStops = new Map();     // trip_id -> [{ seq, stopId, arrSec, depSec }]（seq順）
+    this.officeNames = new Map();   // office_id -> office_name（office_jp.txt 由来）
+    this.routeOffices = new Map();  // route_short_name -> Set<office_id>（trips.txt の jp_office_id 由来）
   }
 
   async loadFromZipBuffer(buf) {
     const dir = await unzipper.Open.buffer(buf);
     const wanted = ['routes.txt', 'trips.txt', 'stops.txt', 'stop_times.txt', 'calendar.txt', 'calendar_dates.txt'];
+    const optional = ['office_jp.txt']; // GTFS-JP拡張。無くても読み込みは継続する
     const texts = {};
     for (const file of dir.files) {
       const base = path.basename(file.path);
-      if (wanted.includes(base)) {
+      if (wanted.includes(base) || optional.includes(base)) {
         texts[base] = (await file.buffer()).toString('utf8');
       }
     }
@@ -80,6 +83,7 @@ class GtfsData {
     this.routes.clear(); this.trips.clear(); this.calendar.clear();
     this.calendarDates.clear(); this.stopChildren.clear(); this.departuresByStop.clear();
     this.tripStops.clear(); this.stopNames.clear(); this.parentOf.clear();
+    this.officeNames.clear(); this.routeOffices.clear();
 
     // stop_id / trip_id の正規インスタンス（小さいファイル由来の文字列）を使い回し、
     // stop_times.txt の巨大な文字列がスライス経由で保持され続けるのを防ぐ
@@ -176,13 +180,30 @@ class GtfsData {
       usedRoutes.add(t.route_id);
       usedServices.add(t.service_id);
     }
-    for (const r of parseCsv(texts['routes.txt'])) {
+    const routeRows = parseCsv(texts['routes.txt']);
+    for (const r of routeRows) {
       if (useFocus && !usedRoutes.has(r.route_id)) continue;
       this.routes.set(r.route_id, {
         shortName: r.route_short_name || r.route_long_name || r.route_id,
         color: r.route_color ? `#${r.route_color}` : null,
         textColor: r.route_text_color ? `#${r.route_text_color}` : null,
       });
+    }
+    // 営業所名（office_jp.txt）と、系統→担当営業所（trips.txt の jp_office_id）を静的GTFSから算出する。
+    // 担当営業所は便単位で決まるため、全便を対象に route_short_name 単位で集約する（RT観測には依存しない）。
+    if (texts['office_jp.txt']) {
+      for (const o of parseCsv(texts['office_jp.txt'])) {
+        if (o.office_id) this.officeNames.set(o.office_id.trim(), o.office_name || '');
+      }
+    }
+    const shortNameByRouteId = new Map(routeRows.map((r) => [r.route_id, r.route_short_name || r.route_long_name || r.route_id]));
+    for (const t of tripRows) {
+      const officeId = (t.jp_office_id || '').trim();
+      if (!officeId) continue;
+      const shortName = shortNameByRouteId.get(t.route_id);
+      if (!shortName) continue;
+      if (!this.routeOffices.has(shortName)) this.routeOffices.set(shortName, new Set());
+      this.routeOffices.get(shortName).add(officeId);
     }
     for (const c of parseCsv(texts['calendar.txt'])) {
       if (useFocus && !usedServices.has(c.service_id)) continue;
@@ -268,6 +289,17 @@ class GtfsData {
       }
     }
     return byRoute;
+  }
+
+  // 系統の担当営業所一覧を返す。戻り値: [{ id, name }]（office_id 昇順）。
+  // 営業所が引けない系統は空配列を返す（呼び出し側で「その他」として扱う）。
+  officesForRoute(shortName) {
+    const ids = this.routeOffices.get(shortName);
+    if (!ids || ids.size === 0) return [];
+    return [...ids]
+      .sort()
+      .map((id) => ({ id, name: this.officeNames.get(id) || '' }))
+      .filter((o) => o.name);
   }
 
   // 便の終点（到着時刻つき）。折り返し推定用
