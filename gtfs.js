@@ -44,6 +44,18 @@ function timeToSeconds(t) {
   return h * 3600 + m * 60 + (s || 0);
 }
 
+// 系統→担当営業所の上書き（利用者確認による実態優先）。
+// GTFSの trips 集計と実態が異なることが利用者確認で判明した系統のみ、最小限で登録する。
+// キー: route_short_name、値: 営業所名の配列（この値がそのまま担当営業所になる）。
+const ROUTE_OFFICE_OVERRIDES = {
+  '海０１（ＫＭ０１）': ['有明営業所'], // GTFS上は品川営業所の便もあるが、実態は有明営業所のみ（利用者確認）
+  '亀２１': ['有明営業所'], // GTFS上は江東営業所の便（14%）もあるが、実態は有明営業所のみ（利用者確認）
+  '浜９５': ['品川営業所'], // GTFS上は港南支所の便（14%）もあるが、実態は品川営業所のみ（利用者確認）
+  '橋８６': ['品川営業所'], // GTFS上は港南支所の便（10%）もあるが、実態は品川営業所のみ（利用者確認）
+  '錦１１': ['江東営業所'], // GTFS上は港南支所の便（6%）もあるが、実態は江東営業所のみ（利用者確認）
+  '都０４': ['港南支所', '有明営業所'], // GTFS上は港南支所＋臨海支所だが、実態は港南支所（メイン）＋有明営業所（利用者確認）
+};
+
 class GtfsData {
   constructor(focusParentStopIds = []) {
     this.focusParents = new Set(focusParentStopIds);
@@ -59,6 +71,7 @@ class GtfsData {
     this.tripStops = new Map();     // trip_id -> [{ seq, stopId, arrSec, depSec }]（seq順）
     this.officeNames = new Map();   // office_id -> office_name（office_jp.txt 由来）
     this.routeOffices = new Map();  // route_short_name -> Set<office_id>（trips.txt の jp_office_id 由来）
+    this.stopGroupsCache = new Map(); // parentStopId -> stopGroups() の結果（parse時にクリア）
   }
 
   async loadFromZipBuffer(buf) {
@@ -83,7 +96,7 @@ class GtfsData {
     this.routes.clear(); this.trips.clear(); this.calendar.clear();
     this.calendarDates.clear(); this.stopChildren.clear(); this.departuresByStop.clear();
     this.tripStops.clear(); this.stopNames.clear(); this.parentOf.clear();
-    this.officeNames.clear(); this.routeOffices.clear();
+    this.officeNames.clear(); this.routeOffices.clear(); this.stopGroupsCache.clear();
 
     // stop_id / trip_id の正規インスタンス（小さいファイル由来の文字列）を使い回し、
     // stop_times.txt の巨大な文字列がスライス経由で保持され続けるのを防ぐ
@@ -294,12 +307,54 @@ class GtfsData {
   // 系統の担当営業所一覧を返す。戻り値: [{ id, name }]（office_id 昇順）。
   // 営業所が引けない系統は空配列を返す（呼び出し側で「その他」として扱う）。
   officesForRoute(shortName) {
+    // 利用者確認による実態優先の上書き（最小限に留める）。
+    // GTFSの trips では品川営業所の便も記録されているが、実態は有明営業所のみの運行のため上書きする。
+    // id は office_jp.txt の営業所名から逆引きし、GTFS算出の同名営業所と同一エントリにまとまるようにする。
+    const override = ROUTE_OFFICE_OVERRIDES[shortName];
+    if (override) {
+      return override.map((name) => {
+        let id = '';
+        for (const [oid, oname] of this.officeNames) { if (oname === name) { id = oid; break; } }
+        return { id, name };
+      });
+    }
     const ids = this.routeOffices.get(shortName);
     if (!ids || ids.size === 0) return [];
     return [...ids]
       .sort()
       .map((id) => ({ id, name: this.officeNames.get(id) || '' }))
       .filter((o) => o.name);
+  }
+
+  // 親停留所を通る全グループ（系統＋行き先＋のりば）の一覧を返す。
+  // 曜日・サービス日を問わず「ダイヤ上その停留所から発車する便が存在する」グループであり、
+  // 今日の発車一覧と突き合わせて「本日運休」の判定に使う。
+  // 戻り値: [{ route, routeColor, routeTextColor, headsign, stopId }]（結果はキャッシュする）
+  stopGroups(parentStopId) {
+    const cached = this.stopGroupsCache.get(parentStopId);
+    if (cached) return cached;
+    const map = new Map();
+    for (const child of this.stopChildren.get(parentStopId) || []) {
+      for (const dep of this.departuresByStop.get(child) || []) {
+        const trip = this.trips.get(dep.tripId);
+        if (!trip) continue;
+        const route = this.routes.get(trip.routeId);
+        if (!route) continue;
+        const key = `${route.shortName}|${trip.headsign}|${child}`;
+        if (!map.has(key)) {
+          map.set(key, {
+            route: route.shortName,
+            routeColor: route.color,
+            routeTextColor: route.textColor,
+            headsign: trip.headsign,
+            stopId: child,
+          });
+        }
+      }
+    }
+    const out = [...map.values()];
+    this.stopGroupsCache.set(parentStopId, out);
+    return out;
   }
 
   // 便の終点（到着時刻つき）。折り返し推定用
