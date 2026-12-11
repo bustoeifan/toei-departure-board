@@ -209,6 +209,11 @@ footer.site { color: #9aa0a8; }
   border-radius: 999px; padding: 10px 20px; font-size: 13.5px;
 }
 .feedback-btn:hover, .feedback-btn:active { border-color: var(--led-amber); color: #fff; }
+.feedback-note { font-size: 12px; color: #9aa0a8; margin: 2px 0 10px; }
+.feedback-notice {
+  border: 1px solid var(--led-amber); background: #1c1a10; color: #f2e7c8;
+  border-radius: 8px; padding: 12px 16px; margin: 16px 0; line-height: 1.8; font-size: 14px;
+}
 
 /* --- 系統から探す（トップページ） --- */
 .route-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 6px; }
