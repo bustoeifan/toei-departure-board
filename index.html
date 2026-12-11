@@ -30,6 +30,9 @@
   <p class="lead">見たい停留所を選んでください。発車標のページ上でも切り替えできます。各停留所とも、系統・行先ごとに次の5本までの発車時刻と、バスの接近情報（あと◯つ前／バス到着）をリアルタイムで表示します。</p>
   <input id="stopSearch" class="stop-search" type="search" placeholder="停留所を検索（例：豊洲、浅草）" autocomplete="off">
   <div id="stopGroups"></div>
+  <h2 class="area-title">系統から探す</h2>
+  <p class="lead">系統を選ぶと、その系統が通る停留所（このサイトで発車標が見られる停留所）の一覧が表示されます。</p>
+  <div id="routeChips" class="route-chips"><div class="tab-none">読み込み中…</div></div>
   <div class="ad-slot" id="adSlot">広告スペース</div>
 </main>
 <footer class="site">
@@ -90,6 +93,32 @@ fetch('/api/stops').then(r => r.json()).then(data => {
     document.head.appendChild(sc);
     (window.adsbygoogle = window.adsbygoogle || []).push({});
   }
+});
+</script>
+<script>
+fetch('/api/routes').then(r => r.json()).then(data => {
+  const wrap = document.getElementById('routeChips');
+  const routes = data.routes || [];
+  wrap.innerHTML = '';
+  if (!routes.length) {
+    wrap.innerHTML = '<div class="tab-none">系統情報を読み込めませんでした</div>';
+    return;
+  }
+  for (const r of routes) {
+    const a = document.createElement('a');
+    a.className = 'route-chip route-chip-link';
+    const color = r.routeColor || '#666666';
+    const textColor = r.routeTextColor || '#000';
+    // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
+    a.style.cssText = r.route === '都０５－１'
+      ? `background:transparent;border:2px solid ${color};color:${color}`
+      : `background:${color};color:${textColor}`;
+    a.href = `/route.html?route=${encodeURIComponent(r.route)}`;
+    a.textContent = r.route;
+    wrap.appendChild(a);
+  }
+}).catch(() => {
+  document.getElementById('routeChips').innerHTML = '<div class="tab-none">系統情報を読み込めませんでした</div>';
 });
 </script>
 </body>

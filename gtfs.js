@@ -245,6 +245,31 @@ class GtfsData {
     return out;
   }
 
+  // 指定した親停留所群について、「発車のある系統」と「その系統が発車する親停留所」の一覧を算出する。
+  // 戻り値: Map<route_short_name, { shortName, color, textColor, stops: Set<parentStopId> }>
+  // 発車ベース（departuresByStop）で判定するので、終着のみの停留所は含まれない。
+  routesServingStops(parentStopIds) {
+    const byRoute = new Map();
+    for (const parentId of parentStopIds) {
+      const children = this.stopChildren.get(parentId) || [];
+      for (const child of children) {
+        for (const dep of this.departuresByStop.get(child) || []) {
+          const trip = this.trips.get(dep.tripId);
+          if (!trip) continue;
+          const route = this.routes.get(trip.routeId);
+          if (!route) continue;
+          let entry = byRoute.get(route.shortName);
+          if (!entry) {
+            entry = { shortName: route.shortName, color: route.color, textColor: route.textColor, stops: new Set() };
+            byRoute.set(route.shortName, entry);
+          }
+          entry.stops.add(parentId);
+        }
+      }
+    }
+    return byRoute;
+  }
+
   // 便の終点（到着時刻つき）。折り返し推定用
   tripEnd(tripId, serviceDate) {
     const stops = this.tripStops.get(tripId);

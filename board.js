@@ -3,6 +3,8 @@
 const params = new URLSearchParams(location.search);
 let currentStop = params.get('stop') || null;
 let stops = [];
+let lastGroups = [];
+let routeFilterName = null;
 
 const ROUTE_COLORS = ['#ffb000', '#3dff6e', '#38e1ff', '#ff8ac2', '#c792ff', '#ffd93d', '#8dff57', '#ffa07a', '#7dd3fc', '#fca5a5'];
 function routeColor(route) {
@@ -109,6 +111,61 @@ function lineHtml(g) {
   </div>`;
 }
 
+function chipStyleFor(route, routeColorValue, routeTextColorValue) {
+  const color = routeColorValue || routeColor(route);
+  const textColor = routeTextColorValue || '#000';
+  // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
+  return route === '都０５－１'
+    ? `background:transparent;border:2px solid ${color};color:${color}`
+    : `background:${color};color:${textColor}`;
+}
+
+// 系統フィルタチップ行（「すべて」＋この停留所を通る系統）。取得済みデータに対して絞り込む
+function renderRouteFilter() {
+  const wrap = document.getElementById('routeFilter');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  if (lastGroups.length <= 1) return; // 1系統しかなければ絞り込みは不要
+  const label = document.createElement('span');
+  label.className = 'rf-label';
+  label.textContent = '系統で絞る：';
+  wrap.appendChild(label);
+  const all = document.createElement('button');
+  all.type = 'button';
+  all.className = 'rf-all' + (routeFilterName ? '' : ' rf-active');
+  all.textContent = 'すべて';
+  all.addEventListener('click', () => { routeFilterName = null; renderRouteFilter(); renderBoard(); });
+  wrap.appendChild(all);
+  const seen = new Set();
+  for (const g of lastGroups) {
+    if (seen.has(g.route)) continue;
+    seen.add(g.route);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'route-chip rf-chip' + (routeFilterName === g.route ? ' rf-active' : '');
+    b.style.cssText = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
+    b.textContent = g.route;
+    b.addEventListener('click', () => {
+      routeFilterName = routeFilterName === g.route ? null : g.route;
+      renderRouteFilter();
+      renderBoard();
+    });
+    wrap.appendChild(b);
+  }
+}
+
+function renderBoard() {
+  const board = document.getElementById('board');
+  if (!lastGroups.length) {
+    board.innerHTML = '<div class="empty led glow-amber">本日の運行は終了しました</div>';
+    return;
+  }
+  const shown = routeFilterName ? lastGroups.filter((g) => g.route === routeFilterName) : lastGroups;
+  board.innerHTML = shown.length
+    ? shown.map(lineHtml).join('')
+    : '<div class="empty led glow-amber">この系統の発車はもうありません</div>';
+}
+
 async function refresh() {
   if (!currentStop) return;
   try {
@@ -121,11 +178,11 @@ async function refresh() {
     const rt = data.rtUpdatedAt ? `・接近情報 ${new Date(data.rtUpdatedAt).toLocaleTimeString('ja-JP')} 時点` : '';
     document.getElementById('updatedAt').textContent =
       `最終更新 ${now.toLocaleTimeString('ja-JP')}${rt}・20秒ごとに自動更新`;
-    const board = document.getElementById('board');
-    const groups = data.groups || [];
-    board.innerHTML = groups.length
-      ? groups.map(lineHtml).join('')
-      : '<div class="empty led glow-amber">本日の運行は終了しました</div>';
+    lastGroups = data.groups || [];
+    // 絞り込み中の系統が新しいデータに無くなっていたら解除する
+    if (routeFilterName && !lastGroups.some((g) => g.route === routeFilterName)) routeFilterName = null;
+    renderRouteFilter();
+    renderBoard();
     const shareText = encodeURIComponent(`${data.stop.name}の都営バス発車標（リアルタイム接近表示つき）`);
     const shareUrl = encodeURIComponent(location.href);
     document.getElementById('shareX').href = `https://x.com/intent/post?text=${shareText}&url=${shareUrl}`;

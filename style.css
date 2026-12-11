@@ -209,3 +209,26 @@ footer.site { color: #9aa0a8; }
   border-radius: 999px; padding: 10px 20px; font-size: 13.5px;
 }
 .feedback-btn:hover, .feedback-btn:active { border-color: var(--led-amber); color: #fff; }
+
+/* --- 系統から探す（トップページ） --- */
+.route-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 6px; }
+.route-chip-link { text-decoration: none; display: inline-block; transition: filter .15s ease, transform .15s ease; }
+.route-chip-link:hover, .route-chip-link:active { filter: brightness(1.25); transform: translateY(-1px); }
+
+/* --- 系統ページ --- */
+.route-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+.route-title { font-size: clamp(22px, 5.4vw, 32px); margin: 0; }
+.route-chip-big { font-size: clamp(24px, 6vw, 32px); min-width: 130px; padding: 10px 18px; border-radius: 8px; }
+
+/* --- 発車標：系統フィルタチップ行 --- */
+.route-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 2px 18px 12px; }
+.route-filter:empty { display: none; }
+.rf-label { font-size: 12px; color: #bcc1ca; }
+.rf-all {
+  flex: none; font: inherit; font-size: 14px; cursor: pointer;
+  border: 1px solid #454552; background: #17171c; color: #e8eaee;
+  border-radius: 6px; padding: 6px 14px; line-height: 1.15;
+}
+.rf-all.rf-active { background: var(--led-amber); color: #000; border-color: var(--led-amber); font-weight: 700; }
+button.rf-chip { font: inherit; cursor: pointer; }
+.rf-chip.rf-active { box-shadow: 0 0 0 2px #050506, 0 0 0 4px var(--led-amber); }

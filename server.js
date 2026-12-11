@@ -187,6 +187,23 @@ function xmlEsc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+// 公開中停留所を通る全系統の一覧（系統名・公式カラー・通る公開停留所）をGTFSから算出する
+function buildRoutesList() {
+  const stopByParent = new Map(config.stops.map((s) => [s.parentStopId, s]));
+  const byRoute = gtfs.routesServingStops(config.stops.map((s) => s.parentStopId));
+  const out = [];
+  for (const r of byRoute.values()) {
+    const stops = [...r.stops]
+      .map((pid) => stopByParent.get(pid))
+      .filter(Boolean)
+      .map((s) => ({ slug: s.slug, name: s.name, area: s.area || '' }));
+    stops.sort((a, b) => config.stops.findIndex((s) => s.slug === a.slug) - config.stops.findIndex((s) => s.slug === b.slug));
+    out.push({ route: r.shortName, routeColor: r.color, routeTextColor: r.textColor, stops });
+  }
+  out.sort((a, b) => a.route.localeCompare(b.route, 'ja'));
+  return out;
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/robots.txt') {
@@ -201,6 +218,17 @@ const server = http.createServer(async (req, res) => {
       urls.map((u) => `  <url><loc>${xmlEsc(u)}</loc></url>`).join('\n') + '\n</urlset>\n';
     res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
     res.end(body);
+    return;
+  }
+  if (url.pathname === '/api/routes') {
+    if (!gtfs.loadedAt) await loadGtfs();
+    const body = {
+      generatedAt: new Date().toISOString(),
+      routes: gtfs.loadedAt ? buildRoutesList() : [],
+      gtfsLoaded: !!gtfs.loadedAt,
+    };
+    res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(body));
     return;
   }
   if (url.pathname === '/api/departures') {

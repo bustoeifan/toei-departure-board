@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系統の停留所一覧 | 都営バス発車標</title>
+<meta name="description" content="都営バスの系統ごとに、発車標が見られる停留所を一覧表示します。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="都営バス発車標">
+<meta property="og:description" content="都営バスの発車時刻・接近情報をリアルタイム表示">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><circle cx='30' cy='38' r='9' fill='%23ffb000'/><circle cx='52' cy='38' r='9' fill='%233dff6e'/><circle cx='74' cy='38' r='9' fill='%2338e1ff'/><circle cx='30' cy='66' r='9' fill='%23f8f8f2'/><circle cx='52' cy='66' r='9' fill='%23ffb000'/><circle cx='74' cy='66' r='9' fill='%23ff5147'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site">
+  <h1><a href="/">都営バス発車標</a></h1>
+</header>
+<main>
+  <div class="route-head">
+    <span id="routeChip"></span>
+    <h2 class="route-title led glow-white" id="routeTitle">読み込み中…</h2>
+  </div>
+  <p class="lead" id="routeLead"></p>
+  <div id="routeStops"></div>
+  <p class="lead"><a href="/">トップページへ戻る</a></p>
+</main>
+<footer class="site">
+  <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。遅れ表示は車両位置からの推定です。実際の運行状況は東京都交通局の公式情報をご確認ください。</div>
+  <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
+  <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
+</footer>
+<script>
+const AREA_COLORS = { '東京・新橋・品川': '#ffb000', '湾岸（豊洲・有明・晴海）': '#38e1ff', '深川・門前仲町・錦糸町': '#3dff6e', '浅草': '#ff8ac2', '葛西・臨海・船堀': '#c792ff', '渋谷・池袋・王子・巣鴨': '#ffa040', 'その他': '#9aa0a8' };
+const routeName = new URLSearchParams(location.search).get('route') || '';
+const chipEl = document.getElementById('routeChip');
+const titleEl = document.getElementById('routeTitle');
+const leadEl = document.getElementById('routeLead');
+const stopsEl = document.getElementById('routeStops');
+
+function showNotFound() {
+  titleEl.textContent = '系統が見つかりません';
+  leadEl.textContent = '指定された系統は、このサイトの対象停留所を通らないか、存在しない系統です。トップページの「系統から探す」から選び直してください。';
+  stopsEl.innerHTML = '';
+}
+
+fetch('/api/routes').then(r => r.json()).then(data => {
+  const entry = (data.routes || []).find(r => r.route === routeName);
+  if (!entry) { showNotFound(); return; }
+  document.title = `${entry.route} の停留所一覧 | 都営バス発車標`;
+  const color = entry.routeColor || '#666666';
+  const textColor = entry.routeTextColor || '#000';
+  const chip = document.createElement('span');
+  chip.className = 'route-chip route-chip-big';
+  // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
+  chip.style.cssText = entry.route === '都０５－１'
+    ? `background:transparent;border:2px solid ${color};color:${color}`
+    : `background:${color};color:${textColor}`;
+  chip.textContent = entry.route;
+  chipEl.appendChild(chip);
+  titleEl.textContent = `${entry.route} が通る停留所`;
+  leadEl.textContent = `このサイトで発車標が見られる停留所は ${entry.stops.length} か所です。停留所を選ぶと、その停留所の発車標が表示されます。`;
+  const grid = document.createElement('div');
+  grid.className = 'stop-grid';
+  for (const s of entry.stops) {
+    const a = document.createElement('a');
+    a.className = 'led-panel';
+    a.style.setProperty('--ac', AREA_COLORS[s.area] || AREA_COLORS['その他']);
+    a.href = `/board?stop=${encodeURIComponent(s.slug)}`;
+    const nm = document.createElement('div');
+    nm.className = 'nm led glow-white';
+    nm.textContent = s.name;
+    const nt = document.createElement('div');
+    nt.className = 'nt';
+    nt.textContent = s.area || '';
+    a.appendChild(nm);
+    a.appendChild(nt);
+    grid.appendChild(a);
+  }
+  stopsEl.appendChild(grid);
+}).catch(() => {
+  titleEl.textContent = '読み込めませんでした';
+  leadEl.textContent = '系統情報を取得できませんでした。時間をおいて再度お試しください。';
+});
+</script>
+</body>
+</html>
