@@ -63,6 +63,25 @@ fetch('/api/stops').then(r => r.json()).then(data => {
   render('');
   const search = document.getElementById('stopSearch');
   if (search) search.addEventListener('input', () => render(search.value.trim()));
+  if (data.adsenseClient && data.adsenseSlot) {
+    const slot = document.getElementById('adSlot');
+    slot.innerHTML = '';
+    slot.style.border = 'none';
+    const ins = document.createElement('ins');
+    ins.className = 'adsbygoogle';
+    ins.style.display = 'block';
+    ins.setAttribute('data-ad-client', data.adsenseClient);
+    ins.setAttribute('data-ad-slot', data.adsenseSlot);
+    ins.setAttribute('data-ad-format', 'auto');
+    ins.setAttribute('data-full-width-responsive', 'true');
+    slot.appendChild(ins);
+    const sc = document.createElement('script');
+    sc.async = true;
+    sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+    document.head.appendChild(sc);
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  }
+});
 </script>
 </body>
 </html>
