@@ -3,9 +3,9 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const config = require('./config.json');
-// 車両諸元（社番→年式・メーカー・型式）。出典：都営バス資料館（toeibus.com）の公開車両一覧をもとに作成
+// 車両諸元（社番→所属営業所・年式・メーカー・型式）。出典：都営バス資料館（toeibus.com）の車庫別配置表をもとに作成
 let FLEET = {};
-try { FLEET = JSON.parse(fs.readFileSync(path.join(__dirname, 'fleet.json'), 'utf8')); } catch (e) { FLEET = {}; }
+try { FLEET = JSON.parse(fs.readFileSync(path.join(__dirname, 'fleet-full.json'), 'utf8')); } catch (e) { FLEET = {}; }
 const { GtfsData, fetchBuffer } = require('./gtfs');
 const { RtFeed } = require('./rt');
 
@@ -18,6 +18,7 @@ async function loadGtfs() {
   gtfsLoading = (async () => {
     const buf = await fetchBuffer(config.gtfsZipUrl);
     await gtfs.loadFromZipBuffer(buf);
+    routeOfficesCache.clear(); // GTFS再読み込み時は系統→営業所のキャッシュも作り直す
     console.log(`[gtfs] loaded at ${gtfs.loadedAt.toISOString()}`);
   })().catch((e) => {
     console.error('[gtfs] load failed:', e.message);
@@ -57,11 +58,6 @@ function estimateDelayMin(dep, baseMs) {
   return delayMin >= 2 ? delayMin : null;
 }
 
-// 系統（route_short_name）→ その系統で実際に観測された車両ID先頭文字（営業所記号）の集合。
-// 車両IDの先頭1文字は所属営業所を表すため、GTFS-RTの観測が蓄積されるほど
-// 「その系統を実際に運行する営業所」が分かる。折り返し推定の候補を絞るために使う。
-const routeDepotLetters = new Map(); // routeShortName -> Set<先頭文字>
-
 function routeShortNameOfTrip(tripId) {
   const trip = gtfs.trips.get(tripId);
   if (!trip) return null;
@@ -69,16 +65,23 @@ function routeShortNameOfTrip(tripId) {
   return route ? route.shortName : null;
 }
 
-// RTポーリングのたびに呼んで、系統→営業所記号の観測マップを更新する
-function observeRouteDepots() {
-  for (const [tripId, v] of rt.vehiclesByTrip) {
-    if (!v.vehicleId) continue;
-    const rn = routeShortNameOfTrip(tripId);
-    if (!rn) continue;
-    let set = routeDepotLetters.get(rn);
-    if (!set) { set = new Set(); routeDepotLetters.set(rn, set); }
-    set.add(v.vehicleId.charAt(0));
-  }
+// 営業所名（GTFSの office_jp.txt 由来。例：深川営業所・港南支所）を、
+// 車両データ（fleet-full.json）の depot 表記に合わせた基名（深川・港南）に正規化する。
+function officeBaseName(name) {
+  return String(name || '').replace(/(営業所|支所)$/, '');
+}
+
+// 系統（route_short_name）→ 担当営業所の基名集合。
+// 静的GTFS（trips.txt の jp_office_id → office_jp.txt、利用者確認の上書きを含む）から算出する。
+const routeOfficesCache = new Map(); // routeShortName -> Set<基名>
+function routeOfficeBases(routeShortName) {
+  let set = routeOfficesCache.get(routeShortName);
+  if (set) return set;
+  set = new Set(
+    gtfs.officesForRoute(routeShortName).map((o) => officeBaseName(o.name)).filter(Boolean)
+  );
+  routeOfficesCache.set(routeShortName, set);
+  return set;
 }
 
 // 折り返し推定：この停留所（親）に到着する便の車両が、そのまま発車便に充当される可能性。
@@ -97,14 +100,17 @@ function turnaroundCandidates(parentStopId, svc) {
 }
 // 推定候補が発車便の系統に対して妥当か：
 // - 到着便が発車便と同一系統なら可。
-// - そうでなくても、到着車両の営業所記号が「発車便の系統で観測された記号集合」に含まれれば可。
-// - 発車便の系統に観測実績がまだ無い場合は、同一系統の到着車両のみ可。
+// - そうでなくても、到着車両の所属営業所（fleet-full.json の depot）が
+//   「発車便の系統の担当営業所集合」に含まれれば可。
+// - 車両の所属が引けない場合、または系統の担当営業所が引けない場合は、同一系統の到着車両のみ可。
 function turnaroundEligible(candidate, depRoute) {
   if (!depRoute) return false;
   if (candidate.route && candidate.route === depRoute) return true;
-  const letters = routeDepotLetters.get(depRoute);
-  if (!letters) return false;
-  return letters.has(candidate.vehicleId.charAt(0));
+  const offices = routeOfficeBases(depRoute);
+  if (!offices || offices.size === 0) return false;
+  const info = FLEET[candidate.vehicleId];
+  if (!info || !info.depot) return false;
+  return offices.has(info.depot);
 }
 function pickTurnaround(candidates, depMs, used, depRoute) {
   const now = Date.now();
@@ -405,8 +411,7 @@ const server = http.createServer(async (req, res) => {
 async function main() {
   await loadGtfs();
   await rt.poll();
-  observeRouteDepots();
-  setInterval(async () => { await rt.poll(); observeRouteDepots(); }, (config.rtPollSeconds || 30) * 1000);
+  setInterval(async () => { await rt.poll(); }, (config.rtPollSeconds || 30) * 1000);
   // 静的GTFSは毎日更新されるため、6時間ごとに再取得
   setInterval(() => { loadGtfs(); }, 6 * 3600 * 1000);
   const port = process.env.PORT || config.port || 8080;
