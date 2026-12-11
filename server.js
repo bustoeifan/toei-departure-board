@@ -234,7 +234,7 @@ const server = http.createServer(async (req, res) => {
   // 静的ファイル
   let filePath = url.pathname === '/' ? '/index.html' : url.pathname;
   if (filePath === '/board') filePath = '/board.html';
-  const full = path.join(__dirname, 'public', path.normalize(filePath).replace(/^([/\\])+/, ''));
+  const full = path.join(__dirname, path.normalize(filePath).replace(/^([/\\])+/, ''));
   if (!full.startsWith(__dirname) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not Found');
