@@ -25,6 +25,7 @@
     <h2 class="route-title led glow-white" id="routeTitle">読み込み中…</h2>
   </div>
   <p class="lead" id="routeLead"></p>
+  <p class="lead" id="routePositions" hidden><a id="routePositionsLink" href="#">この系統のバス位置情報（運行状況）を見る</a></p>
   <div id="routeStops"></div>
   <p class="lead"><a href="/">トップページへ戻る</a></p>
 </main>
@@ -61,6 +62,10 @@ fetch('/api/routes').then(r => r.json()).then(data => {
     : `background:${color};color:${textColor}`;
   chip.textContent = entry.route;
   chipEl.appendChild(chip);
+  const posWrap = document.getElementById('routePositions');
+  const posLink = document.getElementById('routePositionsLink');
+  posLink.href = `/positions.html?route=${encodeURIComponent(entry.route)}`;
+  posWrap.hidden = false;
   titleEl.textContent = `${entry.route} が通る停留所`;
   leadEl.textContent = `このサイトで発車標が見られる停留所は ${entry.stops.length} か所です。停留所を選ぶと、その停留所の発車標が表示されます。`;
   const grid = document.createElement('div');

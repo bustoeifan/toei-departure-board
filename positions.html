@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系統運行状況（バス位置情報） | 都営バス発車標</title>
+<meta name="description" content="都営バスの系統ごとに、運行中のバスが今どの停留所にいるか・どの停留所へ向かっているかをリアルタイム表示します。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="都営バス発車標">
+<meta property="og:description" content="都営バスの発車時刻・接近情報をリアルタイム表示">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><circle cx='30' cy='38' r='9' fill='%23ffb000'/><circle cx='52' cy='38' r='9' fill='%233dff6e'/><circle cx='74' cy='38' r='9' fill='%2338e1ff'/><circle cx='30' cy='66' r='9' fill='%23f8f8f2'/><circle cx='52' cy='66' r='9' fill='%23ffb000'/><circle cx='74' cy='66' r='9' fill='%23ff5147'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site">
+  <h1><a href="/">都営バス発車標</a></h1>
+</header>
+<main>
+  <h2 class="pos-page-title led glow-white">系統運行状況（バス位置情報）</h2>
+  <p class="lead">系統を選ぶと、その系統を今走っているバスの位置を、停留所の並びで表示します。25秒ごとに自動更新します。位置は公式GTFS-RT（車両位置）の実データです。</p>
+
+  <div id="depotBar" class="depot-bar" hidden>
+    <button id="depotBack" class="depot-back" type="button">← 営業所を選び直す</button>
+    <span id="depotCurrent" class="depot-current"></span>
+  </div>
+  <div id="routeChips" class="route-chips"><div class="tab-none">読み込み中…</div></div>
+
+  <section id="posPanel" hidden>
+    <div class="route-head">
+      <span id="posChip"></span>
+      <h3 class="route-title led glow-white" id="posTitle"></h3>
+    </div>
+    <p class="pos-updated" id="posUpdated"></p>
+    <div id="posBody"></div>
+  </section>
+
+  <p class="lead pos-official">東京都交通局の公式サービスでも確認できます：<a href="https://tobus.jp/blsys/navi?VCD=ctop&ECD=rsinfo&LCD=" target="_blank" rel="noopener">都バス運行情報サービス（系統運行状況）</a></p>
+  <p class="lead"><a href="/">トップページへ戻る</a></p>
+</main>
+<footer class="site">
+  <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。バスの位置はGTFS-RTの実データに基づきますが、反映まで最大で数十秒の遅れがあります。実際の運行状況は東京都交通局の公式情報をご確認ください。</div>
+  <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
+  <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
+</footer>
+<script>
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+// 車両表示ラベル：営業所記号があれば「S-M453」形式、無ければ車番のみ（発車標と共通）
+function vehLabel(id, info) {
+  return info && info.symbol ? `${info.symbol}-${id}` : id;
+}
+function chipStyleFor(route, colorValue, textColorValue) {
+  const color = colorValue || '#666666';
+  const textColor = textColorValue || '#000';
+  // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
+  return route === '都０５－１'
+    ? `background:transparent;border:2px solid ${color};color:${color}`
+    : `background:${color};color:${textColor}`;
+}
+
+let currentRoute = new URLSearchParams(location.search).get('route') || '';
+let refreshTimer = null;
+
+// ===== 系統の位置表示 =====
+async function loadPositions() {
+  if (!currentRoute) return;
+  const body = document.getElementById('posBody');
+  const updated = document.getElementById('posUpdated');
+  try {
+    const res = await fetch(`/api/route-positions?route=${encodeURIComponent(currentRoute)}`);
+    if (!res.ok) throw new Error('api error');
+    const data = await res.json();
+    document.getElementById('posTitle').textContent = `${data.route} の運行状況`;
+    const chip = document.getElementById('posChip');
+    chip.innerHTML = '';
+    const c = document.createElement('span');
+    c.className = 'route-chip route-chip-big';
+    c.style.cssText = chipStyleFor(data.route, data.routeColor, data.routeTextColor);
+    c.textContent = data.route;
+    chip.appendChild(c);
+    const rt = data.rtUpdatedAt ? `・車両位置 ${new Date(data.rtUpdatedAt).toLocaleTimeString('ja-JP')} 時点` : '';
+    updated.textContent = `最終更新 ${new Date().toLocaleTimeString('ja-JP')}${rt}・25秒ごとに自動更新`;
+    body.innerHTML = data.directions.map(dirHtml).join('');
+  } catch (e) {
+    updated.textContent = '情報を取得できませんでした。再試行します。';
+  }
+}
+
+function vehicleHtml(v) {
+  const label = vehLabel(v.vehicleId, v.vehicleInfo);
+  const model = v.vehicleInfo ? `（${esc(v.vehicleInfo.model)}）` : '';
+  const state = v.state === 'stopped'
+    ? `「${esc(v.atStopName || '')}」に停車中`
+    : `次の停留所「${esc(v.nextStopName || '')}」へ走行中`;
+  return `<div class="rm-vehicle"><span class="rm-bus">バス</span><span class="rm-veh-label">${esc(label)}${model}</span><span class="rm-veh-state">${esc(v.headsign)}ゆき・${state}</span></div>`;
+}
+
+function dirHtml(d) {
+  const total = d.vehicles.length;
+  let html = `<div class="rm-dir"><h4 class="rm-dir-title led glow-white">${esc(d.headsign)}<small class="hs-yuki">ゆき</small><span class="rm-count">${total}台運行中</span></h4>`;
+  if (total === 0) {
+    html += '<p class="rm-none">現在運行中のバスはありません</p>';
+  }
+  html += '<div class="rm-map">';
+  // 始発停留所より手前を走行中のバス（次の停留所が始発）
+  for (const v of d.vehicles) {
+    if (v.state === 'moving' && v.afterIndex === null && v.nextIndex === 0) html += vehicleHtml(v);
+  }
+  d.stops.forEach((s, i) => {
+    const here = d.vehicles.filter(v => v.state === 'stopped' && v.atIndex === i);
+    html += `<div class="rm-stop"><span class="rm-node"></span><span class="rm-name">${esc(s.name)}</span>${here.map(vehicleHtml).join('')}</div>`;
+    // この停留所を出て、次の停留所へ走行中のバス
+    for (const v of d.vehicles) {
+      if (v.state === 'moving' && v.afterIndex === i) html += vehicleHtml(v);
+      else if (v.state === 'moving' && v.afterIndex === null && v.nextIndex === i + 1 && i + 1 < d.stops.length && v.nextIndex !== 0) {
+        // 直前の停留所が代表列に無い場合も、次の停留所の直前に表示する
+        html += vehicleHtml(v);
+      }
+    }
+  });
+  html += '</div></div>';
+  return html;
+}
+
+function selectRoute(route) {
+  currentRoute = route;
+  const panel = document.getElementById('posPanel');
+  panel.hidden = false;
+  document.getElementById('posBody').innerHTML = '<div class="tab-none">読み込み中…</div>';
+  history.replaceState(null, '', `/positions.html?route=${encodeURIComponent(route)}`);
+  loadPositions();
+  if (refreshTimer) clearInterval(refreshTimer);
+  refreshTimer = setInterval(loadPositions, 25000);
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ===== 系統選択（営業所→系統の2段階UI。トップページと同方式） =====
+fetch('/api/routes').then(r => r.json()).then(data => {
+  const wrap = document.getElementById('routeChips');
+  const bar = document.getElementById('depotBar');
+  const current = document.getElementById('depotCurrent');
+  const routes = data.routes || [];
+  const DEPOT_PALETTE = ['#ff5147', '#ffb000', '#3dff6e', '#38e1ff', '#c792ff', '#ff8ac2', '#ffa040', '#7ee787', '#4cc9f0', '#ffd166', '#06d6a0', '#f72585', '#90e0ef', '#e0aaff', '#f4a261', '#2ec4b6', '#e9c46a', '#ff7b54', '#8ac926', '#fab2ff'];
+  const OTHER_COLOR = '#9aa0a8';
+  const depots = new Map();
+  for (const r of routes) {
+    const offices = (r.offices && r.offices.length) ? r.offices : [{ id: '', name: 'その他' }];
+    for (const o of offices) {
+      if (!depots.has(o.id)) depots.set(o.id, { id: o.id, name: o.name || 'その他', routes: [] });
+      depots.get(o.id).routes.push(r);
+    }
+  }
+  const depotList = [...depots.values()].sort((a, b) => {
+    if (a.id === '') return 1;
+    if (b.id === '') return -1;
+    return a.id < b.id ? -1 : 1;
+  });
+  depotList.forEach((d, i) => { d.color = d.id === '' ? OTHER_COLOR : DEPOT_PALETTE[i % DEPOT_PALETTE.length]; });
+
+  function showDepots() {
+    bar.hidden = true;
+    wrap.className = 'depot-chips';
+    wrap.innerHTML = '';
+    if (!depotList.length) {
+      wrap.innerHTML = '<div class="tab-none">系統情報を読み込めませんでした</div>';
+      return;
+    }
+    for (const d of depotList) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'depot-chip';
+      b.style.setProperty('--dc', d.color);
+      b.innerHTML = '<span class="depot-dot"></span><span class="depot-nm"></span><span class="depot-count"></span>';
+      b.querySelector('.depot-nm').textContent = d.name;
+      b.querySelector('.depot-count').textContent = `${d.routes.length}系統`;
+      b.addEventListener('click', () => showRoutes(d));
+      wrap.appendChild(b);
+    }
+  }
+
+  function showRoutes(depot) {
+    bar.hidden = false;
+    current.style.setProperty('--dc', depot.color);
+    current.textContent = `${depot.name} の系統（${depot.routes.length}）`;
+    wrap.className = 'route-chips';
+    wrap.innerHTML = '';
+    for (const r of depot.routes) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'route-chip route-chip-link' + (r.route === currentRoute ? ' rf-active' : '');
+      b.style.cssText = chipStyleFor(r.route, r.routeColor, r.routeTextColor);
+      b.textContent = r.route;
+      b.addEventListener('click', () => selectRoute(r.route));
+      wrap.appendChild(b);
+    }
+  }
+
+  document.getElementById('depotBack').addEventListener('click', showDepots);
+  showDepots();
+  // URLで系統が指定されていたら、その営業所の系統一覧を開いたうえで位置を表示する
+  if (currentRoute) {
+    const entry = routes.find(r => r.route === currentRoute);
+    if (entry && entry.offices && entry.offices.length) {
+      const depot = depotList.find(d => d.id === entry.offices[0].id);
+      if (depot) showRoutes(depot);
+    }
+    selectRoute(currentRoute);
+  }
+}).catch(() => {
+  document.getElementById('routeChips').innerHTML = '<div class="tab-none">系統情報を読み込めませんでした</div>';
+  if (currentRoute) selectRoute(currentRoute);
+});
+</script>
+</body>
+</html>

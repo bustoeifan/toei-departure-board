@@ -260,6 +260,87 @@ function buildRoutesList() {
   return out;
 }
 
+// 系統運行状況（バス位置情報）：系統の方向ごとの代表停留所列と、
+// GTFS-RTで追跡できる運行中車両の位置を返す。位置はRTの実データからのみ算出し、推測では作らない。
+function buildRoutePositions(routeName) {
+  const patterns = gtfs.routePatterns(routeName);
+  if (!patterns.length) return null;
+  let routeColor = null;
+  let routeTextColor = null;
+  const routeIds = new Set();
+  for (const [routeId, r] of gtfs.routes) {
+    if (r.shortName === routeName) {
+      routeIds.add(routeId);
+      if (routeColor === null) { routeColor = r.color; routeTextColor = r.textColor; }
+    }
+  }
+  // 方向ごとの代表列と stopId -> index の対応
+  const dirs = patterns.map((p) => ({
+    direction: p.direction,
+    headsign: p.headsign,
+    stops: p.stops,
+    indexByStopId: new Map(p.stops.map((s, i) => [s.stopId, i])),
+    vehicles: [],
+  }));
+  const dirByKey = new Map(dirs.map((d) => [d.direction, d]));
+  for (const [tripId, v] of rt.vehiclesByTrip) {
+    if (!v.vehicleId) continue;
+    const trip = gtfs.trips.get(tripId);
+    if (!trip || !routeIds.has(trip.routeId)) continue;
+    const dir = dirByKey.get(trip.direction || '');
+    if (!dir) continue;
+    const stops = gtfs.tripStops.get(tripId);
+    if (!stops || stops.length === 0) continue;
+    // RTの対象停留所：stopId が便の停留所列にあればそれを、無ければ currentStopSequence から特定する
+    let target = null; // { index（便の列内）, stopId }
+    if (v.stopId) {
+      const i = stops.findIndex((s) => s.stopId === v.stopId);
+      if (i >= 0) target = { index: i, stopId: v.stopId };
+    }
+    if (!target && v.seq) {
+      const s = stops[v.seq - 1];
+      if (s) target = { index: v.seq - 1, stopId: s.stopId };
+    }
+    if (!target) continue;
+    const repIndex = dir.indexByStopId.get(target.stopId);
+    if (repIndex === undefined) continue; // 代表列に無い停留所（区間便等）は位置を推測せず載せない
+    const base = {
+      vehicleId: v.vehicleId,
+      vehicleInfo: FLEET[v.vehicleId] || null,
+      tripId,
+      headsign: trip.headsign,
+    };
+    if (v.status === 1) {
+      // STOPPED_AT：その停留所に停車中
+      dir.vehicles.push({
+        ...base, state: 'stopped',
+        atIndex: repIndex, afterIndex: null, nextIndex: null,
+        atStopName: dir.stops[repIndex].name, nextStopName: null,
+      });
+    } else {
+      // INCOMING_AT / IN_TRANSIT_TO：次の停留所へ走行中（または接近中）
+      const prev = stops[target.index - 1] || null;
+      const prevRep = prev ? dir.indexByStopId.get(prev.stopId) : undefined;
+      dir.vehicles.push({
+        ...base, state: 'moving',
+        atIndex: null,
+        afterIndex: prevRep !== undefined ? prevRep : null,
+        nextIndex: repIndex,
+        atStopName: null, nextStopName: dir.stops[repIndex].name,
+      });
+    }
+  }
+  for (const d of dirs) {
+    d.vehicles.sort((a, b) => {
+      const pa = a.state === 'stopped' ? a.atIndex : (a.afterIndex !== null ? a.afterIndex + 0.5 : a.nextIndex - 0.5);
+      const pb = b.state === 'stopped' ? b.atIndex : (b.afterIndex !== null ? b.afterIndex + 0.5 : b.nextIndex - 0.5);
+      return pa - pb;
+    });
+    delete d.indexByStopId;
+  }
+  return { route: routeName, routeColor, routeTextColor, directions: dirs };
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/robots.txt') {
@@ -269,7 +350,7 @@ const server = http.createServer(async (req, res) => {
   }
   if (url.pathname === '/sitemap.xml') {
     const base = baseUrl(req);
-    const urls = [`${base}/`, `${base}/about.html`, ...config.stops.map((s) => `${base}/board?stop=${encodeURIComponent(s.slug)}`)];
+    const urls = [`${base}/`, `${base}/about.html`, `${base}/positions.html`, ...config.stops.map((s) => `${base}/board?stop=${encodeURIComponent(s.slug)}`)];
     const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
       urls.map((u) => `  <url><loc>${xmlEsc(u)}</loc></url>`).join('\n') + '\n</urlset>\n';
     res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
@@ -281,6 +362,25 @@ const server = http.createServer(async (req, res) => {
     const body = {
       generatedAt: new Date().toISOString(),
       routes: gtfs.loadedAt ? buildRoutesList() : [],
+      gtfsLoaded: !!gtfs.loadedAt,
+    };
+    res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(body));
+    return;
+  }
+  if (url.pathname === '/api/route-positions') {
+    const routeName = url.searchParams.get('route') || '';
+    if (!gtfs.loadedAt) await loadGtfs();
+    const built = gtfs.loadedAt ? buildRoutePositions(routeName) : null;
+    if (!built) {
+      res.writeHead(404, { 'Content-Type': MIME['.json'] });
+      res.end(JSON.stringify({ error: 'unknown route' }));
+      return;
+    }
+    const body = {
+      ...built,
+      generatedAt: new Date().toISOString(),
+      rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null,
       gtfsLoaded: !!gtfs.loadedAt,
     };
     res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
@@ -378,6 +478,7 @@ const server = http.createServer(async (req, res) => {
   // 静的ファイル
   let filePath = url.pathname === '/' ? '/index.html' : url.pathname;
   if (filePath === '/board') filePath = '/board.html';
+  if (filePath === '/positions') filePath = '/positions.html';
   const full = path.join(__dirname, path.normalize(filePath).replace(/^([/\\])+/, ''));
   if (!full.startsWith(__dirname) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });

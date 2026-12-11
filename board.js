@@ -66,6 +66,11 @@ function renderTabs(filter = '') {
   }
 }
 
+// 車両表示ラベル：営業所記号があれば「S-M453」形式、無ければ車番のみ
+function vehLabel(id, info) {
+  return info && info.symbol ? `${info.symbol}-${id}` : id;
+}
+
 function lineHtml(g) {
   const deps = g.departures || [];
   if (deps.length === 0) return '';
@@ -92,14 +97,19 @@ function lineHtml(g) {
   const delay = first.delayMin ? `<span class="delay led glow-orange">約${first.delayMin}分遅れ（推定）</span>` : '';
   const lastBadge = first.isLast ? '<span class="last-badge">最終</span>' : '';
   const veh = first.vehicleId
-    ? `<span class="vehicle">車両 ${esc(first.vehicleId)}${first.vehicleInfo ? `（${esc(first.vehicleInfo.model)}）` : ''}</span>`
-    : (first.vehicleEstimateId ? `<span class="vehicle-est">車両 ${esc(first.vehicleEstimateId)}${first.vehicleEstimateInfo ? `（${esc(first.vehicleEstimateInfo.model)}）` : ''}（折り返し推定）</span>` : '');
+    ? `<span class="vehicle">車両 ${esc(vehLabel(first.vehicleId, first.vehicleInfo))}${first.vehicleInfo ? `（${esc(first.vehicleInfo.model)}）` : ''}</span>`
+    : (first.vehicleEstimateId ? `<span class="vehicle-est">車両 ${esc(vehLabel(first.vehicleEstimateId, first.vehicleEstimateInfo))}${first.vehicleEstimateInfo ? `（${esc(first.vehicleEstimateInfo.model)}）` : ''}（折り返し推定）</span>` : '');
   const nexts = deps.slice(1).map(d => {
     const v = d.vehicleId
-      ? `<span class="nv">${esc(d.vehicleId)}</span>`
-      : (d.vehicleEstimateId ? `<span class="nv est">${esc(d.vehicleEstimateId)} 推定</span>` : '');
+      ? `<span class="nv">${esc(vehLabel(d.vehicleId, d.vehicleInfo))}</span>`
+      : (d.vehicleEstimateId ? `<span class="nv est">${esc(vehLabel(d.vehicleEstimateId, d.vehicleEstimateInfo))} 推定</span>` : '');
     const lb = d.isLast ? '<span class="last-badge sm">最終</span>' : '';
-    return `<span class="next-item dep-click" data-trip="${esc(d.tripId || '')}" data-stop="${esc(d.stopId || '')}" title="停留所一覧を表示"><span class="led glow-amber">${fmtTime(d.time)}</span>${lb}${v}</span>`;
+    // 充当車両が運行中（GTFS-RTで追跡可能）な便には「あと○つ前／バス到着」を常時表示する。
+    // 推定車両の便には付けない（実車両の位置と誤認させないため）。未運行の便は status 自体が無い。
+    const st = (d.vehicleId && d.status)
+      ? `<span class="nst${d.statusKind === 'at-stop' ? ' at-stop' : ''}">${esc(d.status)}</span>`
+      : '';
+    return `<span class="next-item dep-click" data-trip="${esc(d.tripId || '')}" data-stop="${esc(d.stopId || '')}" title="停留所一覧を表示"><span class="led glow-amber">${fmtTime(d.time)}</span>${lb}${st}${v}</span>`;
   }).join('');
   const nextRow = nexts ? `<div class="next-times"><span class="label">つぎ</span>${nexts}</div>` : '';
   const platform = g.platform ? `<span class="platform">${esc(g.platform)}</span>` : '';
@@ -303,9 +313,9 @@ async function showTrip(tripId, fromStopId) {
       ? `background:transparent;border:2px solid ${color};color:${color}`
       : `background:${color};color:${textColor}`;
     const veh = d.vehicleId
-      ? `<div class="trip-vehicle">充当車両：<strong>${esc(d.vehicleId)}</strong>${d.vehicleInfo ? `（${esc(d.vehicleInfo.model)}）` : ''}（運行中）</div>`
+      ? `<div class="trip-vehicle">充当車両：<strong>${esc(vehLabel(d.vehicleId, d.vehicleInfo))}</strong>${d.vehicleInfo ? `（${esc(d.vehicleInfo.model)}）` : ''}（運行中）</div>`
       : (d.vehicleEstimateId
-        ? `<div class="trip-vehicle">充当車両：<strong>${esc(d.vehicleEstimateId)}</strong>${d.vehicleEstimateInfo ? `（${esc(d.vehicleEstimateInfo.model)}）` : ''}（折り返し推定 ※到着した車両がそのまま発車する可能性からの推定で、確定ではありません）</div>`
+        ? `<div class="trip-vehicle">充当車両：<strong>${esc(vehLabel(d.vehicleEstimateId, d.vehicleEstimateInfo))}</strong>${d.vehicleEstimateInfo ? `（${esc(d.vehicleEstimateInfo.model)}）` : ''}（折り返し推定 ※到着した車両がそのまま発車する可能性からの推定で、確定ではありません）</div>`
         : '<div class="trip-vehicle">充当車両：運行開始後に分かります</div>');
     let startIdx = 0;
     if (fromStopId) {

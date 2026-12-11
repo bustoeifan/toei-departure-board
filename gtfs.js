@@ -72,6 +72,7 @@ class GtfsData {
     this.officeNames = new Map();   // office_id -> office_name（office_jp.txt 由来）
     this.routeOffices = new Map();  // route_short_name -> Set<office_id>（trips.txt の jp_office_id 由来）
     this.stopGroupsCache = new Map(); // parentStopId -> stopGroups() の結果（parse時にクリア）
+    this.routePatternsCache = new Map(); // route_short_name -> routePatterns() の結果（parse時にクリア）
   }
 
   async loadFromZipBuffer(buf) {
@@ -97,6 +98,7 @@ class GtfsData {
     this.calendarDates.clear(); this.stopChildren.clear(); this.departuresByStop.clear();
     this.tripStops.clear(); this.stopNames.clear(); this.parentOf.clear();
     this.officeNames.clear(); this.routeOffices.clear(); this.stopGroupsCache.clear();
+    this.routePatternsCache.clear();
 
     // stop_id / trip_id の正規インスタンス（小さいファイル由来の文字列）を使い回し、
     // stop_times.txt の巨大な文字列がスライス経由で保持され続けるのを防ぐ
@@ -189,7 +191,7 @@ class GtfsData {
     for (const t of tripRows) {
       const tripId = tripCanon.get(t.trip_id);
       if (useFocus && !focusTrips.has(tripId)) continue;
-      this.trips.set(tripId, { routeId: t.route_id, serviceId: t.service_id, headsign: t.trip_headsign || '' });
+      this.trips.set(tripId, { routeId: t.route_id, serviceId: t.service_id, headsign: t.trip_headsign || '', direction: t.direction_id || '' });
       usedRoutes.add(t.route_id);
       usedServices.add(t.service_id);
     }
@@ -354,6 +356,55 @@ class GtfsData {
     }
     const out = [...map.values()];
     this.stopGroupsCache.set(parentStopId, out);
+    return out;
+  }
+
+  // 系統の「方向ごとの代表停留所列」を返す。系統運行状況（バス位置情報）ページ用。
+  // 保持している便（対象停留所を通る便のみ）の停留所列パターンを方向ごとに集計し、
+  // 最も便数の多いパターン（同数なら停留所数の多い方）を代表列とする。
+  // 戻り値: [{ direction, headsign, stops: [{ stopId, name }] }]（direction 昇順）
+  // 系統が存在しない場合は空配列。結果はキャッシュする。
+  routePatterns(shortName) {
+    const cached = this.routePatternsCache.get(shortName);
+    if (cached) return cached;
+    const routeIds = new Set();
+    for (const [routeId, r] of this.routes) {
+      if (r.shortName === shortName) routeIds.add(routeId);
+    }
+    const byDir = new Map(); // direction -> { patterns: Map<key, { stops, count, headsigns: Map<headsign, count> }> }
+    if (routeIds.size > 0) {
+      for (const [tripId, trip] of this.trips) {
+        if (!routeIds.has(trip.routeId)) continue;
+        const stops = this.tripStops.get(tripId);
+        if (!stops || stops.length === 0) continue;
+        const dir = trip.direction || '';
+        let d = byDir.get(dir);
+        if (!d) { d = { patterns: new Map() }; byDir.set(dir, d); }
+        const key = stops.map((s) => s.stopId).join(',');
+        let p = d.patterns.get(key);
+        if (!p) { p = { stops, count: 0, headsigns: new Map() }; d.patterns.set(key, p); }
+        p.count++;
+        p.headsigns.set(trip.headsign, (p.headsigns.get(trip.headsign) || 0) + 1);
+      }
+    }
+    const out = [];
+    for (const dir of [...byDir.keys()].sort()) {
+      const d = byDir.get(dir);
+      let best = null;
+      for (const p of d.patterns.values()) {
+        if (!best || p.count > best.count || (p.count === best.count && p.stops.length > best.stops.length)) best = p;
+      }
+      if (!best) continue;
+      let headsign = '';
+      let hsCount = -1;
+      for (const [h, c] of best.headsigns) { if (c > hsCount) { hsCount = c; headsign = h; } }
+      out.push({
+        direction: dir,
+        headsign,
+        stops: best.stops.map((s) => ({ stopId: s.stopId, name: this.stopNames.get(s.stopId) || s.stopId })),
+      });
+    }
+    this.routePatternsCache.set(shortName, out);
     return out;
   }
 
