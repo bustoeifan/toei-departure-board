@@ -85,8 +85,8 @@ function lineHtml(g) {
   }
   const delay = first.delayMin ? `<span class="delay led glow-red">約${first.delayMin}分遅れ（推定）</span>` : '';
   const veh = first.vehicleId
-    ? `<span class="vehicle">車両 ${esc(first.vehicleId)}${first.vehicleInfo ? `（${first.vehicleInfo.year} ${esc(first.vehicleInfo.maker)}）` : ''}</span>`
-    : (first.vehicleEstimateId ? `<span class="vehicle-est">車両 ${esc(first.vehicleEstimateId)}（折り返し推定）</span>` : '');
+    ? `<span class="vehicle">車両 ${esc(first.vehicleId)}${first.vehicleInfo ? `（${esc(first.vehicleInfo.model)}）` : ''}</span>`
+    : (first.vehicleEstimateId ? `<span class="vehicle-est">車両 ${esc(first.vehicleEstimateId)}${first.vehicleEstimateInfo ? `（${esc(first.vehicleEstimateInfo.model)}）` : ''}（折り返し推定）</span>` : '');
   const nexts = deps.slice(1).map(d => {
     const v = d.vehicleId
       ? `<span class="nv">${esc(d.vehicleId)}</span>`
@@ -201,9 +201,9 @@ async function showTrip(tripId, fromStopId) {
       ? `background:transparent;border:2px solid ${color};color:${color}`
       : `background:${color};color:${textColor}`;
     const veh = d.vehicleId
-      ? `<div class="trip-vehicle">充当車両：<strong>${esc(d.vehicleId)}</strong>${d.vehicleInfo ? `（${d.vehicleInfo.year}年式・${esc(d.vehicleInfo.maker)}・${esc(d.vehicleInfo.model)}）` : ''}（運行中）</div>`
+      ? `<div class="trip-vehicle">充当車両：<strong>${esc(d.vehicleId)}</strong>${d.vehicleInfo ? `（${esc(d.vehicleInfo.model)}）` : ''}（運行中）</div>`
       : (d.vehicleEstimateId
-        ? `<div class="trip-vehicle">充当車両：<strong>${esc(d.vehicleEstimateId)}</strong>${d.vehicleEstimateInfo ? `（${d.vehicleEstimateInfo.year}年式・${esc(d.vehicleEstimateInfo.maker)}・${esc(d.vehicleEstimateInfo.model)}）` : ''}（折り返し推定 ※到着した車両がそのまま発車する可能性からの推定で、確定ではありません）</div>`
+        ? `<div class="trip-vehicle">充当車両：<strong>${esc(d.vehicleEstimateId)}</strong>${d.vehicleEstimateInfo ? `（${esc(d.vehicleEstimateInfo.model)}）` : ''}（折り返し推定 ※到着した車両がそのまま発車する可能性からの推定で、確定ではありません）</div>`
         : '<div class="trip-vehicle">充当車両：運行開始後に分かります</div>');
     let startIdx = 0;
     if (fromStopId) {
