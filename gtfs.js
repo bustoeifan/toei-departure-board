@@ -206,13 +206,15 @@ class GtfsData {
   // parentStopId 配下の全のりばについて、serviceDate（JSTのDate, 0時）基準の発車一覧を返す
   // routeFilter: 系統名（route_short_name）の配列。指定時はその系統だけを返す
   departuresFor(parentStopId, serviceDate, routeFilter = null) {
-    const y = serviceDate.getFullYear();
-    const m = String(serviceDate.getMonth() + 1).padStart(2, '0');
-    const d = String(serviceDate.getDate()).padStart(2, '0');
+    // serviceDate は「JSTのサービス日をUTC日付として持つDate」（サーバーのTZに依存しない）
+    const y = serviceDate.getUTCFullYear();
+    const m = String(serviceDate.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(serviceDate.getUTCDate()).padStart(2, '0');
     const yyyymmdd = `${y}${m}${d}`;
-    const dow = serviceDate.getDay(); // 0=Sun
+    const dow = serviceDate.getUTCDay(); // 0=Sun
     const weekdayMon0 = (dow + 6) % 7;
-    const baseMs = new Date(y, serviceDate.getMonth(), serviceDate.getDate()).getTime();
+    // JST 0時のエポックミリ秒（UTC 0時から9時間前）
+    const baseMs = Date.UTC(y, serviceDate.getUTCMonth(), serviceDate.getUTCDate()) - 9 * 3600 * 1000;
     const out = [];
     const children = this.stopChildren.get(parentStopId) || [];
     for (const stopId of children) {

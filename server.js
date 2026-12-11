@@ -22,13 +22,14 @@ async function loadGtfs() {
   return gtfsLoading;
 }
 
-// JSTのサービス日（3時始まり）を返す
+// JSTのサービス日（3時始まり）を返す。
+// 戻り値は「サービス日をUTCの日付として持つDate」（サーバーのTZに依存しない）。
+// JST 0時のエポックミリ秒は getTime() - 9時間 で得られる。
 function serviceDateJst(now = new Date()) {
   const jst = new Date(now.getTime() + 9 * 3600 * 1000);
   const d = new Date(Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate()));
   if (jst.getUTCHours() < 3) d.setUTCDate(d.getUTCDate() - 1);
-  // ローカルDateとして扱うため、年月日から作り直す
-  return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+  return d;
 }
 
 // 車両位置とダイヤのズレから遅延を推定する（都営バスRTには遅延情報がないため推定値）
@@ -56,7 +57,7 @@ function estimateDelayMin(dep, baseMs) {
 function buildDepartures(stopCfg) {
   const now = Date.now();
   const svc = serviceDateJst();
-  const baseMs = svc.getTime();
+  const baseMs = svc.getTime() - 9 * 3600 * 1000; // JST 0時のエポックミリ秒
   let deps = gtfs.departuresFor(stopCfg.parentStopId, svc, stopCfg.routes || null);
   // 深夜帯は翌サービス日の早朝便も少し先まで見せる
   const horizon = now + 3 * 3600 * 1000;
