@@ -124,9 +124,30 @@ function buildDepartures(stopCfg) {
   const now = Date.now();
   const svc = serviceDateJst();
   const baseMs = svc.getTime() - 9 * 3600 * 1000; // JST 0時のエポックミリ秒
+  const routeFilter = stopCfg.routes || null;
   const turnCands = turnaroundCandidates(stopCfg.parentStopId, svc);
   const usedEst = new Set(); // 推定に使った車両は他の便に重複して割り当てない
-  let deps = gtfs.departuresFor(stopCfg.parentStopId, svc, stopCfg.routes || null);
+  let deps = gtfs.departuresFor(stopCfg.parentStopId, svc, routeFilter);
+  // 今日の全発車（時刻順）から、グループ（系統＋行き先＋のりば）ごとに
+  // 「最終便」と「まだ発車が残っているか」を判定する（最終バス表示・運行終了表示用）
+  const groupKeyOf = (route, headsign, stopId) => `${route}|${headsign}|${stopId}`;
+  const todayGroups = new Map(); // key -> { route, routeColor, routeTextColor, headsign, platform, lastDepMs, lastTripId, hasRemaining }
+  for (const dep of deps) {
+    const key = groupKeyOf(dep.route, dep.headsign, dep.stopId);
+    let g = todayGroups.get(key);
+    if (!g) {
+      g = {
+        route: dep.route, routeColor: dep.routeColor || null, routeTextColor: dep.routeTextColor || null,
+        headsign: dep.headsign, platform: dep.stopId, lastDepMs: 0, lastTripId: null, hasRemaining: false,
+      };
+      todayGroups.set(key, g);
+    }
+    if (dep.depMs >= g.lastDepMs) { g.lastDepMs = dep.depMs; g.lastTripId = dep.tripId; }
+    if (dep.depMs >= now - 3 * 60 * 1000) {
+      const st = rt.statusFor(dep);
+      if (!(st && st.kind === 'departed')) g.hasRemaining = true;
+    }
+  }
   // 深夜帯は翌サービス日の早朝便も少し先まで見せる
   const horizon = now + 3 * 3600 * 1000;
   const result = [];
@@ -155,10 +176,30 @@ function buildDepartures(stopCfg) {
       status: st ? st.label : null,
       statusKind: st ? st.kind : null,
       delayMin: estimateDelayMin(dep, baseMs),
+      isLast: todayGroups.get(groupKeyOf(dep.route, dep.headsign, dep.stopId)).lastTripId === dep.tripId,
     });
     if (result.length >= 60) break;
   }
-  return result;
+  // 運行終了：今日は発車があった（予定されていた）が、もう残っていないグループ
+  const endedGroups = [];
+  for (const g of todayGroups.values()) {
+    if (g.hasRemaining) continue;
+    endedGroups.push({
+      route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
+      headsign: g.headsign, platform: g.platform, lastTime: new Date(g.lastDepMs).toISOString(),
+    });
+  }
+  endedGroups.sort((a, b) => b.lastTime.localeCompare(a.lastTime));
+  // 本日運休：その停留所を通るグループのうち、今日は発車が1本もないグループ
+  const suspendedGroups = gtfs.stopGroups(stopCfg.parentStopId)
+    .filter((g) => !routeFilter || routeFilter.includes(g.route))
+    .filter((g) => !todayGroups.has(groupKeyOf(g.route, g.headsign, g.stopId)))
+    .map((g) => ({
+      route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
+      headsign: g.headsign, platform: g.stopId,
+    }));
+  suspendedGroups.sort((a, b) => a.route.localeCompare(b.route, 'ja') || a.headsign.localeCompare(b.headsign, 'ja'));
+  return { departures: result, endedGroups, suspendedGroups };
 }
 
 // 系統・行先ごとに、次の5本の発車時刻をまとめる（始発停留所向けの表示）
@@ -249,13 +290,16 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if (!gtfs.loadedAt) await loadGtfs();
-    const flat = gtfs.loadedAt ? buildDepartures(stopCfg) : [];
+    const built = gtfs.loadedAt ? buildDepartures(stopCfg) : { departures: [], endedGroups: [], suspendedGroups: [] };
+    const flat = built.departures;
     const body = {
       stop: { slug: stopCfg.slug, name: stopCfg.name, note: stopCfg.note || '' },
       generatedAt: new Date().toISOString(),
       rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null,
       departures: flat,
       groups: groupDepartures(flat),
+      endedGroups: built.endedGroups,
+      suspendedGroups: built.suspendedGroups,
       gtfsLoaded: !!gtfs.loadedAt,
     };
     res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
@@ -273,11 +317,24 @@ const server = http.createServer(async (req, res) => {
     }
     const veh = rt.vehiclesByTrip.get(tripId);
     let estId = null;
+    const fromStopId = url.searchParams.get('stopId') || '';
     if (!(veh && veh.vehicleId)) {
-      const fromStopId = url.searchParams.get('stopId') || '';
       const parent = gtfs.parentOf.get(fromStopId) || null;
       const depStop = detail.stops.find((s) => s.stopId === fromStopId);
       if (parent && depStop) estId = pickTurnaround(turnaroundCandidates(parent, serviceDateJst()), depStop.depMs, null, detail.route);
+    }
+    // この便が、乗車停留所のグループ（系統＋行き先＋のりば）における今日の最終便かどうか
+    let isLast = false;
+    {
+      const parent = gtfs.parentOf.get(fromStopId) || null;
+      if (parent) {
+        const dayDeps = gtfs.departuresFor(parent, serviceDateJst());
+        const mine = dayDeps.find((d) => d.tripId === tripId && d.stopId === fromStopId);
+        if (mine) {
+          const groupDeps = dayDeps.filter((d) => d.route === mine.route && d.headsign === mine.headsign && d.stopId === mine.stopId);
+          isLast = groupDeps.length > 0 && groupDeps[groupDeps.length - 1].tripId === tripId;
+        }
+      }
     }
     const body = {
       tripId: detail.tripId,
@@ -285,6 +342,7 @@ const server = http.createServer(async (req, res) => {
       routeColor: detail.routeColor,
       routeTextColor: detail.routeTextColor,
       headsign: detail.headsign,
+      isLast,
       vehicleId: veh && veh.vehicleId ? veh.vehicleId : null,
       vehicleInfo: veh && veh.vehicleId ? (FLEET[veh.vehicleId] || null) : null,
       vehicleEstimateId: estId,

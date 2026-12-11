@@ -260,3 +260,19 @@ button.depot-chip:hover, button.depot-chip:active { filter: brightness(1.35); tr
 .rf-all.rf-active { background: var(--led-amber); color: #000; border-color: var(--led-amber); font-weight: 700; }
 button.rf-chip { font: inherit; cursor: pointer; }
 .rf-chip.rf-active { box-shadow: 0 0 0 2px #050506, 0 0 0 4px var(--led-amber); }
+
+/* --- 発車標：最終バス・運行終了・本日運休 --- */
+.last-badge {
+  flex: none; align-self: center;
+  background: #ff5147; color: #fff; box-shadow: 0 0 9px rgba(255,81,71,.55);
+  font-family: "Hiragino Kaku Gothic ProN", sans-serif; font-weight: 700;
+  font-size: .8rem; border-radius: 4px; padding: 3px 8px; line-height: 1.2;
+}
+.last-badge.sm { font-size: .62rem; padding: 1px 5px; margin-top: 3px; box-shadow: none; }
+.board-section-title {
+  padding: 16px 18px 0; color: #9aa0a8; font-size: .8rem; letter-spacing: .12em;
+  font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+}
+.led-line.ended, .led-line.suspended { opacity: .55; }
+.ended-msg { margin-top: 7px; color: #c6cbd4; font-size: 1rem; font-family: "Hiragino Kaku Gothic ProN", sans-serif; }
+.trip-last { color: #ff8a80; font-size: .95rem; margin: 2px 0 10px; font-weight: 700; }

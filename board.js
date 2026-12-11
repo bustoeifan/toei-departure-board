@@ -4,6 +4,8 @@ const params = new URLSearchParams(location.search);
 let currentStop = params.get('stop') || null;
 let stops = [];
 let lastGroups = [];
+let lastEnded = [];
+let lastSuspended = [];
 let routeFilterName = null;
 
 const ROUTE_COLORS = ['#ffb000', '#3dff6e', '#38e1ff', '#ff8ac2', '#c792ff', '#ffd93d', '#8dff57', '#ffa07a', '#7dd3fc', '#fca5a5'];
@@ -88,6 +90,7 @@ function lineHtml(g) {
     countdown = `<span class="countdown led glow-cyan">あと${first.minutes}分</span>`;
   }
   const delay = first.delayMin ? `<span class="delay led glow-orange">約${first.delayMin}分遅れ（推定）</span>` : '';
+  const lastBadge = first.isLast ? '<span class="last-badge">最終</span>' : '';
   const veh = first.vehicleId
     ? `<span class="vehicle">車両 ${esc(first.vehicleId)}${first.vehicleInfo ? `（${esc(first.vehicleInfo.model)}）` : ''}</span>`
     : (first.vehicleEstimateId ? `<span class="vehicle-est">車両 ${esc(first.vehicleEstimateId)}${first.vehicleEstimateInfo ? `（${esc(first.vehicleEstimateInfo.model)}）` : ''}（折り返し推定）</span>` : '');
@@ -95,7 +98,8 @@ function lineHtml(g) {
     const v = d.vehicleId
       ? `<span class="nv">${esc(d.vehicleId)}</span>`
       : (d.vehicleEstimateId ? `<span class="nv est">${esc(d.vehicleEstimateId)} 推定</span>` : '');
-    return `<span class="next-item dep-click" data-trip="${esc(d.tripId || '')}" data-stop="${esc(d.stopId || '')}" title="停留所一覧を表示"><span class="led glow-amber">${fmtTime(d.time)}</span>${v}</span>`;
+    const lb = d.isLast ? '<span class="last-badge sm">最終</span>' : '';
+    return `<span class="next-item dep-click" data-trip="${esc(d.tripId || '')}" data-stop="${esc(d.stopId || '')}" title="停留所一覧を表示"><span class="led glow-amber">${fmtTime(d.time)}</span>${lb}${v}</span>`;
   }).join('');
   const nextRow = nexts ? `<div class="next-times"><span class="label">つぎ</span>${nexts}</div>` : '';
   const platform = g.platform ? `<span class="platform">${esc(g.platform)}</span>` : '';
@@ -105,7 +109,7 @@ function lineHtml(g) {
       <span class="headsign led glow-white"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
       ${platform}
     </div>
-    <div class="row2"><span class="first-time led glow-amber dep-click" data-trip="${esc(first.tripId || '')}" data-stop="${esc(first.stopId || '')}" title="停留所一覧を表示">${fmtTime(first.time)}</span>${countdown}${status}${delay}</div>
+    <div class="row2"><span class="first-time led glow-amber dep-click" data-trip="${esc(first.tripId || '')}" data-stop="${esc(first.stopId || '')}" title="停留所一覧を表示">${fmtTime(first.time)}</span>${lastBadge}${countdown}${status}${delay}</div>
     ${veh ? `<div class="row-veh">${veh}</div>` : ''}
     ${nextRow}
   </div>`;
@@ -120,12 +124,43 @@ function chipStyleFor(route, routeColorValue, routeTextColorValue) {
     : `background:${color};color:${textColor}`;
 }
 
+// 運行終了グループの行（最終便の時刻つき、控えめな表示）
+function endedHtml(g) {
+  const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
+  const platform = g.platform ? `<span class="platform">${esc(g.platform)}</span>` : '';
+  const last = g.lastTime ? `（最終 ${fmtTime(g.lastTime)}）` : '';
+  return `<div class="led-line ended">
+    <div class="row1">
+      <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
+      <span class="headsign led"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
+      ${platform}
+    </div>
+    <div class="ended-msg">本日の運行は終了しました${last}</div>
+  </div>`;
+}
+
+// 本日運休グループの行
+function suspendedHtml(g) {
+  const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
+  const platform = g.platform ? `<span class="platform">${esc(g.platform)}</span>` : '';
+  return `<div class="led-line suspended">
+    <div class="row1">
+      <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
+      <span class="headsign led"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
+      ${platform}
+    </div>
+    <div class="ended-msg">本日は運休しています</div>
+  </div>`;
+}
+
 // 系統フィルタチップ行（「すべて」＋この停留所を通る系統）。取得済みデータに対して絞り込む
 function renderRouteFilter() {
   const wrap = document.getElementById('routeFilter');
   if (!wrap) return;
   wrap.innerHTML = '';
-  if (lastGroups.length <= 1) return; // 1系統しかなければ絞り込みは不要
+  // 運行中・運行終了・本日運休のすべてを対象に系統を集める
+  const allGroupsList = [...lastGroups, ...lastEnded, ...lastSuspended];
+  if (new Set(allGroupsList.map((g) => g.route)).size <= 1) return; // 1系統しかなければ絞り込みは不要
   const label = document.createElement('span');
   label.className = 'rf-label';
   label.textContent = '系統で絞る：';
@@ -137,7 +172,7 @@ function renderRouteFilter() {
   all.addEventListener('click', () => { routeFilterName = null; renderRouteFilter(); renderBoard(); });
   wrap.appendChild(all);
   const seen = new Set();
-  for (const g of lastGroups) {
+  for (const g of allGroupsList) {
     if (seen.has(g.route)) continue;
     seen.add(g.route);
     const b = document.createElement('button');
@@ -156,14 +191,20 @@ function renderRouteFilter() {
 
 function renderBoard() {
   const board = document.getElementById('board');
-  if (!lastGroups.length) {
-    board.innerHTML = '<div class="empty led glow-amber">本日の運行は終了しました</div>';
+  const match = (g) => !routeFilterName || g.route === routeFilterName;
+  const active = lastGroups.filter(match);
+  const ended = lastEnded.filter(match);
+  const suspended = lastSuspended.filter(match);
+  if (!active.length && !ended.length && !suspended.length) {
+    board.innerHTML = routeFilterName
+      ? '<div class="empty led glow-amber">この系統の発車はもうありません</div>'
+      : '<div class="empty led glow-amber">本日の運行は終了しました</div>';
     return;
   }
-  const shown = routeFilterName ? lastGroups.filter((g) => g.route === routeFilterName) : lastGroups;
-  board.innerHTML = shown.length
-    ? shown.map(lineHtml).join('')
-    : '<div class="empty led glow-amber">この系統の発車はもうありません</div>';
+  let html = active.map(lineHtml).join('');
+  if (ended.length) html += '<div class="board-section-title">運行終了</div>' + ended.map(endedHtml).join('');
+  if (suspended.length) html += '<div class="board-section-title">本日運休</div>' + suspended.map(suspendedHtml).join('');
+  board.innerHTML = html;
 }
 
 async function refresh() {
@@ -179,8 +220,10 @@ async function refresh() {
     document.getElementById('updatedAt').textContent =
       `最終更新 ${now.toLocaleTimeString('ja-JP')}${rt}・20秒ごとに自動更新`;
     lastGroups = data.groups || [];
+    lastEnded = data.endedGroups || [];
+    lastSuspended = data.suspendedGroups || [];
     // 絞り込み中の系統が新しいデータに無くなっていたら解除する
-    if (routeFilterName && !lastGroups.some((g) => g.route === routeFilterName)) routeFilterName = null;
+    if (routeFilterName && ![...lastGroups, ...lastEnded, ...lastSuspended].some((g) => g.route === routeFilterName)) routeFilterName = null;
     renderRouteFilter();
     renderBoard();
     const shareText = encodeURIComponent(`${data.stop.name}の都営バス発車標（リアルタイム接近表示つき）`);
@@ -281,6 +324,7 @@ async function showTrip(tripId, fromStopId) {
         <span class="headsign led glow-white">${esc(d.headsign)}<small style="font-size:.6em"> ゆき</small></span>
       </div>
       ${veh}
+      ${d.isLast ? '<div class="trip-last">この便は本日の最終バスです</div>' : ''}
       <div class="trip-list">${rows}</div>
       <div class="trip-note">時刻は時刻表上の予定です（遅れは反映されません）。</div>`;
   } catch (e) {
