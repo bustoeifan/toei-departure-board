@@ -81,3 +81,22 @@ footer.site { max-width: 880px; margin: 0 auto; padding: 0 14px 30px; color: #8a
 .lead { color: #9aa0a8; font-size: 14px; line-height: 1.7; }
 .about-body { line-height: 1.9; font-size: 14px; color: #d7dae0; }
 .about-body h2 { font-size: 17px; margin-top: 26px; color: var(--led-white); }
+
+/* 便詳細モーダル */
+.dep-click { cursor: pointer; }
+.dep-click:hover { text-decoration: underline dotted; }
+.vehicle { color: #9fd8ff; font-size: .95rem; margin-left: .6em; }
+.trip-modal { position: fixed; inset: 0; background: rgba(0,0,0,.72); display: none; z-index: 50; padding: 16px; box-sizing: border-box; }
+.trip-modal.open { display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; }
+.trip-panel { background: #101014; border: 1px solid #333; border-radius: 12px; max-width: 520px; width: 100%; padding: 18px 18px 12px; position: relative; margin-top: 4vh; box-shadow: 0 12px 40px rgba(0,0,0,.6); }
+.trip-close { position: absolute; top: 8px; right: 12px; background: none; border: none; color: #ccc; font-size: 1.6rem; cursor: pointer; line-height: 1; }
+.trip-head { display: flex; align-items: center; gap: .6em; margin-bottom: 8px; flex-wrap: wrap; }
+.trip-vehicle { color: #9fd8ff; margin: 6px 0 12px; font-size: .95rem; }
+.trip-list { border-top: 1px solid #2a2a30; }
+.trip-row { display: flex; align-items: baseline; gap: .8em; padding: 7px 2px; border-bottom: 1px solid #1d1d22; }
+.trip-row.is-here { background: rgba(255,176,0,.08); }
+.trip-time { font-size: 1.15rem; min-width: 3.4em; }
+.trip-name { color: #eee; }
+.trip-mark { color: #ffb000; font-size: .8rem; border: 1px solid #ffb000; border-radius: 4px; padding: 0 .4em; }
+.trip-note { color: #888; font-size: .8rem; margin-top: 10px; }
+.trip-loading { color: #ccc; padding: 20px 4px; }

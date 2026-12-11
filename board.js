@@ -64,7 +64,8 @@ function lineHtml(g) {
     countdown = `<span class="countdown led glow-cyan">あと${first.minutes}分</span>`;
   }
   const delay = first.delayMin ? `<span class="delay led glow-red">約${first.delayMin}分遅れ（推定）</span>` : '';
-  const nexts = deps.slice(1).map(d => `<span class="led glow-amber">${fmtTime(d.time)}</span>`).join('');
+  const veh = first.vehicleId ? `<span class="vehicle">車両 ${esc(first.vehicleId)}</span>` : '';
+  const nexts = deps.slice(1).map(d => `<span class="led glow-amber dep-click" data-trip="${esc(d.tripId || '')}" data-stop="${esc(d.stopId || '')}" title="停留所一覧を表示">${fmtTime(d.time)}</span>`).join('');
   const nextRow = nexts ? `<div class="next-times"><span class="label">つぎ</span>${nexts}</div>` : '';
   const platform = g.platform ? `<span class="platform">${esc(g.platform)}</span>` : '';
   return `<div class="led-line">
@@ -72,9 +73,9 @@ function lineHtml(g) {
       <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
       <span class="headsign led glow-white">${esc(g.headsign)}<small style="font-size:.6em"> ゆき</small></span>
       ${platform}
-      <span class="first-time led glow-amber">${fmtTime(first.time)}</span>
+      <span class="first-time led glow-amber dep-click" data-trip="${esc(first.tripId || '')}" data-stop="${esc(first.stopId || '')}" title="停留所一覧を表示">${fmtTime(first.time)}</span>
     </div>
-    <div class="row2">${countdown}${status}${delay}</div>
+    <div class="row2">${countdown}${status}${delay}${veh}</div>
     ${nextRow}
   </div>`;
 }
@@ -140,5 +141,66 @@ async function init() {
   refresh();
   setInterval(refresh, 20000);
 }
+
+// ===== 便詳細（停車停留所・到着予定・充当車両） =====
+function ensureTripModal() {
+  let m = document.getElementById('tripModal');
+  if (m) return m;
+  m = document.createElement('div');
+  m.id = 'tripModal';
+  m.className = 'trip-modal';
+  m.innerHTML = '<div class="trip-panel"><button class="trip-close" aria-label="閉じる">×</button><div class="trip-body"></div></div>';
+  m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
+  m.querySelector('.trip-close').addEventListener('click', () => m.classList.remove('open'));
+  document.body.appendChild(m);
+  return m;
+}
+
+async function showTrip(tripId, fromStopId) {
+  if (!tripId) return;
+  const m = ensureTripModal();
+  const body = m.querySelector('.trip-body');
+  body.innerHTML = '<div class="trip-loading">読み込み中…</div>';
+  m.classList.add('open');
+  try {
+    const res = await fetch(`/api/trip?tripId=${encodeURIComponent(tripId)}`);
+    if (!res.ok) throw new Error('api error');
+    const d = await res.json();
+    const color = d.routeColor || '#666';
+    const textColor = d.routeTextColor || '#fff';
+    const chipStyle = d.route === '都０５－１'
+      ? `background:transparent;border:2px solid ${color};color:${color}`
+      : `background:${color};color:${textColor}`;
+    const veh = d.vehicleId
+      ? `<div class="trip-vehicle">充当車両：<strong>${esc(d.vehicleId)}</strong>（運行中）</div>`
+      : '<div class="trip-vehicle">充当車両：運行開始後に分かります</div>';
+    let startIdx = 0;
+    if (fromStopId) {
+      const i = d.stops.findIndex((s) => s.stopId === fromStopId);
+      if (i >= 0) startIdx = i;
+    }
+    const rows = d.stops.slice(startIdx).map((s, i, arr) => {
+      const last = i === arr.length - 1;
+      const t = last ? s.arr : s.dep;
+      const mark = i === 0 ? '<span class="trip-mark here">この停留所</span>' : (last ? '<span class="trip-mark">終点</span>' : '');
+      return `<div class="trip-row${i === 0 ? ' is-here' : ''}"><span class="trip-time led glow-amber">${fmtTime(t)}</span><span class="trip-name">${esc(s.name)}</span>${mark}</div>`;
+    }).join('');
+    body.innerHTML = `
+      <div class="trip-head">
+        <span class="route-chip" style="${chipStyle}">${esc(d.route)}</span>
+        <span class="headsign led glow-white">${esc(d.headsign)}<small style="font-size:.6em"> ゆき</small></span>
+      </div>
+      ${veh}
+      <div class="trip-list">${rows}</div>
+      <div class="trip-note">時刻は時刻表上の予定です（遅れは反映されません）。</div>`;
+  } catch (e) {
+    body.innerHTML = '<div class="trip-loading">情報を取得できませんでした。</div>';
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('.dep-click');
+  if (t) showTrip(t.getAttribute('data-trip'), t.getAttribute('data-stop'));
+});
 
 init();

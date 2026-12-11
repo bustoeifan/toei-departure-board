@@ -53,6 +53,7 @@ class GtfsData {
     this.calendar = new Map();    // service_id -> { days:[bool x7 Mon..Sun], start, end }
     this.calendarDates = new Map(); // `${service_id}|${yyyymmdd}` -> exception_type (1=運行,2=運休)
     this.stopChildren = new Map();  // parentStopId -> [child stop_id]
+    this.stopNames = new Map();     // stop_id -> stop_name
     this.departuresByStop = new Map(); // child stop_id -> [{ tripId, seq, depSec }]
     this.tripStops = new Map();     // trip_id -> [{ seq, stopId, arrSec, depSec }]（seq順）
   }
@@ -77,13 +78,14 @@ class GtfsData {
   parse(texts) {
     this.routes.clear(); this.trips.clear(); this.calendar.clear();
     this.calendarDates.clear(); this.stopChildren.clear(); this.departuresByStop.clear();
-    this.tripStops.clear();
+    this.tripStops.clear(); this.stopNames.clear();
 
     // stop_id / trip_id の正規インスタンス（小さいファイル由来の文字列）を使い回し、
     // stop_times.txt の巨大な文字列がスライス経由で保持され続けるのを防ぐ
     const stopCanon = new Map();
     for (const s of parseCsv(texts['stops.txt'])) {
       stopCanon.set(s.stop_id, s.stop_id);
+      this.stopNames.set(s.stop_id, s.stop_name || s.stop_id);
       if (s.parent_station) {
         if (!this.stopChildren.has(s.parent_station)) this.stopChildren.set(s.parent_station, []);
         this.stopChildren.get(s.parent_station).push(s.stop_id);
@@ -239,6 +241,29 @@ class GtfsData {
     }
     out.sort((a, b) => a.depMs - b.depMs);
     return out;
+  }
+
+  // 1便分の全停留所（時刻つき）を返す。便詳細表示用
+  tripDetail(tripId, serviceDate) {
+    const stops = this.tripStops.get(tripId);
+    if (!stops) return null;
+    const baseMs = Date.UTC(serviceDate.getUTCFullYear(), serviceDate.getUTCMonth(), serviceDate.getUTCDate()) - 9 * 3600 * 1000;
+    const trip = this.trips.get(tripId);
+    const route = trip ? this.routes.get(trip.routeId) : null;
+    return {
+      tripId,
+      route: route ? route.shortName : '',
+      routeColor: route ? route.color : null,
+      routeTextColor: route ? route.textColor : null,
+      headsign: trip ? trip.headsign : '',
+      stops: stops.map((s) => ({
+        seq: s.seq,
+        stopId: s.stopId,
+        name: this.stopNames.get(s.stopId) || s.stopId,
+        arrMs: baseMs + s.arrSec * 1000,
+        depMs: baseMs + s.depSec * 1000,
+      })),
+    };
   }
 }
 

@@ -67,6 +67,7 @@ function buildDepartures(stopCfg) {
     if (st && st.kind === 'departed') continue;
     if (dep.depMs < now - 3 * 60 * 1000) continue;
     if (dep.depMs > horizon) break;
+    const veh = rt.vehiclesByTrip.get(dep.tripId);
     result.push({
       time: new Date(dep.depMs).toISOString(),
       minutes: Math.max(0, Math.round((dep.depMs - now) / 60000)),
@@ -75,6 +76,9 @@ function buildDepartures(stopCfg) {
       routeTextColor: dep.routeTextColor || null,
       headsign: dep.headsign,
       platform: dep.stopId,
+      tripId: dep.tripId,
+      stopId: dep.stopId,
+      vehicleId: veh && veh.vehicleId ? veh.vehicleId : null,
       status: st ? st.label : null,
       statusKind: st ? st.kind : null,
       delayMin: estimateDelayMin(dep, baseMs),
@@ -143,6 +147,35 @@ const server = http.createServer(async (req, res) => {
       departures: flat,
       groups: groupDepartures(flat),
       gtfsLoaded: !!gtfs.loadedAt,
+    };
+    res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(body));
+    return;
+  }
+  if (url.pathname === '/api/trip') {
+    const tripId = url.searchParams.get('tripId') || '';
+    if (!gtfs.loadedAt) await loadGtfs();
+    const detail = gtfs.loadedAt ? gtfs.tripDetail(tripId, serviceDateJst()) : null;
+    if (!detail) {
+      res.writeHead(404, { 'Content-Type': MIME['.json'] });
+      res.end(JSON.stringify({ error: 'unknown trip' }));
+      return;
+    }
+    const veh = rt.vehiclesByTrip.get(tripId);
+    const body = {
+      tripId: detail.tripId,
+      route: detail.route,
+      routeColor: detail.routeColor,
+      routeTextColor: detail.routeTextColor,
+      headsign: detail.headsign,
+      vehicleId: veh && veh.vehicleId ? veh.vehicleId : null,
+      stops: detail.stops.map((s) => ({
+        seq: s.seq,
+        stopId: s.stopId,
+        name: s.name,
+        arr: new Date(s.arrMs).toISOString(),
+        dep: new Date(s.depMs).toISOString(),
+      })),
     };
     res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
     res.end(JSON.stringify(body));
