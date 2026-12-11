@@ -98,14 +98,25 @@ function turnaroundCandidates(parentStopId, svc) {
   }
   return out;
 }
+// 特殊車種かどうか：スカニア（型式に NB を含む）・燃料電池SORA（MUM を含む）・
+// 中型車（LR を含む）。これらは担当営業所内でも入る系統が限られるため、
+// 所属営業所ルールだけでは不十分で、同一系統からの折り返しに限る必要がある。
+function isSpecialVehicle(vehicleId) {
+  const info = FLEET[vehicleId];
+  if (!info || !info.model) return false;
+  const m = String(info.model);
+  return m.includes('NB') || m.includes('MUM') || m.includes('LR');
+}
 // 推定候補が発車便の系統に対して妥当か：
-// - 到着便が発車便と同一系統なら可。
-// - そうでなくても、到着車両の所属営業所（fleet-full.json の depot）が
-//   「発車便の系統の担当営業所集合」に含まれれば可。
+// - 特殊車種（スカニア・SORA・中型車）は、到着便が発車便と同一系統の場合のみ可。
+// - 通常車種は、到着便が発車便と同一系統なら可。そうでなくても、到着車両の
+//   所属営業所（fleet-full.json の depot）が「発車便の系統の担当営業所集合」に含まれれば可。
 // - 車両の所属が引けない場合、または系統の担当営業所が引けない場合は、同一系統の到着車両のみ可。
 function turnaroundEligible(candidate, depRoute) {
   if (!depRoute) return false;
-  if (candidate.route && candidate.route === depRoute) return true;
+  const sameRoute = !!(candidate.route && candidate.route === depRoute);
+  if (isSpecialVehicle(candidate.vehicleId)) return sameRoute;
+  if (sameRoute) return true;
   const offices = routeOfficeBases(depRoute);
   if (!offices || offices.size === 0) return false;
   const info = FLEET[candidate.vehicleId];
