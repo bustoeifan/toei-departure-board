@@ -326,7 +326,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "P",
-  "year": 2015
+  "year": 2015,
+  "wrap": "企業告知"
  },
  "A617": {
   "depot": "巣鴨",
@@ -865,7 +866,8 @@
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
   "symbol": "D",
-  "year": 2016
+  "year": 2016,
+  "wrap": "こどもメガネ アンファン"
  },
  "B726": {
   "depot": "巣鴨",
@@ -1054,7 +1056,8 @@
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
   "symbol": "L",
-  "year": 2016
+  "year": 2016,
+  "wrap": "ゆうパック"
  },
  "B755": {
   "depot": "青戸",
@@ -1383,7 +1386,8 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "A",
-  "year": 2017
+  "year": 2017,
+  "wrap": "企業告知"
  },
  "C202": {
   "depot": "品川",
@@ -1453,14 +1457,16 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "B",
-  "year": 2017
+  "year": 2017,
+  "wrap": "公共交通マナー等絵画コンクール"
  },
  "C212": {
   "depot": "小滝橋",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "E",
-  "year": 2017
+  "year": 2017,
+  "wrap": "ゆうパック"
  },
  "C213": {
   "depot": "小滝橋",
@@ -1544,28 +1550,32 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "P",
-  "year": 2017
+  "year": 2017,
+  "wrap": "営業案内"
  },
  "C225": {
   "depot": "巣鴨",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "P",
-  "year": 2017
+  "year": 2017,
+  "wrap": "営業案内"
  },
  "C226": {
   "depot": "巣鴨",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "P",
-  "year": 2017
+  "year": 2017,
+  "wrap": "営業案内"
  },
  "C227": {
   "depot": "巣鴨",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "P",
-  "year": 2017
+  "year": 2017,
+  "wrap": "営業案内"
  },
  "C228": {
   "depot": "巣鴨",
@@ -1712,7 +1722,8 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "K",
-  "year": 2017
+  "year": 2017,
+  "wrap": "公共交通マナー等絵画コンクール"
  },
  "C251": {
   "depot": "青戸",
@@ -1985,84 +1996,96 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2018
+  "year": 2018,
+  "wrap": "燃料電池バス"
  },
  "D107": {
   "depot": "深川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2018
+  "year": 2018,
+  "wrap": "燃料電池バス"
  },
  "D108": {
   "depot": "深川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2018
+  "year": 2018,
+  "wrap": "燃料電池バス"
  },
  "D109": {
   "depot": "深川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2018
+  "year": 2018,
+  "wrap": "燃料電池バス"
  },
  "D110": {
   "depot": "深川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2018
+  "year": 2018,
+  "wrap": "燃料電池バス"
  },
  "D111": {
   "depot": "深川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2018
+  "year": 2018,
+  "wrap": "燃料電池バス"
  },
  "D112": {
   "depot": "深川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2018
+  "year": 2018,
+  "wrap": "燃料電池バス"
  },
  "D113": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2018
+  "year": 2018,
+  "wrap": "燃料電池バス"
  },
  "D114": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2018
+  "year": 2018,
+  "wrap": "燃料電池バス"
  },
  "D115": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2018
+  "year": 2018,
+  "wrap": "燃料電池バス"
  },
  "D116": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2018
+  "year": 2018,
+  "wrap": "燃料電池バス"
  },
  "D117": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2018
+  "year": 2018,
+  "wrap": "燃料電池バス"
  },
  "D300": {
   "depot": "小滝橋",
@@ -2118,7 +2141,8 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "L",
-  "year": 2018
+  "year": 2018,
+  "wrap": "アライプロバンス葛西"
  },
  "D308": {
   "depot": "江東",
@@ -2272,7 +2296,8 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "B",
-  "year": 2018
+  "year": 2018,
+  "wrap": "営業案内"
  },
  "D330": {
   "depot": "渋谷",
@@ -2538,203 +2563,232 @@
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "P",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D902": {
   "depot": "巣鴨",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "P",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D903": {
   "depot": "巣鴨",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "P",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D904": {
   "depot": "巣鴨",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "P",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D905": {
   "depot": "巣鴨",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "P",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D906": {
   "depot": "千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "H",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D907": {
   "depot": "有明",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "J",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D908": {
   "depot": "深川",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "S",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D909": {
   "depot": "深川",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "S",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D910": {
   "depot": "深川",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "S",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D911": {
   "depot": "小滝橋",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "E",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D912": {
   "depot": "小滝橋",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "E",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D913": {
   "depot": "小滝橋",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "E",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D914": {
   "depot": "小滝橋",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "E",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D915": {
   "depot": "小滝橋",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "E",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D916": {
   "depot": "千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "H",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D917": {
   "depot": "千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "H",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D918": {
   "depot": "江戸川",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "V",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D919": {
   "depot": "江戸川",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "V",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D920": {
   "depot": "有明",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "J",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D921": {
   "depot": "有明",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "J",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D922": {
   "depot": "杉並",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "D",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D923": {
   "depot": "杉並",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "D",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D924": {
   "depot": "杉並",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "D",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D925": {
   "depot": "杉並",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "D",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D926": {
   "depot": "南千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "K",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D927": {
   "depot": "南千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "K",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D928": {
   "depot": "南千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "K",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "D929": {
   "depot": "南千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "K",
-  "year": 2018
+  "year": 2018,
+  "wrap": "フルフラットバス"
  },
  "E007": {
   "depot": "南千住",
@@ -2783,7 +2837,8 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E122": {
   "depot": "深川",
@@ -2811,77 +2866,88 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E126": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E127": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E128": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E129": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E130": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E131": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E132": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E133": {
   "depot": "臨海",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "R",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E134": {
   "depot": "臨海",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "R",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E135": {
   "depot": "有明",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E136": {
   "depot": "有明",
@@ -2895,28 +2961,32 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E138": {
   "depot": "有明",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E139": {
   "depot": "有明",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E140": {
   "depot": "有明",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E370": {
   "depot": "港南",
@@ -3014,7 +3084,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "B",
-  "year": 2019
+  "year": 2019,
+  "wrap": "ゆうパック"
  },
  "E384": {
   "depot": "渋谷",
@@ -3028,7 +3099,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "B",
-  "year": 2019
+  "year": 2019,
+  "wrap": "東京物流ビズ"
  },
  "E386": {
   "depot": "渋谷",
@@ -3154,21 +3226,24 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "W",
-  "year": 2019
+  "year": 2019,
+  "wrap": "AI警備システム"
  },
  "E408": {
   "depot": "青梅",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "W",
-  "year": 2019
+  "year": 2019,
+  "wrap": "AI警備システム"
  },
  "E409": {
   "depot": "青梅",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "W",
-  "year": 2019
+  "year": 2019,
+  "wrap": "AI警備システム"
  },
  "E410": {
   "depot": "青梅",
@@ -3196,7 +3271,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "W",
-  "year": 2019
+  "year": 2019,
+  "wrap": "ゆうパック"
  },
  "E414": {
   "depot": "青梅",
@@ -3231,21 +3307,24 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "N",
-  "year": 2019
+  "year": 2019,
+  "wrap": "営業案内"
  },
  "E419": {
   "depot": "北",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "N",
-  "year": 2019
+  "year": 2019,
+  "wrap": "営業案内"
  },
  "E420": {
   "depot": "北",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "N",
-  "year": 2019
+  "year": 2019,
+  "wrap": "営業案内"
  },
  "E421": {
   "depot": "北",
@@ -3448,14 +3527,16 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "R",
-  "year": 2019
+  "year": 2019,
+  "wrap": "信濃運輸グループ"
  },
  "E456": {
   "depot": "臨海",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "R",
-  "year": 2019
+  "year": 2019,
+  "wrap": "信濃運輸グループ"
  },
  "E457": {
   "depot": "臨海",
@@ -3490,14 +3571,16 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "R",
-  "year": 2019
+  "year": 2019,
+  "wrap": "東亜物流株式会社"
  },
  "E462": {
   "depot": "臨海",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "R",
-  "year": 2019
+  "year": 2019,
+  "wrap": "東亜物流株式会社"
  },
  "E463": {
   "depot": "臨海",
@@ -3546,28 +3629,32 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "信濃運輸グループ"
  },
  "E484": {
   "depot": "江戸川",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "信濃運輸グループ"
  },
  "E485": {
   "depot": "江戸川",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "信濃運輸グループ"
  },
  "E486": {
   "depot": "江戸川",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "東亜物流株式会社"
  },
  "E487": {
   "depot": "江戸川",
@@ -3581,7 +3668,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "S",
-  "year": 2019
+  "year": 2019,
+  "wrap": "東京物流ビズ"
  },
  "E489": {
   "depot": "深川",
@@ -3616,7 +3704,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "E",
-  "year": 2019
+  "year": 2019,
+  "wrap": "東京物流ビズ"
  },
  "E496": {
   "depot": "小滝橋",
@@ -3679,14 +3768,16 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "アライプロバンス葛西"
  },
  "E508": {
   "depot": "江戸川",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "V",
-  "year": 2019
+  "year": 2019,
+  "wrap": "ゼログループ"
  },
  "E509": {
   "depot": "江東",
@@ -3714,7 +3805,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "F",
-  "year": 2019
+  "year": 2019,
+  "wrap": "東京物流ビズ"
  },
  "E513": {
   "depot": "練馬",
@@ -3882,7 +3974,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "P",
-  "year": 2019
+  "year": 2019,
+  "wrap": "東京物流ビズ"
  },
  "E537": {
   "depot": "南千住",
@@ -3931,28 +4024,32 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F144": {
   "depot": "深川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F145": {
   "depot": "深川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F146": {
   "depot": "有明",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F147": {
   "depot": "江戸川",
@@ -3980,77 +4077,88 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F152": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F153": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F154": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F155": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F156": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F157": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F158": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F159": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F160": {
   "depot": "江戸川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F161": {
   "depot": "品川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F162": {
   "depot": "品川",
@@ -4064,112 +4172,128 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F164": {
   "depot": "品川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F165": {
   "depot": "品川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F166": {
   "depot": "品川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F167": {
   "depot": "品川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F168": {
   "depot": "品川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F169": {
   "depot": "品川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F170": {
   "depot": "品川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F171": {
   "depot": "品川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F172": {
   "depot": "品川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F173": {
   "depot": "品川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F174": {
   "depot": "品川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F550": {
   "depot": "渋谷",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "B",
-  "year": 2020
+  "year": 2020,
+  "wrap": "企業告知"
  },
  "F551": {
   "depot": "渋谷",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "B",
-  "year": 2020
+  "year": 2020,
+  "wrap": "企業告知"
  },
  "F552": {
   "depot": "渋谷",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "B",
-  "year": 2020
+  "year": 2020,
+  "wrap": "企業告知"
  },
  "F553": {
   "depot": "渋谷",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "B",
-  "year": 2020
+  "year": 2020,
+  "wrap": "企業告知"
  },
  "F554": {
   "depot": "渋谷",
@@ -4330,7 +4454,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "R",
-  "year": 2020
+  "year": 2020,
+  "wrap": "山形県鶴岡市観光ナビ"
  },
  "F577": {
   "depot": "練馬",
@@ -4673,7 +4798,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "ゆうパック"
  },
  "F626": {
   "depot": "品川",
@@ -4694,7 +4820,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "P",
-  "year": 2020
+  "year": 2020,
+  "wrap": "めんたいパーク"
  },
  "F629": {
   "depot": "巣鴨",
@@ -4820,7 +4947,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "K",
-  "year": 2020
+  "year": 2020,
+  "wrap": "ゆうパック"
  },
  "F650": {
   "depot": "深川",
@@ -4876,7 +5004,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "V",
-  "year": 2020
+  "year": 2020,
+  "wrap": "丸泰土木"
  },
  "F658": {
   "depot": "江戸川",
@@ -4967,7 +5096,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "R",
-  "year": 2020
+  "year": 2020,
+  "wrap": "山形県鶴岡市観光ナビ"
  },
  "F671": {
   "depot": "臨海",
@@ -5023,7 +5153,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "V",
-  "year": 2020
+  "year": 2020,
+  "wrap": "不動産買取センター小岩店"
  },
  "F679": {
   "depot": "小滝橋",
@@ -5058,7 +5189,8 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2021
+  "year": 2021,
+  "wrap": "燃料電池バス（MUFG）"
  },
  "G700": {
   "depot": "深川",
@@ -5240,7 +5372,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "V",
-  "year": 2021
+  "year": 2021,
+  "wrap": "不動産買取センター小岩店"
  },
  "G726": {
   "depot": "江戸川",
@@ -5660,7 +5793,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "J",
-  "year": 2021
+  "year": 2021,
+  "wrap": "めんたいパーク"
  },
  "G788": {
   "depot": "有明",
@@ -5779,21 +5913,24 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "P",
-  "year": 2021
+  "year": 2021,
+  "wrap": "営業案内"
  },
  "G805": {
   "depot": "巣鴨",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "P",
-  "year": 2021
+  "year": 2021,
+  "wrap": "営業案内"
  },
  "G806": {
   "depot": "巣鴨",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "P",
-  "year": 2021
+  "year": 2021,
+  "wrap": "営業案内"
  },
  "G807": {
   "depot": "巣鴨",
@@ -5807,7 +5944,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "P",
-  "year": 2021
+  "year": 2021,
+  "wrap": "営業案内"
  },
  "G809": {
   "depot": "巣鴨",
@@ -6052,14 +6190,16 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "Y",
-  "year": 2022
+  "year": 2022,
+  "wrap": "燃料電池バス"
  },
  "H177": {
   "depot": "港南",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "Y",
-  "year": 2022
+  "year": 2022,
+  "wrap": "燃料電池バス"
  },
  "H850": {
   "depot": "品川",
@@ -6241,63 +6381,72 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "W",
-  "year": 2022
+  "year": 2022,
+  "wrap": "車検館"
  },
  "H876": {
   "depot": "青梅",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "W",
-  "year": 2022
+  "year": 2022,
+  "wrap": "AI警備システム"
  },
  "H877": {
   "depot": "青梅",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "W",
-  "year": 2022
+  "year": 2022,
+  "wrap": "AI警備システム"
  },
  "H878": {
   "depot": "青梅",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "W",
-  "year": 2022
+  "year": 2022,
+  "wrap": "AI警備システム"
  },
  "H879": {
   "depot": "青梅",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "W",
-  "year": 2022
+  "year": 2022,
+  "wrap": "AI警備システム"
  },
  "H880": {
   "depot": "青梅",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "W",
-  "year": 2022
+  "year": 2022,
+  "wrap": "AI警備システム"
  },
  "H881": {
   "depot": "青梅",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "W",
-  "year": 2022
+  "year": 2022,
+  "wrap": "AI警備システム"
  },
  "H882": {
   "depot": "青梅",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "W",
-  "year": 2022
+  "year": 2022,
+  "wrap": "AI警備システム"
  },
  "H883": {
   "depot": "青梅",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "W",
-  "year": 2022
+  "year": 2022,
+  "wrap": "AI警備システム"
  },
  "H884": {
   "depot": "巣鴨",
@@ -6745,14 +6894,16 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2023
+  "year": 2023,
+  "wrap": "フジキン ながれを創る、世界へ"
  },
  "K180": {
   "depot": "深川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2023
+  "year": 2023,
+  "wrap": "フジキン ながれを創る、世界へ"
  },
  "K181": {
   "depot": "有明",
@@ -7333,35 +7484,40 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
-  "year": 2024
+  "year": 2024,
+  "wrap": "燃料電池バス"
  },
  "L184": {
   "depot": "有明",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
-  "year": 2024
+  "year": 2024,
+  "wrap": "燃料電池バス"
  },
  "L185": {
   "depot": "有明",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
-  "year": 2024
+  "year": 2024,
+  "wrap": "燃料電池バス"
  },
  "L186": {
   "depot": "有明",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
-  "year": 2024
+  "year": 2024,
+  "wrap": "燃料電池バス"
  },
  "L187": {
   "depot": "有明",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
-  "year": 2024
+  "year": 2024,
+  "wrap": "燃料電池バス"
  },
  "L300": {
   "depot": "品川",
@@ -7410,7 +7566,8 @@
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "Y",
-  "year": 2024
+  "year": 2024,
+  "wrap": "東京物流ビズ"
  },
  "L307": {
   "depot": "港南",
@@ -7837,14 +7994,16 @@
   "maker": "いすゞ",
   "model": "ZAC-LV828L1",
   "symbol": "N",
-  "year": 2025
+  "year": 2025,
+  "wrap": "EVバス"
  },
  "M101": {
   "depot": "北",
   "maker": "いすゞ",
   "model": "ZAC-LV828L1",
   "symbol": "N",
-  "year": 2025
+  "year": 2025,
+  "wrap": "EVバス"
  },
  "M188": {
   "depot": "有明",

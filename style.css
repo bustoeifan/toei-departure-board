@@ -305,6 +305,14 @@ button.rf-chip { font: inherit; cursor: pointer; }
 .rm-veh-main { display: flex; flex-direction: column; min-width: 0; }
 .rm-veh-label { font-weight: 700; font-size: 14.5px; white-space: nowrap; }
 .rm-veh-state { font-size: 11.5px; opacity: .88; }
+/* ラッピング車両バッジ：系統カラーのチップ上でも目立つよう黒地・白文字のピル型にする */
+.rm-veh-wrap {
+  align-self: flex-start; margin-top: 3px;
+  background: rgba(0,0,0,.82); color: #fff;
+  font-size: 11px; font-weight: 700; line-height: 1.5;
+  padding: 1px 8px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.45);
+}
 /* 走行中チップ（停留所の間の行）は、路線の線上に鼓動するマーカーを付けて位置を示す */
 .rm-map > .rm-vehicle { position: relative; margin-left: -6px; }
 .rm-map > .rm-vehicle::before {
