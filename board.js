@@ -29,6 +29,7 @@ function esc(s) {
 }
 
 const AREA_ORDER = ['東京・新橋・品川', '湾岸（豊洲・有明・晴海）', '深川・門前仲町・錦糸町', '浅草', '葛西・臨海・船堀', '渋谷・池袋・王子・巣鴨', 'その他'];
+const AREA_COLORS = { '東京・新橋・品川': '#ffb000', '湾岸（豊洲・有明・晴海）': '#38e1ff', '深川・門前仲町・錦糸町': '#3dff6e', '浅草': '#ff8ac2', '葛西・臨海・船堀': '#c792ff', '渋谷・池袋・王子・巣鴨': '#ffa040', 'その他': '#9aa0a8' };
 
 function renderTabs(filter = '') {
   const nav = document.getElementById('stopTabs');
@@ -41,6 +42,7 @@ function renderTabs(filter = '') {
     group.className = 'tab-group';
     const label = document.createElement('div');
     label.className = 'tab-group-name';
+    label.style.setProperty('--ac', AREA_COLORS[area] || AREA_COLORS['その他']);
     label.textContent = area;
     group.appendChild(label);
     const row = document.createElement('div');
@@ -73,7 +75,7 @@ function lineHtml(g) {
     : `background:${color};color:${textColor}`;
   let status = '';
   if (first.status) {
-    status = `<span class="status led glow-green">${esc(first.status)}</span>`;
+    status = `<span class="status led glow-cyan">${esc(first.status)}</span>`;
   }
   let countdown;
   if (first.minutes <= 0) {
@@ -83,7 +85,7 @@ function lineHtml(g) {
   } else {
     countdown = `<span class="countdown led glow-cyan">あと${first.minutes}分</span>`;
   }
-  const delay = first.delayMin ? `<span class="delay led glow-red">約${first.delayMin}分遅れ（推定）</span>` : '';
+  const delay = first.delayMin ? `<span class="delay led glow-orange">約${first.delayMin}分遅れ（推定）</span>` : '';
   const veh = first.vehicleId
     ? `<span class="vehicle">車両 ${esc(first.vehicleId)}${first.vehicleInfo ? `（${esc(first.vehicleInfo.model)}）` : ''}</span>`
     : (first.vehicleEstimateId ? `<span class="vehicle-est">車両 ${esc(first.vehicleEstimateId)}${first.vehicleEstimateInfo ? `（${esc(first.vehicleEstimateInfo.model)}）` : ''}（折り返し推定）</span>` : '');

@@ -1,1 +1,332 @@
-{"adsenseClient":"","adsenseSlot":"","gtfsZipUrl":"https://api-public.odpt.org/api/v4/files/Toei/data/ToeiBus-GTFS.zip","port":8080,"rtFeedUrl":"https://api-public.odpt.org/api/v4/gtfs/realtime/ToeiBus","rtPollSeconds":30,"siteName":"都営バス発車標","siteUrl":"https://toei-departure-board.onrender.com","stops":[{"name":"東京ビッグサイト","note":"都営バス","parentStopId":"2324","slug":"tokyo-bigsight","area":"湾岸（豊洲・有明・晴海）"},{"name":"東京駅丸の内南口","note":"都営バス","parentStopId":"0966","routes":["都０５－１","都０５－２","都０４"],"slug":"tokyo-marunouchi","area":"東京・新橋・品川"},{"name":"東京駅八重洲口","note":"都営バス","parentStopId":"0967","slug":"tokyo-yaesu","area":"東京・新橋・品川"},{"name":"豊洲駅前","note":"都営バス","parentStopId":"1025","slug":"toyosu","area":"湾岸（豊洲・有明・晴海）"},{"name":"有明一丁目","note":"都営バス","parentStopId":"2144","slug":"ariake-1","area":"湾岸（豊洲・有明・晴海）"},{"name":"有明二丁目","note":"都営バス","parentStopId":"0077","slug":"ariake-2","area":"湾岸（豊洲・有明・晴海）"},{"name":"深川車庫前","note":"都営バス","parentStopId":"1362","slug":"fukagawa-shako","area":"深川・門前仲町・錦糸町"},{"name":"新橋駅前","note":"都営バス","parentStopId":"0737","slug":"shimbashi-station","area":"東京・新橋・品川"},{"name":"新橋","note":"都営バス","parentStopId":"0736","slug":"shimbashi","area":"東京・新橋・品川"},{"name":"晴海埠頭","note":"都営バス","parentStopId":"1249","slug":"harumi-futo","area":"湾岸（豊洲・有明・晴海）"},{"name":"東陽町駅前","note":"都営バス","parentStopId":"0989","slug":"toyocho","area":"深川・門前仲町・錦糸町"},{"slug":"tokyo-teleport","name":"東京テレポート駅前","parentStopId":"2326","note":"都営バス","area":"湾岸（豊洲・有明・晴海）"},{"slug":"monzen-nakacho","name":"門前仲町","parentStopId":"1544","note":"都営バス","area":"深川・門前仲町・錦糸町"},{"slug":"shibuya-higashi","name":"渋谷駅東口","parentStopId":"0635","note":"都営バス","area":"渋谷・池袋・王子・巣鴨"},{"slug":"shibuya-nishi","name":"渋谷駅西口","parentStopId":"0634","note":"都営バス","area":"渋谷・池袋・王子・巣鴨"},{"slug":"shibuya-mae","name":"渋谷駅前","parentStopId":"0636","note":"都営バス","area":"渋谷・池袋・王子・巣鴨"},{"slug":"ikebukuro-higashi","name":"池袋駅東口","parentStopId":"0087","note":"都営バス","area":"渋谷・池袋・王子・巣鴨"},{"slug":"oji","name":"王子駅前","parentStopId":"0196","note":"都営バス","area":"渋谷・池袋・王子・巣鴨"},{"slug":"tobu-asakusa","name":"東武浅草駅前","parentStopId":"0984","note":"都営バス","area":"浅草"},{"slug":"asakusa-kotobuki","name":"浅草寿町","parentStopId":"0035","note":"都営バス","area":"浅草"},{"slug":"asakusa-kaminarimon-minami","name":"浅草雷門南","parentStopId":"2464","note":"都営バス","area":"浅草"},{"slug":"togenuki-jizo","name":"とげぬき地蔵前","parentStopId":"2042","note":"都営バス","area":"渋谷・池袋・王子・巣鴨"},{"slug":"kinshicho","name":"錦糸町駅前","parentStopId":"0442","note":"都営バス","area":"深川・門前仲町・錦糸町"},{"slug":"kasai","name":"葛西駅前","parentStopId":"0307","note":"都営バス","area":"葛西・臨海・船堀"},{"slug":"rinkai-shako","name":"臨海車庫","parentStopId":"2500","note":"都営バス","area":"葛西・臨海・船堀"},{"slug":"rinkai-shako-mae","name":"臨海車庫前","parentStopId":"2233","note":"都営バス","area":"葛西・臨海・船堀"},{"slug":"funabori","name":"船堀駅前","parentStopId":"2032","note":"都営バス","area":"葛西・臨海・船堀"},{"slug":"kasai-rinkai-koen","name":"葛西臨海公園駅前","parentStopId":"2189","note":"都営バス","area":"葛西・臨海・船堀"},{"slug":"shinagawa-konan","name":"品川駅港南口","parentStopId":"0605","note":"都営バス","area":"東京・新橋・品川"},{"slug":"shinagawa-takanawa","name":"品川駅高輪口","parentStopId":"0606","note":"都営バス","area":"東京・新橋・品川"}]}
+{
+  "adsenseClient": "",
+  "adsenseSlot": "",
+  "gtfsZipUrl": "https://api-public.odpt.org/api/v4/files/Toei/data/ToeiBus-GTFS.zip",
+  "port": 8080,
+  "rtFeedUrl": "https://api-public.odpt.org/api/v4/gtfs/realtime/ToeiBus",
+  "rtPollSeconds": 30,
+  "siteName": "都営バス発車標",
+  "siteUrl": "https://toei-departure-board.onrender.com",
+  "stops": [
+    {
+      "name": "東京ビッグサイト",
+      "note": "都営バス",
+      "parentStopId": "2324",
+      "slug": "tokyo-bigsight",
+      "area": "湾岸（豊洲・有明・晴海）"
+    },
+    {
+      "name": "東京駅丸の内南口",
+      "note": "都営バス",
+      "parentStopId": "0966",
+      "routes": [
+        "都０５－１",
+        "都０５－２",
+        "都０４"
+      ],
+      "slug": "tokyo-marunouchi",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "name": "東京駅八重洲口",
+      "note": "都営バス",
+      "parentStopId": "0967",
+      "slug": "tokyo-yaesu",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "name": "豊洲駅前",
+      "note": "都営バス",
+      "parentStopId": "1025",
+      "slug": "toyosu",
+      "area": "湾岸（豊洲・有明・晴海）"
+    },
+    {
+      "name": "有明一丁目",
+      "note": "都営バス",
+      "parentStopId": "2144",
+      "slug": "ariake-1",
+      "area": "湾岸（豊洲・有明・晴海）"
+    },
+    {
+      "name": "有明二丁目",
+      "note": "都営バス",
+      "parentStopId": "0077",
+      "slug": "ariake-2",
+      "area": "湾岸（豊洲・有明・晴海）"
+    },
+    {
+      "name": "深川車庫前",
+      "note": "都営バス",
+      "parentStopId": "1362",
+      "slug": "fukagawa-shako",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "name": "新橋駅前",
+      "note": "都営バス",
+      "parentStopId": "0737",
+      "slug": "shimbashi-station",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "name": "新橋",
+      "note": "都営バス",
+      "parentStopId": "0736",
+      "slug": "shimbashi",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "name": "晴海埠頭",
+      "note": "都営バス",
+      "parentStopId": "1249",
+      "slug": "harumi-futo",
+      "area": "湾岸（豊洲・有明・晴海）"
+    },
+    {
+      "name": "東陽町駅前",
+      "note": "都営バス",
+      "parentStopId": "0989",
+      "slug": "toyocho",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "slug": "tokyo-teleport",
+      "name": "東京テレポート駅前",
+      "parentStopId": "2326",
+      "note": "都営バス",
+      "area": "湾岸（豊洲・有明・晴海）"
+    },
+    {
+      "slug": "monzen-nakacho",
+      "name": "門前仲町",
+      "parentStopId": "1544",
+      "note": "都営バス",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "slug": "shibuya-higashi",
+      "name": "渋谷駅東口",
+      "parentStopId": "0635",
+      "note": "都営バス",
+      "area": "渋谷・池袋・王子・巣鴨"
+    },
+    {
+      "slug": "shibuya-nishi",
+      "name": "渋谷駅西口",
+      "parentStopId": "0634",
+      "note": "都営バス",
+      "area": "渋谷・池袋・王子・巣鴨"
+    },
+    {
+      "slug": "shibuya-mae",
+      "name": "渋谷駅前",
+      "parentStopId": "0636",
+      "note": "都営バス",
+      "area": "渋谷・池袋・王子・巣鴨"
+    },
+    {
+      "slug": "ikebukuro-higashi",
+      "name": "池袋駅東口",
+      "parentStopId": "0087",
+      "note": "都営バス",
+      "area": "渋谷・池袋・王子・巣鴨"
+    },
+    {
+      "slug": "oji",
+      "name": "王子駅前",
+      "parentStopId": "0196",
+      "note": "都営バス",
+      "area": "渋谷・池袋・王子・巣鴨"
+    },
+    {
+      "slug": "tobu-asakusa",
+      "name": "東武浅草駅前",
+      "parentStopId": "0984",
+      "note": "都営バス",
+      "area": "浅草"
+    },
+    {
+      "slug": "asakusa-kotobuki",
+      "name": "浅草寿町",
+      "parentStopId": "0035",
+      "note": "都営バス",
+      "area": "浅草"
+    },
+    {
+      "slug": "asakusa-kaminarimon-minami",
+      "name": "浅草雷門南",
+      "parentStopId": "2464",
+      "note": "都営バス",
+      "area": "浅草"
+    },
+    {
+      "slug": "togenuki-jizo",
+      "name": "とげぬき地蔵前",
+      "parentStopId": "2042",
+      "note": "都営バス",
+      "area": "渋谷・池袋・王子・巣鴨"
+    },
+    {
+      "slug": "kinshicho",
+      "name": "錦糸町駅前",
+      "parentStopId": "0442",
+      "note": "都営バス",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "slug": "kasai",
+      "name": "葛西駅前",
+      "parentStopId": "0307",
+      "note": "都営バス",
+      "area": "葛西・臨海・船堀"
+    },
+    {
+      "slug": "rinkai-shako",
+      "name": "臨海車庫",
+      "parentStopId": "2500",
+      "note": "都営バス",
+      "area": "葛西・臨海・船堀"
+    },
+    {
+      "slug": "rinkai-shako-mae",
+      "name": "臨海車庫前",
+      "parentStopId": "2233",
+      "note": "都営バス",
+      "area": "葛西・臨海・船堀"
+    },
+    {
+      "slug": "funabori",
+      "name": "船堀駅前",
+      "parentStopId": "2032",
+      "note": "都営バス",
+      "area": "葛西・臨海・船堀"
+    },
+    {
+      "slug": "kasai-rinkai-koen",
+      "name": "葛西臨海公園駅前",
+      "parentStopId": "2189",
+      "note": "都営バス",
+      "area": "葛西・臨海・船堀"
+    },
+    {
+      "slug": "shinagawa-konan",
+      "name": "品川駅港南口",
+      "parentStopId": "0605",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "shinagawa-takanawa",
+      "name": "品川駅高輪口",
+      "parentStopId": "0606",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "shinjuku-nishi",
+      "name": "新宿駅西口",
+      "parentStopId": "0702",
+      "note": "都営バス",
+      "area": "渋谷・池袋・王子・巣鴨"
+    },
+    {
+      "slug": "oimachi-higashi",
+      "name": "大井町駅東口",
+      "parentStopId": "0223",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "higashi-ojima",
+      "name": "東大島駅前",
+      "parentStopId": "1273",
+      "note": "都営バス",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "slug": "akihabara",
+      "name": "秋葉原駅前",
+      "parentStopId": "0027",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "sugamo",
+      "name": "巣鴨駅前",
+      "parentStopId": "0773",
+      "note": "都営バス",
+      "area": "渋谷・池袋・王子・巣鴨"
+    },
+    {
+      "slug": "otsuka",
+      "name": "大塚駅前",
+      "parentStopId": "0241",
+      "note": "都営バス",
+      "area": "渋谷・池袋・王子・巣鴨"
+    },
+    {
+      "slug": "shinkiba",
+      "name": "新木場駅前（構内）",
+      "parentStopId": "0690",
+      "note": "都営バス",
+      "area": "湾岸（豊洲・有明・晴海）"
+    },
+    {
+      "slug": "kachidoki",
+      "name": "勝どき駅前",
+      "parentStopId": "0326",
+      "note": "都営バス",
+      "area": "湾岸（豊洲・有明・晴海）"
+    },
+    {
+      "slug": "tsukiji",
+      "name": "築地",
+      "parentStopId": "0939",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "ichinoe",
+      "name": "一之江駅前",
+      "parentStopId": "1445",
+      "note": "都営バス",
+      "area": "葛西・臨海・船堀"
+    },
+    {
+      "slug": "hirai",
+      "name": "平井駅前",
+      "parentStopId": "1341",
+      "note": "都営バス",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "slug": "kameido",
+      "name": "亀戸駅前",
+      "parentStopId": "0369",
+      "note": "都営バス",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "name": "四谷駅前",
+      "note": "都営バス",
+      "parentStopId": "1590",
+      "slug": "yotsuya-ekimae",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "name": "四谷駅",
+      "note": "都営バス",
+      "parentStopId": "1592",
+      "slug": "yotsuya",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "name": "はるみらい前",
+      "note": "都営バス",
+      "parentStopId": "1250",
+      "slug": "harumi-mirai",
+      "area": "湾岸（豊洲・有明・晴海）"
+    }
+  ]
+}

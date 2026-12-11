@@ -19,8 +19,12 @@
 </script>
 </head>
 <body>
-<header class="site">
-  <h1>都営バス発車標</h1>
+<header class="site hero">
+  <div class="hero-inner">
+    <div class="hero-dots" aria-hidden="true"><span class="dot dot-amber"></span><span class="dot dot-green"></span><span class="dot dot-cyan"></span><span class="dot dot-white"></span><span class="dot dot-red"></span></div>
+    <h1 class="led glow-white">都営バス発車標</h1>
+    <p class="hero-sub">30停留所の発車時刻とバスの接近情報を、フルカラーLED風にリアルタイムでお届けします。</p>
+  </div>
 </header>
 <main>
   <p class="lead">見たい停留所を選んでください。発車標のページ上でも切り替えできます。各停留所とも、系統・行先ごとに次の5本までの発車時刻と、バスの接近情報（あと◯つ前／バス到着）をリアルタイムで表示します。</p>
@@ -30,23 +34,28 @@
 </main>
 <footer class="site">
   <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。遅れ表示は車両位置からの推定です。実際の運行状況は東京都交通局の公式情報をご確認ください。</div>
+  <div class="feedback-link"><a class="feedback-btn" href="https://forms.gle/cUQ1ozfmXX7zMzjH8" target="_blank" rel="noopener">要望・不具合報告はこちら</a></div>
   <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
 </footer>
 <script>
 fetch('/api/stops').then(r => r.json()).then(data => {
   const AREA_ORDER = ['東京・新橋・品川', '湾岸（豊洲・有明・晴海）', '深川・門前仲町・錦糸町', '浅草', '葛西・臨海・船堀', '渋谷・池袋・王子・巣鴨', 'その他'];
+  const AREA_COLORS = { '東京・新橋・品川': '#ffb000', '湾岸（豊洲・有明・晴海）': '#38e1ff', '深川・門前仲町・錦糸町': '#3dff6e', '浅草': '#ff8ac2', '葛西・臨海・船堀': '#c792ff', '渋谷・池袋・王子・巣鴨': '#ffa040', 'その他': '#9aa0a8' };
   const wrap = document.getElementById('stopGroups');
   function render(q) {
     wrap.innerHTML = '';
     for (const area of AREA_ORDER) {
       const list = (data.stops || []).filter(s => (s.area || 'その他') === area && (!q || s.name.includes(q)));
       if (!list.length) continue;
+      const ac = AREA_COLORS[area] || AREA_COLORS['その他'];
       const h = document.createElement('h2');
       h.className = 'area-title';
+      h.style.setProperty('--ac', ac);
       h.textContent = area;
       wrap.appendChild(h);
       const grid = document.createElement('div');
       grid.className = 'stop-grid';
+      grid.style.setProperty('--ac', ac);
       for (const s of list) {
         const a = document.createElement('a');
         a.className = 'led-panel';
