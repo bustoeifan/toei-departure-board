@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>都営バス発車標 | リアルタイム接近表示つき</title>
-<meta name="description" content="都営バスの発車時刻とバスの接近情報をリアルタイム表示する発車標です。東京ビッグサイト・東京駅・豊洲・有明・門前仲町など13停留所対応。">
+<meta name="description" content="都営バスの発車時刻とバスの接近情報をリアルタイム表示する発車標です。東京ビッグサイト・東京駅・豊洲・浅草・錦糸町・葛西など30停留所対応。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="都営バス発車標">
 <meta property="og:description" content="都営バスの発車時刻・接近情報をリアルタイム表示">
@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"都営バス発車標","description":"都営バスの発車時刻とバスの接近情報をリアルタイム表示する発車標。東京ビッグサイト・東京駅・豊洲・有明・門前仲町など13停留所対応。"}
+{"@context":"https://schema.org","@type":"WebSite","name":"都営バス発車標","description":"都営バスの発車時刻とバスの接近情報をリアルタイム表示する発車標。東京ビッグサイト・東京駅・豊洲・浅草・錦糸町・葛西など30停留所対応。"}
 </script>
 </head>
 <body>
@@ -24,7 +24,8 @@
 </header>
 <main>
   <p class="lead">見たい停留所を選んでください。発車標のページ上でも切り替えできます。各停留所とも、系統・行先ごとに次の5本までの発車時刻と、バスの接近情報（あと◯つ前／バス到着）をリアルタイムで表示します。</p>
-  <div class="stop-grid" id="stopGrid"></div>
+  <input id="stopSearch" class="stop-search" type="search" placeholder="停留所を検索（例：豊洲、浅草）" autocomplete="off">
+  <div id="stopGroups"></div>
   <div class="ad-slot" id="adSlot">広告スペース</div>
 </main>
 <footer class="site">
@@ -33,38 +34,35 @@
 </footer>
 <script>
 fetch('/api/stops').then(r => r.json()).then(data => {
-  const grid = document.getElementById('stopGrid');
-  for (const s of data.stops) {
-    const a = document.createElement('a');
-    a.className = 'led-panel';
-    a.href = `/board?stop=${encodeURIComponent(s.slug)}`;
-    a.innerHTML = `<div class="nm led glow-white"></div><div class="nt"></div>`;
-    a.querySelector('.nm').textContent = s.name;
-    a.querySelector('.nt').textContent = `${s.note || ''} 発車標（接近表示つき）`;
-    grid.appendChild(a);
+  const AREA_ORDER = ['東京・新橋・品川', '湾岸（豊洲・有明・晴海）', '深川・門前仲町・錦糸町', '浅草', '葛西・臨海・船堀', '渋谷・池袋・王子・巣鴨', 'その他'];
+  const wrap = document.getElementById('stopGroups');
+  function render(q) {
+    wrap.innerHTML = '';
+    for (const area of AREA_ORDER) {
+      const list = (data.stops || []).filter(s => (s.area || 'その他') === area && (!q || s.name.includes(q)));
+      if (!list.length) continue;
+      const h = document.createElement('h2');
+      h.className = 'area-title';
+      h.textContent = area;
+      wrap.appendChild(h);
+      const grid = document.createElement('div');
+      grid.className = 'stop-grid';
+      for (const s of list) {
+        const a = document.createElement('a');
+        a.className = 'led-panel';
+        a.href = `/board?stop=${encodeURIComponent(s.slug)}`;
+        a.innerHTML = `<div class="nm led glow-white"></div><div class="nt"></div>`;
+        a.querySelector('.nm').textContent = s.name;
+        a.querySelector('.nt').textContent = `${s.note || ''} 発車標（接近表示つき）`;
+        grid.appendChild(a);
+      }
+      wrap.appendChild(grid);
+    }
+    if (!wrap.children.length) wrap.innerHTML = '<div class="tab-none">該当する停留所がありません</div>';
   }
-  if (data.adsenseClient && data.adsenseSlot) {
-    const slot = document.getElementById('adSlot');
-    slot.innerHTML = '';
-    slot.style.border = 'none';
-    const ins = document.createElement('ins');
-    ins.className = 'adsbygoogle';
-    ins.style.display = 'block';
-    ins.setAttribute('data-ad-client', data.adsenseClient);
-    ins.setAttribute('data-ad-slot', data.adsenseSlot);
-    ins.setAttribute('data-ad-format', 'auto');
-    ins.setAttribute('data-full-width-responsive', 'true');
-    slot.appendChild(ins);
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
-    s.setAttribute('data-ad-client', data.adsenseClient);
-    document.head.appendChild(s);
-    const push = document.createElement('script');
-    push.textContent = '(adsbygoogle = window.adsbygoogle || []).push({});';
-    slot.appendChild(push);
-  }
-});
+  render('');
+  const search = document.getElementById('stopSearch');
+  if (search) search.addEventListener('input', () => render(search.value.trim()));
 </script>
 </body>
 </html>

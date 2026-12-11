@@ -28,15 +28,35 @@ function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-function renderTabs() {
+const AREA_ORDER = ['東京・新橋・品川', '湾岸（豊洲・有明・晴海）', '深川・門前仲町・錦糸町', '浅草', '葛西・臨海・船堀', '渋谷・池袋・王子・巣鴨', 'その他'];
+
+function renderTabs(filter = '') {
   const nav = document.getElementById('stopTabs');
   nav.innerHTML = '';
-  for (const s of stops) {
-    const a = document.createElement('a');
-    a.href = `/board?stop=${encodeURIComponent(s.slug)}`;
-    a.textContent = s.name;
-    if (s.slug === currentStop) a.className = 'active';
-    nav.appendChild(a);
+  const q = String(filter || '').trim();
+  for (const area of AREA_ORDER) {
+    const inArea = stops.filter((s) => (s.area || 'その他') === area && (!q || s.name.includes(q)));
+    if (inArea.length === 0) continue;
+    const group = document.createElement('div');
+    group.className = 'tab-group';
+    const label = document.createElement('div');
+    label.className = 'tab-group-name';
+    label.textContent = area;
+    group.appendChild(label);
+    const row = document.createElement('div');
+    row.className = 'tab-row';
+    for (const s of inArea) {
+      const a = document.createElement('a');
+      a.href = `/board?stop=${encodeURIComponent(s.slug)}`;
+      a.textContent = s.name;
+      if (s.slug === currentStop) a.className = 'active';
+      row.appendChild(a);
+    }
+    group.appendChild(row);
+    nav.appendChild(group);
+  }
+  if (!nav.children.length) {
+    nav.innerHTML = '<div class="tab-none">該当する停留所がありません</div>';
   }
 }
 
@@ -64,18 +84,20 @@ function lineHtml(g) {
     countdown = `<span class="countdown led glow-cyan">あと${first.minutes}分</span>`;
   }
   const delay = first.delayMin ? `<span class="delay led glow-red">約${first.delayMin}分遅れ（推定）</span>` : '';
-  const veh = first.vehicleId ? `<span class="vehicle">車両 ${esc(first.vehicleId)}</span>` : '';
+  const veh = first.vehicleId
+    ? `<span class="vehicle">車両 ${esc(first.vehicleId)}${first.vehicleInfo ? `（${first.vehicleInfo.year} ${esc(first.vehicleInfo.maker)}）` : ''}</span>`
+    : (first.vehicleEstimateId ? `<span class="vehicle-est">車両 ${esc(first.vehicleEstimateId)}（折り返し推定）</span>` : '');
   const nexts = deps.slice(1).map(d => `<span class="led glow-amber dep-click" data-trip="${esc(d.tripId || '')}" data-stop="${esc(d.stopId || '')}" title="停留所一覧を表示">${fmtTime(d.time)}</span>`).join('');
   const nextRow = nexts ? `<div class="next-times"><span class="label">つぎ</span>${nexts}</div>` : '';
   const platform = g.platform ? `<span class="platform">${esc(g.platform)}</span>` : '';
   return `<div class="led-line">
     <div class="row1">
       <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
-      <span class="headsign led glow-white">${esc(g.headsign)}<small style="font-size:.6em"> ゆき</small></span>
+      <span class="headsign led glow-white"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
       ${platform}
-      <span class="first-time led glow-amber dep-click" data-trip="${esc(first.tripId || '')}" data-stop="${esc(first.stopId || '')}" title="停留所一覧を表示">${fmtTime(first.time)}</span>
     </div>
-    <div class="row2">${countdown}${status}${delay}${veh}</div>
+    <div class="row2"><span class="first-time led glow-amber dep-click" data-trip="${esc(first.tripId || '')}" data-stop="${esc(first.stopId || '')}" title="停留所一覧を表示">${fmtTime(first.time)}</span>${countdown}${status}${delay}</div>
+    ${veh ? `<div class="row-veh">${veh}</div>` : ''}
     ${nextRow}
   </div>`;
 }
@@ -116,6 +138,8 @@ async function init() {
       history.replaceState(null, '', `/board?stop=${encodeURIComponent(currentStop)}`);
     }
     renderTabs();
+    const search = document.getElementById('stopSearch');
+    if (search) search.addEventListener('input', () => renderTabs(search.value));
     if (data.adsenseClient && data.adsenseSlot) {
       const slot = document.getElementById('adSlot');
       slot.innerHTML = '';
@@ -163,7 +187,7 @@ async function showTrip(tripId, fromStopId) {
   body.innerHTML = '<div class="trip-loading">読み込み中…</div>';
   m.classList.add('open');
   try {
-    const res = await fetch(`/api/trip?tripId=${encodeURIComponent(tripId)}`);
+    const res = await fetch(`/api/trip?tripId=${encodeURIComponent(tripId)}&stopId=${encodeURIComponent(fromStopId || '')}`);
     if (!res.ok) throw new Error('api error');
     const d = await res.json();
     const color = d.routeColor || '#666';
@@ -172,8 +196,10 @@ async function showTrip(tripId, fromStopId) {
       ? `background:transparent;border:2px solid ${color};color:${color}`
       : `background:${color};color:${textColor}`;
     const veh = d.vehicleId
-      ? `<div class="trip-vehicle">充当車両：<strong>${esc(d.vehicleId)}</strong>（運行中）</div>`
-      : '<div class="trip-vehicle">充当車両：運行開始後に分かります</div>';
+      ? `<div class="trip-vehicle">充当車両：<strong>${esc(d.vehicleId)}</strong>${d.vehicleInfo ? `（${d.vehicleInfo.year}年式・${esc(d.vehicleInfo.maker)}・${esc(d.vehicleInfo.model)}）` : ''}（運行中）</div>`
+      : (d.vehicleEstimateId
+        ? `<div class="trip-vehicle">充当車両：<strong>${esc(d.vehicleEstimateId)}</strong>${d.vehicleEstimateInfo ? `（${d.vehicleEstimateInfo.year}年式・${esc(d.vehicleEstimateInfo.maker)}・${esc(d.vehicleEstimateInfo.model)}）` : ''}（折り返し推定 ※到着した車両がそのまま発車する可能性からの推定で、確定ではありません）</div>`
+        : '<div class="trip-vehicle">充当車両：運行開始後に分かります</div>');
     let startIdx = 0;
     if (fromStopId) {
       const i = d.stops.findIndex((s) => s.stopId === fromStopId);

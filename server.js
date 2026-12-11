@@ -3,6 +3,9 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 const config = require('./config.json');
+// 車両諸元（社番→年式・メーカー・型式）。出典：都営バス資料館（toeibus.com）の公開車両一覧をもとに作成
+let FLEET = {};
+try { FLEET = JSON.parse(fs.readFileSync(path.join(__dirname, 'fleet.json'), 'utf8')); } catch (e) { FLEET = {}; }
 const { GtfsData, fetchBuffer } = require('./gtfs');
 const { RtFeed } = require('./rt');
 
@@ -54,10 +57,34 @@ function estimateDelayMin(dep, baseMs) {
   return delayMin >= 2 ? delayMin : null;
 }
 
+// 折り返し推定：この停留所（親）に到着する便の車両が、そのまま発車便に充当される可能性。
+// 確定情報ではないので、表示側では「推定」と明示すること。
+function turnaroundCandidates(parentStopId, svc) {
+  const out = [];
+  for (const [tripId, v] of rt.vehiclesByTrip) {
+    if (!v.vehicleId) continue;
+    const end = gtfs.tripEnd(tripId, svc);
+    if (end && end.parentId === parentStopId) out.push({ vehicleId: v.vehicleId, arrMs: end.arrMs });
+  }
+  return out;
+}
+function pickTurnaround(candidates, depMs) {
+  const now = Date.now();
+  let best = null;
+  for (const c of candidates) {
+    if (c.arrMs > depMs) continue;
+    if (depMs - c.arrMs > 45 * 60000) continue;
+    if (c.arrMs < now - 15 * 60000) continue;
+    if (!best || c.arrMs > best.arrMs) best = c;
+  }
+  return best ? best.vehicleId : null;
+}
+
 function buildDepartures(stopCfg) {
   const now = Date.now();
   const svc = serviceDateJst();
   const baseMs = svc.getTime() - 9 * 3600 * 1000; // JST 0時のエポックミリ秒
+  const turnCands = turnaroundCandidates(stopCfg.parentStopId, svc);
   let deps = gtfs.departuresFor(stopCfg.parentStopId, svc, stopCfg.routes || null);
   // 深夜帯は翌サービス日の早朝便も少し先まで見せる
   const horizon = now + 3 * 3600 * 1000;
@@ -79,6 +106,9 @@ function buildDepartures(stopCfg) {
       tripId: dep.tripId,
       stopId: dep.stopId,
       vehicleId: veh && veh.vehicleId ? veh.vehicleId : null,
+      vehicleInfo: veh && veh.vehicleId ? (FLEET[veh.vehicleId] || null) : null,
+      vehicleEstimateId: !(veh && veh.vehicleId) ? pickTurnaround(turnCands, dep.depMs) : null,
+      vehicleEstimateInfo: !(veh && veh.vehicleId) && pickTurnaround(turnCands, dep.depMs) ? (FLEET[pickTurnaround(turnCands, dep.depMs)] || null) : null,
       status: st ? st.label : null,
       statusKind: st ? st.kind : null,
       delayMin: estimateDelayMin(dep, baseMs),
@@ -162,6 +192,13 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     const veh = rt.vehiclesByTrip.get(tripId);
+    let estId = null;
+    if (!(veh && veh.vehicleId)) {
+      const fromStopId = url.searchParams.get('stopId') || '';
+      const parent = gtfs.parentOf.get(fromStopId) || null;
+      const depStop = detail.stops.find((s) => s.stopId === fromStopId);
+      if (parent && depStop) estId = pickTurnaround(turnaroundCandidates(parent, serviceDateJst()), depStop.depMs);
+    }
     const body = {
       tripId: detail.tripId,
       route: detail.route,
@@ -169,6 +206,9 @@ const server = http.createServer(async (req, res) => {
       routeTextColor: detail.routeTextColor,
       headsign: detail.headsign,
       vehicleId: veh && veh.vehicleId ? veh.vehicleId : null,
+      vehicleInfo: veh && veh.vehicleId ? (FLEET[veh.vehicleId] || null) : null,
+      vehicleEstimateId: estId,
+      vehicleEstimateInfo: estId ? (FLEET[estId] || null) : null,
       stops: detail.stops.map((s) => ({
         seq: s.seq,
         stopId: s.stopId,
@@ -194,7 +234,7 @@ const server = http.createServer(async (req, res) => {
   // 静的ファイル
   let filePath = url.pathname === '/' ? '/index.html' : url.pathname;
   if (filePath === '/board') filePath = '/board.html';
-  const full = path.join(__dirname, path.normalize(filePath).replace(/^([/\\])+/, ''));
+  const full = path.join(__dirname, 'public', path.normalize(filePath).replace(/^([/\\])+/, ''));
   if (!full.startsWith(__dirname) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not Found');

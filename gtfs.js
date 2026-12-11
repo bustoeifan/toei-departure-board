@@ -54,6 +54,7 @@ class GtfsData {
     this.calendarDates = new Map(); // `${service_id}|${yyyymmdd}` -> exception_type (1=運行,2=運休)
     this.stopChildren = new Map();  // parentStopId -> [child stop_id]
     this.stopNames = new Map();     // stop_id -> stop_name
+    this.parentOf = new Map();      // stop_id -> parent_station
     this.departuresByStop = new Map(); // child stop_id -> [{ tripId, seq, depSec }]
     this.tripStops = new Map();     // trip_id -> [{ seq, stopId, arrSec, depSec }]（seq順）
   }
@@ -78,7 +79,7 @@ class GtfsData {
   parse(texts) {
     this.routes.clear(); this.trips.clear(); this.calendar.clear();
     this.calendarDates.clear(); this.stopChildren.clear(); this.departuresByStop.clear();
-    this.tripStops.clear(); this.stopNames.clear();
+    this.tripStops.clear(); this.stopNames.clear(); this.parentOf.clear();
 
     // stop_id / trip_id の正規インスタンス（小さいファイル由来の文字列）を使い回し、
     // stop_times.txt の巨大な文字列がスライス経由で保持され続けるのを防ぐ
@@ -86,6 +87,7 @@ class GtfsData {
     for (const s of parseCsv(texts['stops.txt'])) {
       stopCanon.set(s.stop_id, s.stop_id);
       this.stopNames.set(s.stop_id, s.stop_name || s.stop_id);
+      if (s.parent_station) this.parentOf.set(s.stop_id, s.parent_station);
       if (s.parent_station) {
         if (!this.stopChildren.has(s.parent_station)) this.stopChildren.set(s.parent_station, []);
         this.stopChildren.get(s.parent_station).push(s.stop_id);
@@ -241,6 +243,15 @@ class GtfsData {
     }
     out.sort((a, b) => a.depMs - b.depMs);
     return out;
+  }
+
+  // 便の終点（到着時刻つき）。折り返し推定用
+  tripEnd(tripId, serviceDate) {
+    const stops = this.tripStops.get(tripId);
+    if (!stops || stops.length === 0) return null;
+    const last = stops[stops.length - 1];
+    const baseMs = Date.UTC(serviceDate.getUTCFullYear(), serviceDate.getUTCMonth(), serviceDate.getUTCDate()) - 9 * 3600 * 1000;
+    return { stopId: last.stopId, parentId: this.parentOf.get(last.stopId) || null, arrMs: baseMs + last.arrSec * 1000 };
   }
 
   // 1便分の全停留所（時刻つき）を返す。便詳細表示用
