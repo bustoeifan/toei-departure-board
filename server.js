@@ -68,10 +68,11 @@ function turnaroundCandidates(parentStopId, svc) {
   }
   return out;
 }
-function pickTurnaround(candidates, depMs) {
+function pickTurnaround(candidates, depMs, used) {
   const now = Date.now();
   let best = null;
   for (const c of candidates) {
+    if (used && used.has(c.vehicleId)) continue;
     if (c.arrMs > depMs) continue;
     if (depMs - c.arrMs > 45 * 60000) continue;
     if (c.arrMs < now - 15 * 60000) continue;
@@ -85,6 +86,7 @@ function buildDepartures(stopCfg) {
   const svc = serviceDateJst();
   const baseMs = svc.getTime() - 9 * 3600 * 1000; // JST 0時のエポックミリ秒
   const turnCands = turnaroundCandidates(stopCfg.parentStopId, svc);
+  const usedEst = new Set(); // 推定に使った車両は他の便に重複して割り当てない
   let deps = gtfs.departuresFor(stopCfg.parentStopId, svc, stopCfg.routes || null);
   // 深夜帯は翌サービス日の早朝便も少し先まで見せる
   const horizon = now + 3 * 3600 * 1000;
@@ -95,6 +97,8 @@ function buildDepartures(stopCfg) {
     if (dep.depMs < now - 3 * 60 * 1000) continue;
     if (dep.depMs > horizon) break;
     const veh = rt.vehiclesByTrip.get(dep.tripId);
+    const estId = !(veh && veh.vehicleId) ? pickTurnaround(turnCands, dep.depMs, usedEst) : null;
+    if (estId) usedEst.add(estId);
     result.push({
       time: new Date(dep.depMs).toISOString(),
       minutes: Math.max(0, Math.round((dep.depMs - now) / 60000)),
@@ -107,8 +111,8 @@ function buildDepartures(stopCfg) {
       stopId: dep.stopId,
       vehicleId: veh && veh.vehicleId ? veh.vehicleId : null,
       vehicleInfo: veh && veh.vehicleId ? (FLEET[veh.vehicleId] || null) : null,
-      vehicleEstimateId: !(veh && veh.vehicleId) ? pickTurnaround(turnCands, dep.depMs) : null,
-      vehicleEstimateInfo: !(veh && veh.vehicleId) && pickTurnaround(turnCands, dep.depMs) ? (FLEET[pickTurnaround(turnCands, dep.depMs)] || null) : null,
+      vehicleEstimateId: estId,
+      vehicleEstimateInfo: estId ? (FLEET[estId] || null) : null,
       status: st ? st.label : null,
       statusKind: st ? st.kind : null,
       delayMin: estimateDelayMin(dep, baseMs),

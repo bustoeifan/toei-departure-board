@@ -124,3 +124,6 @@ footer.site { max-width: 880px; margin: 0 auto; padding: 0 14px 30px; color: #8a
 .led-line .row-veh { margin-top: 3px; }
 .led-line .next-times { font-size: 1.05rem; }
 .led-line .next-times .led { letter-spacing: .04em; }
+.next-times .next-item { display: inline-flex; flex-direction: column; align-items: flex-start; cursor: pointer; }
+.next-times .nv { font-size: .72rem; color: #9fd8ff; font-family: "Hiragino Kaku Gothic ProN", sans-serif; line-height: 1.2; }
+.next-times .nv.est { color: #c9a86a; }

@@ -87,7 +87,12 @@ function lineHtml(g) {
   const veh = first.vehicleId
     ? `<span class="vehicle">車両 ${esc(first.vehicleId)}${first.vehicleInfo ? `（${first.vehicleInfo.year} ${esc(first.vehicleInfo.maker)}）` : ''}</span>`
     : (first.vehicleEstimateId ? `<span class="vehicle-est">車両 ${esc(first.vehicleEstimateId)}（折り返し推定）</span>` : '');
-  const nexts = deps.slice(1).map(d => `<span class="led glow-amber dep-click" data-trip="${esc(d.tripId || '')}" data-stop="${esc(d.stopId || '')}" title="停留所一覧を表示">${fmtTime(d.time)}</span>`).join('');
+  const nexts = deps.slice(1).map(d => {
+    const v = d.vehicleId
+      ? `<span class="nv">${esc(d.vehicleId)}</span>`
+      : (d.vehicleEstimateId ? `<span class="nv est">${esc(d.vehicleEstimateId)} 推定</span>` : '');
+    return `<span class="next-item dep-click" data-trip="${esc(d.tripId || '')}" data-stop="${esc(d.stopId || '')}" title="停留所一覧を表示"><span class="led glow-amber">${fmtTime(d.time)}</span>${v}</span>`;
+  }).join('');
   const nextRow = nexts ? `<div class="next-times"><span class="label">つぎ</span>${nexts}</div>` : '';
   const platform = g.platform ? `<span class="platform">${esc(g.platform)}</span>` : '';
   return `<div class="led-line">
