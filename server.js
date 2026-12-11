@@ -57,22 +57,61 @@ function estimateDelayMin(dep, baseMs) {
   return delayMin >= 2 ? delayMin : null;
 }
 
+// 系統（route_short_name）→ その系統で実際に観測された車両ID先頭文字（営業所記号）の集合。
+// 車両IDの先頭1文字は所属営業所を表すため、GTFS-RTの観測が蓄積されるほど
+// 「その系統を実際に運行する営業所」が分かる。折り返し推定の候補を絞るために使う。
+const routeDepotLetters = new Map(); // routeShortName -> Set<先頭文字>
+
+function routeShortNameOfTrip(tripId) {
+  const trip = gtfs.trips.get(tripId);
+  if (!trip) return null;
+  const route = gtfs.routes.get(trip.routeId);
+  return route ? route.shortName : null;
+}
+
+// RTポーリングのたびに呼んで、系統→営業所記号の観測マップを更新する
+function observeRouteDepots() {
+  for (const [tripId, v] of rt.vehiclesByTrip) {
+    if (!v.vehicleId) continue;
+    const rn = routeShortNameOfTrip(tripId);
+    if (!rn) continue;
+    let set = routeDepotLetters.get(rn);
+    if (!set) { set = new Set(); routeDepotLetters.set(rn, set); }
+    set.add(v.vehicleId.charAt(0));
+  }
+}
+
 // 折り返し推定：この停留所（親）に到着する便の車両が、そのまま発車便に充当される可能性。
 // 確定情報ではないので、表示側では「推定」と明示すること。
+// 候補は「発車便の系統を運行する営業所の車両」だけに絞る（営業所違いの車両を推定しない）。
 function turnaroundCandidates(parentStopId, svc) {
   const out = [];
   for (const [tripId, v] of rt.vehiclesByTrip) {
     if (!v.vehicleId) continue;
     const end = gtfs.tripEnd(tripId, svc);
-    if (end && end.parentId === parentStopId) out.push({ vehicleId: v.vehicleId, arrMs: end.arrMs });
+    if (end && end.parentId === parentStopId) {
+      out.push({ vehicleId: v.vehicleId, arrMs: end.arrMs, route: routeShortNameOfTrip(tripId) });
+    }
   }
   return out;
 }
-function pickTurnaround(candidates, depMs, used) {
+// 推定候補が発車便の系統に対して妥当か：
+// - 到着便が発車便と同一系統なら可。
+// - そうでなくても、到着車両の営業所記号が「発車便の系統で観測された記号集合」に含まれれば可。
+// - 発車便の系統に観測実績がまだ無い場合は、同一系統の到着車両のみ可。
+function turnaroundEligible(candidate, depRoute) {
+  if (!depRoute) return false;
+  if (candidate.route && candidate.route === depRoute) return true;
+  const letters = routeDepotLetters.get(depRoute);
+  if (!letters) return false;
+  return letters.has(candidate.vehicleId.charAt(0));
+}
+function pickTurnaround(candidates, depMs, used, depRoute) {
   const now = Date.now();
   let best = null;
   for (const c of candidates) {
     if (used && used.has(c.vehicleId)) continue;
+    if (!turnaroundEligible(c, depRoute)) continue;
     if (c.arrMs > depMs) continue;
     if (depMs - c.arrMs > 45 * 60000) continue;
     if (c.arrMs < now - 15 * 60000) continue;
@@ -97,7 +136,7 @@ function buildDepartures(stopCfg) {
     if (dep.depMs < now - 3 * 60 * 1000) continue;
     if (dep.depMs > horizon) break;
     const veh = rt.vehiclesByTrip.get(dep.tripId);
-    const estId = !(veh && veh.vehicleId) ? pickTurnaround(turnCands, dep.depMs, usedEst) : null;
+    const estId = !(veh && veh.vehicleId) ? pickTurnaround(turnCands, dep.depMs, usedEst, dep.route) : null;
     if (estId) usedEst.add(estId);
     result.push({
       time: new Date(dep.depMs).toISOString(),
@@ -201,7 +240,7 @@ const server = http.createServer(async (req, res) => {
       const fromStopId = url.searchParams.get('stopId') || '';
       const parent = gtfs.parentOf.get(fromStopId) || null;
       const depStop = detail.stops.find((s) => s.stopId === fromStopId);
-      if (parent && depStop) estId = pickTurnaround(turnaroundCandidates(parent, serviceDateJst()), depStop.depMs);
+      if (parent && depStop) estId = pickTurnaround(turnaroundCandidates(parent, serviceDateJst()), depStop.depMs, null, detail.route);
     }
     const body = {
       tripId: detail.tripId,
@@ -271,7 +310,8 @@ const server = http.createServer(async (req, res) => {
 async function main() {
   await loadGtfs();
   await rt.poll();
-  setInterval(() => { rt.poll(); }, (config.rtPollSeconds || 30) * 1000);
+  observeRouteDepots();
+  setInterval(async () => { await rt.poll(); observeRouteDepots(); }, (config.rtPollSeconds || 30) * 1000);
   // 静的GTFSは毎日更新されるため、6時間ごとに再取得
   setInterval(() => { loadGtfs(); }, 6 * 3600 * 1000);
   const port = process.env.PORT || config.port || 8080;
