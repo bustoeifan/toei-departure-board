@@ -174,7 +174,11 @@ class GtfsData {
     }
     for (const r of parseCsv(texts['routes.txt'])) {
       if (useFocus && !usedRoutes.has(r.route_id)) continue;
-      this.routes.set(r.route_id, { shortName: r.route_short_name || r.route_long_name || r.route_id });
+      this.routes.set(r.route_id, {
+        shortName: r.route_short_name || r.route_long_name || r.route_id,
+        color: r.route_color ? `#${r.route_color}` : null,
+        textColor: r.route_text_color ? `#${r.route_text_color}` : null,
+      });
     }
     for (const c of parseCsv(texts['calendar.txt'])) {
       if (useFocus && !usedServices.has(c.service_id)) continue;
@@ -224,6 +228,8 @@ class GtfsData {
           stopId,
           seq: dep.seq,
           route: route ? route.shortName : '',
+          routeColor: route ? route.color : null,
+          routeTextColor: route ? route.textColor : null,
           headsign: trip.headsign,
           depMs: baseMs + dep.depSec * 1000,
         });

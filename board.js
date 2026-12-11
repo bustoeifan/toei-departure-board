@@ -44,7 +44,13 @@ function lineHtml(g) {
   const deps = g.departures || [];
   if (deps.length === 0) return '';
   const first = deps[0];
-  const color = routeColor(g.route);
+  // 系統カラーはGTFS公式の route_color（みんくるガイド／フルカラーLEDと統一された色）を使う
+  const color = g.routeColor || routeColor(g.route);
+  const textColor = g.routeTextColor || '#000';
+  // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で都05-2（ベタ塗り）と区別する
+  const chipStyle = g.route === '都０５－１'
+    ? `background:transparent;border:2px solid ${color};color:${color}`
+    : `background:${color};color:${textColor}`;
   let status = '';
   if (first.status) {
     status = `<span class="status led glow-green">${esc(first.status)}</span>`;
@@ -63,7 +69,7 @@ function lineHtml(g) {
   const platform = g.platform ? `<span class="platform">${esc(g.platform)}</span>` : '';
   return `<div class="led-line">
     <div class="row1">
-      <span class="route-chip" style="background:${color}">${esc(g.route)}</span>
+      <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
       <span class="headsign led glow-white">${esc(g.headsign)}<small style="font-size:.6em"> ゆき</small></span>
       ${platform}
       <span class="first-time led glow-amber">${fmtTime(first.time)}</span>

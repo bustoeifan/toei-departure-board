@@ -70,6 +70,8 @@ function buildDepartures(stopCfg) {
       time: new Date(dep.depMs).toISOString(),
       minutes: Math.max(0, Math.round((dep.depMs - now) / 60000)),
       route: dep.route,
+      routeColor: dep.routeColor || null,
+      routeTextColor: dep.routeTextColor || null,
       headsign: dep.headsign,
       platform: dep.stopId,
       status: st ? st.label : null,
@@ -87,7 +89,7 @@ function groupDepartures(flat) {
   for (const dep of flat) {
     const key = `${dep.route}|${dep.headsign}|${dep.platform}`;
     if (!groups.has(key)) {
-      groups.set(key, { route: dep.route, headsign: dep.headsign, platform: dep.platform, departures: [] });
+      groups.set(key, { route: dep.route, routeColor: dep.routeColor || null, routeTextColor: dep.routeTextColor || null, headsign: dep.headsign, platform: dep.platform, departures: [] });
     }
     const g = groups.get(key);
     if (g.departures.length < 5) g.departures.push(dep);
