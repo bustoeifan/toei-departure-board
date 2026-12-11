@@ -302,6 +302,8 @@ button.rf-chip { font: inherit; cursor: pointer; }
   max-width: 100%;
 }
 .rm-bus-ico { flex: none; display: inline-flex; align-items: center; }
+/* ラッピング車両のアイコン：車体の多色グラデーション塗りを、光彩でさらに際立たせる */
+.rm-bus-ico.is-wrapped svg { filter: drop-shadow(0 0 3px rgba(255,255,255,.8)) drop-shadow(0 1px 1px rgba(0,0,0,.45)); }
 .rm-veh-main { display: flex; flex-direction: column; min-width: 0; }
 .rm-veh-label { font-weight: 700; font-size: 14.5px; white-space: nowrap; }
 .rm-veh-state { font-size: 11.5px; opacity: .88; }

@@ -54,7 +54,8 @@ function esc(s) {
 function vehLabel(id, info) {
   return info && info.symbol ? `${info.symbol}-${id}` : id;
 }
-// バスアイコン（インラインSVG、currentColorでチップの文字色に追随）
+// バスアイコン（インラインSVG。通常は currentColor でチップの文字色に追随し、
+// ラッピング車両は車体を多色グラデーションで塗って「ラッピングされている」見た目にする）
 // 型式ごとに車種カテゴリを判定し、側面シルエットのアイコンを出し分ける。
 // 判定表（model文字列への部分一致。判定順に注意）：
 //   MUM を含む            → 燃料電池バス SORA（トヨタ ZBC-MUM1NAE）…水滴マーク付き
@@ -66,43 +67,70 @@ function vehLabel(id, info) {
 function wheelHole(cx) {
   return `M${cx - 2.5} 18.3a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0`;
 }
-function sideSvg(bodyPath) {
+// ラッピング車両のアイコンは、バス本体を広告ラッピング風の多色グラデーションで塗る。
+// グラデーションの id はアイコンごとに一意化し、複数チップが並んでも衝突させない。
+let wrapGradSeq = 0;
+function wrapGradient() {
+  wrapGradSeq += 1;
+  const id = `wgrad${wrapGradSeq}`;
+  return {
+    fill: `url(#${id})`,
+    defs: `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">`
+      + '<stop offset="0" stop-color="#ff3d7e"/><stop offset=".27" stop-color="#ff8a00"/>'
+      + '<stop offset=".5" stop-color="#ffd500"/><stop offset=".74" stop-color="#3ddc74"/>'
+      + '<stop offset="1" stop-color="#38a8ff"/></linearGradient></defs>',
+  };
+}
+function sideSvg(bodyPath, wrapped) {
+  if (wrapped) {
+    const g = wrapGradient();
+    return `<svg viewBox="0 0 48 24" width="36" height="18" fill="${g.fill}" fill-rule="evenodd" aria-hidden="true">${g.defs}<path d="${bodyPath}"/></svg>`;
+  }
   return `<svg viewBox="0 0 48 24" width="36" height="18" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="${bodyPath}"/></svg>`;
 }
-const BUS_ICONS = {
+// 型式別アイコンの車体パス（側面シルエット）。形はカテゴリごとに維持し、ラッピング時は塗りだけを変える
+const BUS_BODY_PATHS = {
   // エルガ系： segmented な窓列と直線的な前面
-  erga: sideSvg('M3 17V8.5A3.5 3.5 0 0 1 6.5 5H38A6 6 0 0 1 44 10.5V17Z'
+  erga: 'M3 17V8.5A3.5 3.5 0 0 1 6.5 5H38A6 6 0 0 1 44 10.5V17Z'
     + 'M6.2 7.4h6.2v4.4H6.2ZM13.8 7.4H20v4.4h-6.2ZM21.4 7.4h6.2v4.4h-6.2ZM29 7.4h5v4.4h-5ZM35.8 7.4h6.4v5h-6.4Z'
-    + wheelHole(11) + wheelHole(37)),
+    + wheelHole(11) + wheelHole(37),
   // エアロスター系：大きく丸みを帯びた前面と一体感のある窓帯
-  aero: sideSvg('M3 17V9A4 4 0 0 1 7 5h29a8.5 8.5 0 0 1 8.5 7.2V17Z'
+  aero: 'M3 17V9A4 4 0 0 1 7 5h29a8.5 8.5 0 0 1 8.5 7.2V17Z'
     + 'M6.4 7.4h26.6v4.4H6.4ZM35 7.2h7.2v5.4H35Z'
-    + wheelHole(11) + wheelHole(36)),
+    + wheelHole(11) + wheelHole(36),
   // 中型：全長の短いシルエット
-  medium: sideSvg('M9 17V8.5A3.5 3.5 0 0 1 12.5 5H37a6 6 0 0 1 6 5.5V17Z'
+  medium: 'M9 17V8.5A3.5 3.5 0 0 1 12.5 5H37a6 6 0 0 1 6 5.5V17Z'
     + 'M12.2 7.4h5.8v4.4h-5.8ZM19.4 7.4h5.8v4.4h-5.8ZM26.6 7.4h5v4.4h-5ZM33.4 7.4h6.6v5h-6.6Z'
-    + wheelHole(16) + wheelHole(36)),
+    + wheelHole(16) + wheelHole(36),
   // 燃料電池 SORA：丸みのある近未来的な形状＋水素の水滴マーク（抜き）
-  sora: sideSvg('M5 17V10A5 5 0 0 1 10 5h28a5 5 0 0 1 5 5v7Z'
+  sora: 'M5 17V10A5 5 0 0 1 10 5h28a5 5 0 0 1 5 5v7Z'
     + 'M8.2 7.4h25.6v4.4H8.2ZM35.6 7.4h5.6v4.8h-5.6Z'
     + 'M13 12.6c1.7 2.1 2.5 3.3 2.5 4.4a2.5 2.5 0 1 1 -5 0c0-1.1.8-2.3 2.5-4.4Z'
-    + wheelHole(12) + wheelHole(36)),
+    + wheelHole(12) + wheelHole(36),
   // スカニア：背が高く角ばったフルフラット車体
-  scania: sideSvg('M3 17V7a3 3 0 0 1 3-2.5h34L45 10v7Z'
+  scania: 'M3 17V7a3 3 0 0 1 3-2.5h34L45 10v7Z'
     + 'M6 6.6h6.8v4.4H6ZM14.2 6.6H21v4.4h-6.8ZM22.4 6.6h6.8v4.4h-6.8ZM30.6 6.6h5.6v4.4h-5.6ZM38 6.6h6v5.4h-6Z'
-    + wheelHole(11) + wheelHole(37)),
-  // 汎用（従来の正面アイコン）
-  generic: '<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 2.5c-4.9 0-7.5 1.5-7.5 4.2V16c0 .8.3 1.4.8 1.9V20a1.5 1.5 0 0 0 1.5 1.5h.7A1.5 1.5 0 0 0 9 20v-.5h6V20a1.5 1.5 0 0 0 1.5 1.5h.7a1.5 1.5 0 0 0 1.5-1.5v-3.1c.5-.5.8-1.1.8-1.9V6.7c0-2.7-2.6-4.2-7.5-4.2zM6.5 10V6.9c0-1.2 1-2.4 5.5-2.4s5.5 1.2 5.5 2.4V10H6.5zm.1 4.3a1.6 1.6 0 1 1 3.2 0 1.6 1.6 0 0 1-3.2 0zm7.6 0a1.6 1.6 0 1 1 3.2 0 1.6 1.6 0 0 1-3.2 0z"/></svg>',
+    + wheelHole(11) + wheelHole(37),
 };
-// 型式文字列からアイコン（SVGとカテゴリ名）を返す
-function busIconFor(model) {
+// 汎用アイコン（正面画）の車体パス
+const GENERIC_BODY_PATH = 'M12 2.5c-4.9 0-7.5 1.5-7.5 4.2V16c0 .8.3 1.4.8 1.9V20a1.5 1.5 0 0 0 1.5 1.5h.7A1.5 1.5 0 0 0 9 20v-.5h6V20a1.5 1.5 0 0 0 1.5 1.5h.7a1.5 1.5 0 0 0 1.5-1.5v-3.1c.5-.5.8-1.1.8-1.9V6.7c0-2.7-2.6-4.2-7.5-4.2zM6.5 10V6.9c0-1.2 1-2.4 5.5-2.4s5.5 1.2 5.5 2.4V10H6.5zm.1 4.3a1.6 1.6 0 1 1 3.2 0 1.6 1.6 0 0 1-3.2 0zm7.6 0a1.6 1.6 0 1 1 3.2 0 1.6 1.6 0 0 1-3.2 0z';
+function frontSvg(wrapped) {
+  if (wrapped) {
+    const g = wrapGradient();
+    return `<svg viewBox="0 0 24 24" width="21" height="21" fill="${g.fill}" fill-rule="evenodd" aria-hidden="true">${g.defs}<path d="${GENERIC_BODY_PATH}"/></svg>`;
+  }
+  return `<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="${GENERIC_BODY_PATH}"/></svg>`;
+}
+// 型式文字列からアイコン（SVGとカテゴリ名）を返す。
+// wrapped=true のときは型式別の形（シルエット）はそのままに、車体の塗りだけをラッピング調（多色グラデーション）にする
+function busIconFor(model, wrapped) {
   const m = String(model || '');
-  if (m.includes('MUM')) return { svg: BUS_ICONS.sora, name: '燃料電池バス' };
-  if (m.includes('NB')) return { svg: BUS_ICONS.scania, name: 'スカニア' };
-  if (m.includes('LR')) return { svg: BUS_ICONS.medium, name: '中型車' };
-  if (m.includes('LV')) return { svg: BUS_ICONS.erga, name: 'エルガ系' };
-  if (m.includes('MP')) return { svg: BUS_ICONS.aero, name: 'エアロスター系' };
-  return { svg: BUS_ICONS.generic, name: 'バス' };
+  if (m.includes('MUM')) return { svg: sideSvg(BUS_BODY_PATHS.sora, wrapped), name: '燃料電池バス' };
+  if (m.includes('NB')) return { svg: sideSvg(BUS_BODY_PATHS.scania, wrapped), name: 'スカニア' };
+  if (m.includes('LR')) return { svg: sideSvg(BUS_BODY_PATHS.medium, wrapped), name: '中型車' };
+  if (m.includes('LV')) return { svg: sideSvg(BUS_BODY_PATHS.erga, wrapped), name: 'エルガ系' };
+  if (m.includes('MP')) return { svg: sideSvg(BUS_BODY_PATHS.aero, wrapped), name: 'エアロスター系' };
+  return { svg: frontSvg(wrapped), name: 'バス' };
 }
 function chipStyleFor(route, colorValue, textColorValue) {
   const color = colorValue || '#666666';
@@ -147,7 +175,8 @@ async function loadPositions() {
 function vehicleHtml(v) {
   const label = vehLabel(v.vehicleId, v.vehicleInfo);
   const model = v.vehicleInfo ? `（${esc(v.vehicleInfo.model)}）` : '';
-  const icon = busIconFor(v.vehicleInfo && v.vehicleInfo.model);
+  const wrapped = !!(v.vehicleInfo && v.vehicleInfo.wrap);
+  const icon = busIconFor(v.vehicleInfo && v.vehicleInfo.model, wrapped);
   const state = v.state === 'stopped'
     ? `「${esc(v.atStopName || '')}」に停車中`
     : `次の停留所「${esc(v.nextStopName || '')}」へ走行中`;
@@ -156,7 +185,7 @@ function vehicleHtml(v) {
   const wrap = v.vehicleInfo && v.vehicleInfo.wrap
     ? `<span class="rm-veh-wrap">ラッピング：${esc(v.vehicleInfo.wrap)}</span>`
     : '';
-  return `<div class="rm-vehicle ${cls}"><span class="rm-bus-ico" title="${esc(icon.name)}">${icon.svg}</span><span class="rm-veh-main"><span class="rm-veh-label">${esc(label)}${model}</span><span class="rm-veh-state">${esc(v.headsign)}ゆき・${state}</span>${wrap}</span></div>`;
+  return `<div class="rm-vehicle ${cls}"><span class="rm-bus-ico${wrapped ? ' is-wrapped' : ''}" title="${esc(icon.name)}${wrapped ? '（ラッピング車）' : ''}">${icon.svg}</span><span class="rm-veh-main"><span class="rm-veh-label">${esc(label)}${model}</span><span class="rm-veh-state">${esc(v.headsign)}ゆき・${state}</span>${wrap}</span></div>`;
 }
 
 function dirHtml(d) {
