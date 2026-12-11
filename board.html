@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>発車標 | 都営バス発車標</title>
+<meta name="description" content="都営バスの発車時刻とバスの接近情報をリアルタイム表示する発車標です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="都営バス発車標">
+<meta property="og:description" content="都営バスの発車時刻・接近情報をリアルタイム表示">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><circle cx='30' cy='38' r='9' fill='%23ffb000'/><circle cx='52' cy='38' r='9' fill='%233dff6e'/><circle cx='74' cy='38' r='9' fill='%2338e1ff'/><circle cx='30' cy='66' r='9' fill='%23f8f8f2'/><circle cx='52' cy='66' r='9' fill='%23ffb000'/><circle cx='74' cy='66' r='9' fill='%23ff5147'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site">
+  <h1><a href="/">都営バス発車標</a></h1>
+  <nav class="stop-tabs" id="stopTabs"></nav>
+</header>
+<main>
+  <section class="led-panel" aria-label="発車標">
+    <div class="board-head">
+      <div class="stop-name led glow-white" id="stopName">読み込み中…</div>
+      <div class="clock led glow-amber" id="clock">--:--:--</div>
+    </div>
+    <div class="board-sub">
+      <span id="updatedAt">接続中…</span>
+      <span>都営バス リアルタイム発車案内</span>
+    </div>
+    <div id="board"></div>
+  </section>
+
+  <div class="share">
+    <a id="shareX" href="#" target="_blank" rel="noopener">Xでシェア</a>
+    <a id="shareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+  </div>
+
+  <div class="ad-slot" id="adSlot">広告スペース</div>
+</main>
+<footer class="site">
+  <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。遅れ表示は車両位置からの推定です。実際の運行状況は東京都交通局の公式情報をご確認ください。</div>
+  <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
+</footer>
+<script src="/board.js"></script>
+</body>
+</html>

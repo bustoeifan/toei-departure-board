@@ -1,0 +1,201 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+const config = require('./config.json');
+const { GtfsData, fetchBuffer } = require('./gtfs');
+const { RtFeed } = require('./rt');
+
+const gtfs = new GtfsData(config.stops.map((s) => s.parentStopId));
+const rt = new RtFeed(config.rtFeedUrl);
+let gtfsLoading = null;
+
+async function loadGtfs() {
+  if (gtfsLoading) return gtfsLoading;
+  gtfsLoading = (async () => {
+    const buf = await fetchBuffer(config.gtfsZipUrl);
+    await gtfs.loadFromZipBuffer(buf);
+    console.log(`[gtfs] loaded at ${gtfs.loadedAt.toISOString()}`);
+  })().catch((e) => {
+    console.error('[gtfs] load failed:', e.message);
+  }).finally(() => { gtfsLoading = null; });
+  return gtfsLoading;
+}
+
+// JSTのサービス日（3時始まり）を返す
+function serviceDateJst(now = new Date()) {
+  const jst = new Date(now.getTime() + 9 * 3600 * 1000);
+  const d = new Date(Date.UTC(jst.getUTCFullYear(), jst.getUTCMonth(), jst.getUTCDate()));
+  if (jst.getUTCHours() < 3) d.setUTCDate(d.getUTCDate() - 1);
+  // ローカルDateとして扱うため、年月日から作り直す
+  return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+}
+
+// 車両位置とダイヤのズレから遅延を推定する（都営バスRTには遅延情報がないため推定値）
+// 戻り値: 2分以上の遅れが見込まれる場合のみ分数、それ以外は null
+function estimateDelayMin(dep, baseMs) {
+  const v = rt.vehiclesByTrip.get(dep.tripId);
+  if (!v || !v.seq) return null;
+  const stops = gtfs.tripStops.get(dep.tripId);
+  if (!stops || stops.length === 0) return null;
+  let ref = null;
+  if (v.status === 1) {
+    // STOPPED_AT: 現在停車中の停留所の発車予定時刻が基準
+    ref = stops.find((s) => s.seq === v.seq) || null;
+    if (ref) ref = { sec: ref.depSec };
+  } else {
+    // IN_TRANSIT_TO 等: 直前に発車した停留所の発車予定時刻が基準
+    ref = stops.find((s) => s.seq === v.seq - 1) || null;
+    if (ref) ref = { sec: ref.depSec };
+  }
+  if (!ref) return null;
+  const delayMin = Math.round((Date.now() - (baseMs + ref.sec * 1000)) / 60000);
+  return delayMin >= 2 ? delayMin : null;
+}
+
+function buildDepartures(stopCfg) {
+  const now = Date.now();
+  const svc = serviceDateJst();
+  const baseMs = svc.getTime();
+  let deps = gtfs.departuresFor(stopCfg.parentStopId, svc, stopCfg.routes || null);
+  // 深夜帯は翌サービス日の早朝便も少し先まで見せる
+  const horizon = now + 3 * 3600 * 1000;
+  const result = [];
+  for (const dep of deps) {
+    const st = rt.statusFor(dep);
+    if (st && st.kind === 'departed') continue;
+    if (dep.depMs < now - 3 * 60 * 1000) continue;
+    if (dep.depMs > horizon) break;
+    result.push({
+      time: new Date(dep.depMs).toISOString(),
+      minutes: Math.max(0, Math.round((dep.depMs - now) / 60000)),
+      route: dep.route,
+      headsign: dep.headsign,
+      platform: dep.stopId,
+      status: st ? st.label : null,
+      statusKind: st ? st.kind : null,
+      delayMin: estimateDelayMin(dep, baseMs),
+    });
+    if (result.length >= 60) break;
+  }
+  return result;
+}
+
+// 系統・行先ごとに、次の5本の発車時刻をまとめる（始発停留所向けの表示）
+function groupDepartures(flat) {
+  const groups = new Map();
+  for (const dep of flat) {
+    const key = `${dep.route}|${dep.headsign}|${dep.platform}`;
+    if (!groups.has(key)) {
+      groups.set(key, { route: dep.route, headsign: dep.headsign, platform: dep.platform, departures: [] });
+    }
+    const g = groups.get(key);
+    if (g.departures.length < 5) g.departures.push(dep);
+  }
+  return [...groups.values()].sort((a, b) => a.departures[0].time.localeCompare(b.departures[0].time));
+}
+
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
+
+function baseUrl(req) {
+  if (config.siteUrl) return config.siteUrl.replace(/\/+$/, '');
+  const proto = req.headers['x-forwarded-proto'] || 'http';
+  return `${proto}://${req.headers.host}`;
+}
+
+function xmlEsc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+const server = http.createServer(async (req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  if (url.pathname === '/robots.txt') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end(`User-agent: *\nAllow: /\nSitemap: ${baseUrl(req)}/sitemap.xml\n`);
+    return;
+  }
+  if (url.pathname === '/sitemap.xml') {
+    const base = baseUrl(req);
+    const urls = [`${base}/`, `${base}/about.html`, ...config.stops.map((s) => `${base}/board?stop=${encodeURIComponent(s.slug)}`)];
+    const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+      urls.map((u) => `  <url><loc>${xmlEsc(u)}</loc></url>`).join('\n') + '\n</urlset>\n';
+    res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
+    res.end(body);
+    return;
+  }
+  if (url.pathname === '/api/departures') {
+    const slug = url.searchParams.get('stop') || '';
+    const stopCfg = config.stops.find((s) => s.slug === slug);
+    if (!stopCfg) {
+      res.writeHead(404, { 'Content-Type': MIME['.json'] });
+      res.end(JSON.stringify({ error: 'unknown stop' }));
+      return;
+    }
+    if (!gtfs.loadedAt) await loadGtfs();
+    const flat = gtfs.loadedAt ? buildDepartures(stopCfg) : [];
+    const body = {
+      stop: { slug: stopCfg.slug, name: stopCfg.name, note: stopCfg.note || '' },
+      generatedAt: new Date().toISOString(),
+      rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null,
+      departures: flat,
+      groups: groupDepartures(flat),
+      gtfsLoaded: !!gtfs.loadedAt,
+    };
+    res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(body));
+    return;
+  }
+  if (url.pathname === '/health') {
+    res.writeHead(200, { 'Content-Type': MIME['.json'] });
+    res.end(JSON.stringify({ ok: true, gtfsLoaded: !!gtfs.loadedAt, rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null }));
+    return;
+  }
+  if (url.pathname === '/api/stops') {
+    res.writeHead(200, { 'Content-Type': MIME['.json'] });
+    res.end(JSON.stringify({ siteName: config.siteName, stops: config.stops, adsenseClient: config.adsenseClient, adsenseSlot: config.adsenseSlot }));
+    return;
+  }
+  // 静的ファイル
+  let filePath = url.pathname === '/' ? '/index.html' : url.pathname;
+  if (filePath === '/board') filePath = '/board.html';
+  const full = path.join(__dirname, path.normalize(filePath).replace(/^([/\\])+/, ''));
+  if (!full.startsWith(__dirname) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not Found');
+    return;
+  }
+  // 発車標ページは停留所ごとのタイトル・説明・OGP・canonicalを差し込む（SNSシェアと検索対策）
+  if (filePath === '/board.html') {
+    const slug = url.searchParams.get('stop') || '';
+    const stopCfg = config.stops.find((s) => s.slug === slug);
+    let html = fs.readFileSync(full, 'utf8');
+    if (stopCfg) {
+      const pageUrl = `${baseUrl(req)}/board?stop=${encodeURIComponent(stopCfg.slug)}`;
+      const title = `${stopCfg.name} 発車標（都営バス）| リアルタイム接近表示`;
+      const desc = `${stopCfg.name}の都営バス発車時刻をリアルタイム表示。系統・行先ごとに次の5本までの時刻と、バスの接近情報（あと◯つ前／バス到着）が分かります。`;
+      html = html
+        .replace('<title>発車標 | 都営バス発車標</title>', `<title>${xmlEsc(title)}</title>`)
+        .replace('content="都営バスの発車時刻とバスの接近情報をリアルタイム表示する発車標です。"', `content="${xmlEsc(desc)}"`)
+        .replace('<meta property="og:title" content="都営バス発車標">', `<meta property="og:title" content="${xmlEsc(title)}">`)
+        .replace('<meta property="og:description" content="都営バスの発車時刻・接近情報をリアルタイム表示">', `<meta property="og:description" content="${xmlEsc(desc)}">`)
+        .replace('</head>', `<link rel="canonical" href="${xmlEsc(pageUrl)}">\n<meta property="og:url" content="${xmlEsc(pageUrl)}">\n</head>`);
+    }
+    res.writeHead(200, { 'Content-Type': MIME['.html'] });
+    res.end(html);
+    return;
+  }
+  res.writeHead(200, { 'Content-Type': MIME[path.extname(full)] || 'application/octet-stream' });
+  fs.createReadStream(full).pipe(res);
+});
+
+async function main() {
+  await loadGtfs();
+  await rt.poll();
+  setInterval(() => { rt.poll(); }, (config.rtPollSeconds || 30) * 1000);
+  // 静的GTFSは毎日更新されるため、6時間ごとに再取得
+  setInterval(() => { loadGtfs(); }, 6 * 3600 * 1000);
+  const port = process.env.PORT || config.port || 8080;
+  server.listen(port, () => console.log(`[server] listening on :${port}`));
+}
+
+main();

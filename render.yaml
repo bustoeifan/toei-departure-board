@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: toei-departure-board
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=320
+      - key: MALLOC_ARENA_MAX
+        value: "2"

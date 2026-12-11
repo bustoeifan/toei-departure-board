@@ -1,0 +1,1 @@
+{"dependencies":{"gtfs-realtime-bindings":"^2.2.0","unzipper":"^0.12.5"},"description":"都営バス発車標（GTFS / GTFS-RT リアルタイム接近表示）","engines":{"node":">=20"},"license":"ISC","main":"server.js","name":"toei-departure-board","scripts":{"start":"node server.js"},"version":"1.0.0"}

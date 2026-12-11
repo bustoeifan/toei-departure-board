@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>都営バス発車標 | リアルタイム接近表示つき</title>
+<meta name="description" content="都営バスの発車時刻とバスの接近情報をリアルタイム表示する発車標です。東京ビッグサイト・東京駅・豊洲・有明・門前仲町など13停留所対応。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="都営バス発車標">
+<meta property="og:description" content="都営バスの発車時刻・接近情報をリアルタイム表示">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><circle cx='30' cy='38' r='9' fill='%23ffb000'/><circle cx='52' cy='38' r='9' fill='%233dff6e'/><circle cx='74' cy='38' r='9' fill='%2338e1ff'/><circle cx='30' cy='66' r='9' fill='%23f8f8f2'/><circle cx='52' cy='66' r='9' fill='%23ffb000'/><circle cx='74' cy='66' r='9' fill='%23ff5147'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"都営バス発車標","description":"都営バスの発車時刻とバスの接近情報をリアルタイム表示する発車標。東京ビッグサイト・東京駅・豊洲・有明・門前仲町など13停留所対応。"}
+</script>
+</head>
+<body>
+<header class="site">
+  <h1>都営バス発車標</h1>
+</header>
+<main>
+  <p class="lead">見たい停留所を選んでください。発車標のページ上でも切り替えできます。各停留所とも、系統・行先ごとに次の5本までの発車時刻と、バスの接近情報（あと◯つ前／バス到着）をリアルタイムで表示します。</p>
+  <div class="stop-grid" id="stopGrid"></div>
+  <div class="ad-slot" id="adSlot">広告スペース</div>
+</main>
+<footer class="site">
+  <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。遅れ表示は車両位置からの推定です。実際の運行状況は東京都交通局の公式情報をご確認ください。</div>
+  <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
+</footer>
+<script>
+fetch('/api/stops').then(r => r.json()).then(data => {
+  const grid = document.getElementById('stopGrid');
+  for (const s of data.stops) {
+    const a = document.createElement('a');
+    a.className = 'led-panel';
+    a.href = `/board?stop=${encodeURIComponent(s.slug)}`;
+    a.innerHTML = `<div class="nm led glow-white"></div><div class="nt"></div>`;
+    a.querySelector('.nm').textContent = s.name;
+    a.querySelector('.nt').textContent = `${s.note || ''} 発車標（接近表示つき）`;
+    grid.appendChild(a);
+  }
+  if (data.adsenseClient && data.adsenseSlot) {
+    const slot = document.getElementById('adSlot');
+    slot.innerHTML = '';
+    slot.style.border = 'none';
+    const ins = document.createElement('ins');
+    ins.className = 'adsbygoogle';
+    ins.style.display = 'block';
+    ins.setAttribute('data-ad-client', data.adsenseClient);
+    ins.setAttribute('data-ad-slot', data.adsenseSlot);
+    ins.setAttribute('data-ad-format', 'auto');
+    ins.setAttribute('data-full-width-responsive', 'true');
+    slot.appendChild(ins);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
+    s.setAttribute('data-ad-client', data.adsenseClient);
+    document.head.appendChild(s);
+    const push = document.createElement('script');
+    push.textContent = '(adsbygoogle = window.adsbygoogle || []).push({});';
+    slot.appendChild(push);
+  }
+});
+</script>
+</body>
+</html>
