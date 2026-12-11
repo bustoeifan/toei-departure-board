@@ -266,35 +266,58 @@ button.rf-chip { font: inherit; cursor: pointer; }
 .pos-updated { color: #9aa0a8; font-size: 12px; margin: 4px 0 10px; }
 .pos-official { margin-top: 26px; }
 .rm-dir { margin: 18px 0 26px; }
-.rm-dir-title { font-size: clamp(18px, 4.4vw, 24px); margin: 0 0 6px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rm-dir-title {
+  font-size: clamp(18px, 4.4vw, 24px); margin: 0 0 6px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  border-bottom: 2px solid var(--rc, #3a3a44); padding-bottom: 5px;
+}
 .rm-dir-title .hs-yuki { font-size: .62em; }
-.rm-count { font-size: .68em; color: var(--led-cyan); font-family: "Hiragino Kaku Gothic ProN", sans-serif; }
+.rm-count { font-size: .68em; color: var(--rc, var(--led-cyan)); font-family: "Hiragino Kaku Gothic ProN", sans-serif; }
 .rm-none { color: #9aa0a8; font-size: 14px; margin: 8px 0 0; }
 .rm-map { position: relative; margin: 10px 0 0 8px; padding-left: 26px; }
 .rm-map::before {
   content: ''; position: absolute; left: 8px; top: 12px; bottom: 12px;
-  width: 3px; background: #3a3a44; border-radius: 2px;
+  width: 3px; background: var(--rc, #3a3a44); opacity: .45; border-radius: 2px;
 }
-.rm-stop { position: relative; padding: 8px 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rm-stop { position: relative; padding: 7px 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .rm-node {
-  position: absolute; left: -25px; top: 50%; transform: translateY(-50%);
-  width: 15px; height: 15px; border-radius: 50%; flex: none;
-  background: #101014; border: 3px solid #c6cbd4; z-index: 1;
+  position: absolute; left: -24px; top: 50%; transform: translateY(-50%);
+  width: 11px; height: 11px; border-radius: 50%; flex: none;
+  background: #101014; border: 2.5px solid #787f88; z-index: 1;
 }
-.rm-name { font-size: 16.5px; color: #eef0f4; }
+/* バスが停車中の停留所は、ドットを系統カラーで塗って光らせる */
+.rm-stop.has-bus .rm-node {
+  left: -26px; width: 15px; height: 15px;
+  background: var(--rc, #ffb000); border-color: #050506;
+  box-shadow: 0 0 0 2px var(--rc, #ffb000), 0 0 10px var(--rc, #ffb000);
+}
+.rm-name { font-size: 14.5px; color: #9aa0a8; }
+.rm-stop.has-bus .rm-name { color: #fff; font-weight: 700; }
+/* バス位置チップ：系統カラーの地にアイコン＋車番を載せ、停留所行と明確に区別する */
 .rm-vehicle {
-  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  background: rgba(255,176,0,.10); border: 1px solid var(--led-amber); border-radius: 8px;
-  padding: 5px 10px; margin: 4px 0 4px 2px; font-size: 13.5px;
-  box-shadow: 0 0 12px rgba(255,176,0,.18);
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--rc, #ffb000); color: var(--rtc, #000);
+  border: 1px solid rgba(0,0,0,.35); border-radius: 10px;
+  padding: 6px 10px; margin: 4px 0; font-size: 13.5px; line-height: 1.3;
+  box-shadow: 0 2px 12px rgba(0,0,0,.55);
+  max-width: 100%;
 }
+.rm-bus-ico { flex: none; display: inline-flex; align-items: center; }
+.rm-veh-main { display: flex; flex-direction: column; min-width: 0; }
+.rm-veh-label { font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+.rm-veh-state { font-size: 11.5px; opacity: .88; }
+/* 走行中チップ（停留所の間の行）は、路線の線上に鼓動するマーカーを付けて位置を示す */
 .rm-map > .rm-vehicle { position: relative; margin-left: -6px; }
-.rm-bus {
-  flex: none; background: var(--led-amber); color: #000; font-weight: 700;
-  font-size: 11px; border-radius: 4px; padding: 2px 6px; line-height: 1.3;
+.rm-map > .rm-vehicle::before {
+  content: ''; position: absolute; left: -17px; top: 50%;
+  width: 13px; height: 13px; border-radius: 50%; z-index: 1;
+  background: var(--rc, #ffb000); border: 2.5px solid #050506;
+  box-shadow: 0 0 0 2px var(--rc, #ffb000), 0 0 10px var(--rc, #ffb000);
+  animation: rm-pulse 1.6s ease-in-out infinite;
 }
-.rm-veh-label { color: #ffe1a1; font-weight: 700; }
-.rm-veh-state { color: #d7dae0; }
+@keyframes rm-pulse {
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.3); }
+}
 
 /* --- 発車標：つぎ以降の便の接近表示 --- */
 .next-times .nst { font-size: .72rem; color: var(--led-cyan); font-family: "Hiragino Kaku Gothic ProN", sans-serif; line-height: 1.25; }

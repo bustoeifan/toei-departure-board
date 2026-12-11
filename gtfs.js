@@ -44,16 +44,17 @@ function timeToSeconds(t) {
   return h * 3600 + m * 60 + (s || 0);
 }
 
-// 系統→担当営業所の上書き（利用者確認による実態優先）。
-// GTFSの trips 集計と実態が異なることが利用者確認で判明した系統のみ、最小限で登録する。
+// 系統→担当営業所の上書き（利用者確認による実態優先で、最優先）。
+// 資料館（route-depot.json）・GTFSの trips 集計と実態が異なることが利用者確認で判明した系統のみ、最小限で登録する。
 // キー: route_short_name、値: 営業所名の配列（この値がそのまま担当営業所になる）。
 const ROUTE_OFFICE_OVERRIDES = {
-  '海０１（ＫＭ０１）': ['有明営業所'], // GTFS上は品川営業所の便もあるが、実態は有明営業所のみ（利用者確認）
-  '亀２１': ['有明営業所'], // GTFS上は江東営業所の便（14%）もあるが、実態は有明営業所のみ（利用者確認）
-  '浜９５': ['品川営業所'], // GTFS上は港南支所の便（14%）もあるが、実態は品川営業所のみ（利用者確認）
-  '橋８６': ['品川営業所'], // GTFS上は港南支所の便（10%）もあるが、実態は品川営業所のみ（利用者確認）
-  '錦１１': ['江東営業所'], // GTFS上は港南支所の便（6%）もあるが、実態は江東営業所のみ（利用者確認）
-  '都０４': ['港南支所', '有明営業所'], // GTFS上は港南支所＋臨海支所だが、実態は港南支所（メイン）＋有明営業所（利用者確認）
+  '海０１（ＫＭ０１）': ['有明営業所'], // GTFS上は品川営業所の便もあるが、実態は有明営業所のみ（利用者確認。資料館とも一致）
+  '亀２１': ['有明営業所'], // GTFS上は江東営業所の便（14%）もあるが、実態は有明営業所のみ（利用者確認。資料館とも一致）
+  '浜９５': ['品川営業所'], // GTFS上は港南支所の便（14%）もあるが、実態は品川営業所のみ（利用者確認。資料館とも一致）
+  '橋８６': ['品川営業所'], // GTFS上は港南支所の便（10%）もあるが、実態は品川営業所のみ（利用者確認。資料館とも一致）
+  '錦１１': ['江東営業所'], // GTFS上は港南支所の便（6%）もあるが、実態は江東営業所のみ（利用者確認。資料館とも一致）
+  '都０４': ['港南支所', '臨海支所'], // 資料館は港南のみだが、利用者確定によりGTFS由来どおり港南支所＋臨海支所とする（以前の「港南＋有明」上書きは利用者が訂正し撤回）
+  '反９６': ['港南支所'], // GTFS上は品川営業所が多数だが、資料館準拠で港南支所のみ（利用者確定）
 };
 
 class GtfsData {
@@ -71,6 +72,9 @@ class GtfsData {
     this.tripStops = new Map();     // trip_id -> [{ seq, stopId, arrSec, depSec }]（seq順）
     this.officeNames = new Map();   // office_id -> office_name（office_jp.txt 由来）
     this.routeOffices = new Map();  // route_short_name -> Set<office_id>（trips.txt の jp_office_id 由来）
+    this.routeDepots = null;        // route_short_name -> [営業所基名]（route-depot.json 由来。未読込/読込失敗時は null）
+    this.routeDepotsLoadAttempted = false; // route-depot.json の読み込みを試行済みか（GTFS読み込み時に一度だけ読む）
+    this.officeByBaseCache = null;  // 営業所基名 -> { id, name }（officeNames から構築。parse時にクリア）
     this.stopGroupsCache = new Map(); // parentStopId -> stopGroups() の結果（parse時にクリア）
     this.routePatternsCache = new Map(); // route_short_name -> routePatterns() の結果（parse時にクリア）
   }
@@ -90,7 +94,41 @@ class GtfsData {
       if (!texts[name]) throw new Error(`GTFS zip missing ${name}`);
     }
     this.parse(texts);
+    this.loadRouteDepots();
     this.loadedAt = new Date();
+  }
+
+  // 資料館準拠の系統→担当営業所対応（route-depot.json）を一度だけ読み込む。
+  // 配置場所はプロジェクト構成（lib/ の親）と配布バンドル構成（同一フォルダ）の両方に対応する。
+  // ファイルが無い・壊れている場合は null のままにし、従来動作（GTFS由来）で継続する。
+  loadRouteDepots() {
+    if (this.routeDepotsLoadAttempted) return;
+    this.routeDepotsLoadAttempted = true;
+    const candidates = [
+      path.join(__dirname, '..', 'route-depot.json'),
+      path.join(__dirname, 'route-depot.json'),
+    ];
+    for (const p of candidates) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(p, 'utf8'));
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          this.routeDepots = parsed;
+          return;
+        }
+      } catch (e) { /* 次の候補へ。無ければ routeDepots は null のまま */ }
+    }
+  }
+
+  // 営業所基名（「営業所」「支所」を除いた名称）-> { id, name } の対応を office_jp.txt 由来の名称から構築する。
+  officeByBase() {
+    if (this.officeByBaseCache) return this.officeByBaseCache;
+    const map = new Map();
+    for (const [id, name] of this.officeNames) {
+      const base = String(name || '').replace(/(営業所|支所)$/, '');
+      if (base && !map.has(base)) map.set(base, { id, name });
+    }
+    this.officeByBaseCache = map;
+    return map;
   }
 
   parse(texts) {
@@ -98,7 +136,7 @@ class GtfsData {
     this.calendarDates.clear(); this.stopChildren.clear(); this.departuresByStop.clear();
     this.tripStops.clear(); this.stopNames.clear(); this.parentOf.clear();
     this.officeNames.clear(); this.routeOffices.clear(); this.stopGroupsCache.clear();
-    this.routePatternsCache.clear();
+    this.routePatternsCache.clear(); this.officeByBaseCache = null;
 
     // stop_id / trip_id の正規インスタンス（小さいファイル由来の文字列）を使い回し、
     // stop_times.txt の巨大な文字列がスライス経由で保持され続けるのを防ぐ
@@ -306,11 +344,13 @@ class GtfsData {
     return byRoute;
   }
 
-  // 系統の担当営業所一覧を返す。戻り値: [{ id, name }]（office_id 昇順）。
+  // 系統の担当営業所一覧を返す。戻り値: [{ id, name }]。
+  // 優先順位: 1) 利用者確認の上書き（ROUTE_OFFICE_OVERRIDES）
+  //           2) 資料館準拠の route-depot.json（営業所基名を office_jp.txt の営業所名・id に変換）
+  //           3) GTFS trips（jp_office_id）由来の集計（フォールバック、office_id 昇順）
   // 営業所が引けない系統は空配列を返す（呼び出し側で「その他」として扱う）。
   officesForRoute(shortName) {
-    // 利用者確認による実態優先の上書き（最小限に留める）。
-    // GTFSの trips では品川営業所の便も記録されているが、実態は有明営業所のみの運行のため上書きする。
+    // 1) 利用者確認による実態優先の上書き（最小限に留める）。
     // id は office_jp.txt の営業所名から逆引きし、GTFS算出の同名営業所と同一エントリにまとまるようにする。
     const override = ROUTE_OFFICE_OVERRIDES[shortName];
     if (override) {
@@ -320,6 +360,21 @@ class GtfsData {
         return { id, name };
       });
     }
+    // 2) 資料館準拠の対応表。営業所基名を office_jp.txt の名称（基名で照合）に変換して返す。
+    //    office_jp に無い基名（他社局など）は変換できないため除外し、1件も変換できない場合は次段へ落とす。
+    this.loadRouteDepots();
+    const depots = this.routeDepots && this.routeDepots[shortName];
+    if (Array.isArray(depots) && depots.length > 0) {
+      const byBase = this.officeByBase();
+      const out = [];
+      const seen = new Set();
+      for (const base of depots) {
+        const o = byBase.get(base);
+        if (o && !seen.has(o.id)) { seen.add(o.id); out.push({ id: o.id, name: o.name }); }
+      }
+      if (out.length > 0) return out;
+    }
+    // 3) GTFS由来のフォールバック。
     const ids = this.routeOffices.get(shortName);
     if (!ids || ids.size === 0) return [];
     return [...ids]
