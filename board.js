@@ -6,6 +6,8 @@ let stops = [];
 let lastGroups = [];
 let lastEnded = [];
 let lastSuspended = [];
+let lastBusGroups = []; // /api/departures の lastGroups（本日の最終バス）
+let lastStopName = '';
 let routeFilterName = null;
 
 const ROUTE_COLORS = ['#ffb000', '#3dff6e', '#38e1ff', '#ff8ac2', '#c792ff', '#ffd93d', '#8dff57', '#ffa07a', '#7dd3fc', '#fca5a5'];
@@ -114,10 +116,14 @@ function lineHtml(g) {
   const color = g.routeColor || routeColor(g.route);
   const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
   const rows = deps.map((d, i) => depRowHtml(d, i === 0, g.platformCode)).join('');
+  const delayBadge = g.delayMin > 0
+    ? `<span class="delay-badge">約${esc(Math.round(g.delayMin))}分遅れ（推定）</span>`
+    : '';
   return `<div class="led-block" style="--rc:${esc(color)}">
     <div class="block-head">
       <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
       <span class="headsign led glow-white"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
+      ${delayBadge}
       ${platformBadge(g.platformCode)}
     </div>
     <div class="dep-list">${rows}</div>
@@ -215,6 +221,324 @@ function renderBoard() {
   board.innerHTML = html;
 }
 
+// 本日の最終バス案内（lastGroups）。系統・行先ごとの最終時刻と残り時間／終了を表示する
+function renderLastBus() {
+  const sec = document.getElementById('lastBusSection');
+  const list = document.getElementById('lastBusList');
+  const count = document.getElementById('lastBusCount');
+  if (!sec || !list) return;
+  if (!lastBusGroups.length) { sec.hidden = true; list.innerHTML = ''; return; }
+  sec.hidden = false;
+  if (count) count.textContent = `（${lastBusGroups.length}件）`;
+  list.innerHTML = lastBusGroups.map((g) => {
+    const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
+    const ended = g.ended || (typeof g.minutesUntil === 'number' && g.minutesUntil < 0);
+    let until;
+    if (ended) until = '終了';
+    else if (g.minutesUntil === 0) until = 'まもなく発車';
+    else if (typeof g.minutesUntil === 'number') until = `あと${Math.round(g.minutesUntil)}分`;
+    else until = '';
+    return `<div class="last-bus-row${ended ? ' is-ended' : ''}">
+      <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
+      <span class="lb-headsign">${esc(g.headsign)}<small>ゆき</small></span>
+      ${platformBadge(g.platformCode)}
+      <span class="lb-time led glow-amber">${g.lastTime ? fmtTime(g.lastTime) : '--:--'}</span>
+      <span class="lb-until">${esc(until)}</span>
+    </div>`;
+  }).join('');
+}
+
+// ===== 停留所・系統の検索候補（/api/search、全停留所対応） =====
+function initSearchSuggest(input) {
+  const box = document.getElementById('searchSuggest');
+  if (!input || !box) return;
+  let timer = null;
+  let seq = 0;
+  function hide() { box.hidden = true; box.innerHTML = ''; }
+  function renderSuggest(d) {
+    box.innerHTML = '';
+    const stopsList = (d && d.stops) || [];
+    const routes = (d && d.routes) || [];
+    if (!stopsList.length && !routes.length) {
+      box.innerHTML = '<div class="suggest-empty">該当する停留所・系統がありません</div>';
+      box.hidden = false;
+      return;
+    }
+    if (stopsList.length) {
+      const t = document.createElement('div');
+      t.className = 'suggest-title';
+      t.textContent = '停留所';
+      box.appendChild(t);
+      for (const st of stopsList) {
+        const a = document.createElement('a');
+        a.className = 'suggest-item';
+        a.href = `/board?stop=${encodeURIComponent(st.slug || st.id)}`;
+        const head = document.createElement('div');
+        const nm = document.createElement('span');
+        nm.className = 'sg-name';
+        nm.textContent = st.name || '';
+        head.appendChild(nm);
+        if (st.kana) {
+          const kana = document.createElement('span');
+          kana.className = 'sg-kana';
+          kana.textContent = st.kana;
+          head.appendChild(kana);
+        }
+        a.appendChild(head);
+        const routeNames = (st.routes || []).map(r => (typeof r === 'string' ? r : (r && r.route))).filter(Boolean);
+        if (routeNames.length) {
+          const row = document.createElement('div');
+          row.className = 'sg-routes';
+          for (const rn of routeNames.slice(0, 8)) {
+            const tag = document.createElement('span');
+            tag.className = 'sg-route-tag';
+            tag.textContent = rn;
+            row.appendChild(tag);
+          }
+          if (routeNames.length > 8) {
+            const more = document.createElement('span');
+            more.className = 'sg-more';
+            more.textContent = `ほか${routeNames.length - 8}系統`;
+            row.appendChild(more);
+          }
+          a.appendChild(row);
+        }
+        box.appendChild(a);
+      }
+    }
+    if (routes.length) {
+      const t = document.createElement('div');
+      t.className = 'suggest-title';
+      t.textContent = '系統';
+      box.appendChild(t);
+      for (const r of routes) {
+        const a = document.createElement('a');
+        a.className = 'suggest-item';
+        a.href = `/route.html?route=${encodeURIComponent(r.route)}`;
+        const chip = document.createElement('span');
+        chip.className = 'route-chip';
+        chip.style.cssText = chipStyleFor(r.route, r.routeColor, r.routeTextColor);
+        chip.textContent = r.route;
+        a.appendChild(chip);
+        const offices = (r.offices || []).map(o => o && o.name).filter(Boolean)
+          .map(n => (n.endsWith('営業所') ? n : `${n}営業所`));
+        if (offices.length) {
+          const off = document.createElement('span');
+          off.className = 'sg-offices';
+          off.textContent = offices.join('・');
+          a.appendChild(off);
+        }
+        box.appendChild(a);
+      }
+    }
+    box.hidden = false;
+  }
+  input.addEventListener('input', () => {
+    const q = input.value.trim();
+    clearTimeout(timer);
+    if (!q) { seq++; hide(); return; }
+    timer = setTimeout(() => {
+      const mySeq = ++seq;
+      fetch(`/api/search?q=${encodeURIComponent(q)}&limit=12`)
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => { if (mySeq === seq && d) renderSuggest(d); })
+        .catch(() => { if (mySeq === seq) hide(); });
+    }, 200);
+  });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  document.addEventListener('click', (e) => {
+    if (!box.hidden && !e.target.closest('.search-wrap')) hide();
+  });
+}
+
+// ===== 共有画像生成（Canvas） =====
+// 表示中の groups（最大6系統・各直近3本）から発車標画像を描き、
+// navigator.share（ファイル共有対応時）または PNG ダウンロードで渡す。
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+async function drawShareImage() {
+  const groups = lastGroups.slice(0, 6);
+  const W = 1080;
+  const PAD = 48;
+  const HEAD_H = 196;
+  const GROUP_HEAD_H = 72;
+  const DEP_H = 58;
+  const FOOT_H = 150;
+  let H = HEAD_H + FOOT_H;
+  for (const g of groups) H += GROUP_HEAD_H + Math.min((g.departures || []).length, 3) * DEP_H + 18;
+  if (!groups.length) H += 90;
+  const canvas = document.createElement('canvas');
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  const LED = '"DotGothic16", "Hiragino Kaku Gothic ProN", sans-serif';
+  const SANS = '"Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif';
+  try { await document.fonts.load(`40px "DotGothic16"`); } catch (e) { /* 使えなければ sans-serif で描く */ }
+
+  ctx.fillStyle = '#050506';
+  ctx.fillRect(0, 0, W, H);
+
+  // ヘッダー：停留所名と現在時刻
+  const now = new Date();
+  const nowText = `${now.getFullYear()}/${now.getMonth() + 1}/${now.getDate()} `
+    + `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#f8f8f2';
+  ctx.font = `56px ${LED}`;
+  ctx.fillText(lastStopName || '都営バス発車標', PAD, 72, W - PAD * 2 - 300);
+  ctx.fillStyle = '#ffb000';
+  ctx.font = `40px ${LED}`;
+  ctx.textAlign = 'right';
+  ctx.fillText(nowText, W - PAD, 72);
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#9aa0a8';
+  ctx.font = `26px ${SANS}`;
+  ctx.fillText('都営バス リアルタイム発車案内', PAD, 140);
+  ctx.strokeStyle = '#2c2c34';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(PAD, HEAD_H - 24);
+  ctx.lineTo(W - PAD, HEAD_H - 24);
+  ctx.stroke();
+
+  let y = HEAD_H;
+  if (!groups.length) {
+    ctx.fillStyle = '#ffb000';
+    ctx.font = `36px ${LED}`;
+    ctx.fillText('本日の運行は終了しました', PAD, y + 45);
+    y += 90;
+  }
+  for (const g of groups) {
+    const color = g.routeColor || routeColor(g.route);
+    const textColor = g.routeTextColor || '#000';
+    // 系統色の帯
+    ctx.fillStyle = color;
+    ctx.fillRect(PAD, y + 6, 8, GROUP_HEAD_H - 12);
+    // 系統チップ（都05-1 は枠線のみ）
+    ctx.font = `bold 34px ${SANS}`;
+    const chipW = Math.max(120, ctx.measureText(g.route).width + 36);
+    if (g.route === '都０５－１') {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      roundRectPath(ctx, PAD + 24, y + 8, chipW, 52, 10);
+      ctx.stroke();
+      ctx.fillStyle = color;
+    } else {
+      ctx.fillStyle = color;
+      roundRectPath(ctx, PAD + 24, y + 8, chipW, 52, 10);
+      ctx.fill();
+      ctx.fillStyle = textColor;
+    }
+    ctx.textAlign = 'center';
+    ctx.fillText(g.route, PAD + 24 + chipW / 2, y + 35);
+    ctx.textAlign = 'left';
+    // 行き先
+    ctx.fillStyle = '#f8f8f2';
+    ctx.font = `42px ${LED}`;
+    const hsX = PAD + 24 + chipW + 24;
+    ctx.fillText(`${g.headsign} ゆき`, hsX, y + 35, W - PAD - hsX - 170);
+    if (g.platformCode) {
+      ctx.fillStyle = '#ffd500';
+      roundRectPath(ctx, W - PAD - 120, y + 8, 120, 52, 10);
+      ctx.fill();
+      ctx.fillStyle = '#000';
+      ctx.font = `bold 30px ${SANS}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(`${g.platformCode} のりば`, W - PAD - 60, y + 35);
+      ctx.textAlign = 'left';
+    }
+    y += GROUP_HEAD_H;
+    for (const d of (g.departures || []).slice(0, 3)) {
+      ctx.fillStyle = '#ffb000';
+      ctx.font = `48px ${LED}`;
+      ctx.fillText(fmtTime(d.time), PAD + 24, y + DEP_H / 2);
+      let note = '';
+      if (d.minutes <= 0) note = 'まもなく発車';
+      else if (typeof d.minutes === 'number') note = `あと${d.minutes}分`;
+      if (d.isLast) note += (note ? '・' : '') + '最終';
+      ctx.fillStyle = '#38e1ff';
+      ctx.font = `28px ${SANS}`;
+      ctx.fillText(note, PAD + 210, y + DEP_H / 2);
+      // 車両表示「S-M453（型式）」。折り返し推定は明記する
+      let veh = '';
+      if (d.vehicleId) veh = `車両 ${vehLabel(d.vehicleId, d.vehicleInfo)}${d.vehicleInfo ? `（${d.vehicleInfo.model}）` : ''}`;
+      else if (d.vehicleEstimateId) veh = `車両 ${vehLabel(d.vehicleEstimateId, d.vehicleEstimateInfo)}${d.vehicleEstimateInfo ? `（${d.vehicleEstimateInfo.model}）` : ''}（折り返し推定）`;
+      if (veh) {
+        ctx.fillStyle = d.vehicleId ? '#c9e9ff' : '#ecc987';
+        ctx.font = `27px ${SANS}`;
+        ctx.textAlign = 'right';
+        ctx.fillText(veh, W - PAD, y + DEP_H / 2, W - PAD * 2 - 430);
+        ctx.textAlign = 'left';
+      }
+      y += DEP_H;
+    }
+    y += 18;
+    ctx.strokeStyle = '#1d1d22';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(PAD, y - 8);
+    ctx.lineTo(W - PAD, y - 8);
+    ctx.stroke();
+  }
+
+  // フッター：推定の明記とサイト名・URL
+  ctx.fillStyle = '#9aa0a8';
+  ctx.font = `24px ${SANS}`;
+  ctx.fillText('※ 遅れ・折り返し車両は推定です。実際の運行状況は公式情報をご確認ください。', PAD, H - 96, W - PAD * 2);
+  ctx.fillStyle = '#f8f8f2';
+  ctx.font = `30px ${LED}`;
+  ctx.fillText('都営バス発車標', PAD, H - 48);
+  ctx.fillStyle = '#38e1ff';
+  ctx.font = `26px ${SANS}`;
+  ctx.textAlign = 'right';
+  ctx.fillText('https://toei-departure-board.onrender.com', W - PAD, H - 48);
+  ctx.textAlign = 'left';
+  return canvas;
+}
+
+async function shareBoardImage() {
+  const btn = document.getElementById('shareImageBtn');
+  if (btn) btn.disabled = true;
+  try {
+    const canvas = await drawShareImage();
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('canvas error');
+    const fileName = `toei-board-${(lastStopName || 'stop').replace(/[\/:*?"<>|\s]+/g, '_')}.png`;
+    const file = new File([blob], fileName, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: `${lastStopName || ''} 都営バス発車標`,
+        text: `${lastStopName || ''}の都営バス発車標 https://toei-departure-board.onrender.com`,
+      });
+    } else {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+  } catch (e) {
+    if (!e || e.name !== 'AbortError') {
+      const el = document.getElementById('updatedAt');
+      if (el) el.textContent = '画像を作成できませんでした。';
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 async function refresh() {
   if (!currentStop) return;
   try {
@@ -222,6 +546,7 @@ async function refresh() {
     if (!res.ok) throw new Error('api error');
     const data = await res.json();
     document.getElementById('stopName').textContent = data.stop.name;
+    lastStopName = data.stop.name || '';
     document.title = `${data.stop.name} 発車標 | 都営バス発車標`;
     const now = new Date();
     const rt = data.rtUpdatedAt ? `・接近情報 ${new Date(data.rtUpdatedAt).toLocaleTimeString('ja-JP')} 時点` : '';
@@ -230,10 +555,14 @@ async function refresh() {
     lastGroups = data.groups || [];
     lastEnded = data.endedGroups || [];
     lastSuspended = data.suspendedGroups || [];
+    lastBusGroups = data.lastGroups || [];
     // 絞り込み中の系統が新しいデータに無くなっていたら解除する
     if (routeFilterName && ![...lastGroups, ...lastEnded, ...lastSuspended].some((g) => g.route === routeFilterName)) routeFilterName = null;
     renderRouteFilter();
     renderBoard();
+    renderLastBus();
+    const tt = document.getElementById('timetableLink');
+    if (tt && currentStop) tt.href = `/timetable.html?stop=${encodeURIComponent(currentStop)}`;
     const shareText = encodeURIComponent(`${data.stop.name}の都営バス発車標（リアルタイム接近表示つき）`);
     const shareUrl = encodeURIComponent(location.href);
     document.getElementById('shareX').href = `https://x.com/intent/post?text=${shareText}&url=${shareUrl}`;
@@ -254,6 +583,11 @@ function updateFavBtn() {
 }
 
 async function init() {
+  const tt = document.getElementById('timetableLink');
+  if (tt && currentStop) tt.href = `/timetable.html?stop=${encodeURIComponent(currentStop)}`;
+  const shareBtn = document.getElementById('shareImageBtn');
+  if (shareBtn) shareBtn.addEventListener('click', shareBoardImage);
+  initSearchSuggest(document.getElementById('stopSearch'));
   const favBtn = document.getElementById('favBtn');
   if (favBtn) {
     favBtn.addEventListener('click', () => {

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>時刻表 | 都営バス発車標</title>
+<meta name="description" content="都営バス停留所の時刻表を、平日・土曜・休日別に系統・行き先・のりばごとに表示します。最終便には「終」の印が付きます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="時刻表 | 都営バス発車標">
+<meta property="og:description" content="都営バス停留所の時刻表（平日・土曜・休日別）">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><circle cx='30' cy='38' r='9' fill='%23ffb000'/><circle cx='52' cy='38' r='9' fill='%233dff6e'/><circle cx='74' cy='38' r='9' fill='%2338e1ff'/><circle cx='30' cy='66' r='9' fill='%23f8f8f2'/><circle cx='52' cy='66' r='9' fill='%23ffb000'/><circle cx='74' cy='66' r='9' fill='%23ff5147'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script src="/pwa.js"></script>
+<style>
+  .tt-head { padding: 16px 18px 4px; }
+  .tt-stop-name { font-size: clamp(26px, 6vw, 40px); }
+  .tt-stop-meta { color: #bcc1ca; font-size: 12.5px; margin-top: 4px; line-height: 1.7; }
+  .tt-tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 18px 14px; }
+  .tt-tab {
+    font: inherit; font-size: 15px; cursor: pointer;
+    border: 1px solid #454552; background: #17171c; color: #e8eaee;
+    border-radius: 999px; padding: 9px 22px;
+  }
+  .tt-tab:hover, .tt-tab:active { border-color: var(--led-amber); color: #fff; }
+  .tt-tab.is-active { background: var(--led-amber); color: #000; border-color: var(--led-amber); font-weight: 700; }
+  .tt-tab .tt-today { font-size: 11px; margin-left: 6px; opacity: .85; }
+  .tt-group { border-top: 1px solid #3a3a44; padding: 16px 18px 14px; }
+  .tt-group-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .tt-group-head .headsign { flex: 1; min-width: 0; font-size: 1.35rem; line-height: 1.25; }
+  .tt-group-head .hs-yuki { white-space: nowrap; font-size: .62em; margin-left: .35em; }
+  .tt-platform-name { color: #bcc1ca; font-size: 12.5px; }
+  .tt-hours { margin-top: 10px; }
+  .tt-hour-row {
+    display: flex; align-items: baseline; gap: 14px;
+    padding: 7px 2px; border-top: 1px solid #23232a;
+  }
+  .tt-hour-row:first-child { border-top: none; }
+  .tt-hour {
+    flex: none; min-width: 2.6em; text-align: right;
+    font-size: 1.5rem; line-height: 1.1;
+  }
+  .tt-minutes { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+  .tt-min {
+    font: inherit; background: none; border: none; padding: 2px 1px;
+    font-size: 1.3rem; line-height: 1.15; cursor: pointer;
+  }
+  button.tt-min:hover, button.tt-min:active { text-decoration: underline dotted; }
+  span.tt-min { cursor: default; }
+  .tt-last {
+    color: #ff8a80; font-size: .62em; font-weight: 700; margin-left: 1px;
+    font-family: "Hiragino Kaku Gothic ProN", sans-serif; vertical-align: super;
+  }
+  .tt-msg { padding: 26px 18px; font-size: 16px; line-height: 1.8; color: #d7dae0; }
+  .tt-note { color: #9aa0a8; font-size: 12px; line-height: 1.7; margin: 12px 2px 0; }
+  .tt-back { margin: 16px 0 0; }
+</style>
+</head>
+<body>
+<header class="site">
+  <h1><a href="/">都営バス発車標</a></h1>
+</header>
+<main>
+  <h2 class="pos-page-title led glow-white">時刻表</h2>
+  <p class="lead">系統・行き先・のりばごとに、平日／土曜／休日の発車時刻を表示します。分を押すと、その便の停車停留所と到着予定時刻が表示されます。「終」は最終便の印です。</p>
+  <section class="led-panel" aria-label="時刻表">
+    <div class="tt-head">
+      <div class="tt-stop-name led glow-white" id="stopName">読み込み中…</div>
+      <div class="tt-stop-meta" id="stopMeta"></div>
+    </div>
+    <div class="tt-tabs" id="dayTabs" role="tablist" aria-label="曜日種別の切り替え"></div>
+    <div id="ttBody"><div class="tt-msg">読み込み中…</div></div>
+  </section>
+  <p class="tt-note">時刻は時刻表上の予定です（遅れは反映されません）。実際の運行状況は東京都交通局の公式情報をご確認ください。</p>
+  <p class="lead tt-back" id="backLinks"><a href="/">トップページへ戻る</a></p>
+</main>
+<footer class="site">
+  <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。</div>
+  <div class="feedback-note">表示の誤りやご要望は、SNSではなく下記のフォームからお知らせください。</div>
+  <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
+  <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
+</footer>
+<script>
+'use strict';
+const params = new URLSearchParams(location.search);
+const stopParam = params.get('stop') || '';
+const DAY_TYPES = [
+  { key: 'weekday', label: '平日' },
+  { key: 'saturday', label: '土曜' },
+  { key: 'holiday', label: '休日' },
+];
+let currentDay = DAY_TYPES.some((d) => d.key === params.get('day')) ? params.get('day') : null;
+let todayDayType = null;
+let stopSlug = null;
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function safeColor(c, fallback) {
+  return /^#[0-9a-fA-F]{3,8}$/.test(c || '') ? c : fallback;
+}
+function chipStyleFor(route, colorValue, textColorValue) {
+  const color = safeColor(colorValue, '#666666');
+  const textColor = safeColor(textColorValue, '#000000');
+  // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
+  return route === '都０５－１'
+    ? `background:transparent;border:2px solid ${color};color:${color}`
+    : `background:${color};color:${textColor}`;
+}
+function platformBadge(code) {
+  return code ? `<span class="platform-badge" title="のりば ${esc(code)}">${esc(code)}</span>` : '';
+}
+function fmtTime(v) {
+  if (!v) return '';
+  if (/^\d{1,2}:\d{2}/.test(String(v))) return String(v).slice(0, 5);
+  const d = new Date(v);
+  if (Number.isNaN(d.getTime())) return String(v);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+function vehLabel(id, info) {
+  return info && info.symbol ? `${info.symbol}-${id}` : id;
+}
+
+function renderTabs() {
+  const wrap = document.getElementById('dayTabs');
+  wrap.innerHTML = '';
+  for (const d of DAY_TYPES) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tt-tab' + (d.key === currentDay ? ' is-active' : '');
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', d.key === currentDay ? 'true' : 'false');
+    b.innerHTML = esc(d.label) + (d.key === todayDayType ? '<span class="tt-today">今日</span>' : '');
+    b.addEventListener('click', () => {
+      if (d.key === currentDay) return;
+      currentDay = d.key;
+      renderTabs();
+      load();
+    });
+    wrap.appendChild(b);
+  }
+}
+
+function groupHtml(g) {
+  const color = safeColor(g.routeColor, '#ffb000');
+  const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
+  const platformName = (g.platform && String(g.platform) !== String(g.platformCode || ''))
+    ? `<span class="tt-platform-name">${esc(g.platform)}</span>` : '';
+  const hours = (g.hours || []).map((h) => {
+    const mins = (h.minutes || []).map((m) => {
+      const mm = String(m.minute == null ? '' : m.minute).padStart(2, '0');
+      const last = m.isLast ? '<span class="tt-last" title="最終便">終</span>' : '';
+      const title = m.time ? `${esc(m.time)}発${m.isLast ? '（最終便）' : ''}` : '';
+      return m.tripId
+        ? `<button type="button" class="tt-min led glow-amber" data-trip="${esc(m.tripId)}" data-stop="${esc(m.stopId || '')}" title="${title}">${esc(mm)}${last}</button>`
+        : `<span class="tt-min led glow-amber" title="${title}">${esc(mm)}${last}</span>`;
+    }).join('');
+    return `<div class="tt-hour-row"><span class="tt-hour led glow-cyan">${esc(h.hour)}</span><span class="tt-minutes">${mins}</span></div>`;
+  }).join('');
+  return `<div class="tt-group" style="--rc:${esc(color)}">
+    <div class="tt-group-head">
+      <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
+      <span class="headsign led glow-white"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
+      ${platformName}${platformBadge(g.platformCode)}
+    </div>
+    <div class="tt-hours">${hours || '<div class="tt-msg">この日の発車はありません</div>'}</div>
+  </div>`;
+}
+
+async function load() {
+  const body = document.getElementById('ttBody');
+  body.innerHTML = '<div class="tt-msg">読み込み中…</div>';
+  const q = new URLSearchParams({ stop: stopParam });
+  // day 未指定の初回はサーバー側で今日の種別を判定させる
+  if (currentDay) q.set('day', currentDay);
+  try {
+    const res = await fetch(`/api/timetable?${q.toString()}`);
+    if (res.status === 404) {
+      document.getElementById('stopName').textContent = '時刻表';
+      document.getElementById('stopMeta').textContent = '';
+      body.innerHTML = '<div class="tt-msg">この停留所の時刻表は見つかりませんでした。停留所の指定を確認してください。</div>';
+      return;
+    }
+    if (!res.ok) throw new Error('api error');
+    const d = await res.json();
+    const stop = d.stop || {};
+    stopSlug = stop.slug || null;
+    if (d.todayDayType) todayDayType = d.todayDayType;
+    if (!currentDay && d.day) currentDay = d.day;
+    renderTabs();
+    // URL に現在の停留所・曜日種別を反映する（共有・再読み込み用）
+    const url = new URLSearchParams({ stop: stopParam });
+    if (currentDay) url.set('day', currentDay);
+    history.replaceState(null, '', `/timetable.html?${url.toString()}`);
+
+    document.getElementById('stopName').textContent = stop.name || '時刻表';
+    document.title = `${stop.name || '停留所'} 時刻表 | 都営バス発車標`;
+    const metaParts = [];
+    if (stop.area) metaParts.push(stop.area);
+    if (stop.note) metaParts.push(stop.note);
+    const dayLabel = (DAY_TYPES.find((x) => x.key === (d.day || currentDay)) || {}).label;
+    if (dayLabel) metaParts.push(`${dayLabel}ダイヤ${(d.day || currentDay) === todayDayType ? '（今日）' : ''}`);
+    document.getElementById('stopMeta').textContent = metaParts.join('　');
+
+    const boardStop = stopSlug || stopParam;
+    document.getElementById('backLinks').innerHTML =
+      `<a href="/board?stop=${encodeURIComponent(boardStop)}">発車標へ戻る</a>　<a href="/">トップページへ戻る</a>`;
+
+    const groups = d.groups || [];
+    body.innerHTML = groups.length
+      ? groups.map(groupHtml).join('')
+      : '<div class="tt-msg">この日の発車はありません。</div>';
+  } catch (e) {
+    body.innerHTML = '<div class="tt-msg">時刻表を取得できませんでした。時間をおいて再度お試しください。</div>';
+  }
+}
+
+// ===== 便詳細（分を押したとき。発車標ページと同じ /api/trip 仕様） =====
+function ensureTripModal() {
+  let m = document.getElementById('tripModal');
+  if (m) return m;
+  m = document.createElement('div');
+  m.id = 'tripModal';
+  m.className = 'trip-modal';
+  m.innerHTML = '<div class="trip-panel"><button class="trip-close" aria-label="閉じる">×</button><div class="trip-body"></div></div>';
+  m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
+  m.querySelector('.trip-close').addEventListener('click', () => m.classList.remove('open'));
+  document.body.appendChild(m);
+  return m;
+}
+
+async function showTrip(tripId, fromStopId) {
+  if (!tripId) return;
+  const m = ensureTripModal();
+  const body = m.querySelector('.trip-body');
+  body.innerHTML = '<div class="trip-loading">読み込み中…</div>';
+  m.classList.add('open');
+  try {
+    const res = await fetch(`/api/trip?tripId=${encodeURIComponent(tripId)}&stopId=${encodeURIComponent(fromStopId || '')}`);
+    if (!res.ok) throw new Error('api error');
+    const d = await res.json();
+    const chipStyle = chipStyleFor(d.route, d.routeColor, d.routeTextColor);
+    const veh = d.vehicleId
+      ? `<div class="trip-vehicle">充当車両：<strong>${esc(vehLabel(d.vehicleId, d.vehicleInfo))}</strong>${d.vehicleInfo && d.vehicleInfo.model ? `（${esc(d.vehicleInfo.model)}）` : ''}（運行中）</div>`
+      : (d.vehicleEstimateId
+        ? `<div class="trip-vehicle">充当車両：<strong>${esc(vehLabel(d.vehicleEstimateId, d.vehicleEstimateInfo))}</strong>${d.vehicleEstimateInfo && d.vehicleEstimateInfo.model ? `（${esc(d.vehicleEstimateInfo.model)}）` : ''}（折り返し推定 ※到着した車両がそのまま発車する可能性からの推定で、確定ではありません）</div>`
+        : '<div class="trip-vehicle">充当車両：運行開始後に分かります</div>');
+    const stops = d.stops || [];
+    let startIdx = 0;
+    if (fromStopId) {
+      const i = stops.findIndex((s) => s.stopId === fromStopId);
+      if (i >= 0) startIdx = i;
+    }
+    const rows = stops.slice(startIdx).map((s, i, arr) => {
+      const last = i === arr.length - 1;
+      const t = last ? s.arr : s.dep;
+      const mark = i === 0 ? '<span class="trip-mark here">この停留所</span>' : (last ? '<span class="trip-mark">終点</span>' : '');
+      return `<div class="trip-row${i === 0 ? ' is-here' : ''}"><span class="trip-time led glow-amber">${esc(fmtTime(t))}</span><span class="trip-name">${esc(s.name)}</span>${mark}</div>`;
+    }).join('');
+    body.innerHTML = `
+      <div class="trip-head">
+        <span class="route-chip" style="${chipStyle}">${esc(d.route)}</span>
+        <span class="headsign led glow-white">${esc(d.headsign)}<small style="font-size:.6em"> ゆき</small></span>
+      </div>
+      ${veh}
+      ${d.isLast ? '<div class="trip-last">この便は本日の最終バスです</div>' : ''}
+      <div class="trip-list">${rows}</div>
+      <div class="trip-note">時刻は時刻表上の予定です（遅れは反映されません）。</div>`;
+  } catch (e) {
+    body.innerHTML = '<div class="trip-loading">情報を取得できませんでした。</div>';
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button.tt-min[data-trip]');
+  if (t) showTrip(t.getAttribute('data-trip'), t.getAttribute('data-stop'));
+});
+
+if (!stopParam) {
+  document.getElementById('stopName').textContent = '時刻表';
+  document.getElementById('dayTabs').innerHTML = '';
+  document.getElementById('ttBody').innerHTML =
+    '<div class="tt-msg">停留所が指定されていません。トップページや発車標ページから停留所を選んでください。</div>';
+  document.getElementById('backLinks').innerHTML = '<a href="/">トップページへ戻る</a>';
+} else {
+  renderTabs();
+  load();
+}
+</script>
+</body>
+</html>

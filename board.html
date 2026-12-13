@@ -17,11 +17,15 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="/icon-192.png">
+<script src="/pwa.js"></script>
 </head>
 <body>
 <header class="site">
   <h1><a href="/">都営バス発車標</a></h1>
-  <input id="stopSearch" class="stop-search" type="search" placeholder="停留所を検索（例：豊洲、浅草）" autocomplete="off">
+  <div class="search-wrap">
+    <input id="stopSearch" class="stop-search" type="search" placeholder="停留所・系統を検索（例：豊洲、浅草、都０５）" autocomplete="off">
+    <div id="searchSuggest" class="search-suggest" hidden></div>
+  </div>
   <nav class="stop-tabs" id="stopTabs"></nav>
 </header>
 <main>
@@ -40,8 +44,17 @@
       <span id="updatedAt">接続中…</span>
       <span>都営バス リアルタイム発車案内</span>
     </div>
+    <div class="board-actions">
+      <a id="timetableLink" class="timetable-link" href="/timetable.html">時刻表を見る</a>
+      <button id="shareImageBtn" type="button">画像で共有</button>
+    </div>
     <div id="routeFilter" class="route-filter"></div>
     <div id="board"></div>
+    <details id="lastBusSection" class="last-bus" hidden>
+      <summary>本日の最終バス<span class="lb-count" id="lastBusCount"></span></summary>
+      <div class="last-bus-list" id="lastBusList"></div>
+      <div class="last-bus-note">系統・行先ごとの本日の最終発車時刻です。遅れにより実際の発車が前後する場合があります。</div>
+    </details>
   </section>
 
   <div class="share">
@@ -57,7 +70,6 @@
   <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
   <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
 </footer>
-<script src="/pwa.js"></script>
 <script src="/board.js"></script>
 </body>
 </html>

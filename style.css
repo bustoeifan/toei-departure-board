@@ -479,3 +479,200 @@ button.rf-chip { font: inherit; cursor: pointer; }
   margin-top: 8px; min-height: 1.6em; color: #d7dae0; font-size: 13.5px; line-height: 1.6;
 }
 .pos-map-note { color: #8a8f98; font-size: 12px; line-height: 1.7; margin-top: 4px; }
+
+/* ===== Ver.5.0：文字サイズ設定（標準 / 大きめ / 特大） =====
+   ルートの font-size を切り替え、rem/em 指定の主要表示をまとめて拡大する。
+   設定値は pwa.js が html[data-font-size] に反映する。 */
+html { font-size: 100%; }
+html[data-font-size="large"] { font-size: 112.5%; }
+html[data-font-size="xlarge"] { font-size: 125%; }
+body { font-size: 1rem; }
+
+/* px 固定だった主要表示を rem 化して文字サイズ設定に追随させる */
+header.site h1 { font-size: 1.25rem; }
+.stop-tabs a { font-size: .8125rem; }
+footer.site { font-size: .75rem; }
+.board-head .stop-name { font-size: clamp(1.625rem, 6vw, 2.5rem); }
+.board-head .clock { font-size: clamp(1.125rem, 4vw, 1.625rem); }
+.board-sub { font-size: .75rem; }
+.route-chip { font-size: 1.0625rem; min-width: 4.625rem; }
+.headsign { font-size: clamp(1.1875rem, 4.6vw, 1.6875rem); }
+.countdown { font-size: clamp(1rem, 4vw, 1.3125rem); }
+.delay { font-size: .875rem; }
+.empty { font-size: 1.125rem; }
+.share a { font-size: .8125rem; }
+.stop-grid .nm { font-size: 1.3125rem; }
+.stop-grid .nt { font-size: .78rem; }
+.lead { font-size: .875rem; }
+.about-body { font-size: .875rem; }
+.about-body h2 { font-size: 1.0625rem; }
+header.site.hero h1 { font-size: clamp(1.875rem, 7vw, 2.75rem); }
+.hero-sub { font-size: .875rem; }
+.feedback-btn { font-size: .85rem; }
+.feedback-note { font-size: .75rem; }
+.rf-label { font-size: .75rem; }
+.rf-all { font-size: .875rem; }
+.pos-page-title { font-size: clamp(1.375rem, 5.4vw, 2rem); }
+.pos-updated { font-size: .75rem; }
+.rm-dir-title { font-size: clamp(1.125rem, 4.4vw, 1.5rem); }
+.rm-none { font-size: .875rem; }
+.rm-name { font-size: .90625rem; }
+.rm-vehicle { font-size: .84375rem; }
+.rm-veh-label { font-size: .90625rem; }
+.pos-entry .nm, .vehicle-entry .nm { font-size: 1.25rem; }
+.pos-entry .nt, .vehicle-entry .nt { font-size: .78rem; }
+.fav-btn { font-size: .85rem; }
+.clock-label { font-size: .6875rem; }
+.veh-meta, .veh-not-running, .veh-msg { font-size: .90625rem; }
+.veh-running { font-size: .9375rem; }
+.veh-result .veh-id { font-size: clamp(1.75rem, 6vw, 2.5rem); }
+.wrap-card .wid { font-size: 1.1875rem; }
+.wrap-card .wmeta, .wrap-card .wrun { font-size: .78rem; }
+button.depot-chip { font-size: .97rem; }
+.depot-count { font-size: .78rem; }
+.depot-back { font-size: .85rem; }
+.route-title { font-size: clamp(1.375rem, 5.4vw, 2rem); }
+.route-chip-big { font-size: clamp(1.5rem, 6vw, 2rem); min-width: 8.125rem; }
+
+/* --- 表示設定UI（トップページ） --- */
+.font-settings {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 14px 0 4px; padding: 12px 14px;
+  border: 1px solid #26262e; border-radius: 10px; background: #0c0c10;
+}
+.font-settings .fs-label { font-size: .875rem; color: #c6cbd4; font-weight: 700; }
+.font-settings .fs-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.font-settings button {
+  font: inherit; font-size: .875rem; cursor: pointer;
+  border: 1px solid #454552; background: #17171c; color: #e8eaee;
+  border-radius: 999px; padding: 7px 16px;
+}
+.font-settings button:hover, .font-settings button:active { border-color: var(--led-amber); color: #fff; }
+.font-settings button.is-active { background: var(--led-amber); color: #000; border-color: var(--led-amber); font-weight: 700; }
+.font-settings .fs-current { font-size: .78rem; color: #9aa0a8; }
+
+/* --- 検索候補ドロップダウン（トップ／発車標 共通） --- */
+.search-wrap { position: relative; max-width: 560px; }
+.search-wrap .stop-search { margin-bottom: 0; }
+.search-suggest {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 60;
+  background: #14141a; border: 1px solid #454552; border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.65);
+  max-height: 70vh; overflow-y: auto; padding: 6px;
+}
+.search-suggest[hidden] { display: none; }
+.suggest-title {
+  font-size: .72rem; letter-spacing: .1em; color: #9aa0a8;
+  padding: 8px 10px 4px;
+}
+.suggest-item {
+  display: block; text-decoration: none; color: #e8eaee;
+  padding: 9px 10px; border-radius: 8px; line-height: 1.45;
+}
+.suggest-item:hover, .suggest-item:active { background: #22222c; }
+.suggest-item .sg-name { font-size: 1rem; font-weight: 700; }
+.suggest-item .sg-kana { font-size: .78rem; color: #9aa0a8; margin-left: .6em; }
+.suggest-item .sg-routes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.suggest-item .sg-route-tag {
+  font-size: .72rem; color: #cfd3dc; border: 1px solid #3a3a44;
+  border-radius: 4px; padding: 1px 6px; background: #101014;
+}
+.suggest-item .sg-more { font-size: .72rem; color: #8a8f98; align-self: center; }
+.suggest-item .sg-offices { font-size: .78rem; color: #9aa0a8; margin-left: .6em; }
+.suggest-item .route-chip { min-width: 0; font-size: .85rem; padding: 3px 9px; }
+.suggest-empty { padding: 12px 10px; color: #9aa0a8; font-size: .875rem; }
+
+/* --- トップページ：新機能への入口 --- */
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 14px 0 6px; }
+.feature-entry {
+  display: block; text-decoration: none; padding: 18px 16px;
+  border-left: 4px solid var(--ac, var(--led-amber));
+  transition: filter .15s ease, transform .15s ease;
+}
+.feature-entry:hover, .feature-entry:active { filter: brightness(1.35); transform: translateY(-1px); }
+.feature-entry .nm { font-size: 1.25rem; }
+.feature-entry .nt { font-size: .78rem; color: #c0c5cf; margin-top: 4px; line-height: 1.6; }
+.fav-my-link { margin: 10px 0 0; font-size: .875rem; }
+
+/* --- 系統から探す：第3段階（系統の停留所一覧） --- */
+.route-stop-list { margin: 14px 0 6px; }
+.route-stop-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.route-stop-head .route-chip { min-width: 0; }
+.route-page-link {
+  font-size: .85rem; text-decoration: none;
+  border: 1px solid #454552; background: #141419; color: #d7dae0;
+  border-radius: 999px; padding: 7px 16px;
+}
+.route-page-link:hover, .route-page-link:active { border-color: var(--led-amber); color: #fff; }
+.route-stop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.route-stop-item {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  text-decoration: none; color: #e8eaee;
+  border: 1px solid #2c2c34; border-left: 4px solid var(--rc, #ffb000);
+  border-radius: 8px; background: #101014; padding: 11px 13px;
+  transition: filter .15s ease, transform .15s ease;
+}
+.route-stop-item:hover, .route-stop-item:active { filter: brightness(1.35); transform: translateY(-1px); }
+.route-stop-item .rs-name { font-size: 1rem; font-weight: 700; }
+.route-stop-item .rs-kana { font-size: .72rem; color: #9aa0a8; }
+.route-stop-item .platform-badge { font-size: .78rem; padding: 1px 7px; }
+button.route-chip-btn { font: inherit; cursor: pointer; border: none; }
+
+/* --- 発車標：アクション行（時刻表・画像共有） --- */
+.board-actions { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 18px 12px; }
+.board-actions a, .board-actions button {
+  font: inherit; font-size: .875rem; cursor: pointer; text-decoration: none;
+  border: 1px solid #454552; background: #17171c; color: #e8eaee;
+  border-radius: 999px; padding: 8px 18px;
+}
+.board-actions a:hover, .board-actions a:active,
+.board-actions button:hover, .board-actions button:active { border-color: var(--led-amber); color: #fff; }
+.board-actions .timetable-link { border-color: var(--led-amber); color: var(--led-amber); font-weight: 700; }
+.board-actions button:disabled { opacity: .55; cursor: default; }
+
+/* --- 発車標：系統遅延バッジ --- */
+.delay-badge {
+  flex: none; font-size: .78rem; font-weight: 700;
+  color: #ffa040; border: 1px solid #ffa040; border-radius: 999px;
+  padding: 2px 10px; line-height: 1.4; background: rgba(255,160,64,.1);
+}
+
+/* --- 発車標：本日の最終バス案内 --- */
+.last-bus { margin: 0 14px 14px; border: 1px solid #3a2a2e; border-radius: 10px; background: rgba(255,81,71,.05); }
+.last-bus > summary {
+  cursor: pointer; list-style: none;
+  padding: 13px 16px; font-size: 1rem; font-weight: 700; color: #ff8a80;
+  display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+}
+.last-bus > summary::-webkit-details-marker { display: none; }
+.last-bus > summary::after { content: '▾'; margin-left: auto; color: #ff8a80; }
+.last-bus[open] > summary::after { content: '▴'; }
+.last-bus .lb-count { font-size: .78rem; color: #c6cbd4; font-weight: 400; }
+.last-bus-list { padding: 0 10px 10px; }
+.last-bus-row {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 9px 8px; border-top: 1px solid #2c2428;
+}
+.last-bus-row .route-chip { min-width: 0; font-size: .9rem; padding: 3px 10px; }
+.last-bus-row .lb-headsign { flex: 1; min-width: 7rem; font-size: 1rem; }
+.last-bus-row .lb-headsign small { font-size: .68em; margin-left: .3em; color: #9aa0a8; }
+.last-bus-row .lb-time { font-size: 1.3rem; flex: none; }
+.last-bus-row .lb-until { font-size: .85rem; color: var(--led-cyan); flex: none; min-width: 5.5em; text-align: right; }
+.last-bus-row.is-ended { opacity: .5; }
+.last-bus-row.is-ended .lb-until { color: #9aa0a8; }
+.last-bus-note { padding: 0 16px 12px; color: #9aa0a8; font-size: .75rem; line-height: 1.7; }
+
+/* --- 車両検索：最近の運行記録 --- */
+.veh-history { margin-top: 16px; border-top: 1px solid #2c2c34; padding-top: 12px; }
+.veh-history h3 { margin: 0 0 8px; font-size: 1rem; color: var(--led-white); }
+.hist-row {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  padding: 7px 2px; border-bottom: 1px solid #1d1d22; font-size: .90625rem;
+}
+.hist-route {
+  flex: none; font-weight: 700; color: #e8eaee;
+  border: 1px solid #454552; border-radius: 6px; padding: 2px 10px; background: #17171c;
+}
+.hist-headsign { flex: 1; min-width: 6rem; }
+.hist-when { color: #9aa0a8; font-size: .82rem; flex: none; }
+.fleet-entry-link { margin: 10px 0 0; font-size: .875rem; }

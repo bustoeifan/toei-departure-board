@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乗り換え案内 | 都営バス発車標</title>
+<meta name="description" content="都営バスの停留所から停留所への乗り換え経路を、時刻表上の発車・到着時刻と乗り換え待ち時間つきで案内します。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="乗り換え案内 | 都営バス発車標">
+<meta property="og:description" content="都営バスの停留所間の乗り換え経路を案内">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><circle cx='30' cy='38' r='9' fill='%23ffb000'/><circle cx='52' cy='38' r='9' fill='%233dff6e'/><circle cx='74' cy='38' r='9' fill='%2338e1ff'/><circle cx='30' cy='66' r='9' fill='%23f8f8f2'/><circle cx='52' cy='66' r='9' fill='%23ffb000'/><circle cx='74' cy='66' r='9' fill='%23ff5147'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script src="/pwa.js"></script>
+<style>
+  .tr-form { padding: 18px; margin: 14px 0; }
+  .tr-row { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+  .tr-field { flex: 1; min-width: 220px; position: relative; }
+  .tr-label { display: block; color: #bcc1ca; font-size: 12.5px; letter-spacing: .06em; margin-bottom: 6px; }
+  .tr-input {
+    width: 100%; box-sizing: border-box;
+    padding: 14px 16px; font-size: 1.08rem;
+    border-radius: 12px; border: 2px solid #454552; background: #1b1b21; color: #f2f2f2;
+  }
+  .tr-input::placeholder { color: #a4aab4; }
+  .tr-input:focus { outline: none; border-color: var(--led-amber); box-shadow: 0 0 0 3px rgba(255,176,0,.28); }
+  .tr-input.is-selected { border-color: var(--led-green); }
+  .tr-swap {
+    font: inherit; font-size: 1.15rem; cursor: pointer; flex: none;
+    width: 48px; height: 52px;
+    border: 1px solid #454552; background: #17171c; color: #e8eaee; border-radius: 12px;
+  }
+  .tr-swap:hover, .tr-swap:active { border-color: var(--led-amber); color: #fff; }
+  .tr-cands {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40;
+    background: #141419; border: 1px solid #454552; border-radius: 12px;
+    max-height: 320px; overflow-y: auto; box-shadow: 0 12px 40px rgba(0,0,0,.65);
+  }
+  .tr-cands[hidden] { display: none; }
+  .tr-cand {
+    display: block; width: 100%; text-align: left; font: inherit; cursor: pointer;
+    background: none; border: none; border-bottom: 1px solid #23232a;
+    color: #e8eaee; padding: 11px 14px;
+  }
+  .tr-cand:last-child { border-bottom: none; }
+  .tr-cand:hover, .tr-cand:active, .tr-cand:focus { background: #1e1e26; outline: none; }
+  .tr-cand-name { font-size: 1.02rem; font-weight: 700; }
+  .tr-cand-sub { color: #9aa0a8; font-size: 12px; margin-top: 2px; line-height: 1.6; }
+  .tr-cand-routes { color: #c0c5cf; }
+  .tr-cand-none { color: #9aa0a8; font-size: 13.5px; padding: 13px 14px; }
+  .tr-controls { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .tr-time-field { flex: none; }
+  .tr-time {
+    box-sizing: border-box; padding: 13px 14px; font-size: 1.08rem;
+    border-radius: 12px; border: 2px solid #454552; background: #1b1b21; color: #f2f2f2;
+    color-scheme: dark;
+  }
+  .tr-time:focus { outline: none; border-color: var(--led-amber); box-shadow: 0 0 0 3px rgba(255,176,0,.28); }
+  .tr-search-btn {
+    font: inherit; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+    background: var(--led-amber); color: #000; border: none; border-radius: 12px; padding: 15px 34px;
+  }
+  .tr-search-btn:disabled { background: #3a3a42; color: #8a8f98; cursor: not-allowed; }
+  .tr-hint { color: #9aa0a8; font-size: 12.5px; margin-top: 12px; line-height: 1.7; }
+  .tr-msg { color: #ecc987; font-size: 14.5px; margin: 14px 0; line-height: 1.8; }
+  .tr-result-head { color: #c0c5cf; font-size: 13.5px; margin: 20px 0 10px; line-height: 1.7; }
+  .tr-card { padding: 16px 18px 12px; margin: 0 0 12px; }
+  .tr-card-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .tr-card-times { font-size: 1.6rem; line-height: 1.15; }
+  .tr-card-meta { color: #c0c5cf; font-size: 13.5px; }
+  .tr-direct { color: var(--led-green); font-weight: 700; }
+  .tr-legs { margin-top: 10px; }
+  .tr-leg {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 10px 2px; border-top: 1px solid #23232a;
+  }
+  .tr-leg .route-chip { min-width: 64px; font-size: 15px; padding: 4px 7px; }
+  .tr-leg-headsign { font-size: 1.05rem; }
+  .tr-leg-headsign .hs-yuki { white-space: nowrap; font-size: .68em; margin-left: .35em; }
+  .tr-leg-route { flex-basis: 100%; color: #d7dae0; font-size: 14.5px; line-height: 1.8; }
+  .tr-leg-time { font-size: 1.15rem; }
+  .tr-arrow { color: var(--led-amber); margin: 0 4px; }
+  .tr-wait {
+    color: var(--led-cyan); font-size: 13px;
+    padding: 6px 2px 6px 14px; border-left: 3px solid #2c2c34; margin-left: 8px;
+  }
+  .tr-note { color: #9aa0a8; font-size: 12.5px; line-height: 1.8; margin: 14px 2px 0; }
+</style>
+</head>
+<body>
+<header class="site">
+  <h1><a href="/">都営バス発車標</a></h1>
+</header>
+<main>
+  <h2 class="pos-page-title led glow-white">乗り換え案内</h2>
+  <p class="lead">出発と到着の停留所を候補から選ぶと、都営バスの乗り換え経路を発車時刻順に案内します。停留所名・ひらがな・英語で検索できます。</p>
+  <section class="led-panel tr-form" aria-label="乗り換え検索">
+    <div class="tr-row">
+      <div class="tr-field">
+        <label class="tr-label" for="fromInput">出発停留所</label>
+        <input id="fromInput" class="tr-input" type="search" placeholder="例：豊洲、とよす、Toyosu" autocomplete="off" spellcheck="false">
+        <div id="fromCands" class="tr-cands" hidden></div>
+      </div>
+      <button id="swapBtn" class="tr-swap" type="button" title="出発と到着を入れ替え" aria-label="出発と到着を入れ替え">⇄</button>
+      <div class="tr-field">
+        <label class="tr-label" for="toInput">到着停留所</label>
+        <input id="toInput" class="tr-input" type="search" placeholder="例：浅草、あさくさ、Asakusa" autocomplete="off" spellcheck="false">
+        <div id="toCands" class="tr-cands" hidden></div>
+      </div>
+    </div>
+    <div class="tr-controls">
+      <div class="tr-time-field">
+        <label class="tr-label" for="timeInput">出発時刻（この時刻以降）</label>
+        <input id="timeInput" class="tr-time" type="time">
+      </div>
+      <button id="searchBtn" class="tr-search-btn" type="button" disabled>検索</button>
+    </div>
+    <p class="tr-hint" id="trHint">出発・到着の停留所を、入力して表示される候補から選んでください。</p>
+  </section>
+  <div id="trResults"></div>
+  <p class="tr-note">※ 時刻は時刻表上の予定です（遅れは反映されません）。徒歩での乗り換えは、同一停留所内での乗り換えのみを対象としています。実際の運行状況は東京都交通局の公式情報をご確認ください。</p>
+  <p class="lead"><a href="/">トップページへ戻る</a></p>
+</main>
+<footer class="site">
+  <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。</div>
+  <div class="feedback-note">表示の誤りやご要望は、SNSではなく下記のフォームからお知らせください。</div>
+  <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
+  <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
+</footer>
+<script>
+'use strict';
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function safeColor(c, fallback) {
+  return /^#[0-9a-fA-F]{3,8}$/.test(c || '') ? c : fallback;
+}
+function chipStyleFor(route, colorValue, textColorValue) {
+  const color = safeColor(colorValue, '#666666');
+  const textColor = safeColor(textColorValue, '#000000');
+  // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
+  return route === '都０５－１'
+    ? `background:transparent;border:2px solid ${color};color:${color}`
+    : `background:${color};color:${textColor}`;
+}
+function platformBadge(code) {
+  return code ? `<span class="platform-badge" title="のりば ${esc(code)}">${esc(code)}</span>` : '';
+}
+
+// ===== 停留所ピッカー（入力 → /api/search の候補 → クリックで確定） =====
+function makePicker(inputId, candsId) {
+  const input = document.getElementById(inputId);
+  const cands = document.getElementById(candsId);
+  const picker = {
+    input,
+    selected: null, // {id, slug, name}
+    seq: 0,
+    timer: null,
+    setSelected(sel) {
+      picker.selected = sel;
+      input.value = sel ? sel.name : '';
+      input.classList.toggle('is-selected', !!sel);
+      hideCands();
+      updateSearchBtn();
+    },
+    clearSelection() {
+      picker.selected = null;
+      input.classList.remove('is-selected');
+      updateSearchBtn();
+    },
+  };
+
+  function hideCands() { cands.hidden = true; cands.innerHTML = ''; }
+
+  async function fetchCands(q) {
+    const seq = ++picker.seq;
+    try {
+      const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&limit=20`);
+      if (!res.ok) throw new Error('api error');
+      const d = await res.json();
+      if (seq !== picker.seq) return; // 古い応答は捨てる
+      const stops = d.stops || [];
+      if (!stops.length) {
+        cands.innerHTML = '<div class="tr-cand-none">該当する停留所がありません</div>';
+        cands.hidden = false;
+        return;
+      }
+      cands.innerHTML = '';
+      for (const s of stops) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'tr-cand';
+        const subParts = [];
+        if (s.kana) subParts.push(s.kana);
+        if (s.english) subParts.push(s.english);
+        const routes = (s.routes && s.routes.length)
+          ? `<div class="tr-cand-sub tr-cand-routes">${esc(s.routes.join('・'))}</div>` : '';
+        b.innerHTML = `<div class="tr-cand-name">${esc(s.name)}</div>` +
+          (subParts.length ? `<div class="tr-cand-sub">${esc(subParts.join(' / '))}</div>` : '') + routes;
+        b.addEventListener('click', () => picker.setSelected({ id: s.id, slug: s.slug || null, name: s.name }));
+        cands.appendChild(b);
+      }
+      cands.hidden = false;
+    } catch (e) {
+      if (seq !== picker.seq) return;
+      cands.innerHTML = '<div class="tr-cand-none">候補を取得できませんでした</div>';
+      cands.hidden = false;
+    }
+  }
+
+  input.addEventListener('input', () => {
+    // 入力を変えたら確定状態を解除する（候補から選び直すまで検索不可）
+    if (picker.selected && input.value !== picker.selected.name) picker.clearSelection();
+    const q = input.value.trim();
+    clearTimeout(picker.timer);
+    if (!q) { picker.seq++; hideCands(); return; }
+    picker.timer = setTimeout(() => fetchCands(q), 250);
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hideCands();
+  });
+  document.addEventListener('click', (e) => {
+    if (!cands.hidden && !cands.contains(e.target) && e.target !== input) hideCands();
+  });
+
+  return picker;
+}
+
+const fromPicker = makePicker('fromInput', 'fromCands');
+const toPicker = makePicker('toInput', 'toCands');
+const searchBtn = document.getElementById('searchBtn');
+const hint = document.getElementById('trHint');
+
+function updateSearchBtn() {
+  const from = fromPicker.selected;
+  const to = toPicker.selected;
+  const same = !!(from && to && String(from.id) === String(to.id));
+  searchBtn.disabled = !(from && to) || same;
+  if (same) hint.textContent = '出発と到着が同じ停留所です。別の停留所を選んでください。';
+  else if (from && to) hint.textContent = `「${from.name}」から「${to.name}」への経路を検索できます。`;
+  else if (from) hint.textContent = '到着停留所を候補から選んでください。';
+  else if (to) hint.textContent = '出発停留所を候補から選んでください。';
+  else hint.textContent = '出発・到着の停留所を、入力して表示される候補から選んでください。';
+}
+
+document.getElementById('swapBtn').addEventListener('click', () => {
+  const from = fromPicker.selected;
+  const to = toPicker.selected;
+  const fromText = fromPicker.input.value;
+  const toText = toPicker.input.value;
+  if (to) fromPicker.setSelected(to); else { fromPicker.clearSelection(); fromPicker.input.value = toText; }
+  if (from) toPicker.setSelected(from); else { toPicker.clearSelection(); toPicker.input.value = fromText; }
+  updateSearchBtn();
+});
+
+// ===== 検索結果 =====
+function legHtml(leg) {
+  const chipStyle = chipStyleFor(leg.route, leg.routeColor, leg.routeTextColor);
+  const fromStop = leg.fromStop || {};
+  const toStop = leg.toStop || {};
+  return `<div class="tr-leg">
+    <span class="route-chip" style="${chipStyle}">${esc(leg.route)}</span>
+    <span class="tr-leg-headsign led glow-white">${esc(leg.headsign)}<small class="hs-yuki">ゆき</small></span>
+    <span class="tr-leg-route">
+      <span class="tr-leg-time led glow-amber">${esc(leg.departureTime)}</span>
+      ${esc(fromStop.name)} ${platformBadge(fromStop.platformCode)} 乗車
+      <span class="tr-arrow">→</span>
+      <span class="tr-leg-time led glow-amber">${esc(leg.arrivalTime)}</span>
+      ${esc(toStop.name)} 降車
+    </span>
+  </div>`;
+}
+
+function itineraryHtml(it) {
+  const legs = it.legs || [];
+  const transferLabel = it.transferCount === 0
+    ? '<span class="tr-direct">直通</span>'
+    : `乗り換え${esc(it.transferCount)}回`;
+  const metaParts = [transferLabel];
+  if (typeof it.durationMin === 'number') metaParts.push(`所要 約${it.durationMin}分`);
+  if (it.waitMin != null && it.transferCount > 0) metaParts.push(`乗り換え待ち 約${esc(it.waitMin)}分`);
+  let legsHtml = '';
+  legs.forEach((leg, i) => {
+    if (i > 0 && legs.length === 2 && it.waitMin != null) {
+      legsHtml += `<div class="tr-wait">乗り換え待ち 約${esc(it.waitMin)}分</div>`;
+    }
+    legsHtml += legHtml(leg);
+  });
+  return `<section class="led-panel tr-card">
+    <div class="tr-card-head">
+      <span class="tr-card-times led"><span class="glow-amber">${esc(it.departureTime)}</span> <span class="tr-arrow">→</span> <span class="glow-amber">${esc(it.arrivalTime)}</span></span>
+      <span class="tr-card-meta">${metaParts.join('　')}</span>
+    </div>
+    <div class="tr-legs">${legsHtml}</div>
+  </section>`;
+}
+
+async function search() {
+  const from = fromPicker.selected;
+  const to = toPicker.selected;
+  if (!from || !to) return;
+  const time = document.getElementById('timeInput').value || '';
+  const results = document.getElementById('trResults');
+  results.innerHTML = '<div class="tr-msg">検索中…</div>';
+  searchBtn.disabled = true;
+  const q = new URLSearchParams({ from: String(from.id), to: String(to.id) });
+  if (time) q.set('time', time);
+  history.replaceState(null, '', `/transfer.html?${q.toString()}`);
+  try {
+    const res = await fetch(`/api/transfer?${q.toString()}`);
+    if (!res.ok) throw new Error('api error');
+    const d = await res.json();
+    // URLパラメータ起動時など、名前が未確定だった場合は結果から補完する
+    if (d.from && d.from.name && from.name !== d.from.name) {
+      fromPicker.setSelected({ id: d.from.id != null ? d.from.id : from.id, slug: d.from.slug || from.slug, name: d.from.name });
+    }
+    if (d.to && d.to.name && to.name !== d.to.name) {
+      toPicker.setSelected({ id: d.to.id != null ? d.to.id : to.id, slug: d.to.slug || to.slug, name: d.to.name });
+    }
+    const itineraries = d.itineraries || [];
+    const head = `<p class="tr-result-head">${esc((d.from && d.from.name) || from.name)} → ${esc((d.to && d.to.name) || to.name)}` +
+      `${d.departAfter ? `（${esc(d.departAfter)}以降の出発）` : ''}：${itineraries.length}件</p>`;
+    results.innerHTML = head + (itineraries.length
+      ? itineraries.map(itineraryHtml).join('')
+      : '<div class="tr-msg">この時刻以降の経路は見つかりませんでした。出発時刻を変えてお試しください。</div>');
+  } catch (e) {
+    results.innerHTML = '<div class="tr-msg">経路を取得できませんでした。時間をおいて再度お試しください。</div>';
+  } finally {
+    updateSearchBtn();
+  }
+}
+
+searchBtn.addEventListener('click', search);
+
+// ===== 初期化（出発時刻の初期値＝現在時刻、URLパラメータ from/to/time 対応） =====
+function nowHHMM() {
+  const d = new Date();
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+async function resolveNameBySearch(id) {
+  // IDだけでは名前が分からない場合、検索APIで同IDの停留所を探す（見つからなければ null）
+  try {
+    const res = await fetch(`/api/search?q=${encodeURIComponent(id)}&limit=20`);
+    if (!res.ok) return null;
+    const d = await res.json();
+    const hit = (d.stops || []).find((s) => String(s.id) === String(id));
+    return hit ? { id: hit.id, slug: hit.slug || null, name: hit.name } : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function init() {
+  const params = new URLSearchParams(location.search);
+  const timeParam = params.get('time');
+  document.getElementById('timeInput').value =
+    (timeParam && /^\d{1,2}:\d{2}$/.test(timeParam)) ? timeParam : nowHHMM();
+
+  const fromId = params.get('from');
+  const toId = params.get('to');
+  if (fromId || toId) {
+    // まずIDで確定状態にし（名前はIDを仮表示）、名前は検索API／結果から補完する
+    if (fromId) fromPicker.setSelected({ id: fromId, slug: null, name: fromId });
+    if (toId) toPicker.setSelected({ id: toId, slug: null, name: toId });
+    const [fromResolved, toResolved] = await Promise.all([
+      fromId ? resolveNameBySearch(fromId) : null,
+      toId ? resolveNameBySearch(toId) : null,
+    ]);
+    if (fromResolved) fromPicker.setSelected(fromResolved);
+    if (toResolved) toPicker.setSelected(toResolved);
+    updateSearchBtn();
+    if (fromId && toId && String(fromId) !== String(toId)) search();
+  } else {
+    updateSearchBtn();
+  }
+}
+
+init();
+</script>
+</body>
+</html>

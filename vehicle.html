@@ -30,6 +30,7 @@
     <input id="vehInput" type="search" placeholder="車番（例：M453、S-M453）" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <button type="submit">検索</button>
   </form>
+  <p class="fleet-entry-link"><a href="/fleet.html">車両運用ビュー（営業所・系統ごとの運用状況）を見る →</a></p>
   <div id="vehResult"></div>
 
   <h2 class="area-title" style="--ac:#ff8ac2">ラッピング車両一覧</h2>
@@ -63,6 +64,33 @@ function runningText(run) {
     ? `「${run.atStopName}」に停車中`
     : (run.nextStopName ? `次の停留所「${run.nextStopName}」へ走行中` : '走行中');
   return where;
+}
+
+function fmtHistoryWhen(iso) {
+  const d = typeof iso === 'number'
+    ? new Date(iso < 1e12 ? iso * 1000 : iso)
+    : new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+// 最近の運行記録（historyEnabled かつ記録がある場合のみ表示する）
+function historyHtml(d) {
+  if (!d.historyEnabled || !Array.isArray(d.history) || !d.history.length) return '';
+  const rows = d.history.map(h => {
+    const first = fmtHistoryWhen(h.first_seen);
+    const last = fmtHistoryWhen(h.last_seen);
+    const when = first && last && first !== last ? `${first} 〜 ${last}` : (first || last);
+    return `<div class="hist-row">
+      <span class="hist-route">${esc(h.route_name || '系統不明')}</span>
+      <span class="hist-headsign">${h.headsign ? `${esc(h.headsign)}ゆき` : ''}</span>
+      <span class="hist-when">${esc(when)}</span>
+    </div>`;
+  }).join('');
+  return `<div class="veh-history">
+    <h3>最近の運行記録</h3>
+    ${rows}
+    <p class="fleet-entry-link"><a href="/fleet.html">車両運用ビューで他の車両の運用も見る →</a></p>
+  </div>`;
 }
 
 let currentId = new URLSearchParams(location.search).get('id') || '';
@@ -112,7 +140,7 @@ async function searchVehicle(id, push) {
     const rt = d.rtUpdatedAt ? `<div class="veh-meta">車両位置 ${new Date(d.rtUpdatedAt).toLocaleTimeString('ja-JP')} 時点</div>` : '';
     box.innerHTML = `<section class="led-panel veh-result">
       <div class="veh-id led glow-white">${esc(label)}</div>
-      ${meta}${running}${rt}
+      ${meta}${running}${rt}${historyHtml(d)}
     </section>`;
   } catch (e) {
     box.innerHTML = '<div class="veh-msg">情報を取得できませんでした。時間をおいて再度お試しください。</div>';

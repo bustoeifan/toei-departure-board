@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>系統の停留所一覧 | 都営バス発車標</title>
-<meta name="description" content="都営バスの系統ごとに、発車標が見られる停留所を一覧表示します。">
+<title>系統情報（停留所・時刻表・運行中車両） | 都営バス発車標</title>
+<meta name="description" content="都営バスの系統ごとに、全停留所の路線図・始発停留所基準の時刻表・現在運行中の車両を表示します。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="都営バス発車標">
 <meta property="og:description" content="都営バスの発車時刻・接近情報をリアルタイム表示">
@@ -14,6 +14,63 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<style>
+/* Ver.5.0: 系統ページ強化（style.cssは別担当のためここに記載。既存のrm-*路線図・車両チップの作法を再利用） */
+.rt-offices { color: #d7dae0; font-size: 14px; margin: 10px 0 0; line-height: 1.7; }
+.rt-offices .rt-offices-label { color: #9aa0a8; }
+.delay-summary {
+  margin: 10px 0 4px; padding: 9px 13px; border-radius: 8px;
+  border-left: 4px solid var(--led-amber); background: rgba(255,176,0,.13);
+  color: #ffd166; font-size: 14px; line-height: 1.6;
+}
+.rt-updated { color: #9aa0a8; font-size: 12px; margin: 4px 0 10px; }
+.rt-section { margin-top: 30px; }
+.rt-section-title {
+  font-size: clamp(19px, 4.6vw, 25px); margin: 0 0 4px;
+  border-bottom: 2px solid var(--rc, #3a3a44); padding-bottom: 6px;
+}
+.rt-section-note { color: #9aa0a8; font-size: 12.5px; line-height: 1.7; margin: 6px 0 0; }
+/* 方向別 全停留所路線図（rm-mapの縦線＋ノードを流用し、停留所名を発車標へのリンクにする） */
+.rt-stop-link {
+  color: #d7dae0; text-decoration: none; font-size: 14.5px; line-height: 1.5;
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.rt-stop-link:hover, .rt-stop-link:active { color: #fff; text-decoration: underline; }
+.rt-stop.is-terminal .rt-stop-link { color: #fff; font-weight: 700; }
+.rt-stop .platform-badge { font-size: .78rem; padding: 0 7px; }
+/* 時刻表タブ */
+.rt-day-tabs { display: flex; gap: 8px; margin: 12px 0 4px; flex-wrap: wrap; }
+.rt-day-tabs button {
+  font: inherit; font-size: 14px; cursor: pointer;
+  border: 1px solid #454552; background: #17171c; color: #e8eaee;
+  border-radius: 999px; padding: 8px 18px;
+}
+.rt-day-tabs button.is-active { background: var(--led-amber); color: #000; border-color: var(--led-amber); font-weight: 700; }
+.rt-day-tabs .rt-today { font-size: .82em; opacity: .85; }
+/* 時刻表（始発停留所基準） */
+.rt-tt-dir { margin: 16px 0 22px; }
+.rt-tt-title { font-size: clamp(17px, 4.2vw, 22px); margin: 0 0 8px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rt-tt-title .hs-yuki { font-size: .62em; }
+.rt-tt-from { font-size: .68em; color: #9aa0a8; font-family: "Hiragino Kaku Gothic ProN", sans-serif; }
+.rt-tt-table { border-top: 1px solid #23232a; }
+.rt-tt-row { display: flex; align-items: baseline; gap: 12px; padding: 7px 2px; border-bottom: 1px solid #1d1d22; }
+.rt-tt-hour {
+  flex: none; min-width: 3.2em; text-align: right;
+  font-size: 1.05rem; color: var(--rc, var(--led-amber));
+}
+.rt-tt-minutes { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 1.12rem; }
+.rt-tt-min { display: inline-flex; align-items: center; gap: 3px; }
+.rt-tt-last {
+  font-size: .62em; font-weight: 700; color: #000; background: var(--led-amber);
+  border-radius: 4px; padding: 0 4px; line-height: 1.5;
+  font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+}
+/* 運行中車両一覧（rm-vehicleチップをリンク化） */
+.rt-vehicles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+a.rm-vehicle { text-decoration: none; margin: 0; }
+a.rm-vehicle:hover, a.rm-vehicle:active { filter: brightness(1.18); }
+.rt-none { color: #9aa0a8; font-size: 14px; margin: 10px 0 0; }
+</style>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -23,14 +80,40 @@
 <header class="site">
   <h1><a href="/">都営バス発車標</a></h1>
 </header>
-<main>
+<main id="routeMain">
   <div class="route-head">
     <span id="routeChip"></span>
     <h2 class="route-title led glow-white" id="routeTitle">読み込み中…</h2>
   </div>
+  <p class="rt-offices" id="routeOffices" hidden></p>
+  <p class="delay-summary" id="routeDelay" hidden></p>
+  <p class="rt-updated" id="routeUpdated" hidden></p>
   <p class="lead" id="routeLead"></p>
   <p class="lead" id="routePositions" hidden><a id="routePositionsLink" href="#">この系統のバス位置情報（運行状況）を見る</a></p>
-  <div id="routeStops"></div>
+
+  <section class="rt-section" id="vehiclesSection" hidden>
+    <h3 class="rt-section-title led glow-white">運行中の車両<span class="rm-count" id="vehiclesCount"></span></h3>
+    <div id="routeVehicles"></div>
+    <p class="rt-section-note">車両を押すと車両検索ページで詳細が見られます。30秒ごとに自動更新します。位置は公式GTFS-RT（車両位置）の実データです。</p>
+  </section>
+
+  <section class="rt-section" id="stopsSection" hidden>
+    <h3 class="rt-section-title led glow-white">全停留所（路線図）</h3>
+    <p class="rt-section-note">方向別の全停留所です。停留所名を押すと、その停留所の発車標が表示されます。</p>
+    <div id="routeStops"></div>
+  </section>
+
+  <section class="rt-section" id="timetableSection" hidden>
+    <h3 class="rt-section-title led glow-white">時刻表（始発停留所基準）</h3>
+    <div class="rt-day-tabs" role="group" aria-label="曜日区分">
+      <button type="button" data-day="weekday">平日</button>
+      <button type="button" data-day="saturday">土曜</button>
+      <button type="button" data-day="holiday">休日</button>
+    </div>
+    <div id="routeTimetable"></div>
+    <p class="rt-section-note">始発停留所の発車時刻です。「終」は最終バスです。途中の停留所の時刻は、各停留所の発車標でご確認ください。</p>
+  </section>
+
   <p class="lead"><a href="/">トップページへ戻る</a></p>
 </main>
 <footer class="site">
@@ -39,61 +122,271 @@
   <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
 </footer>
 <script>
-const AREA_COLORS = { '東京・新橋・品川': '#ffb000', '湾岸（豊洲・有明・晴海）': '#38e1ff', '深川・門前仲町・錦糸町': '#3dff6e', '浅草・上野・北千住': '#ff8ac2', '葛西・小岩・新小岩・金町': '#c792ff', '渋谷・新宿・目黒': '#ffa040', '池袋・王子・巣鴨・春日': '#7ee787', 'その他': '#9aa0a8' };
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+// 車両表示ラベル：営業所記号があれば「S-M453」形式、無ければ車番のみ（発車標・位置情報と共通）
+function vehLabel(id, info) {
+  return info && info.symbol ? `${info.symbol}-${id}` : id;
+}
+// バスアイコン（位置情報ページと共通。ラッピング車両は車体を多色グラデーションで塗る）
+function wheelHole(cx) {
+  return `M${cx - 2.5} 18.3a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0`;
+}
+let wrapGradSeq = 0;
+function wrapGradient() {
+  wrapGradSeq += 1;
+  const id = `wgrad${wrapGradSeq}`;
+  return {
+    fill: `url(#${id})`,
+    defs: `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">`
+      + '<stop offset="0" stop-color="#ff3d7e"/><stop offset=".27" stop-color="#ff8a00"/>'
+      + '<stop offset=".5" stop-color="#ffd500"/><stop offset=".74" stop-color="#3ddc74"/>'
+      + '<stop offset="1" stop-color="#38a8ff"/></linearGradient></defs>',
+  };
+}
+function sideSvg(bodyPath, wrapped) {
+  if (wrapped) {
+    const g = wrapGradient();
+    return `<svg viewBox="0 0 48 24" width="36" height="18" fill="${g.fill}" fill-rule="evenodd" aria-hidden="true">${g.defs}<path d="${bodyPath}"/></svg>`;
+  }
+  return `<svg viewBox="0 0 48 24" width="36" height="18" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="${bodyPath}"/></svg>`;
+}
+const BUS_BODY_PATHS = {
+  erga: 'M3 17V8.5A3.5 3.5 0 0 1 6.5 5H38A6 6 0 0 1 44 10.5V17Z'
+    + 'M6.2 7.4h6.2v4.4H6.2ZM13.8 7.4H20v4.4h-6.2ZM21.4 7.4h6.2v4.4h-6.2ZM29 7.4h5v4.4h-5ZM35.8 7.4h6.4v5h-6.4Z'
+    + wheelHole(11) + wheelHole(37),
+  aero: 'M3 17V9A4 4 0 0 1 7 5h29a8.5 8.5 0 0 1 8.5 7.2V17Z'
+    + 'M6.4 7.4h26.6v4.4H6.4ZM35 7.2h7.2v5.4H35Z'
+    + wheelHole(11) + wheelHole(36),
+  medium: 'M9 17V8.5A3.5 3.5 0 0 1 12.5 5H37a6 6 0 0 1 6 5.5V17Z'
+    + 'M12.2 7.4h5.8v4.4h-5.8ZM19.4 7.4h5.8v4.4h-5.8ZM26.6 7.4h5v4.4h-5ZM33.4 7.4h6.6v5h-6.6Z'
+    + wheelHole(16) + wheelHole(36),
+  sora: 'M5 17V10A5 5 0 0 1 10 5h28a5 5 0 0 1 5 5v7Z'
+    + 'M8.2 7.4h25.6v4.4H8.2ZM35.6 7.4h5.6v4.8h-5.6Z'
+    + 'M13 12.6c1.7 2.1 2.5 3.3 2.5 4.4a2.5 2.5 0 1 1 -5 0c0-1.1.8-2.3 2.5-4.4Z'
+    + wheelHole(12) + wheelHole(36),
+  scania: 'M3 17V7a3 3 0 0 1 3-2.5h34L45 10v7Z'
+    + 'M6 6.6h6.8v4.4H6ZM14.2 6.6H21v4.4h-6.8ZM22.4 6.6h6.8v4.4h-6.8ZM30.6 6.6h5.6v4.4h-5.6ZM38 6.6h6v5.4h-6Z'
+    + wheelHole(11) + wheelHole(37),
+};
+const GENERIC_BODY_PATH = 'M12 2.5c-4.9 0-7.5 1.5-7.5 4.2V16c0 .8.3 1.4.8 1.9V20a1.5 1.5 0 0 0 1.5 1.5h.7A1.5 1.5 0 0 0 9 20v-.5h6V20a1.5 1.5 0 0 0 1.5 1.5h.7a1.5 1.5 0 0 0 1.5-1.5v-3.1c.5-.5.8-1.1.8-1.9V6.7c0-2.7-2.6-4.2-7.5-4.2zM6.5 10V6.9c0-1.2 1-2.4 5.5-2.4s5.5 1.2 5.5 2.4V10H6.5zm.1 4.3a1.6 1.6 0 1 1 3.2 0 1.6 1.6 0 0 1-3.2 0zm7.6 0a1.6 1.6 0 1 1 3.2 0 1.6 1.6 0 0 1-3.2 0z';
+function frontSvg(wrapped) {
+  if (wrapped) {
+    const g = wrapGradient();
+    return `<svg viewBox="0 0 24 24" width="21" height="21" fill="${g.fill}" fill-rule="evenodd" aria-hidden="true">${g.defs}<path d="${GENERIC_BODY_PATH}"/></svg>`;
+  }
+  return `<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="${GENERIC_BODY_PATH}"/></svg>`;
+}
+function busIconFor(model, wrapped) {
+  const m = String(model || '');
+  if (m.includes('MUM')) return { svg: sideSvg(BUS_BODY_PATHS.sora, wrapped), name: '燃料電池バス' };
+  if (m.includes('NB')) return { svg: sideSvg(BUS_BODY_PATHS.scania, wrapped), name: 'スカニア' };
+  if (m.includes('LR')) return { svg: sideSvg(BUS_BODY_PATHS.medium, wrapped), name: '中型車' };
+  if (m.includes('LV')) return { svg: sideSvg(BUS_BODY_PATHS.erga, wrapped), name: 'エルガ系' };
+  if (m.includes('MP')) return { svg: sideSvg(BUS_BODY_PATHS.aero, wrapped), name: 'エアロスター系' };
+  return { svg: frontSvg(wrapped), name: 'バス' };
+}
+function chipStyleFor(route, colorValue, textColorValue) {
+  const color = colorValue || '#666666';
+  const textColor = textColorValue || '#000';
+  // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
+  return route === '都０５－１'
+    ? `background:transparent;border:2px solid ${color};color:${color}`
+    : `background:${color};color:${textColor}`;
+}
+
 const routeName = new URLSearchParams(location.search).get('route') || '';
+const mainEl = document.getElementById('routeMain');
 const chipEl = document.getElementById('routeChip');
 const titleEl = document.getElementById('routeTitle');
 const leadEl = document.getElementById('routeLead');
-const stopsEl = document.getElementById('routeStops');
+const DAY_LABELS = { weekday: '平日', saturday: '土曜', holiday: '休日' };
+let currentDay = ''; // '' = 初回（サーバーの本日区分）。以降は選択中タブを保持して再取得する
+let todayDayType = '';
+let hasData = false;
+let fetchSeq = 0;
 
 function showNotFound() {
   titleEl.textContent = '系統が見つかりません';
-  leadEl.textContent = '指定された系統は、このサイトの対象停留所を通らないか、存在しない系統です。トップページの「系統から探す」から選び直してください。';
-  stopsEl.innerHTML = '';
+  leadEl.textContent = '指定された系統は存在しないか、このサイトで扱っていない系統です。トップページの「系統から探す」から選び直してください。';
+  for (const id of ['vehiclesSection', 'stopsSection', 'timetableSection']) {
+    document.getElementById(id).hidden = true;
+  }
 }
 
-fetch('/api/routes').then(r => r.json()).then(data => {
-  const entry = (data.routes || []).find(r => r.route === routeName);
-  if (!entry) { showNotFound(); return; }
-  document.title = `${entry.route} の停留所一覧 | 都営バス発車標`;
-  const color = entry.routeColor || '#666666';
-  const textColor = entry.routeTextColor || '#000';
+// 遅延サマリ（車両位置からの推定）。delaySummary が無い／null のときは表示しない
+function renderDelaySummary(ds) {
+  const el = document.getElementById('routeDelay');
+  if (!ds || typeof ds.medianMin !== 'number' || !ds.count) { el.hidden = true; el.textContent = ''; return; }
+  const mins = Math.round(ds.medianMin * 10) / 10;
+  el.textContent = mins > 0
+    ? `この系統は現在 約${mins}分遅れ気味です（車両位置からの推定・${ds.count}台）`
+    : `この系統は現在 ほぼ定刻で運行しています（車両位置からの推定・${ds.count}台）`;
+  el.hidden = false;
+}
+
+function vehicleHtml(v) {
+  const label = vehLabel(v.vehicleId, v.vehicleInfo);
+  const model = v.vehicleInfo && v.vehicleInfo.model ? `（${esc(v.vehicleInfo.model)}）` : '';
+  const wrapped = !!(v.vehicleInfo && v.vehicleInfo.wrap);
+  const icon = busIconFor(v.vehicleInfo && v.vehicleInfo.model, wrapped);
+  const state = v.state === 'stopped'
+    ? `「${esc(v.atStopName || '')}」に停車中`
+    : `次の停留所「${esc(v.nextStopName || '')}」へ走行中`;
+  const cls = v.state === 'stopped' ? 'is-stopped' : 'is-moving';
+  const wrap = wrapped
+    ? `<span class="rm-veh-wrap">ラッピング：${esc(v.vehicleInfo.wrap)}</span>`
+    : '';
+  return `<a class="rm-vehicle ${cls}" href="/vehicle.html?id=${encodeURIComponent(v.vehicleId)}">`
+    + `<span class="rm-bus-ico${wrapped ? ' is-wrapped' : ''}" title="${esc(icon.name)}${wrapped ? '（ラッピング車）' : ''}">${icon.svg}</span>`
+    + `<span class="rm-veh-main"><span class="rm-veh-label">${esc(label)}${model}</span>`
+    + `<span class="rm-veh-state">${esc(v.headsign || '')}ゆき・${state}</span>${wrap}</span></a>`;
+}
+
+function stopsHtml(directions) {
+  return (directions || []).map(d => {
+    const stops = d.stops || [];
+    let html = `<div class="rm-dir"><h4 class="rm-dir-title led glow-white">${esc(d.headsign)}<small class="hs-yuki">ゆき</small><span class="rm-count">全${stops.length}停留所</span></h4><div class="rm-map">`;
+    stops.forEach((s, i) => {
+      const target = s.slug || s.parentId || s.stopId || '';
+      const plat = s.platformCode ? `<span class="platform-badge">${esc(s.platformCode)}</span>` : '';
+      const terminal = (i === 0 || i === stops.length - 1) ? ' is-terminal' : '';
+      html += `<div class="rm-stop rt-stop${terminal}"><span class="rm-node"></span>`
+        + `<a class="rt-stop-link" href="/board?stop=${encodeURIComponent(target)}"><span>${esc(s.name)}</span>${plat}</a></div>`;
+    });
+    html += '</div></div>';
+    return html;
+  }).join('');
+}
+
+function timetableHtml(timetable) {
+  if (!timetable || !timetable.length) {
+    return '<p class="rt-none">この曜日区分の時刻表はありません。</p>';
+  }
+  return timetable.map(t => {
+    let html = `<div class="rt-tt-dir"><h4 class="rt-tt-title led glow-white">${esc(t.headsign)}<small class="hs-yuki">ゆき</small>`
+      + (t.fromStopName ? `<span class="rt-tt-from">${esc(t.fromStopName)}発</span>` : '') + '</h4>';
+    const hours = (t.hours || []).filter(h => h.minutes && h.minutes.length);
+    if (!hours.length) {
+      html += '<p class="rt-none">この方向の便はありません。</p></div>';
+      return html;
+    }
+    html += '<div class="rt-tt-table">';
+    for (const h of hours) {
+      const mins = h.minutes.map(m => {
+        const minute = m.minute != null && m.minute !== ''
+          ? String(m.minute).padStart(2, '0')
+          : String(m.time || '').split(':')[1] || '';
+        const last = m.isLast ? '<span class="rt-tt-last" title="最終バス">終</span>' : '';
+        return `<span class="rt-tt-min led">${esc(minute)}${last}</span>`;
+      }).join('');
+      html += `<div class="rt-tt-row"><span class="rt-tt-hour led">${esc(h.hour)}時</span><span class="rt-tt-minutes">${mins}</span></div>`;
+    }
+    html += '</div></div>';
+    return html;
+  }).join('');
+}
+
+function renderDayTabs() {
+  document.querySelectorAll('.rt-day-tabs button').forEach(btn => {
+    const day = btn.dataset.day;
+    btn.classList.toggle('is-active', day === currentDay);
+    btn.innerHTML = esc(DAY_LABELS[day] || day)
+      + (day === todayDayType ? '<span class="rt-today">（本日）</span>' : '');
+  });
+}
+
+function render(data) {
+  hasData = true;
+  todayDayType = data.todayDayType || todayDayType;
+  currentDay = data.day || currentDay || todayDayType;
+  document.title = `${data.route} 系統情報（停留所・時刻表・運行中車両） | 都営バス発車標`;
+  // 系統の公式カラーを、路線図の線・車両チップ・時刻表のアクセント色として使う
+  mainEl.style.setProperty('--rc', data.routeColor || '#ffb000');
+  mainEl.style.setProperty('--rtc', data.routeTextColor || '#000');
+  chipEl.innerHTML = '';
   const chip = document.createElement('span');
   chip.className = 'route-chip route-chip-big';
-  // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
-  chip.style.cssText = entry.route === '都０５－１'
-    ? `background:transparent;border:2px solid ${color};color:${color}`
-    : `background:${color};color:${textColor}`;
-  chip.textContent = entry.route;
+  chip.style.cssText = chipStyleFor(data.route, data.routeColor, data.routeTextColor);
+  chip.textContent = data.route;
   chipEl.appendChild(chip);
-  const posWrap = document.getElementById('routePositions');
-  const posLink = document.getElementById('routePositionsLink');
-  posLink.href = `/positions.html?route=${encodeURIComponent(entry.route)}`;
-  posWrap.hidden = false;
-  titleEl.textContent = `${entry.route} が通る停留所`;
-  leadEl.textContent = `このサイトで発車標が見られる停留所は ${entry.stops.length} か所です。停留所を選ぶと、その停留所の発車標が表示されます。`;
-  const grid = document.createElement('div');
-  grid.className = 'stop-grid';
-  for (const s of entry.stops) {
-    const a = document.createElement('a');
-    a.className = 'led-panel';
-    a.style.setProperty('--ac', AREA_COLORS[s.area] || AREA_COLORS['その他']);
-    a.href = `/board?stop=${encodeURIComponent(s.slug)}`;
-    const nm = document.createElement('div');
-    nm.className = 'nm led glow-white';
-    nm.textContent = s.name;
-    const nt = document.createElement('div');
-    nt.className = 'nt';
-    nt.textContent = s.area || '';
-    a.appendChild(nm);
-    a.appendChild(nt);
-    grid.appendChild(a);
+  titleEl.textContent = `${data.route} 系統情報`;
+
+  const officesEl = document.getElementById('routeOffices');
+  const officeNames = (data.offices || []).map(o => o.name).filter(Boolean);
+  if (officeNames.length) {
+    officesEl.innerHTML = `<span class="rt-offices-label">担当営業所：</span>${esc(officeNames.join('・'))}`;
+    officesEl.hidden = false;
+  } else {
+    officesEl.hidden = true;
   }
-  stopsEl.appendChild(grid);
-}).catch(() => {
-  titleEl.textContent = '読み込めませんでした';
-  leadEl.textContent = '系統情報を取得できませんでした。時間をおいて再度お試しください。';
+
+  renderDelaySummary(data.delaySummary);
+
+  const updatedEl = document.getElementById('routeUpdated');
+  const rt = data.rtUpdatedAt ? `・車両位置 ${new Date(data.rtUpdatedAt).toLocaleTimeString('ja-JP')} 時点` : '';
+  updatedEl.textContent = `最終更新 ${new Date().toLocaleTimeString('ja-JP')}${rt}・30秒ごとに自動更新`;
+  updatedEl.hidden = false;
+
+  const totalStops = (data.directions || []).reduce((a, d) => a + (d.stops || []).length, 0);
+  leadEl.textContent = `方向別の全停留所（延べ${totalStops}停留所）・始発停留所基準の時刻表・現在運行中の車両を表示します。`;
+
+  const posWrap = document.getElementById('routePositions');
+  document.getElementById('routePositionsLink').href = `/positions.html?route=${encodeURIComponent(data.route)}`;
+  posWrap.hidden = false;
+
+  const vehicles = data.vehicles || [];
+  document.getElementById('vehiclesCount').textContent = ` ${vehicles.length}台運行中`;
+  document.getElementById('routeVehicles').innerHTML = vehicles.length
+    ? `<div class="rt-vehicles">${vehicles.map(vehicleHtml).join('')}</div>`
+    : '<p class="rt-none">現在運行中のバスはありません</p>';
+  document.getElementById('vehiclesSection').hidden = false;
+
+  document.getElementById('routeStops').innerHTML = stopsHtml(data.directions);
+  document.getElementById('stopsSection').hidden = false;
+
+  renderDayTabs();
+  document.getElementById('routeTimetable').innerHTML = timetableHtml(data.timetable);
+  document.getElementById('timetableSection').hidden = false;
+}
+
+async function loadRoute() {
+  if (!routeName) { showNotFound(); return; }
+  const seq = ++fetchSeq;
+  const params = new URLSearchParams({ route: routeName });
+  if (currentDay) params.set('day', currentDay);
+  try {
+    const res = await fetch(`/api/route?${params.toString()}`);
+    if (seq !== fetchSeq) return; // 古い応答でタブ状態を上書きしない
+    if (res.status === 404) { showNotFound(); return; }
+    if (!res.ok) throw new Error('api error');
+    const data = await res.json();
+    if (seq !== fetchSeq) return;
+    if (!data || !data.route) { showNotFound(); return; }
+    render(data);
+  } catch (e) {
+    if (seq !== fetchSeq) return;
+    if (!hasData) {
+      titleEl.textContent = '読み込めませんでした';
+      leadEl.textContent = '系統情報を取得できませんでした。時間をおいて再度お試しください。';
+    }
+    // 表示済みの場合はそのまま残し、次回の自動更新で再試行する
+  }
+}
+
+document.querySelectorAll('.rt-day-tabs button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (btn.dataset.day === currentDay) return;
+    currentDay = btn.dataset.day;
+    renderDayTabs();
+    document.getElementById('routeTimetable').innerHTML = '<p class="rt-none">読み込み中…</p>';
+    loadRoute();
+  });
 });
+
+loadRoute();
+setInterval(loadRoute, 30000);
 </script>
 </body>
 </html>

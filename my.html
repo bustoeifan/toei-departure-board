@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マイ発車標 | 都営バス発車標</title>
+<meta name="description" content="お気に入り登録した都営バス停留所の直近の発車時刻をまとめて表示するマイ発車標です。20秒ごとに自動更新します。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="マイ発車標 | 都営バス発車標">
+<meta property="og:description" content="お気に入り停留所の直近の発車時刻をまとめて表示">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><circle cx='30' cy='38' r='9' fill='%23ffb000'/><circle cx='52' cy='38' r='9' fill='%233dff6e'/><circle cx='74' cy='38' r='9' fill='%2338e1ff'/><circle cx='30' cy='66' r='9' fill='%23f8f8f2'/><circle cx='52' cy='66' r='9' fill='%23ffb000'/><circle cx='74' cy='66' r='9' fill='%23ff5147'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script src="/pwa.js"></script>
+<style>
+  .my-updated { color: #9aa0a8; font-size: 12px; margin: 4px 0 14px; }
+  .my-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 720px) { .my-grid { grid-template-columns: 1fr; } }
+  .my-card { padding: 14px 16px 10px; min-width: 0; }
+  .my-card-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    border-bottom: 1px solid #2c2c34; padding-bottom: 8px;
+  }
+  .my-stop-name { font-size: 1.45rem; color: inherit; text-decoration: none; }
+  .my-stop-name:hover, .my-stop-name:active { text-decoration: underline dotted; }
+  .my-stop-area { color: #9aa0a8; font-size: 12px; }
+  .my-tt-link { font-size: 12.5px; white-space: nowrap; }
+  .my-group { padding: 10px 0 4px; border-bottom: 1px solid #23232a; }
+  .my-group:last-child { border-bottom: none; }
+  .my-group-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .my-group-head .route-chip { min-width: 64px; font-size: 15px; padding: 4px 7px; }
+  .my-group-head .headsign { flex: 1; min-width: 0; font-size: 1.12rem; line-height: 1.3; }
+  .my-group-head .hs-yuki { white-space: nowrap; font-size: .62em; margin-left: .35em; }
+  .my-delay { font-size: 13px; }
+  .my-deps { margin-top: 4px; }
+  .my-dep {
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+    padding: 5px 2px; border-top: 1px solid #1d1d22;
+  }
+  .my-dep:first-child { border-top: none; }
+  .my-dep-time { font-size: 1.55rem; line-height: 1.1; flex: none; }
+  .my-dep:not(.is-first) .my-dep-time { font-size: 1.2rem; }
+  .my-countdown { font-size: 1rem; }
+  .my-status { color: var(--led-cyan); font-size: .9rem; }
+  .my-veh-wrap { flex-basis: 100%; }
+  .my-veh { color: #c9e9ff; font-size: .9rem; }
+  .my-veh.est { color: #ecc987; }
+  .my-summary { color: #9aa0a8; font-size: 12.5px; margin-top: 8px; line-height: 1.7; }
+  .my-empty-card { padding: 22px 18px; line-height: 1.9; font-size: 15px; color: #d7dae0; }
+  .my-none { color: #9aa0a8; font-size: 14px; padding: 12px 0 6px; }
+</style>
+</head>
+<body>
+<header class="site">
+  <h1><a href="/">都営バス発車標</a></h1>
+</header>
+<main>
+  <h2 class="pos-page-title led glow-white">マイ発車標</h2>
+  <p class="lead">お気に入り登録した停留所の直近の発車時刻をまとめて表示します。停留所名を押すと、その停留所の発車標を開きます。20秒ごとに自動更新します。</p>
+  <p class="my-updated" id="updatedAt">接続中…</p>
+  <div id="myBody"><div class="my-empty-card led-panel">読み込み中…</div></div>
+  <p class="lead"><a href="/">トップページへ戻る</a></p>
+</main>
+<footer class="site">
+  <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。車両の所属・型式は都営バス資料館の公開資料をもとにしています。遅れ表示は車両位置からの推定です。実際の運行状況は東京都交通局の公式情報をご確認ください。</div>
+  <div class="feedback-note">表示の誤りやご要望は、SNSではなく下記のフォームからお知らせください。</div>
+  <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
+  <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
+</footer>
+<script>
+'use strict';
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function safeColor(c, fallback) {
+  return /^#[0-9a-fA-F]{3,8}$/.test(c || '') ? c : fallback;
+}
+function chipStyleFor(route, colorValue, textColorValue) {
+  const color = safeColor(colorValue, '#666666');
+  const textColor = safeColor(textColorValue, '#000000');
+  // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
+  return route === '都０５－１'
+    ? `background:transparent;border:2px solid ${color};color:${color}`
+    : `background:${color};color:${textColor}`;
+}
+function platformBadge(code) {
+  return code ? `<span class="platform-badge" title="のりば ${esc(code)}">${esc(code)}</span>` : '';
+}
+function fmtTime(v) {
+  if (!v) return '';
+  if (/^\d{1,2}:\d{2}/.test(String(v))) return String(v).slice(0, 5);
+  const d = new Date(v);
+  if (Number.isNaN(d.getTime())) return String(v);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+// 車両表示ラベル：営業所記号があれば「S-M453（型式）」形式
+function vehText(id, info) {
+  const label = info && info.symbol ? `${info.symbol}-${id}` : id;
+  return `車両 ${label}${info && info.model ? `（${info.model}）` : ''}`;
+}
+
+function depHtml(d, isFirst) {
+  const veh = d.vehicleId
+    ? `<span class="my-veh">${esc(vehText(d.vehicleId, d.vehicleInfo))}</span>`
+    : (d.vehicleEstimateId
+      ? `<span class="my-veh est">${esc(vehText(d.vehicleEstimateId, d.vehicleEstimateInfo))}（折り返し推定）</span>`
+      : '');
+  const lastBadge = d.isLast ? '<span class="last-badge sm">最終</span>' : '';
+  // 接近状況は充当車両が運行中な便にのみ表示する（推定車両には付けない）
+  const status = (d.vehicleId && d.status) ? `<span class="my-status">${esc(d.status)}</span>` : '';
+  let countdown = '';
+  if (typeof d.minutes === 'number') {
+    if (d.minutes <= 0) countdown = '<span class="my-countdown led glow-red blink">まもなく発車</span>';
+    else if (d.minutes <= 2) countdown = `<span class="my-countdown led glow-red blink">あと${d.minutes}分</span>`;
+    else countdown = `<span class="my-countdown led glow-cyan">あと${d.minutes}分</span>`;
+  }
+  return `<div class="my-dep${isFirst ? ' is-first' : ''}">
+    <span class="my-dep-time led glow-amber">${esc(fmtTime(d.time))}</span>
+    ${lastBadge}${countdown}${status}
+    ${veh ? `<span class="my-veh-wrap">${veh}</span>` : ''}
+  </div>`;
+}
+
+function groupHtml(g) {
+  const deps = (g.departures || []).slice(0, 3);
+  if (deps.length === 0) return '';
+  const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
+  const delay = g.delayMin ? `<span class="my-delay led glow-orange">約${esc(g.delayMin)}分遅れ（推定）</span>` : '';
+  return `<div class="my-group">
+    <div class="my-group-head">
+      <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
+      <span class="headsign led glow-white"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
+      ${platformBadge(g.platformCode)}${delay}
+    </div>
+    <div class="my-deps">${deps.map((d, i) => depHtml(d, i === 0)).join('')}</div>
+  </div>`;
+}
+
+function boardCardHtml(b) {
+  const stop = b.stop || {};
+  const boardStop = stop.slug || stop.parentStopId || '';
+  const groups = (b.groups || []).map(groupHtml).filter(Boolean).join('');
+  const summaryParts = [];
+  if (b.endedCount) summaryParts.push(`運行終了 ${b.endedCount}系統・行き先`);
+  if (b.suspendedCount) summaryParts.push(`本日運休 ${b.suspendedCount}系統・行き先`);
+  const summary = summaryParts.length ? `<div class="my-summary">${esc(summaryParts.join('　'))}</div>` : '';
+  return `<section class="led-panel my-card">
+    <div class="my-card-head">
+      <a class="my-stop-name led glow-white" href="/board?stop=${encodeURIComponent(boardStop)}">${esc(stop.name || boardStop)}</a>
+      ${stop.area ? `<span class="my-stop-area">${esc(stop.area)}</span>` : ''}
+      <a class="my-tt-link" href="/timetable.html?stop=${encodeURIComponent(boardStop)}">時刻表</a>
+    </div>
+    ${groups || '<div class="my-none">直近の発車はありません</div>'}
+    ${summary}
+  </section>`;
+}
+
+function renderEmpty() {
+  document.getElementById('updatedAt').textContent = '';
+  document.getElementById('myBody').innerHTML = `<div class="my-empty-card led-panel">
+    <p>お気に入り停留所がまだ登録されていません。</p>
+    <p>発車標ページで停留所を開き、「☆ お気に入り」ボタンを押すと、ここにその停留所の直近の発車時刻がまとめて表示されます。</p>
+    <p><a href="/">トップページから停留所を選ぶ</a></p>
+  </div>`;
+}
+
+async function refresh() {
+  const favs = (window.FavStops && window.FavStops.list()) || [];
+  if (favs.length === 0) { renderEmpty(); return; }
+  try {
+    const res = await fetch(`/api/my-board?stops=${encodeURIComponent(favs.join(','))}`);
+    if (!res.ok) throw new Error('api error');
+    const d = await res.json();
+    const now = new Date();
+    const rt = d.rtUpdatedAt ? `・接近情報 ${new Date(d.rtUpdatedAt).toLocaleTimeString('ja-JP')} 時点` : '';
+    document.getElementById('updatedAt').textContent =
+      `最終更新 ${now.toLocaleTimeString('ja-JP')}${rt}・20秒ごとに自動更新`;
+    const boards = d.boards || [];
+    document.getElementById('myBody').innerHTML = boards.length
+      ? `<div class="my-grid">${boards.map(boardCardHtml).join('')}</div>`
+      : '<div class="my-empty-card led-panel">お気に入り停留所の情報を取得できませんでした。</div>';
+  } catch (e) {
+    document.getElementById('updatedAt').textContent = '情報を取得できませんでした。再試行します。';
+  }
+}
+
+refresh();
+setInterval(refresh, 20000);
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 // - /api/ は常にネットワークから取得し、キャッシュしない（古い発車時刻を出さないため）。
 // - ページ遷移（HTML）はネットワーク優先、オフライン時のみキャッシュにフォールバック。
 // - 静的ファイル（CSS/JS/アイコン等）はキャッシュ優先＋裏で更新（stale-while-revalidate）。
-const CACHE = 'toei-board-v4';
+const CACHE = 'toei-board-v5';
 const PRECACHE = [
   '/',
   '/index.html',
@@ -12,6 +12,10 @@ const PRECACHE = [
   '/positions.html',
   '/vehicle.html',
   '/route.html',
+  '/timetable.html',
+  '/my.html',
+  '/fleet.html',
+  '/transfer.html',
   '/about.html',
   '/feedback.html',
   '/style.css',

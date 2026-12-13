@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>車両運用ビュー | 都営バス発車標</title>
+<meta name="description" content="都営バスの営業所ごとに、所属する全車両と現在の運行状況（系統・行き先・現在／次の停留所）をリアルタイムで表示します。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="車両運用ビュー | 都営バス発車標">
+<meta property="og:description" content="営業所ごとの所属車両と現在の運行状況を一覧表示">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><circle cx='30' cy='38' r='9' fill='%23ffb000'/><circle cx='52' cy='38' r='9' fill='%233dff6e'/><circle cx='74' cy='38' r='9' fill='%2338e1ff'/><circle cx='30' cy='66' r='9' fill='%23f8f8f2'/><circle cx='52' cy='66' r='9' fill='%23ffb000'/><circle cx='74' cy='66' r='9' fill='%23ff5147'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script src="/pwa.js"></script>
+<style>
+  .fleet-depots { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+  button.fleet-depot {
+    font: inherit; cursor: pointer; text-align: left;
+    background: #101014; color: #e8eaee;
+    border: 1px solid #33333c; border-radius: 10px; padding: 13px 14px;
+    transition: filter .15s ease, transform .15s ease;
+  }
+  button.fleet-depot:hover, button.fleet-depot:active { filter: brightness(1.35); transform: translateY(-1px); }
+  button.fleet-depot.is-active { border-color: var(--led-amber); box-shadow: 0 0 0 1px var(--led-amber); }
+  .fleet-depot-name { font-size: 16px; font-weight: 700; }
+  .fleet-depot-symbol { color: var(--led-amber); font-size: 13px; margin-left: 6px; }
+  .fleet-depot-count { color: #c0c5cf; font-size: 12.5px; margin-top: 4px; line-height: 1.6; }
+  .fleet-depot-count .running { color: var(--led-cyan); }
+  .fleet-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 24px 0 4px; }
+  .fleet-title { font-size: clamp(22px, 5.4vw, 32px); margin: 0; }
+  .fleet-summary { color: #c0c5cf; font-size: 13.5px; }
+  .fleet-updated { color: #9aa0a8; font-size: 12px; margin: 4px 0 10px; }
+  .fleet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin: 12px 0 6px; }
+  .fleet-card {
+    border: 1px solid #2c2c34; border-radius: 10px; background: #101014;
+    padding: 13px 14px; cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%;
+  }
+  .fleet-card:hover, .fleet-card:active { filter: brightness(1.3); }
+  .fleet-card.is-off { opacity: .62; }
+  .fleet-id { font-size: 19px; font-weight: 700; }
+  .fleet-model { color: #c0c5cf; font-size: 12.5px; margin-top: 3px; line-height: 1.6; }
+  .fleet-run { margin-top: 8px; font-size: 13px; line-height: 1.7; }
+  .fleet-run .route-chip { min-width: 60px; font-size: 13.5px; padding: 3px 7px; margin-right: 7px; vertical-align: middle; }
+  .fleet-run-where { color: var(--led-cyan); }
+  .fleet-off { margin-top: 8px; color: #8a8f98; font-size: 13px; }
+  .fleet-msg { color: #ecc987; font-size: 14.5px; margin: 14px 0; line-height: 1.8; }
+</style>
+</head>
+<body>
+<header class="site">
+  <h1><a href="/">都営バス発車標</a></h1>
+</header>
+<main>
+  <h2 class="pos-page-title led glow-white">車両運用ビュー</h2>
+  <p class="lead">営業所を選ぶと、所属する全車両と現在の運行状況が一覧で分かります。車両カードを押すと車両検索ページを開きます。30秒ごとに自動更新します。</p>
+  <div id="depotList" class="fleet-depots"><p class="lead">読み込み中…</p></div>
+  <div id="fleetBody"></div>
+  <p class="lead"><a href="/">トップページへ戻る</a></p>
+</main>
+<footer class="site">
+  <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。車両の所属・型式は都営バス資料館の公開資料、ラッピング情報は都バス運行情報サービスのラッピングバス検索をもとにしています。位置はGTFS-RTの実データに基づきますが、反映まで最大で数十秒の遅れがあります。</div>
+  <div class="feedback-note">表示の誤りやご要望は、SNSではなく下記のフォームからお知らせください。</div>
+  <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
+  <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
+</footer>
+<script>
+'use strict';
+const params = new URLSearchParams(location.search);
+let currentDepot = params.get('depot') || '';
+let depots = [];
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function safeColor(c, fallback) {
+  return /^#[0-9a-fA-F]{3,8}$/.test(c || '') ? c : fallback;
+}
+function chipStyleFor(route, colorValue, textColorValue) {
+  const color = safeColor(colorValue, '#666666');
+  const textColor = safeColor(textColorValue, '#000000');
+  // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
+  return route === '都０５－１'
+    ? `background:transparent;border:2px solid ${color};color:${color}`
+    : `background:${color};color:${textColor}`;
+}
+function vehLabel(id, info) {
+  return info && info.symbol ? `${info.symbol}-${id}` : id;
+}
+function runningWhere(run) {
+  if (!run) return '';
+  if (run.state === 'stopped' && run.atStopName) return `「${run.atStopName}」に停車中`;
+  if (run.nextStopName) return `次の停留所「${run.nextStopName}」へ走行中`;
+  if (run.atStopName) return `「${run.atStopName}」付近`;
+  return '走行中';
+}
+
+function renderDepots() {
+  const wrap = document.getElementById('depotList');
+  wrap.innerHTML = '';
+  for (const d of depots) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'fleet-depot' + (d.depot === currentDepot ? ' is-active' : '');
+    b.setAttribute('aria-pressed', d.depot === currentDepot ? 'true' : 'false');
+    b.innerHTML = `<div><span class="fleet-depot-name">${esc(d.depot)}営業所</span>${d.symbol ? `<span class="fleet-depot-symbol led">${esc(d.symbol)}</span>` : ''}</div>
+      <div class="fleet-depot-count">所属 ${esc(d.count)}台・<span class="running">運行中 ${esc(d.runningCount)}台</span></div>`;
+    b.addEventListener('click', () => selectDepot(d.depot, true));
+    wrap.appendChild(b);
+  }
+  if (!depots.length) wrap.innerHTML = '<p class="lead">営業所一覧を取得できませんでした。</p>';
+}
+
+function vehicleCardHtml(v) {
+  const info = v.info || {};
+  const label = vehLabel(v.id, info);
+  const wrap = info.wrap ? `<span class="wrap-badge">ラッピング：${esc(info.wrap)}</span>` : '';
+  let runHtml;
+  if (v.running) {
+    const run = v.running;
+    const chip = run.route
+      ? `<span class="route-chip" style="${chipStyleFor(run.route, run.routeColor, run.routeTextColor)}">${esc(run.route)}</span>`
+      : '';
+    const dest = run.headsign ? `${esc(run.headsign)}ゆき` : '';
+    runHtml = `<div class="fleet-run">${chip}${dest}<br><span class="fleet-run-where">${esc(runningWhere(run))}</span></div>`;
+  } else {
+    runHtml = '<div class="fleet-off">未運行</div>';
+  }
+  return `<button type="button" class="fleet-card${v.running ? '' : ' is-off'}" data-id="${esc(v.id)}">
+    <div class="fleet-id led glow-white">${esc(label)}${wrap}</div>
+    <div class="fleet-model">${esc(info.model || '型式不明')}</div>
+    ${runHtml}
+  </button>`;
+}
+
+async function loadDepotVehicles() {
+  const body = document.getElementById('fleetBody');
+  if (!currentDepot) {
+    body.innerHTML = '<p class="lead">上の営業所ボタンを選んでください。</p>';
+    return;
+  }
+  try {
+    const res = await fetch(`/api/fleet?depot=${encodeURIComponent(currentDepot)}`);
+    if (res.status === 404) {
+      body.innerHTML = '<div class="fleet-msg">この営業所は見つかりませんでした。上のボタンから選び直してください。</div>';
+      return;
+    }
+    if (!res.ok) throw new Error('api error');
+    const d = await res.json();
+    const vehicles = d.vehicles || [];
+    const runningCount = vehicles.filter((v) => v.running).length;
+    const now = new Date();
+    const rt = d.rtUpdatedAt ? `・車両位置 ${new Date(d.rtUpdatedAt).toLocaleTimeString('ja-JP')} 時点` : '';
+    body.innerHTML = `
+      <div class="fleet-head">
+        <h3 class="fleet-title led glow-white">${esc(d.depot || currentDepot)}営業所${d.symbol ? `（${esc(d.symbol)}）` : ''}</h3>
+        <span class="fleet-summary">所属 ${vehicles.length}台・運行中 ${runningCount}台・未運行 ${vehicles.length - runningCount}台</span>
+      </div>
+      <p class="fleet-updated">最終更新 ${now.toLocaleTimeString('ja-JP')}${rt}・30秒ごとに自動更新</p>
+      <div class="fleet-grid">${vehicles.map(vehicleCardHtml).join('')}</div>`;
+    body.querySelectorAll('.fleet-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        location.href = `/vehicle.html?id=${encodeURIComponent(card.getAttribute('data-id'))}`;
+      });
+    });
+  } catch (e) {
+    // 自動更新の失敗時は表示中の内容を残し、次回に再試行する
+    if (!body.querySelector('.fleet-grid')) {
+      body.innerHTML = '<div class="fleet-msg">車両情報を取得できませんでした。時間をおいて再度お試しください。</div>';
+    }
+  }
+}
+
+function selectDepot(depot, push) {
+  currentDepot = depot;
+  if (push) history.replaceState(null, '', `/fleet.html?depot=${encodeURIComponent(depot)}`);
+  document.title = `${depot}営業所 車両運用ビュー | 都営バス発車標`;
+  renderDepots();
+  document.getElementById('fleetBody').innerHTML = '<p class="lead">読み込み中…</p>';
+  loadDepotVehicles();
+}
+
+async function loadDepots() {
+  try {
+    const res = await fetch('/api/fleet');
+    if (!res.ok) throw new Error('api error');
+    const d = await res.json();
+    depots = d.depots || [];
+    renderDepots();
+  } catch (e) {
+    if (!depots.length) {
+      document.getElementById('depotList').innerHTML = '<p class="lead">営業所一覧を取得できませんでした。再試行します。</p>';
+    }
+  }
+}
+
+async function init() {
+  await loadDepots();
+  if (currentDepot) {
+    document.title = `${currentDepot}営業所 車両運用ビュー | 都営バス発車標`;
+    renderDepots();
+    loadDepotVehicles();
+  } else {
+    document.getElementById('fleetBody').innerHTML = '<p class="lead">上の営業所ボタンを選んでください。</p>';
+  }
+  setInterval(() => {
+    loadDepots();
+    if (currentDepot) loadDepotVehicles();
+  }, 30000);
+}
+
+init();
+</script>
+</body>
+</html>

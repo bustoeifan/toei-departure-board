@@ -14,6 +14,44 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+/* Ver.5.0: Leaflet実地図＋遅延表示（style.cssは別担当のためここに記載） */
+.delay-summary {
+  margin: 8px 0 4px; padding: 9px 13px; border-radius: 8px;
+  border-left: 4px solid var(--led-amber); background: rgba(255,176,0,.13);
+  color: #ffd166; font-size: 14px; line-height: 1.6;
+}
+#posMap.pos-map { cursor: grab; touch-action: auto; background: #e8e4dc; z-index: 0; }
+#posMap.pos-map:active { cursor: grabbing; }
+.leaflet-container { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; }
+.leaflet-div-icon.veh-div-icon {
+  background: transparent; border: none;
+  display: flex; align-items: center; justify-content: center;
+}
+.veh-marker {
+  display: inline-flex; padding: 2px; border-radius: 8px;
+  background: rgba(0,0,0,.55); box-shadow: 0 2px 8px rgba(0,0,0,.45);
+}
+/* ラッピング車両は虹色グラデーション枠 */
+.veh-marker.is-wrapped {
+  padding: 3px;
+  background: linear-gradient(90deg, #ff3d7e, #ff8a00, #ffd500, #3ddc74, #38a8ff);
+}
+.veh-marker-inner {
+  background: var(--rc, #ffb000); color: var(--rtc, #000);
+  font-size: 11px; font-weight: 700; line-height: 1.5; white-space: nowrap;
+  padding: 1px 7px; border-radius: 6px;
+}
+.veh-popup { font-size: 13px; line-height: 1.7; color: #111; }
+.veh-popup .vp-label { font-weight: 700; font-size: 14px; }
+.veh-popup .vp-wrap {
+  display: inline-block; margin-top: 2px; background: #111; color: #fff;
+  font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 8px;
+}
+.stop-tooltip { font-size: 12px; font-weight: 700; }
+.pos-map-fallback { padding: 18px; color: #333; font-size: 14px; line-height: 1.7; }
+</style>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="/icon-192.png">
@@ -38,6 +76,7 @@
       <span id="posChip"></span>
       <h3 class="route-title led glow-white" id="posTitle"></h3>
     </div>
+    <p class="delay-summary" id="posDelay" hidden></p>
     <p class="pos-updated" id="posUpdated"></p>
     <div class="pos-view-toggle" role="group" aria-label="表示切替">
       <button id="viewDiagram" type="button">路線図</button>
@@ -45,14 +84,8 @@
     </div>
     <div id="posBody"></div>
     <div id="posMapWrap" class="pos-map-wrap" hidden>
-      <canvas id="posMap" class="pos-map" aria-label="バス位置の地図"></canvas>
-      <div class="pos-map-ctrl">
-        <button id="mapZoomIn" type="button" aria-label="拡大">＋</button>
-        <button id="mapZoomOut" type="button" aria-label="縮小">－</button>
-        <button id="mapFit" type="button" aria-label="全体表示">全体</button>
-      </div>
-      <div id="posMapInfo" class="pos-map-info">車両マーカーを押すと詳細が表示されます。ドラッグで移動、ボタンやホイールで拡大縮小できます。</div>
-      <p class="pos-map-note">地図は停留所の座標（GTFS）と車両の実位置（GTFS-RTの緯度経度）をもとに描いた模式図です。道路形状は表示されません。ラッピング車両は虹色の枠で表示します。</p>
+      <div id="posMap" class="pos-map" aria-label="バス位置の地図"></div>
+      <p class="pos-map-note">地図タイル：© OpenStreetMap contributors。路線は系統色の線、停留所は小さな円（押す／なぞると名前が表示されます）、バスは系統色の車番マーカーで表示します。ラッピング車両は虹色の枠で表示します。車両マーカーを押すと詳細が表示されます。</p>
     </div>
   </section>
 
@@ -64,6 +97,7 @@
   <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
   <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
 </footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -185,6 +219,7 @@ async function loadPositions() {
     const rt = data.rtUpdatedAt ? `・車両位置 ${new Date(data.rtUpdatedAt).toLocaleTimeString('ja-JP')} 時点` : '';
     updated.textContent = `最終更新 ${new Date().toLocaleTimeString('ja-JP')}${rt}・25秒ごとに自動更新`;
     lastPosData = data;
+    renderDelaySummary(data.delaySummary);
     renderPositions();
   } catch (e) {
     updated.textContent = '情報を取得できませんでした。再試行します。';
@@ -235,12 +270,31 @@ function dirHtml(d) {
 }
 
 
-// ===== 地図表示（Canvas模式図） =====
-// 外部タイルは使わず、停留所座標（GTFS stops.txt）と車両の実位置（GTFS-RT緯度経度）だけで描く。
+// ===== 地図表示（Leaflet + OpenStreetMapタイル） =====
+// 路線形状（directions[].shape、無ければ停留所座標を結ぶ）と車両の実位置（GTFS-RT緯度経度）を実地図に重ねる。
 let lastPosData = null;
 let viewMode = 'diagram';
 try { viewMode = localStorage.getItem('posViewMode') === 'map' ? 'map' : 'diagram'; } catch (e) { /* ignore */ }
-const mapState = { scale: 1, cx: 0, cy: 0, fitted: false, markers: [] };
+let leafletMap = null;
+let leafletLayer = null;
+// 路線全体へのfitは系統切替時（と初回表示時）のみ。25秒自動更新では中心・ズームを保持する
+let mapNeedFit = true;
+
+function safeColor(c, fallback) {
+  return /^#[0-9a-fA-F]{3,8}$/.test(String(c || '')) ? c : fallback;
+}
+
+// 遅延サマリ（車両位置からの推定）。delaySummary が無い／null のときは表示しない
+function renderDelaySummary(ds) {
+  const el = document.getElementById('posDelay');
+  if (!el) return;
+  if (!ds || typeof ds.medianMin !== 'number' || !ds.count) { el.hidden = true; el.textContent = ''; return; }
+  const mins = Math.round(ds.medianMin * 10) / 10;
+  el.textContent = mins > 0
+    ? `この系統は現在 約${mins}分遅れ気味です（車両位置からの推定・${ds.count}台）`
+    : `この系統は現在 ほぼ定刻で運行しています（車両位置からの推定・${ds.count}台）`;
+  el.hidden = false;
+}
 
 function renderPositions() {
   const body = document.getElementById('posBody');
@@ -251,7 +305,7 @@ function renderPositions() {
   if (viewMode === 'map') {
     body.hidden = true;
     wrap.hidden = false;
-    drawMap();
+    updateLeafletMap();
   } else {
     wrap.hidden = true;
     body.hidden = false;
@@ -262,215 +316,113 @@ function renderPositions() {
 function setViewMode(mode) {
   viewMode = mode;
   try { localStorage.setItem('posViewMode', mode); } catch (e) { /* ignore */ }
-  if (mode === 'map') mapState.fitted = false;
   renderPositions();
 }
 
-function mapPoints(data) {
-  const stops = [];
-  const vehicles = [];
-  for (const d of data.directions) {
-    for (const s of d.stops) {
-      if (typeof s.lat === 'number' && typeof s.lon === 'number') stops.push({ ...s, headsign: d.headsign });
-    }
-    for (const v of d.vehicles) {
-      if (typeof v.lat === 'number' && typeof v.lon === 'number') vehicles.push({ ...v, headsign: v.headsign || d.headsign });
-    }
+function ensureLeafletMap() {
+  if (leafletMap) return leafletMap;
+  const el = document.getElementById('posMap');
+  if (typeof L === 'undefined') {
+    el.innerHTML = '<div class="pos-map-fallback">地図ライブラリを読み込めませんでした。通信環境をご確認のうえ、ページを再読み込みしてください。路線図モードはそのままご利用いただけます。</div>';
+    return null;
   }
-  return { stops, vehicles };
+  leafletMap = L.map('posMap');
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© OpenStreetMap contributors',
+  }).addTo(leafletMap);
+  leafletLayer = L.layerGroup().addTo(leafletMap);
+  leafletMap.setView([35.68, 139.69], 12);
+  return leafletMap;
 }
 
-function drawMap() {
-  const canvas = document.getElementById('posMap');
-  if (!canvas || !lastPosData) return;
-  const dpr = window.devicePixelRatio || 1;
-  const w = canvas.clientWidth;
-  const h = canvas.clientHeight;
-  if (!w || !h) return;
-  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-  }
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = '#07080a';
-  ctx.fillRect(0, 0, w, h);
-
-  const { stops, vehicles } = mapPoints(lastPosData);
-  const all = [...stops, ...vehicles];
-  if (!all.length) {
-    ctx.fillStyle = '#9aa0a8';
-    ctx.font = '14px sans-serif';
-    ctx.fillText('地図に表示できる座標がありません', 16, 28);
-    mapState.markers = [];
-    return;
-  }
-  // 緯度経度→平面座標（経度は緯度で補正）
-  const lat0 = all.reduce((a, p) => a + p.lat, 0) / all.length;
-  const kx = Math.cos(lat0 * Math.PI / 180);
-  const proj = (p) => ({ x: p.lon * kx, y: -p.lat });
-  const pts = all.map(proj);
-  const minX = Math.min(...pts.map(p => p.x));
-  const maxX = Math.max(...pts.map(p => p.x));
-  const minY = Math.min(...pts.map(p => p.y));
-  const maxY = Math.max(...pts.map(p => p.y));
-  const pad = 46;
-  const fitScale = Math.min((w - pad * 2) / Math.max(maxX - minX, 1e-9), (h - pad * 2) / Math.max(maxY - minY, 1e-9));
-  if (!mapState.fitted) {
-    mapState.scale = fitScale;
-    mapState.cx = (minX + maxX) / 2;
-    mapState.cy = (minY + maxY) / 2;
-    mapState.fitted = true;
-    mapState.fitScale = fitScale;
-  }
-  const toPx = (p) => {
-    const q = proj(p);
-    return { x: w / 2 + (q.x - mapState.cx) * mapState.scale, y: h / 2 + (q.y - mapState.cy) * mapState.scale };
-  };
-  const rc = lastPosData.routeColor || '#ffb000';
-  const rtc = lastPosData.routeTextColor || '#000';
-
-  // 路線（方向ごとの停留所列を結ぶ線）
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = rc;
-  ctx.globalAlpha = 0.55;
-  for (const d of lastPosData.directions) {
-    ctx.beginPath();
-    let started = false;
-    for (const s of d.stops) {
-      if (typeof s.lat !== 'number' || typeof s.lon !== 'number') continue;
-      const p = toPx(s);
-      if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y);
-    }
-    if (started) ctx.stroke();
-  }
-  ctx.globalAlpha = 1;
-
-  // 停留所ドットと名前（始終点は常時、他は拡大時のみ）
-  const showAllNames = mapState.scale > (mapState.fitScale || fitScale) * 2.2;
-  ctx.font = '11px sans-serif';
-  for (const d of lastPosData.directions) {
-    d.stops.forEach((s, i) => {
-      if (typeof s.lat !== 'number' || typeof s.lon !== 'number') return;
-      const p = toPx(s);
-      if (p.x < -60 || p.x > w + 60 || p.y < -40 || p.y > h + 40) return;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#101014';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#aeb4bf';
-      ctx.stroke();
-      if (showAllNames || i === 0 || i === d.stops.length - 1) {
-        ctx.fillStyle = 'rgba(215,218,224,.92)';
-        ctx.fillText(s.name, p.x + 7, p.y + 4);
-      }
-    });
-  }
-
-  // 車両マーカー（系統色の地に車番。ラッピング車両は虹色の枠）
-  mapState.markers = [];
-  ctx.font = 'bold 11px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  for (const v of vehicles) {
-    const p = toPx(v);
-    if (p.x < -70 || p.x > w + 70 || p.y < -40 || p.y > h + 40) continue;
-    const label = vehLabel(v.vehicleId, v.vehicleInfo);
-    const tw = ctx.measureText(label).width;
-    const bw = tw + 14;
-    const bh = 20;
-    const x = p.x - bw / 2;
-    const y = p.y - bh / 2;
-    ctx.beginPath();
-    if (ctx.roundRect) ctx.roundRect(x, y, bw, bh, 6); else ctx.rect(x, y, bw, bh);
-    ctx.fillStyle = rc;
-    ctx.fill();
-    const wrapped = !!(v.vehicleInfo && v.vehicleInfo.wrap);
-    if (wrapped) {
-      const grad = ctx.createLinearGradient(x, y, x + bw, y + bh);
-      grad.addColorStop(0, '#ff3d7e');
-      grad.addColorStop(0.35, '#ff8a00');
-      grad.addColorStop(0.55, '#ffd500');
-      grad.addColorStop(0.78, '#3ddc74');
-      grad.addColorStop(1, '#38a8ff');
-      ctx.lineWidth = 3.5;
-      ctx.strokeStyle = grad;
-    } else {
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = 'rgba(0,0,0,.55)';
-    }
-    ctx.stroke();
-    ctx.fillStyle = rtc;
-    ctx.fillText(label, p.x, p.y + 0.5);
-    mapState.markers.push({ x, y, w: bw, h: bh, vehicle: v });
-  }
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'alphabetic';
-  if (!vehicles.length) {
-    ctx.fillStyle = '#9aa0a8';
-    ctx.font = '14px sans-serif';
-    ctx.fillText('現在運行中のバスはありません', 16, 28);
-  }
+function vehiclePopupHtml(v) {
+  const label = vehLabel(v.vehicleId, v.vehicleInfo);
+  const model = v.vehicleInfo && v.vehicleInfo.model ? `（${esc(v.vehicleInfo.model)}）` : '';
+  const state = v.state === 'stopped'
+    ? `「${esc(v.atStopName || '')}」に停車中`
+    : `次の停留所「${esc(v.nextStopName || '')}」へ走行中`;
+  const wrap = v.vehicleInfo && v.vehicleInfo.wrap
+    ? `<br><span class="vp-wrap">ラッピング：${esc(v.vehicleInfo.wrap)}</span>`
+    : '';
+  return `<div class="veh-popup"><span class="vp-label">${esc(label)}${model}</span><br>${esc(v.headsign || '')}ゆき・${state}${wrap}</div>`;
 }
 
-function initMapControls() {
-  const canvas = document.getElementById('posMap');
-  if (!canvas) return;
-  document.getElementById('viewDiagram').addEventListener('click', () => setViewMode('diagram'));
-  document.getElementById('viewMap').addEventListener('click', () => setViewMode('map'));
-  const zoom = (factor) => {
-    mapState.scale = Math.max((mapState.fitScale || 1) * 0.4, Math.min((mapState.fitScale || 1) * 30, mapState.scale * factor));
-    drawMap();
-  };
-  document.getElementById('mapZoomIn').addEventListener('click', () => zoom(1.35));
-  document.getElementById('mapZoomOut').addEventListener('click', () => zoom(1 / 1.35));
-  document.getElementById('mapFit').addEventListener('click', () => { mapState.fitted = false; drawMap(); });
-  canvas.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15);
-  }, { passive: false });
-  let drag = null;
-  canvas.addEventListener('pointerdown', (e) => {
-    drag = { x: e.clientX, y: e.clientY, cx: mapState.cx, cy: mapState.cy, moved: false };
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    const dx = e.clientX - drag.x;
-    const dy = e.clientY - drag.y;
-    if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
-    mapState.cx = drag.cx - dx / mapState.scale;
-    mapState.cy = drag.cy - dy / mapState.scale;
-    drawMap();
-  });
-  canvas.addEventListener('pointerup', (e) => {
-    const wasDrag = drag && drag.moved;
-    drag = null;
-    if (wasDrag) return;
-    const rect = canvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-    const hit = [...mapState.markers].reverse().find(m => mx >= m.x && mx <= m.x + m.w && my >= m.y && my <= m.y + m.h);
-    const info = document.getElementById('posMapInfo');
-    if (hit) {
-      const v = hit.vehicle;
+function updateLeafletMap() {
+  const map = ensureLeafletMap();
+  if (!map || !lastPosData) return;
+  // 非表示→表示の切替直後はサイズが確定していないため、描画前に再計測する
+  map.invalidateSize(false);
+  leafletLayer.clearLayers();
+  const rc = safeColor(lastPosData.routeColor, '#ffb000');
+  const rtc = safeColor(lastPosData.routeTextColor, '#000000');
+  const bounds = L.latLngBounds([]);
+  const seenStops = new Set();
+
+  for (const d of lastPosData.directions || []) {
+    // 路線ポリライン（shape優先、空なら停留所座標を結ぶ）。方向ごとに描く
+    let line = Array.isArray(d.shape)
+      ? d.shape.filter(p => Array.isArray(p) && typeof p[0] === 'number' && typeof p[1] === 'number')
+      : [];
+    if (!line.length) {
+      line = (d.stops || [])
+        .filter(st => typeof st.lat === 'number' && typeof st.lon === 'number')
+        .map(st => [st.lat, st.lon]);
+    }
+    if (line.length >= 2) {
+      L.polyline(line, { color: rc, weight: 5, opacity: 0.85 }).addTo(leafletLayer);
+      line.forEach(p => bounds.extend(p));
+    }
+    // 停留所マーカー（小さい円＋名前ツールチップ／ポップアップ）
+    for (const st of d.stops || []) {
+      if (typeof st.lat !== 'number' || typeof st.lon !== 'number') continue;
+      bounds.extend([st.lat, st.lon]);
+      const key = `${st.name}|${st.lat}|${st.lon}`;
+      if (seenStops.has(key)) continue;
+      seenStops.add(key);
+      const plat = st.platformCode ? `（${st.platformCode}番のりば）` : '';
+      L.circleMarker([st.lat, st.lon], {
+        radius: 4.5, color: '#1a1a1a', weight: 1.5,
+        fillColor: rc, fillOpacity: 1,
+      }).addTo(leafletLayer)
+        .bindTooltip(`${esc(st.name)}${esc(plat)}`, { direction: 'top', offset: [0, -6], className: 'stop-tooltip' })
+        .bindPopup(`<div class="veh-popup"><span class="vp-label">${esc(st.name)}</span>${esc(plat)}</div>`);
+    }
+    // 車両マーカー（系統色地＋車番ラベル。ラッピング車両は虹色グラデーション枠）
+    for (const v of d.vehicles || []) {
+      if (typeof v.lat !== 'number' || typeof v.lon !== 'number') continue;
       const label = vehLabel(v.vehicleId, v.vehicleInfo);
-      const model = v.vehicleInfo ? `（${v.vehicleInfo.model}）` : '';
-      const wrap = v.vehicleInfo && v.vehicleInfo.wrap ? `／ラッピング：${v.vehicleInfo.wrap}` : '';
-      const state = v.state === 'stopped' ? `「${v.atStopName || ''}」に停車中` : `次の停留所「${v.nextStopName || ''}」へ走行中`;
-      info.textContent = `${label}${model}：${v.headsign || ''}ゆき・${state}${wrap}`;
+      const wrapped = !!(v.vehicleInfo && v.vehicleInfo.wrap);
+      const w = Math.max(44, label.length * 8 + 20);
+      const icon = L.divIcon({
+        className: 'veh-div-icon',
+        html: `<span class="veh-marker${wrapped ? ' is-wrapped' : ''}" style="--rc:${rc};--rtc:${rtc}"><span class="veh-marker-inner">${esc(label)}</span></span>`,
+        iconSize: [w, 24],
+        iconAnchor: [w / 2, 12],
+      });
+      L.marker([v.lat, v.lon], { icon, zIndexOffset: 1000, title: label })
+        .addTo(leafletLayer)
+        .bindPopup(vehiclePopupHtml({ ...v, headsign: v.headsign || d.headsign }));
     }
-  });
-  window.addEventListener('resize', () => { if (viewMode === 'map') drawMap(); });
+  }
+
+  if (mapNeedFit && bounds.isValid()) {
+    map.fitBounds(bounds, { padding: [30, 30] });
+    mapNeedFit = false;
+  }
 }
-initMapControls();
+
+document.getElementById('viewDiagram').addEventListener('click', () => setViewMode('diagram'));
+document.getElementById('viewMap').addEventListener('click', () => setViewMode('map'));
 
 function selectRoute(route) {
   currentRoute = route;
   const panel = document.getElementById('posPanel');
   panel.hidden = false;
   document.getElementById('posBody').innerHTML = '<div class="tab-none">読み込み中…</div>';
+  mapNeedFit = true;
+  renderDelaySummary(null);
+  if (leafletLayer) leafletLayer.clearLayers();
   history.replaceState(null, '', `/positions.html?route=${encodeURIComponent(route)}`);
   loadPositions();
   if (refreshTimer) clearInterval(refreshTimer);
