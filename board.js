@@ -32,8 +32,8 @@ function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-const AREA_ORDER = ['東京・新橋・品川', '湾岸（豊洲・有明・晴海）', '深川・門前仲町・錦糸町', '浅草', '葛西・臨海・船堀', '渋谷・池袋・王子・巣鴨', 'その他'];
-const AREA_COLORS = { '東京・新橋・品川': '#ffb000', '湾岸（豊洲・有明・晴海）': '#38e1ff', '深川・門前仲町・錦糸町': '#3dff6e', '浅草': '#ff8ac2', '葛西・臨海・船堀': '#c792ff', '渋谷・池袋・王子・巣鴨': '#ffa040', 'その他': '#9aa0a8' };
+const AREA_ORDER = ['東京・新橋・品川', '湾岸（豊洲・有明・晴海）', '深川・門前仲町・錦糸町', '浅草・上野・北千住', '葛西・小岩・新小岩・金町', '渋谷・新宿・目黒', '池袋・王子・巣鴨・春日', 'その他'];
+const AREA_COLORS = { '東京・新橋・品川': '#ffb000', '湾岸（豊洲・有明・晴海）': '#38e1ff', '深川・門前仲町・錦糸町': '#3dff6e', '浅草・上野・北千住': '#ff8ac2', '葛西・小岩・新小岩・金町': '#c792ff', '渋谷・新宿・目黒': '#ffa040', '池袋・王子・巣鴨・春日': '#7ee787', 'その他': '#9aa0a8' };
 
 function renderTabs(filter = '') {
   const nav = document.getElementById('stopTabs');
@@ -71,57 +71,56 @@ function vehLabel(id, info) {
   return info && info.symbol ? `${info.symbol}-${id}` : id;
 }
 
+// のりば番号バッジ（GTFS platform_code がある場合のみ。公式発車案内の黄色バッジ風）
+function platformBadge(code) {
+  return code ? `<span class="platform-badge" title="のりば ${esc(code)}">${esc(code)}</span>` : '';
+}
+
+// 1便分の行：時刻（クリックで便詳細）＋のりばバッジ＋車両（S-M453（型式）形式、推定は明示）
+// ＋最終バッジ＋接近状況。先頭便にはカウントダウン・遅れ推定も付ける。
+function depRowHtml(d, isFirst, platformCode) {
+  const veh = d.vehicleId
+    ? `<span class="dep-veh">車両 ${esc(vehLabel(d.vehicleId, d.vehicleInfo))}${d.vehicleInfo ? `（${esc(d.vehicleInfo.model)}）` : ''}</span>`
+    : (d.vehicleEstimateId
+      ? `<span class="dep-veh est">車両 ${esc(vehLabel(d.vehicleEstimateId, d.vehicleEstimateInfo))}${d.vehicleEstimateInfo ? `（${esc(d.vehicleEstimateInfo.model)}）` : ''}（折り返し推定）</span>`
+      : '');
+  const lastBadge = d.isLast ? '<span class="last-badge sm">最終</span>' : '';
+  // 接近状況は充当車両が運行中（GTFS-RTで追跡可能）な便にのみ表示する（推定車両には付けない）
+  let status = '';
+  if (d.vehicleId && d.status) {
+    status = `<span class="dep-status${d.statusKind === 'at-stop' ? ' at-stop' : ''}">${esc(d.status)}</span>`;
+  }
+  let extra = '';
+  if (isFirst) {
+    let countdown;
+    if (d.minutes <= 0) countdown = '<span class="countdown led glow-red blink">まもなく発車</span>';
+    else if (d.minutes <= 2) countdown = `<span class="countdown led glow-red blink">あと${d.minutes}分</span>`;
+    else countdown = `<span class="countdown led glow-cyan">あと${d.minutes}分</span>`;
+    const delay = d.delayMin ? `<span class="delay led glow-orange">約${d.delayMin}分遅れ（推定）</span>` : '';
+    extra = countdown + delay;
+  }
+  return `<div class="dep-row${isFirst ? ' is-first' : ''}">
+    <span class="dep-time led glow-amber dep-click" data-trip="${esc(d.tripId || '')}" data-stop="${esc(d.stopId || '')}" title="停留所一覧を表示">${fmtTime(d.time)}</span>
+    ${platformBadge(platformCode)}${lastBadge}${status}${extra}
+    ${veh ? `<span class="dep-veh-wrap">${veh}</span>` : ''}
+  </div>`;
+}
+
+// 系統＋行き先ごとのブロック（公式の停留所発車案内表示風：左に系統色の帯、
+// 行き先を大きく、発車時刻を最大5本）。経由はGTFSに情報が無いため表示しない。
 function lineHtml(g) {
   const deps = g.departures || [];
   if (deps.length === 0) return '';
-  const first = deps[0];
-  // 系統カラーはGTFS公式の route_color（みんくるガイド／フルカラーLEDと統一された色）を使う
   const color = g.routeColor || routeColor(g.route);
-  const textColor = g.routeTextColor || '#000';
-  // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で都05-2（ベタ塗り）と区別する
-  const chipStyle = g.route === '都０５－１'
-    ? `background:transparent;border:2px solid ${color};color:${color}`
-    : `background:${color};color:${textColor}`;
-  let status = '';
-  if (first.status) {
-    status = `<span class="status led glow-cyan">${esc(first.status)}</span>`;
-  }
-  let countdown;
-  if (first.minutes <= 0) {
-    countdown = `<span class="countdown led glow-red blink">まもなく発車</span>`;
-  } else if (first.minutes <= 2) {
-    countdown = `<span class="countdown led glow-red blink">あと${first.minutes}分</span>`;
-  } else {
-    countdown = `<span class="countdown led glow-cyan">あと${first.minutes}分</span>`;
-  }
-  const delay = first.delayMin ? `<span class="delay led glow-orange">約${first.delayMin}分遅れ（推定）</span>` : '';
-  const lastBadge = first.isLast ? '<span class="last-badge">最終</span>' : '';
-  const veh = first.vehicleId
-    ? `<span class="vehicle">車両 ${esc(vehLabel(first.vehicleId, first.vehicleInfo))}${first.vehicleInfo ? `（${esc(first.vehicleInfo.model)}）` : ''}</span>`
-    : (first.vehicleEstimateId ? `<span class="vehicle-est">車両 ${esc(vehLabel(first.vehicleEstimateId, first.vehicleEstimateInfo))}${first.vehicleEstimateInfo ? `（${esc(first.vehicleEstimateInfo.model)}）` : ''}（折り返し推定）</span>` : '');
-  const nexts = deps.slice(1).map(d => {
-    const v = d.vehicleId
-      ? `<span class="nv">${esc(vehLabel(d.vehicleId, d.vehicleInfo))}</span>`
-      : (d.vehicleEstimateId ? `<span class="nv est">${esc(vehLabel(d.vehicleEstimateId, d.vehicleEstimateInfo))} 推定</span>` : '');
-    const lb = d.isLast ? '<span class="last-badge sm">最終</span>' : '';
-    // 充当車両が運行中（GTFS-RTで追跡可能）な便には「あと○つ前／バス到着」を常時表示する。
-    // 推定車両の便には付けない（実車両の位置と誤認させないため）。未運行の便は status 自体が無い。
-    const st = (d.vehicleId && d.status)
-      ? `<span class="nst${d.statusKind === 'at-stop' ? ' at-stop' : ''}">${esc(d.status)}</span>`
-      : '';
-    return `<span class="next-item dep-click" data-trip="${esc(d.tripId || '')}" data-stop="${esc(d.stopId || '')}" title="停留所一覧を表示"><span class="led glow-amber">${fmtTime(d.time)}</span>${lb}${st}${v}</span>`;
-  }).join('');
-  const nextRow = nexts ? `<div class="next-times"><span class="label">つぎ</span>${nexts}</div>` : '';
-  const platform = g.platform ? `<span class="platform">${esc(g.platform)}</span>` : '';
-  return `<div class="led-line">
-    <div class="row1">
+  const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
+  const rows = deps.map((d, i) => depRowHtml(d, i === 0, g.platformCode)).join('');
+  return `<div class="led-block" style="--rc:${esc(color)}">
+    <div class="block-head">
       <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
       <span class="headsign led glow-white"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
-      ${platform}
+      ${platformBadge(g.platformCode)}
     </div>
-    <div class="row2"><span class="first-time led glow-amber dep-click" data-trip="${esc(first.tripId || '')}" data-stop="${esc(first.stopId || '')}" title="停留所一覧を表示">${fmtTime(first.time)}</span>${lastBadge}${countdown}${status}${delay}</div>
-    ${veh ? `<div class="row-veh">${veh}</div>` : ''}
-    ${nextRow}
+    <div class="dep-list">${rows}</div>
   </div>`;
 }
 
@@ -134,30 +133,28 @@ function chipStyleFor(route, routeColorValue, routeTextColorValue) {
     : `background:${color};color:${textColor}`;
 }
 
-// 運行終了グループの行（最終便の時刻つき、控えめな表示）
+// 運行終了グループのブロック（最終便の時刻つき、控えめな表示）
 function endedHtml(g) {
   const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
-  const platform = g.platform ? `<span class="platform">${esc(g.platform)}</span>` : '';
   const last = g.lastTime ? `（最終 ${fmtTime(g.lastTime)}）` : '';
-  return `<div class="led-line ended">
-    <div class="row1">
+  return `<div class="led-block ended" style="--rc:${esc(g.routeColor || '#555')}">
+    <div class="block-head">
       <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
       <span class="headsign led"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
-      ${platform}
+      ${platformBadge(g.platformCode)}
     </div>
     <div class="ended-msg">本日の運行は終了しました${last}</div>
   </div>`;
 }
 
-// 本日運休グループの行
+// 本日運休グループのブロック
 function suspendedHtml(g) {
   const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
-  const platform = g.platform ? `<span class="platform">${esc(g.platform)}</span>` : '';
-  return `<div class="led-line suspended">
-    <div class="row1">
+  return `<div class="led-block suspended" style="--rc:${esc(g.routeColor || '#555')}">
+    <div class="block-head">
       <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
       <span class="headsign led"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
-      ${platform}
+      ${platformBadge(g.platformCode)}
     </div>
     <div class="ended-msg">本日は運休しています</div>
   </div>`;
@@ -211,9 +208,10 @@ function renderBoard() {
       : '<div class="empty led glow-amber">本日の運行は終了しました</div>';
     return;
   }
-  let html = active.map(lineHtml).join('');
-  if (ended.length) html += '<div class="board-section-title">運行終了</div>' + ended.map(endedHtml).join('');
-  if (suspended.length) html += '<div class="board-section-title">本日運休</div>' + suspended.map(suspendedHtml).join('');
+  let html = '';
+  if (active.length) html += '<div class="board-grid">' + active.map(lineHtml).join('') + '</div>';
+  if (ended.length) html += '<div class="board-section-title">運行終了</div><div class="board-grid">' + ended.map(endedHtml).join('') + '</div>';
+  if (suspended.length) html += '<div class="board-section-title">本日運休</div><div class="board-grid">' + suspended.map(suspendedHtml).join('') + '</div>';
   board.innerHTML = html;
 }
 
@@ -245,7 +243,25 @@ async function refresh() {
   }
 }
 
+// お気に入りボタン（localStorage。pwa.js の FavStops を使う）
+function updateFavBtn() {
+  const btn = document.getElementById('favBtn');
+  if (!btn || !window.FavStops || !currentStop) return;
+  const on = window.FavStops.has(currentStop);
+  btn.textContent = on ? '★ お気に入り登録中' : '☆ お気に入り';
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  btn.classList.toggle('is-fav', on);
+}
+
 async function init() {
+  const favBtn = document.getElementById('favBtn');
+  if (favBtn) {
+    favBtn.addEventListener('click', () => {
+      if (!window.FavStops || !currentStop) return;
+      window.FavStops.toggle(currentStop);
+      updateFavBtn();
+    });
+  }
   try {
     const res = await fetch('/api/stops');
     const data = await res.json();
@@ -255,6 +271,7 @@ async function init() {
       history.replaceState(null, '', `/board?stop=${encodeURIComponent(currentStop)}`);
     }
     renderTabs();
+    updateFavBtn();
     const search = document.getElementById('stopSearch');
     if (search) search.addEventListener('input', () => renderTabs(search.value));
     if (data.adsenseClient && data.adsenseSlot) {

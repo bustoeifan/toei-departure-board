@@ -109,63 +109,63 @@
       "name": "渋谷駅東口",
       "parentStopId": "0635",
       "note": "都営バス",
-      "area": "渋谷・池袋・王子・巣鴨"
+      "area": "渋谷・新宿・目黒"
     },
     {
       "slug": "shibuya-nishi",
       "name": "渋谷駅西口",
       "parentStopId": "0634",
       "note": "都営バス",
-      "area": "渋谷・池袋・王子・巣鴨"
+      "area": "渋谷・新宿・目黒"
     },
     {
       "slug": "shibuya-mae",
       "name": "渋谷駅前",
       "parentStopId": "0636",
       "note": "都営バス",
-      "area": "渋谷・池袋・王子・巣鴨"
+      "area": "渋谷・新宿・目黒"
     },
     {
       "slug": "ikebukuro-higashi",
       "name": "池袋駅東口",
       "parentStopId": "0087",
       "note": "都営バス",
-      "area": "渋谷・池袋・王子・巣鴨"
+      "area": "池袋・王子・巣鴨・春日"
     },
     {
       "slug": "oji",
       "name": "王子駅前",
       "parentStopId": "0196",
       "note": "都営バス",
-      "area": "渋谷・池袋・王子・巣鴨"
+      "area": "池袋・王子・巣鴨・春日"
     },
     {
       "slug": "tobu-asakusa",
       "name": "東武浅草駅前",
       "parentStopId": "0984",
       "note": "都営バス",
-      "area": "浅草"
+      "area": "浅草・上野・北千住"
     },
     {
       "slug": "asakusa-kotobuki",
       "name": "浅草寿町",
       "parentStopId": "0035",
       "note": "都営バス",
-      "area": "浅草"
+      "area": "浅草・上野・北千住"
     },
     {
       "slug": "asakusa-kaminarimon-minami",
       "name": "浅草雷門南",
       "parentStopId": "2464",
       "note": "都営バス",
-      "area": "浅草"
+      "area": "浅草・上野・北千住"
     },
     {
       "slug": "togenuki-jizo",
       "name": "とげぬき地蔵前",
       "parentStopId": "2042",
       "note": "都営バス",
-      "area": "渋谷・池袋・王子・巣鴨"
+      "area": "池袋・王子・巣鴨・春日"
     },
     {
       "slug": "kinshicho",
@@ -179,35 +179,35 @@
       "name": "葛西駅前",
       "parentStopId": "0307",
       "note": "都営バス",
-      "area": "葛西・臨海・船堀"
+      "area": "葛西・小岩・新小岩・金町"
     },
     {
       "slug": "rinkai-shako",
       "name": "臨海車庫",
       "parentStopId": "2500",
       "note": "都営バス",
-      "area": "葛西・臨海・船堀"
+      "area": "葛西・小岩・新小岩・金町"
     },
     {
       "slug": "rinkai-shako-mae",
       "name": "臨海車庫前",
       "parentStopId": "2233",
       "note": "都営バス",
-      "area": "葛西・臨海・船堀"
+      "area": "葛西・小岩・新小岩・金町"
     },
     {
       "slug": "funabori",
       "name": "船堀駅前",
       "parentStopId": "2032",
       "note": "都営バス",
-      "area": "葛西・臨海・船堀"
+      "area": "葛西・小岩・新小岩・金町"
     },
     {
       "slug": "kasai-rinkai-koen",
       "name": "葛西臨海公園駅前",
       "parentStopId": "2189",
       "note": "都営バス",
-      "area": "葛西・臨海・船堀"
+      "area": "葛西・小岩・新小岩・金町"
     },
     {
       "slug": "shinagawa-konan",
@@ -228,7 +228,7 @@
       "name": "新宿駅西口",
       "parentStopId": "0702",
       "note": "都営バス",
-      "area": "渋谷・池袋・王子・巣鴨"
+      "area": "渋谷・新宿・目黒"
     },
     {
       "slug": "oimachi-higashi",
@@ -256,14 +256,14 @@
       "name": "巣鴨駅前",
       "parentStopId": "0773",
       "note": "都営バス",
-      "area": "渋谷・池袋・王子・巣鴨"
+      "area": "池袋・王子・巣鴨・春日"
     },
     {
       "slug": "otsuka",
       "name": "大塚駅前",
       "parentStopId": "0241",
       "note": "都営バス",
-      "area": "渋谷・池袋・王子・巣鴨"
+      "area": "池袋・王子・巣鴨・春日"
     },
     {
       "slug": "shinkiba",
@@ -291,7 +291,7 @@
       "name": "一之江駅前",
       "parentStopId": "1445",
       "note": "都営バス",
-      "area": "葛西・臨海・船堀"
+      "area": "葛西・小岩・新小岩・金町"
     },
     {
       "slug": "hirai",
@@ -327,6 +327,251 @@
       "parentStopId": "1250",
       "slug": "harumi-mirai",
       "area": "湾岸（豊洲・有明・晴海）"
+    },
+    {
+      "slug": "tokyo-marunouchi-kita",
+      "name": "東京駅丸の内北口",
+      "parentStopId": "0965",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "yurakucho",
+      "name": "有楽町駅前",
+      "parentStopId": "1570",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "ginza-4",
+      "name": "銀座四丁目",
+      "parentStopId": "0448",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "kanda",
+      "name": "神田駅前",
+      "parentStopId": "0381",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "ochanomizu",
+      "name": "御茶ノ水駅前",
+      "parentStopId": "0291",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "iidabashi",
+      "name": "飯田橋駅前",
+      "parentStopId": "0078",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "roppongi",
+      "name": "六本木駅前",
+      "parentStopId": "1609",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "tamachi",
+      "name": "田町駅前",
+      "parentStopId": "0907",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "hamamatsucho",
+      "name": "浜松町駅前",
+      "parentStopId": "1238",
+      "note": "都営バス",
+      "area": "東京・新橋・品川"
+    },
+    {
+      "slug": "sumiyoshi",
+      "name": "住吉駅前",
+      "parentStopId": "0787",
+      "note": "都営バス",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "slug": "kiyosumi-shirakawa",
+      "name": "清澄白河駅前",
+      "parentStopId": "0440",
+      "note": "都営バス",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "slug": "morishita",
+      "name": "森下駅前",
+      "parentStopId": "1541",
+      "note": "都営バス",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "slug": "ryogoku",
+      "name": "両国駅前",
+      "parentStopId": "1601",
+      "note": "都営バス",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "slug": "kiba",
+      "name": "木場駅前",
+      "parentStopId": "0425",
+      "note": "都営バス",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "slug": "minami-sunamachi",
+      "name": "南砂町駅前",
+      "parentStopId": "2439",
+      "note": "都営バス",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "slug": "nishi-ojima",
+      "name": "西大島駅前",
+      "parentStopId": "1140",
+      "note": "都営バス",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "slug": "ojima",
+      "name": "大島駅前",
+      "parentStopId": "0233",
+      "note": "都営バス",
+      "area": "深川・門前仲町・錦糸町"
+    },
+    {
+      "slug": "ueno",
+      "name": "上野駅前",
+      "parentStopId": "0131",
+      "note": "都営バス",
+      "area": "浅草・上野・北千住"
+    },
+    {
+      "slug": "nippori",
+      "name": "日暮里駅前",
+      "parentStopId": "1178",
+      "note": "都営バス",
+      "area": "浅草・上野・北千住"
+    },
+    {
+      "slug": "nishi-nippori",
+      "name": "西日暮里駅前",
+      "parentStopId": "1164",
+      "note": "都営バス",
+      "area": "浅草・上野・北千住"
+    },
+    {
+      "slug": "machiya",
+      "name": "町屋駅前",
+      "parentStopId": "1430",
+      "note": "都営バス",
+      "area": "浅草・上野・北千住"
+    },
+    {
+      "slug": "kita-senju",
+      "name": "北千住駅前",
+      "parentStopId": "0416",
+      "note": "都営バス",
+      "area": "浅草・上野・北千住"
+    },
+    {
+      "slug": "oshiage",
+      "name": "押上駅前",
+      "parentStopId": "0277",
+      "note": "都営バス",
+      "area": "浅草・上野・北千住"
+    },
+    {
+      "slug": "tokyo-skytree",
+      "name": "とうきょうスカイツリー駅前",
+      "parentStopId": "2028",
+      "note": "都営バス",
+      "area": "浅草・上野・北千住"
+    },
+    {
+      "slug": "asakusabashi",
+      "name": "浅草橋駅前",
+      "parentStopId": "0037",
+      "note": "都営バス",
+      "area": "浅草・上野・北千住"
+    },
+    {
+      "slug": "nishi-kasai",
+      "name": "西葛西駅前",
+      "parentStopId": "1146",
+      "note": "都営バス",
+      "area": "葛西・小岩・新小岩・金町"
+    },
+    {
+      "slug": "koiwa",
+      "name": "小岩駅前",
+      "parentStopId": "0477",
+      "note": "都営バス",
+      "area": "葛西・小岩・新小岩・金町"
+    },
+    {
+      "slug": "shinkoiwa",
+      "name": "新小岩駅前",
+      "parentStopId": "0696",
+      "note": "都営バス",
+      "area": "葛西・小岩・新小岩・金町"
+    },
+    {
+      "slug": "shinkoiwa-kita",
+      "name": "新小岩駅北口",
+      "parentStopId": "0695",
+      "note": "都営バス",
+      "area": "葛西・小岩・新小岩・金町"
+    },
+    {
+      "slug": "kanamachi",
+      "name": "金町駅前",
+      "parentStopId": "0332",
+      "note": "都営バス",
+      "area": "葛西・小岩・新小岩・金町"
+    },
+    {
+      "slug": "ebisu",
+      "name": "恵比寿駅前",
+      "parentStopId": "0183",
+      "note": "都営バス",
+      "area": "渋谷・新宿・目黒"
+    },
+    {
+      "slug": "meguro",
+      "name": "目黒駅前",
+      "parentStopId": "1526",
+      "note": "都営バス",
+      "area": "渋谷・新宿・目黒"
+    },
+    {
+      "slug": "shinjuku-higashi",
+      "name": "新宿駅東口",
+      "parentStopId": "0703",
+      "note": "都営バス",
+      "area": "渋谷・新宿・目黒"
+    },
+    {
+      "slug": "tabata",
+      "name": "田端駅前",
+      "parentStopId": "0898",
+      "note": "都営バス",
+      "area": "池袋・王子・巣鴨・春日"
+    },
+    {
+      "slug": "kasuga",
+      "name": "春日駅前",
+      "parentStopId": "1384",
+      "note": "都営バス",
+      "area": "池袋・王子・巣鴨・春日"
     }
   ]
 }

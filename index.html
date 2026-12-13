@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>都営バス発車標 | リアルタイム接近表示つき</title>
-<meta name="description" content="都営バスの発車時刻とバスの接近情報をリアルタイム表示する発車標です。東京ビッグサイト・東京駅・豊洲・浅草・錦糸町・葛西など45停留所対応。">
+<meta name="description" content="都営バスの発車時刻とバスの接近情報をリアルタイム表示する発車標です。東京ビッグサイト・東京駅・豊洲・浅草・錦糸町・葛西など80停留所対応。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="都営バス発車標">
 <meta property="og:description" content="都営バスの発車時刻・接近情報をリアルタイム表示">
@@ -14,8 +14,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script src="/pwa.js"></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"都営バス発車標","description":"都営バスの発車時刻とバスの接近情報をリアルタイム表示する発車標。東京ビッグサイト・東京駅・豊洲・浅草・錦糸町・葛西など45停留所対応。"}
+{"@context":"https://schema.org","@type":"WebSite","name":"都営バス発車標","description":"都営バスの発車時刻とバスの接近情報をリアルタイム表示する発車標。東京ビッグサイト・東京駅・豊洲・浅草・錦糸町・葛西など80停留所対応。"}
 </script>
 </head>
 <body>
@@ -23,17 +27,26 @@
   <div class="hero-inner">
     <div class="hero-dots" aria-hidden="true"><span class="dot dot-amber"></span><span class="dot dot-green"></span><span class="dot dot-cyan"></span><span class="dot dot-white"></span><span class="dot dot-red"></span></div>
     <h1 class="led glow-white">都営バス発車標</h1>
-    <p class="hero-sub">45停留所の発車時刻とバスの接近情報を、フルカラーLED風にリアルタイムでお届けします。</p>
+    <p class="hero-sub">80停留所の発車時刻とバスの接近情報を、フルカラーLED風にリアルタイムでお届けします。</p>
   </div>
 </header>
 <main>
   <p class="lead">見たい停留所を選んでください。発車標のページ上でも切り替えできます。各停留所とも、系統・行先ごとに次の5本までの発車時刻と、バスの接近情報（あと◯つ前／バス到着）をリアルタイムで表示します。</p>
+  <div id="favSection" class="fav-section" hidden>
+    <h2 class="area-title" style="--ac:#ffb000">お気に入り</h2>
+    <div id="favGrid" class="stop-grid" style="--ac:#ffb000"></div>
+  </div>
   <input id="stopSearch" class="stop-search" type="search" placeholder="停留所を検索（例：豊洲、浅草）" autocomplete="off">
   <div id="stopGroups"></div>
   <h2 class="area-title" style="--ac:#38e1ff">バス位置情報（系統運行状況）</h2>
   <a class="led-panel pos-entry" href="/positions.html">
     <div class="nm led glow-white">系統運行状況を見る</div>
     <div class="nt">系統を選ぶと、その系統を今走っているバスの位置が停留所の並びで分かります（リアルタイム）</div>
+  </a>
+  <h2 class="area-title" style="--ac:#ffb000">車両検索・ラッピング車両</h2>
+  <a class="led-panel vehicle-entry" href="/vehicle.html">
+    <div class="nm led glow-white">車番から探す</div>
+    <div class="nt">車両番号（例：M453、S-M453）で、所属・型式と今走っている系統が分かります。ラッピング車両の一覧もこちら</div>
   </a>
   <h2 class="area-title">系統から探す</h2>
   <p class="lead">まず営業所を選んでください。その営業所の系統だけが表示されます。系統を選ぶと、その系統が通る停留所（このサイトで発車標が見られる停留所）の一覧が表示されます。</p>
@@ -52,8 +65,8 @@
 </footer>
 <script>
 fetch('/api/stops').then(r => r.json()).then(data => {
-  const AREA_ORDER = ['東京・新橋・品川', '湾岸（豊洲・有明・晴海）', '深川・門前仲町・錦糸町', '浅草', '葛西・臨海・船堀', '渋谷・池袋・王子・巣鴨', 'その他'];
-  const AREA_COLORS = { '東京・新橋・品川': '#ffb000', '湾岸（豊洲・有明・晴海）': '#38e1ff', '深川・門前仲町・錦糸町': '#3dff6e', '浅草': '#ff8ac2', '葛西・臨海・船堀': '#c792ff', '渋谷・池袋・王子・巣鴨': '#ffa040', 'その他': '#9aa0a8' };
+  const AREA_ORDER = ['東京・新橋・品川', '湾岸（豊洲・有明・晴海）', '深川・門前仲町・錦糸町', '浅草・上野・北千住', '葛西・小岩・新小岩・金町', '渋谷・新宿・目黒', '池袋・王子・巣鴨・春日', 'その他'];
+  const AREA_COLORS = { '東京・新橋・品川': '#ffb000', '湾岸（豊洲・有明・晴海）': '#38e1ff', '深川・門前仲町・錦糸町': '#3dff6e', '浅草・上野・北千住': '#ff8ac2', '葛西・小岩・新小岩・金町': '#c792ff', '渋谷・新宿・目黒': '#ffa040', '池袋・王子・巣鴨・春日': '#7ee787', 'その他': '#9aa0a8' };
   const wrap = document.getElementById('stopGroups');
   function render(q) {
     wrap.innerHTML = '';
@@ -82,6 +95,27 @@ fetch('/api/stops').then(r => r.json()).then(data => {
     }
     if (!wrap.children.length) wrap.innerHTML = '<div class="tab-none">該当する停留所がありません</div>';
   }
+  // お気に入り停留所（localStorage）を上部に表示する
+  (function renderFavs() {
+    const sec = document.getElementById('favSection');
+    const grid = document.getElementById('favGrid');
+    if (!sec || !grid || !window.FavStops) return;
+    const favs = window.FavStops.list()
+      .map(slug => (data.stops || []).find(s => s.slug === slug))
+      .filter(Boolean);
+    if (!favs.length) { sec.hidden = true; return; }
+    sec.hidden = false;
+    grid.innerHTML = '';
+    for (const s of favs) {
+      const a = document.createElement('a');
+      a.className = 'led-panel';
+      a.href = `/board?stop=${encodeURIComponent(s.slug)}`;
+      a.innerHTML = '<div class="nm led glow-white"></div><div class="nt"></div>';
+      a.querySelector('.nm').textContent = '★ ' + s.name;
+      a.querySelector('.nt').textContent = `${s.area || ''} 発車標（接近表示つき）`;
+      grid.appendChild(a);
+    }
+  })();
   render('');
   const search = document.getElementById('stopSearch');
   if (search) search.addEventListener('input', () => render(search.value.trim()));

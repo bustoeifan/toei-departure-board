@@ -6,7 +6,7 @@ const { fetchBuffer } = require('./gtfs');
 class RtFeed {
   constructor(url) {
     this.url = url;
-    this.vehiclesByTrip = new Map(); // trip_id -> { stopId, seq, status, ts }
+    this.vehiclesByTrip = new Map(); // trip_id -> { stopId, seq, status, ts, vehicleId, lat, lon }
     this.updatedAt = null;
     this.error = null;
   }
@@ -25,6 +25,10 @@ class RtFeed {
           status: v.currentStatus, // 0=INCOMING_AT,1=STOPPED_AT,2=IN_TRANSIT_TO
           ts: v.timestamp ? Number(v.timestamp) * 1000 : null,
           vehicleId: (v.vehicle && v.vehicle.id) || '',
+          // GTFS-RT の position（緯度経度）。都営バスのフィードには全車両分含まれている（2026-12-13確認）。
+          // 無い場合は null のままにし、位置を推測で作らない。
+          lat: v.position && typeof v.position.latitude === 'number' ? v.position.latitude : null,
+          lon: v.position && typeof v.position.longitude === 'number' ? v.position.longitude : null,
         });
       }
       this.vehiclesByTrip = next;

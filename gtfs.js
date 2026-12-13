@@ -39,6 +39,22 @@ function parseCsv(text) {
   return rows;
 }
 
+// zipエントリのストリームを1行ずつ読む（stop_times.txt の全文保持を避け、ピークメモリを抑える）
+async function streamLines(stream, fn) {
+  let rest = '';
+  for await (const chunk of stream) {
+    rest += chunk.toString('utf8');
+    let idx;
+    while ((idx = rest.indexOf('\n')) >= 0) {
+      const line = rest.slice(0, idx).replace(/\r$/, '');
+      rest = rest.slice(idx + 1);
+      if (line.length > 0) fn(line);
+    }
+  }
+  const last = rest.replace(/\r$/, '');
+  if (last.length > 0) fn(last);
+}
+
 function timeToSeconds(t) {
   const [h, m, s] = t.split(':').map(Number);
   return h * 3600 + m * 60 + (s || 0);
@@ -67,6 +83,8 @@ class GtfsData {
     this.calendarDates = new Map(); // `${service_id}|${yyyymmdd}` -> exception_type (1=運行,2=運休)
     this.stopChildren = new Map();  // parentStopId -> [child stop_id]
     this.stopNames = new Map();     // stop_id -> stop_name
+    this.stopCoords = new Map();    // stop_id -> { lat, lon }（stops.txt の stop_lat/stop_lon。地図表示用）
+    this.platformCodes = new Map(); // stop_id -> platform_code（のりば番号。無い停留所は未登録）
     this.parentOf = new Map();      // stop_id -> parent_station
     this.departuresByStop = new Map(); // child stop_id -> [{ tripId, seq, depSec }]
     this.tripStops = new Map();     // trip_id -> [{ seq, stopId, arrSec, depSec }]（seq順）
@@ -81,11 +99,13 @@ class GtfsData {
 
   async loadFromZipBuffer(buf) {
     const dir = await unzipper.Open.buffer(buf);
-    const wanted = ['routes.txt', 'trips.txt', 'stops.txt', 'stop_times.txt', 'calendar.txt', 'calendar_dates.txt'];
+    const wanted = ['routes.txt', 'trips.txt', 'stops.txt', 'calendar.txt', 'calendar_dates.txt'];
     const optional = ['office_jp.txt']; // GTFS-JP拡張。無くても読み込みは継続する
     const texts = {};
+    let hasStopTimes = false;
     for (const file of dir.files) {
       const base = path.basename(file.path);
+      if (base === 'stop_times.txt') { hasStopTimes = true; continue; }
       if (wanted.includes(base) || optional.includes(base)) {
         texts[base] = (await file.buffer()).toString('utf8');
       }
@@ -93,7 +113,29 @@ class GtfsData {
     for (const name of wanted) {
       if (!texts[name]) throw new Error(`GTFS zip missing ${name}`);
     }
-    this.parse(texts);
+    if (!hasStopTimes) throw new Error('GTFS zip missing stop_times.txt');
+    // stop_times.txt（約84MB）は全文を文字列で保持せず、zipからストリームで1行ずつ読む。
+    // パスごとにzipを開き直すことで、ピークメモリを抑える（Render無料枠512MB対策）。
+    const stopTimesPass = async (fn) => {
+      const dir2 = await unzipper.Open.buffer(buf);
+      const entry = dir2.files.find((f) => path.basename(f.path) === 'stop_times.txt');
+      let idx = null;
+      await streamLines(entry.stream(), (line) => {
+        const cols = line.replace(/^\uFEFF/, '').split(',');
+        if (!idx) {
+          idx = {
+            trip: cols.indexOf('trip_id'),
+            arr: cols.indexOf('arrival_time'),
+            dep: cols.indexOf('departure_time'),
+            stop: cols.indexOf('stop_id'),
+            seq: cols.indexOf('stop_sequence'),
+          };
+          return;
+        }
+        fn(cols, idx);
+      });
+    };
+    await this.parse(texts, stopTimesPass);
     this.loadRouteDepots();
     this.loadedAt = new Date();
   }
@@ -131,10 +173,11 @@ class GtfsData {
     return map;
   }
 
-  parse(texts) {
+  async parse(texts, stopTimesPass) {
     this.routes.clear(); this.trips.clear(); this.calendar.clear();
     this.calendarDates.clear(); this.stopChildren.clear(); this.departuresByStop.clear();
     this.tripStops.clear(); this.stopNames.clear(); this.parentOf.clear();
+    this.stopCoords.clear(); this.platformCodes.clear();
     this.officeNames.clear(); this.routeOffices.clear(); this.stopGroupsCache.clear();
     this.routePatternsCache.clear(); this.officeByBaseCache = null;
 
@@ -144,6 +187,12 @@ class GtfsData {
     for (const s of parseCsv(texts['stops.txt'])) {
       stopCanon.set(s.stop_id, s.stop_id);
       this.stopNames.set(s.stop_id, s.stop_name || s.stop_id);
+      const lat = parseFloat(s.stop_lat);
+      const lon = parseFloat(s.stop_lon);
+      if (Number.isFinite(lat) && Number.isFinite(lon) && (lat !== 0 || lon !== 0)) {
+        this.stopCoords.set(s.stop_id, { lat, lon });
+      }
+      if (s.platform_code) this.platformCodes.set(s.stop_id, s.platform_code);
       if (s.parent_station) this.parentOf.set(s.stop_id, s.parent_station);
       if (s.parent_station) {
         if (!this.stopChildren.has(s.parent_station)) this.stopChildren.set(s.parent_station, []);
@@ -163,63 +212,46 @@ class GtfsData {
     }
     const useFocus = focusStops.size > 0;
 
-    // stop_times.txt は行数が非常に多いので、全文を配列化せず indexOf で1行ずつ走査する（3パス）
-    const text = texts['stop_times.txt'].replace(/^\uFEFF/, '');
-    const nl0 = text.indexOf('\n');
-    const header = text.slice(0, nl0).replace(/\r$/, '').split(',');
-    const iTrip = header.indexOf('trip_id');
-    const iArr = header.indexOf('arrival_time');
-    const iDep = header.indexOf('departure_time');
-    const iStop = header.indexOf('stop_id');
-    const iSeq = header.indexOf('stop_sequence');
-    const eachLine = (fn) => {
-      let pos = nl0 + 1;
-      while (pos < text.length) {
-        let end = text.indexOf('\n', pos);
-        if (end === -1) end = text.length;
-        if (end > pos) fn(text.slice(pos, end).replace(/\r$/, '').split(','));
-        pos = end + 1;
-      }
-    };
+    // stop_times.txt は行数が非常に多いので、ストリームで1行ずつ走査する（3パス）
     const focusTrips = new Set();
     if (useFocus) {
-      eachLine((c) => {
-        if (focusStops.has(c[iStop])) {
-          const canon = tripCanon.get(c[iTrip]);
+      await stopTimesPass((c, idx) => {
+        if (focusStops.has(c[idx.stop])) {
+          const canon = tripCanon.get(c[idx.trip]);
           if (canon !== undefined) focusTrips.add(canon);
         }
       });
     }
     const tripMaxSeq = new Map();
-    eachLine((c) => {
-      const tripId = tripCanon.get(c[iTrip]);
+    await stopTimesPass((c, idx) => {
+      const tripId = tripCanon.get(c[idx.trip]);
       if (tripId === undefined) return;
       if (useFocus && !focusTrips.has(tripId)) return;
-      const seq = Number(c[iSeq]);
+      const seq = Number(c[idx.seq]);
       if (!tripMaxSeq.has(tripId) || seq > tripMaxSeq.get(tripId)) tripMaxSeq.set(tripId, seq);
       if (!this.tripStops.has(tripId)) this.tripStops.set(tripId, []);
       this.tripStops.get(tripId).push({
         seq,
-        stopId: stopCanon.get(c[iStop]) || c[iStop],
-        arrSec: timeToSeconds(c[iArr] || c[iDep]),
-        depSec: timeToSeconds(c[iDep] || c[iArr]),
+        stopId: stopCanon.get(c[idx.stop]) || c[idx.stop],
+        arrSec: timeToSeconds(c[idx.arr] || c[idx.dep]),
+        depSec: timeToSeconds(c[idx.dep] || c[idx.arr]),
       });
     });
     for (const arr of this.tripStops.values()) arr.sort((a, b) => a.seq - b.seq);
-    eachLine((c) => {
-      const stopId = stopCanon.get(c[iStop]);
+    await stopTimesPass((c, idx) => {
+      const stopId = stopCanon.get(c[idx.stop]);
       if (stopId === undefined) return;
       if (useFocus && !focusStops.has(stopId)) return;
-      const tripId = tripCanon.get(c[iTrip]);
+      const tripId = tripCanon.get(c[idx.trip]);
       if (tripId === undefined) return;
-      const seq = Number(c[iSeq]);
+      const seq = Number(c[idx.seq]);
       // 終着停留所への到着は発車ではないので発車標には載せない
       if (seq >= (tripMaxSeq.get(tripId) || 0)) return;
       if (!this.departuresByStop.has(stopId)) this.departuresByStop.set(stopId, []);
       this.departuresByStop.get(stopId).push({
         tripId,
         seq,
-        depSec: timeToSeconds(c[iDep] || c[iArr]),
+        depSec: timeToSeconds(c[idx.dep] || c[idx.arr]),
       });
     });
 
@@ -306,6 +338,7 @@ class GtfsData {
         out.push({
           tripId: dep.tripId,
           stopId,
+          platformCode: this.platformCodes.get(stopId) || null,
           seq: dep.seq,
           route: route ? route.shortName : '',
           routeColor: route ? route.color : null,
@@ -405,6 +438,7 @@ class GtfsData {
             routeTextColor: route.textColor,
             headsign: trip.headsign,
             stopId: child,
+            platformCode: this.platformCodes.get(child) || null,
           });
         }
       }
@@ -456,7 +490,15 @@ class GtfsData {
       out.push({
         direction: dir,
         headsign,
-        stops: best.stops.map((s) => ({ stopId: s.stopId, name: this.stopNames.get(s.stopId) || s.stopId })),
+        stops: best.stops.map((s) => {
+          const c = this.stopCoords.get(s.stopId);
+          return {
+            stopId: s.stopId,
+            name: this.stopNames.get(s.stopId) || s.stopId,
+            lat: c ? c.lat : null,
+            lon: c ? c.lon : null,
+          };
+        }),
       });
     }
     this.routePatternsCache.set(shortName, out);

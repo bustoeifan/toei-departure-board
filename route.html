@@ -14,6 +14,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script src="/pwa.js"></script>
 </head>
 <body>
 <header class="site">
@@ -35,7 +39,7 @@
   <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
 </footer>
 <script>
-const AREA_COLORS = { '東京・新橋・品川': '#ffb000', '湾岸（豊洲・有明・晴海）': '#38e1ff', '深川・門前仲町・錦糸町': '#3dff6e', '浅草': '#ff8ac2', '葛西・臨海・船堀': '#c792ff', '渋谷・池袋・王子・巣鴨': '#ffa040', 'その他': '#9aa0a8' };
+const AREA_COLORS = { '東京・新橋・品川': '#ffb000', '湾岸（豊洲・有明・晴海）': '#38e1ff', '深川・門前仲町・錦糸町': '#3dff6e', '浅草・上野・北千住': '#ff8ac2', '葛西・小岩・新小岩・金町': '#c792ff', '渋谷・新宿・目黒': '#ffa040', '池袋・王子・巣鴨・春日': '#7ee787', 'その他': '#9aa0a8' };
 const routeName = new URLSearchParams(location.search).get('route') || '';
 const chipEl = document.getElementById('routeChip');
 const titleEl = document.getElementById('routeTitle');

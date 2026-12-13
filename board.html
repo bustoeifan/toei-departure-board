@@ -14,6 +14,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/icon-192.png">
 </head>
 <body>
 <header class="site">
@@ -25,7 +28,13 @@
   <section class="led-panel" aria-label="発車標">
     <div class="board-head">
       <div class="stop-name led glow-white" id="stopName">読み込み中…</div>
-      <div class="clock led glow-amber" id="clock">--:--:--</div>
+      <div class="board-head-right">
+        <button id="favBtn" class="fav-btn" type="button" aria-pressed="false">☆ お気に入り</button>
+        <div class="clock-wrap">
+          <div class="clock-label">現在時刻</div>
+          <div class="clock led glow-amber" id="clock">--:--:--</div>
+        </div>
+      </div>
     </div>
     <div class="board-sub">
       <span id="updatedAt">接続中…</span>
@@ -48,6 +57,7 @@
   <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
   <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
 </footer>
+<script src="/pwa.js"></script>
 <script src="/board.js"></script>
 </body>
 </html>

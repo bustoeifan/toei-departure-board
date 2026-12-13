@@ -120,7 +120,8 @@ function buildDepartures(stopCfg) {
     if (!g) {
       g = {
         route: dep.route, routeColor: dep.routeColor || null, routeTextColor: dep.routeTextColor || null,
-        headsign: dep.headsign, platform: dep.stopId, lastDepMs: 0, lastTripId: null, hasRemaining: false,
+        headsign: dep.headsign, platform: dep.stopId, platformCode: dep.platformCode || null,
+        lastDepMs: 0, lastTripId: null, hasRemaining: false,
       };
       todayGroups.set(key, g);
     }
@@ -149,6 +150,7 @@ function buildDepartures(stopCfg) {
       routeTextColor: dep.routeTextColor || null,
       headsign: dep.headsign,
       platform: dep.stopId,
+      platformCode: dep.platformCode || null,
       tripId: dep.tripId,
       stopId: dep.stopId,
       vehicleId: veh && veh.vehicleId ? veh.vehicleId : null,
@@ -168,7 +170,8 @@ function buildDepartures(stopCfg) {
     if (g.hasRemaining) continue;
     endedGroups.push({
       route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
-      headsign: g.headsign, platform: g.platform, lastTime: new Date(g.lastDepMs).toISOString(),
+      headsign: g.headsign, platform: g.platform, platformCode: g.platformCode || null,
+      lastTime: new Date(g.lastDepMs).toISOString(),
     });
   }
   endedGroups.sort((a, b) => b.lastTime.localeCompare(a.lastTime));
@@ -178,7 +181,7 @@ function buildDepartures(stopCfg) {
     .filter((g) => !todayGroups.has(groupKeyOf(g.route, g.headsign, g.stopId)))
     .map((g) => ({
       route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
-      headsign: g.headsign, platform: g.stopId,
+      headsign: g.headsign, platform: g.stopId, platformCode: g.platformCode || null,
     }));
   suspendedGroups.sort((a, b) => a.route.localeCompare(b.route, 'ja') || a.headsign.localeCompare(b.headsign, 'ja'));
   return { departures: result, endedGroups, suspendedGroups };
@@ -190,7 +193,7 @@ function groupDepartures(flat) {
   for (const dep of flat) {
     const key = `${dep.route}|${dep.headsign}|${dep.platform}`;
     if (!groups.has(key)) {
-      groups.set(key, { route: dep.route, routeColor: dep.routeColor || null, routeTextColor: dep.routeTextColor || null, headsign: dep.headsign, platform: dep.platform, departures: [] });
+      groups.set(key, { route: dep.route, routeColor: dep.routeColor || null, routeTextColor: dep.routeTextColor || null, headsign: dep.headsign, platform: dep.platform, platformCode: dep.platformCode || null, departures: [] });
     }
     const g = groups.get(key);
     if (g.departures.length < 5) g.departures.push(dep);
@@ -198,7 +201,7 @@ function groupDepartures(flat) {
   return [...groups.values()].sort((a, b) => a.departures[0].time.localeCompare(b.departures[0].time));
 }
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json; charset=utf-8' };
 
 function baseUrl(req) {
   if (config.siteUrl) return config.siteUrl.replace(/\/+$/, '');
@@ -285,6 +288,9 @@ function buildRoutePositions(routeName) {
       vehicleInfo: FLEET[v.vehicleId] || null,
       tripId,
       headsign: trip.headsign,
+      // GTFS-RT の実位置（緯度経度）。地図表示用。無ければ null。
+      lat: typeof v.lat === 'number' ? v.lat : null,
+      lon: typeof v.lon === 'number' ? v.lon : null,
     };
     if (v.status === 1) {
       // STOPPED_AT：その停留所に停車中
@@ -317,6 +323,56 @@ function buildRoutePositions(routeName) {
   return { route: routeName, routeColor, routeTextColor, directions: dirs };
 }
 
+// ===== 車両検索 =====
+// 車番の入力を正規化する。「S-M453」形式・全角・小文字・空白混じりを受け付ける。
+function normalizeVehicleId(raw) {
+  let s = String(raw || '').trim();
+  // 全角英数字→半角
+  s = s.replace(/[Ａ-Ｚａ-ｚ０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+  s = s.toUpperCase().replace(/[\s　]/g, '');
+  // 営業所記号付き（S-M453）は車番部分だけにする
+  const m = s.match(/^[A-Z]-([A-Z][0-9]{3})$/);
+  if (m) s = m[1];
+  return s;
+}
+
+// 運行中車両の現在の運行情報（GTFS-RT＋静的GTFSの実データのみ。位置は推測しない）。
+// 運行中でなければ null。便が静的GTFSの保持範囲外（対象停留所を通らない便）の場合は
+// 系統・行き先が引けないため、その旨が分かるよう route/headsign は null で返す。
+function runningInfoOf(vehicleId) {
+  for (const [tripId, v] of rt.vehiclesByTrip) {
+    if (!v.vehicleId || v.vehicleId !== vehicleId) continue;
+    const trip = gtfs.trips.get(tripId);
+    const route = trip ? gtfs.routes.get(trip.routeId) : null;
+    let atStopName = null;
+    let nextStopName = null;
+    const stops = gtfs.tripStops.get(tripId);
+    if (stops && stops.length) {
+      let target = null;
+      if (v.stopId) target = stops.find((s) => s.stopId === v.stopId) || null;
+      if (!target && v.seq) target = stops[v.seq - 1] || null;
+      if (target) {
+        const name = gtfs.stopNames.get(target.stopId) || target.stopId;
+        if (v.status === 1) atStopName = name; else nextStopName = name;
+      }
+    }
+    return {
+      tripId,
+      route: route ? route.shortName : null,
+      routeColor: route ? route.color : null,
+      routeTextColor: route ? route.textColor : null,
+      headsign: trip ? trip.headsign : null,
+      state: v.status === 1 ? 'stopped' : 'moving',
+      atStopName,
+      nextStopName,
+      lat: typeof v.lat === 'number' ? v.lat : null,
+      lon: typeof v.lon === 'number' ? v.lon : null,
+      updatedAt: v.ts ? new Date(v.ts).toISOString() : null,
+    };
+  }
+  return null;
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   if (url.pathname === '/robots.txt') {
@@ -326,7 +382,7 @@ const server = http.createServer(async (req, res) => {
   }
   if (url.pathname === '/sitemap.xml') {
     const base = baseUrl(req);
-    const urls = [`${base}/`, `${base}/about.html`, `${base}/positions.html`, ...config.stops.map((s) => `${base}/board?stop=${encodeURIComponent(s.slug)}`)];
+    const urls = [`${base}/`, `${base}/about.html`, `${base}/positions.html`, `${base}/vehicle.html`, ...config.stops.map((s) => `${base}/board?stop=${encodeURIComponent(s.slug)}`)];
     const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
       urls.map((u) => `  <url><loc>${xmlEsc(u)}</loc></url>`).join('\n') + '\n</urlset>\n';
     res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
@@ -358,6 +414,52 @@ const server = http.createServer(async (req, res) => {
       generatedAt: new Date().toISOString(),
       rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null,
       gtfsLoaded: !!gtfs.loadedAt,
+    };
+    res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(body));
+    return;
+  }
+  if (url.pathname === '/api/vehicle') {
+    const id = normalizeVehicleId(url.searchParams.get('id') || '');
+    if (!gtfs.loadedAt) await loadGtfs();
+    const info = FLEET[id] || null;
+    const running = id ? runningInfoOf(id) : null;
+    if (!info && !running) {
+      res.writeHead(404, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
+      res.end(JSON.stringify({ error: 'unknown vehicle', id }));
+      return;
+    }
+    const body = {
+      id,
+      info,
+      running,
+      generatedAt: new Date().toISOString(),
+      rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null,
+    };
+    res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
+    res.end(JSON.stringify(body));
+    return;
+  }
+  if (url.pathname === '/api/wrapped') {
+    if (!gtfs.loadedAt) await loadGtfs();
+    // ラッピング車両一覧（fleet-full.json の wrap がある車両）＋現在の運行状況
+    const vehicles = Object.keys(FLEET)
+      .filter((id) => FLEET[id] && FLEET[id].wrap)
+      .sort()
+      .map((id) => {
+        const run = runningInfoOf(id);
+        return {
+          id,
+          info: FLEET[id],
+          running: run
+            ? { route: run.route, routeColor: run.routeColor, routeTextColor: run.routeTextColor, headsign: run.headsign, state: run.state, atStopName: run.atStopName, nextStopName: run.nextStopName }
+            : null,
+        };
+      });
+    const body = {
+      vehicles,
+      generatedAt: new Date().toISOString(),
+      rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null,
     };
     res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
     res.end(JSON.stringify(body));
@@ -455,6 +557,7 @@ const server = http.createServer(async (req, res) => {
   let filePath = url.pathname === '/' ? '/index.html' : url.pathname;
   if (filePath === '/board') filePath = '/board.html';
   if (filePath === '/positions') filePath = '/positions.html';
+  if (filePath === '/vehicle') filePath = '/vehicle.html';
   const full = path.join(__dirname, path.normalize(filePath).replace(/^([/\\])+/, ''));
   if (!full.startsWith(__dirname) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -481,7 +584,10 @@ const server = http.createServer(async (req, res) => {
     res.end(html);
     return;
   }
-  res.writeHead(200, { 'Content-Type': MIME[path.extname(full)] || 'application/octet-stream' });
+  const headers = { 'Content-Type': MIME[path.extname(full)] || 'application/octet-stream' };
+  // Service Worker は更新を即時反映させるためキャッシュさせない
+  if (filePath === '/sw.js') headers['Cache-Control'] = 'no-cache';
+  res.writeHead(200, headers);
   fs.createReadStream(full).pipe(res);
 });
 
