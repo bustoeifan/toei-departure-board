@@ -2816,21 +2816,24 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E119": {
   "depot": "深川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E120": {
   "depot": "深川",
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E121": {
   "depot": "深川",
@@ -2845,7 +2848,8 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2019
+  "year": 2019,
+  "wrap": "燃料電池バス"
  },
  "E123": {
   "depot": "江戸川",
@@ -4017,7 +4021,8 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2020
+  "year": 2020,
+  "wrap": "燃料電池バス"
  },
  "F143": {
   "depot": "深川",
@@ -6887,7 +6892,8 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2023
+  "year": 2023,
+  "wrap": "岩谷産業"
  },
  "K179": {
   "depot": "深川",
