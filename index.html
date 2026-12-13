@@ -31,7 +31,7 @@
   </div>
 </header>
 <main>
-  <p class="lead">都営バスの全停留所に対応しています。停留所名・読みがな・系統名で検索するか、下の主要停留所・営業所から選んでください。各停留所とも、系統・行先ごとに次の5本までの発車時刻と、バスの接近情報（あと◯つ前／バス到着）をリアルタイムで表示します。</p>
+  <p class="lead">都営バスの全停留所に対応しています。停留所名・読みがな・系統名で検索するか、営業所→系統→停留所の順に選んでください。停留所を選ぶと、その停留所の全系統の時刻表が見られます。各停留所とも、系統・行先ごとに次の5本までの発車時刻と、バスの接近情報（あと◯つ前／バス到着）をリアルタイムで表示します。</p>
   <div class="font-settings" id="fontSettings">
     <span class="fs-label">表示設定（文字サイズ）</span>
     <span class="fs-btns">
@@ -50,7 +50,13 @@
     <input id="stopSearch" class="stop-search" type="search" placeholder="停留所・系統を検索（例：豊洲、浅草、都０５）" autocomplete="off">
     <div id="searchSuggest" class="search-suggest" hidden></div>
   </div>
-  <div id="stopGroups"></div>
+  <h2 class="area-title">系統から探す</h2>
+  <p class="lead">まず営業所を選んでください。その営業所の系統だけが表示されます。系統を選ぶと、その系統の停留所一覧が表示され、停留所を選ぶと、その停留所の全系統の時刻表が見られます。</p>
+  <div id="depotBar" class="depot-bar" hidden>
+    <button id="depotBack" class="depot-back" type="button">← 営業所に戻る</button>
+    <span id="depotCurrent" class="depot-current"></span>
+  </div>
+  <div id="routeChips" class="route-chips"><div class="tab-none">読み込み中…</div></div>
   <h2 class="area-title" style="--ac:#3dff6e">便利な機能</h2>
   <div class="feature-grid">
     <a class="led-panel feature-entry" style="--ac:#ffb000" href="/my.html">
@@ -76,13 +82,6 @@
     <div class="nm led glow-white">車番から探す</div>
     <div class="nt">車両番号（例：M453、S-M453）で、所属・型式と今走っている系統が分かります。ラッピング車両の一覧もこちら</div>
   </a>
-  <h2 class="area-title">系統から探す</h2>
-  <p class="lead">まず営業所を選んでください。その営業所の系統だけが表示されます。系統を選ぶと、その系統が発車する全停留所の一覧が表示され、停留所を選ぶと発車標が見られます。</p>
-  <div id="depotBar" class="depot-bar" hidden>
-    <button id="depotBack" class="depot-back" type="button">← 営業所に戻る</button>
-    <span id="depotCurrent" class="depot-current"></span>
-  </div>
-  <div id="routeChips" class="route-chips"><div class="tab-none">読み込み中…</div></div>
   <div class="ad-slot" id="adSlot">広告スペース</div>
 </main>
 <footer class="site">
@@ -229,36 +228,6 @@ function initSearchSuggest(input) {
 </script>
 <script>
 fetch('/api/stops').then(r => r.json()).then(data => {
-  const AREA_ORDER = ['東京・新橋・品川', '湾岸（豊洲・有明・晴海）', '深川・門前仲町・錦糸町', '浅草・上野・北千住', '葛西・小岩・新小岩・金町', '渋谷・新宿・目黒', '池袋・王子・巣鴨・春日', 'その他'];
-  const AREA_COLORS = { '東京・新橋・品川': '#ffb000', '湾岸（豊洲・有明・晴海）': '#38e1ff', '深川・門前仲町・錦糸町': '#3dff6e', '浅草・上野・北千住': '#ff8ac2', '葛西・小岩・新小岩・金町': '#c792ff', '渋谷・新宿・目黒': '#ffa040', '池袋・王子・巣鴨・春日': '#7ee787', 'その他': '#9aa0a8' };
-  const wrap = document.getElementById('stopGroups');
-  function render(q) {
-    wrap.innerHTML = '';
-    for (const area of AREA_ORDER) {
-      const list = (data.stops || []).filter(s => (s.area || 'その他') === area && (!q || s.name.includes(q)));
-      if (!list.length) continue;
-      const ac = AREA_COLORS[area] || AREA_COLORS['その他'];
-      const h = document.createElement('h2');
-      h.className = 'area-title';
-      h.style.setProperty('--ac', ac);
-      h.textContent = area;
-      wrap.appendChild(h);
-      const grid = document.createElement('div');
-      grid.className = 'stop-grid';
-      grid.style.setProperty('--ac', ac);
-      for (const s of list) {
-        const a = document.createElement('a');
-        a.className = 'led-panel';
-        a.href = `/board?stop=${encodeURIComponent(s.slug)}`;
-        a.innerHTML = `<div class="nm led glow-white"></div><div class="nt"></div>`;
-        a.querySelector('.nm').textContent = s.name;
-        a.querySelector('.nt').textContent = `${s.note || ''} 発車標（接近表示つき）`;
-        grid.appendChild(a);
-      }
-      wrap.appendChild(grid);
-    }
-    if (!wrap.children.length) wrap.innerHTML = '<div class="tab-none">該当する停留所がありません</div>';
-  }
   // お気に入り停留所（localStorage）を上部に表示する。
   // 主要80停留所の slug と、それ以外の親停留所IDが混在しうる。
   // 80件に無いIDは名前が分からないため、まずID表示でリンクを出し、
@@ -306,9 +275,7 @@ fetch('/api/stops').then(r => r.json()).then(data => {
         .catch(() => { /* 名前解決できなくてもID表示のリンクはそのまま使える */ });
     }
   })();
-  render('');
   const search = document.getElementById('stopSearch');
-  if (search) search.addEventListener('input', () => render(search.value.trim()));
   initSearchSuggest(search);
   if (data.adsenseClient && data.adsenseSlot) {
     const slot = document.getElementById('adSlot');
@@ -412,8 +379,8 @@ fetch('/api/routes').then(r => r.json()).then(data => {
   }
 
   let routeStopsSeq = 0;
-  // 第3段階：選択した系統が発車する全停留所（路線順）を表示し、
-  // 停留所を押すと発車標へ。系統ページへのリンクも併置する。
+  // 第3段階：選択した系統の停留所一覧（路線順）を表示し、
+  // 停留所を押すと、その停留所の全系統の時刻表ページへ。系統ページへのリンクも併置する。
   function showRouteStops(depot, r) {
     bar.hidden = false;
     backBtn.textContent = '← 系統に戻る';
@@ -459,7 +426,7 @@ fetch('/api/routes').then(r => r.json()).then(data => {
         for (const st of stops) {
           const a = document.createElement('a');
           a.className = 'route-stop-item';
-          a.href = `/board?stop=${encodeURIComponent(st.slug || st.id)}`;
+          a.href = `/timetable.html?stop=${encodeURIComponent(st.slug || st.id)}`;
           const nm = document.createElement('span');
           nm.className = 'rs-name';
           nm.textContent = st.name || '';
