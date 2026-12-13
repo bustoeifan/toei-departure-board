@@ -31,7 +31,7 @@
   </div>
 </header>
 <main>
-  <p class="lead">都営バスの全停留所に対応しています。停留所名・読みがな・系統名で検索するか、営業所→系統→停留所の順に選んでください。停留所を選ぶと、その停留所の全系統の時刻表が見られます。各停留所とも、系統・行先ごとに次の5本までの発車時刻と、バスの接近情報（あと◯つ前／バス到着）をリアルタイムで表示します。</p>
+  <p class="lead">都営バスの全停留所に対応しています。停留所名・読みがな・系統名で検索するか、営業所→系統→停留所の順に選んでください。停留所を選ぶと、その停留所の全系統の発車標が見られます。各停留所とも、系統・行先ごとに次の5本までの発車時刻と、バスの接近情報（あと◯つ前／バス到着）をリアルタイムで表示します。</p>
   <div class="font-settings" id="fontSettings">
     <span class="fs-label">表示設定（文字サイズ）</span>
     <span class="fs-btns">
@@ -51,7 +51,7 @@
     <div id="searchSuggest" class="search-suggest" hidden></div>
   </div>
   <h2 class="area-title">系統から探す</h2>
-  <p class="lead">まず営業所を選んでください。その営業所の系統だけが表示されます。系統を選ぶと、その系統の停留所一覧が表示され、停留所を選ぶと、その停留所の全系統の時刻表が見られます。</p>
+  <p class="lead">まず営業所を選んでください。その営業所の系統だけが表示されます。系統を選ぶと、その系統の停留所一覧が表示され、停留所を選ぶと、その停留所の全系統の発車標が見られます。</p>
   <div id="depotBar" class="depot-bar" hidden>
     <button id="depotBack" class="depot-back" type="button">← 営業所に戻る</button>
     <span id="depotCurrent" class="depot-current"></span>
@@ -380,7 +380,7 @@ fetch('/api/routes').then(r => r.json()).then(data => {
 
   let routeStopsSeq = 0;
   // 第3段階：選択した系統の停留所一覧（路線順）を表示し、
-  // 停留所を押すと、その停留所の全系統の時刻表ページへ。系統ページへのリンクも併置する。
+  // 停留所を押すと、その停留所の全系統の発車標へ。系統ページへのリンクも併置する。
   function showRouteStops(depot, r) {
     bar.hidden = false;
     backBtn.textContent = '← 系統に戻る';
@@ -426,7 +426,7 @@ fetch('/api/routes').then(r => r.json()).then(data => {
         for (const st of stops) {
           const a = document.createElement('a');
           a.className = 'route-stop-item';
-          a.href = `/timetable.html?stop=${encodeURIComponent(st.slug || st.id)}`;
+          a.href = `/board?stop=${encodeURIComponent(st.slug || st.id)}`;
           const nm = document.createElement('span');
           nm.className = 'rs-name';
           nm.textContent = st.name || '';
