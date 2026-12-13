@@ -18,7 +18,6 @@ async function loadGtfs() {
   gtfsLoading = (async () => {
     const buf = await fetchBuffer(config.gtfsZipUrl);
     await gtfs.loadFromZipBuffer(buf);
-    routeOfficesCache.clear(); // GTFS再読み込み時は系統→営業所のキャッシュも作り直す
     console.log(`[gtfs] loaded at ${gtfs.loadedAt.toISOString()}`);
   })().catch((e) => {
     console.error('[gtfs] load failed:', e.message);
@@ -65,28 +64,9 @@ function routeShortNameOfTrip(tripId) {
   return route ? route.shortName : null;
 }
 
-// 営業所名（GTFSの office_jp.txt 由来。例：深川営業所・港南支所）を、
-// 車両データ（fleet-full.json）の depot 表記に合わせた基名（深川・港南）に正規化する。
-function officeBaseName(name) {
-  return String(name || '').replace(/(営業所|支所)$/, '');
-}
-
-// 系統（route_short_name）→ 担当営業所の基名集合。
-// 静的GTFS（trips.txt の jp_office_id → office_jp.txt、利用者確認の上書きを含む）から算出する。
-const routeOfficesCache = new Map(); // routeShortName -> Set<基名>
-function routeOfficeBases(routeShortName) {
-  let set = routeOfficesCache.get(routeShortName);
-  if (set) return set;
-  set = new Set(
-    gtfs.officesForRoute(routeShortName).map((o) => officeBaseName(o.name)).filter(Boolean)
-  );
-  routeOfficesCache.set(routeShortName, set);
-  return set;
-}
-
 // 折り返し推定：この停留所（親）に到着する便の車両が、そのまま発車便に充当される可能性。
 // 確定情報ではないので、表示側では「推定」と明示すること。
-// 候補は「発車便の系統を運行する営業所の車両」だけに絞る（営業所違いの車両を推定しない）。
+// 候補の可否は turnaroundEligible（同一系統の折り返しのみ）で判定する。
 function turnaroundCandidates(parentStopId, svc) {
   const out = [];
   for (const [tripId, v] of rt.vehiclesByTrip) {
@@ -98,30 +78,15 @@ function turnaroundCandidates(parentStopId, svc) {
   }
   return out;
 }
-// 特殊車種かどうか：スカニア（型式に NB を含む）・燃料電池SORA（MUM を含む）・
-// 中型車（LR を含む）。これらは担当営業所内でも入る系統が限られるため、
-// 所属営業所ルールだけでは不十分で、同一系統からの折り返しに限る必要がある。
-function isSpecialVehicle(vehicleId) {
-  const info = FLEET[vehicleId];
-  if (!info || !info.model) return false;
-  const m = String(info.model);
-  return m.includes('NB') || m.includes('MUM') || m.includes('LR');
-}
 // 推定候補が発車便の系統に対して妥当か：
-// - 特殊車種（スカニア・SORA・中型車）は、到着便が発車便と同一系統の場合のみ可。
-// - 通常車種は、到着便が発車便と同一系統なら可。そうでなくても、到着車両の
-//   所属営業所（fleet-full.json の depot）が「発車便の系統の担当営業所集合」に含まれれば可。
-// - 車両の所属が引けない場合、または系統の担当営業所が引けない場合は、同一系統の到着車両のみ可。
+// 到着便が発車便と同一系統の場合のみ可（2026-12-13 ユーザー決定）。
+// 以前は「同一営業所の車両なら系統違いでも可」としていたが、都05-1の車両が
+// 都05-2の推定に入るなど外れが多いとの報告（フォーム・Gさん）を受け、
+// 精度優先で同一系統の折り返しだけに限定した。特殊車種（スカニア・SORA・
+// 中型車）の同一系統限定もこのルールに含まれる。
 function turnaroundEligible(candidate, depRoute) {
   if (!depRoute) return false;
-  const sameRoute = !!(candidate.route && candidate.route === depRoute);
-  if (isSpecialVehicle(candidate.vehicleId)) return sameRoute;
-  if (sameRoute) return true;
-  const offices = routeOfficeBases(depRoute);
-  if (!offices || offices.size === 0) return false;
-  const info = FLEET[candidate.vehicleId];
-  if (!info || !info.depot) return false;
-  return offices.has(info.depot);
+  return !!(candidate.route && candidate.route === depRoute);
 }
 function pickTurnaround(candidates, depMs, used, depRoute) {
   const now = Date.now();
