@@ -95,7 +95,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "Y",
-  "year": 2015
+  "year": 2015,
+  "note": "青みんくる"
  },
  "A584": {
   "depot": "渋谷",
@@ -284,7 +285,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "P",
-  "year": 2015
+  "year": 2015,
+  "note": "青みんくる"
  },
  "A611": {
   "depot": "巣鴨",
@@ -433,7 +435,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "K",
-  "year": 2015
+  "year": 2015,
+  "wrap": "すしざんまい"
  },
  "A632": {
   "depot": "南千住",
@@ -587,7 +590,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "L",
-  "year": 2015
+  "year": 2015,
+  "wrap": "すしざんまい"
  },
  "A656": {
   "depot": "江東",
@@ -3868,7 +3872,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "T",
-  "year": 2019
+  "year": 2019,
+  "wrap": "農心ジャパン（辛ラーメン）"
  },
  "E521": {
   "depot": "有明",
@@ -4172,7 +4177,8 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "岩谷産業"
  },
  "F163": {
   "depot": "品川",
@@ -4276,7 +4282,7 @@
   "model": "2PG-LV290N3",
   "symbol": "B",
   "year": 2020,
-  "wrap": "企業告知"
+  "wrap": "クロムハーツ"
  },
  "F551": {
   "depot": "渋谷",
@@ -4284,7 +4290,7 @@
   "model": "2PG-LV290N3",
   "symbol": "B",
   "year": 2020,
-  "wrap": "企業告知"
+  "wrap": "クロムハーツ"
  },
  "F552": {
   "depot": "渋谷",
@@ -4292,7 +4298,7 @@
   "model": "2PG-LV290N3",
   "symbol": "B",
   "year": 2020,
-  "wrap": "企業告知"
+  "wrap": "クロムハーツ"
  },
  "F553": {
   "depot": "渋谷",
@@ -4300,7 +4306,7 @@
   "model": "2PG-LV290N3",
   "symbol": "B",
   "year": 2020,
-  "wrap": "企業告知"
+  "wrap": "クロムハーツ"
  },
  "F554": {
   "depot": "渋谷",
@@ -5365,7 +5371,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "V",
-  "year": 2021
+  "year": 2021,
+  "wrap": "愛鶏園"
  },
  "G724": {
   "depot": "江戸川",
@@ -5464,7 +5471,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "K",
-  "year": 2021
+  "year": 2021,
+  "wrap": "愛鶏園"
  },
  "G738": {
   "depot": "江東",
@@ -5653,7 +5661,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "K",
-  "year": 2021
+  "year": 2021,
+  "wrap": "すしざんまい"
  },
  "G767": {
   "depot": "南千住",
@@ -6579,7 +6588,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "H",
-  "year": 2022
+  "year": 2022,
+  "wrap": "愛鶏園"
  },
  "H953": {
   "depot": "千住",
@@ -6698,7 +6708,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "L",
-  "year": 2022
+  "year": 2022,
+  "note": "青みんくる"
  },
  "H971": {
   "depot": "江戸川",
@@ -6911,7 +6922,8 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
-  "year": 2023
+  "year": 2023,
+  "wrap": "岩谷産業"
  },
  "K182": {
   "depot": "有明",
@@ -7387,7 +7399,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "Y",
-  "year": 2023
+  "year": 2023,
+  "wrap": "銀座リプロ外科"
  },
  "K279": {
   "depot": "港南",
@@ -7575,7 +7588,8 @@
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "Y",
-  "year": 2024
+  "year": 2024,
+  "wrap": "銀座リプロ外科"
  },
  "L308": {
   "depot": "新宿",
@@ -7813,7 +7827,8 @@
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "L",
-  "year": 2024
+  "year": 2024,
+  "wrap": "すしざんまい"
  },
  "L344": {
   "depot": "江東",
@@ -9196,13 +9211,6 @@
   "year": 2011,
   "status": "2027年2月廃車予定"
  },
- "W446": {
-  "depot": "小滝橋",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "E",
-  "year": 2011
- },
  "W447": {
   "depot": "小滝橋",
   "maker": "三菱ふそう",
@@ -9670,7 +9678,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "P",
-  "year": 2014
+  "year": 2014,
+  "note": "青みんくる"
  },
  "Z506": {
   "depot": "深川",
@@ -9944,7 +9953,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "C",
-  "year": 2014
+  "year": 2014,
+  "note": "青みんくる"
  },
  "Z547": {
   "depot": "小滝橋",
@@ -10277,5 +10287,50 @@
   "symbol": "V",
   "year": 2026,
   "wrap": "燃料電池バス"
+ },
+ "H999": {
+  "depot": "研修所",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "symbol": "",
+  "year": 2022,
+  "note": "訓練車",
+  "status": "訓練車（営業運行なし）"
+ },
+ "R635": {
+  "depot": "研修所",
+  "maker": "日野",
+  "model": "PKG-KV234L2",
+  "symbol": "",
+  "year": 2007,
+  "note": "訓練車",
+  "status": "訓練車（営業運行なし）"
+ },
+ "T219": {
+  "depot": "研修所",
+  "maker": "いすゞ",
+  "model": "PKG-LV234L2",
+  "symbol": "",
+  "year": 2009,
+  "note": "訓練車",
+  "status": "訓練車（営業運行なし）"
+ },
+ "T220": {
+  "depot": "研修所",
+  "maker": "いすゞ",
+  "model": "PKG-LV234L2",
+  "symbol": "",
+  "year": 2009,
+  "note": "訓練車",
+  "status": "訓練車（営業運行なし）"
+ },
+ "V306": {
+  "depot": "研修所",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP37FKF",
+  "symbol": "",
+  "year": 2010,
+  "note": "訓練車",
+  "status": "訓練車（営業運行なし）"
  }
 }
