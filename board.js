@@ -78,7 +78,7 @@ function vehBadges(info) {
   if (!info) return '';
   const model = info.model || '';
   const badges = [];
-  if (model.includes('MUM')) badges.push('<span class="veh-badge h2">H₂ 水素（燃料電池）</span>');
+  if (model.includes('MUM') || model.includes('YV828')) badges.push('<span class="veh-badge h2">H₂ 水素（燃料電池）</span>');
   if (model.startsWith('ZAC-') || model.includes('LV828')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">◆ スカニア</span>');
   if (model.startsWith('QQG-')) badges.push('<span class="veh-badge eruhai">HYBRID</span>');
@@ -93,7 +93,7 @@ function vehBadgeText(info) {
   if (!info) return '';
   const model = info.model || '';
   const parts = [];
-  if (model.includes('MUM')) parts.push('水素');
+  if (model.includes('MUM') || model.includes('YV828')) parts.push('水素');
   if (model.startsWith('ZAC-') || model.includes('LV828')) parts.push('EV');
   if (model.includes('NB4X2')) parts.push('スカニア');
   if (model.startsWith('QQG-')) parts.push('HYBRID');

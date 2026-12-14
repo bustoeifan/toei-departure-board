@@ -10252,5 +10252,13 @@
   "model": "2WG-MP38FK",
   "symbol": "V",
   "year": 2026
+ },
+ "N209": {
+  "depot": "江戸川",
+  "maker": "いすゞ",
+  "model": "ZBC-YV828LA",
+  "symbol": "V",
+  "year": 2026,
+  "wrap": "燃料電池バス"
  }
 }
