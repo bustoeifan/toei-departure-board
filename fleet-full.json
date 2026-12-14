@@ -418,7 +418,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "H",
-  "year": 2015
+  "year": 2015,
+  "note": "ブラックフェイス"
  },
  "A630": {
   "depot": "千住",
@@ -2521,7 +2522,8 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "S",
-  "year": 2018
+  "year": 2018,
+  "note": "シークレットみんくる"
  },
  "D364": {
   "depot": "江東",
@@ -9285,7 +9287,8 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "N",
-  "year": 2011
+  "year": 2011,
+  "note": "カスタムカー"
  },
  "W457": {
   "depot": "杉並",
@@ -9933,7 +9936,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "A",
-  "year": 2014
+  "year": 2014,
+  "note": "青みんくる"
  },
  "Z543": {
   "depot": "江戸川",

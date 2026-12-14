@@ -837,6 +837,7 @@ const server = http.createServer(async (req, res) => {
         genY: (info, id) => id[0] === 'Y',
         genZ: (info, id) => id[0] === 'Z',
         genA: (info, id) => id[0] === 'A',
+        custom: (info) => !!info.note,
       };
       const categories = {};
       for (const [key, match] of Object.entries(cats)) {

@@ -791,3 +791,5 @@ body.side-menu-open #sideMenu { transform: translateX(0); }
 .veh-badge.badge-new { background: linear-gradient(135deg, #ffd54d, #ff9f1a); color: #4a2c00; border: 1px solid #ffe9a8; border-radius: 4px; box-shadow: 0 0 6px rgba(255, 190, 60, .55); }
 
 .veh-badge.badge-veteran { background: linear-gradient(135deg, #8a5a2b, #5d3a17); color: #ffe9c9; border: 1px solid #c98f4e; border-radius: 4px; }
+
+.veh-badge.badge-note { background: linear-gradient(135deg, #2b2b3a, #101018); color: #ffd54d; border: 1px solid #ffd54d; border-radius: 4px; }
