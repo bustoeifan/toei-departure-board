@@ -57,6 +57,7 @@
     <span id="depotCurrent" class="depot-current"></span>
   </div>
   <div id="routeChips" class="route-chips"><div class="tab-none">読み込み中…</div></div>
+  <div id="stopGroups"></div>
   <h2 class="area-title" style="--ac:#3dff6e">便利な機能</h2>
   <div class="feature-grid">
     <a class="led-panel feature-entry" style="--ac:#ffb000" href="/my.html">
@@ -228,6 +229,36 @@ function initSearchSuggest(input) {
 </script>
 <script>
 fetch('/api/stops').then(r => r.json()).then(data => {
+  const AREA_ORDER = ['東京・新橋・品川', '湾岸（豊洲・有明・晴海）', '深川・門前仲町・錦糸町', '浅草・上野・北千住', '葛西・小岩・新小岩・金町', '渋谷・新宿・目黒', '池袋・王子・巣鴨・春日', 'その他'];
+  const AREA_COLORS = { '東京・新橋・品川': '#ffb000', '湾岸（豊洲・有明・晴海）': '#38e1ff', '深川・門前仲町・錦糸町': '#3dff6e', '浅草・上野・北千住': '#ff8ac2', '葛西・小岩・新小岩・金町': '#c792ff', '渋谷・新宿・目黒': '#ffa040', '池袋・王子・巣鴨・春日': '#7ee787', 'その他': '#9aa0a8' };
+  const wrap = document.getElementById('stopGroups');
+  function renderAreaStops() {
+    wrap.innerHTML = '';
+    for (const area of AREA_ORDER) {
+      const list = (data.stops || []).filter(s => (s.area || 'その他') === area);
+      if (!list.length) continue;
+      const ac = AREA_COLORS[area] || AREA_COLORS['その他'];
+      const h = document.createElement('h2');
+      h.className = 'area-title';
+      h.style.setProperty('--ac', ac);
+      h.textContent = area;
+      wrap.appendChild(h);
+      const grid = document.createElement('div');
+      grid.className = 'stop-grid';
+      grid.style.setProperty('--ac', ac);
+      for (const s of list) {
+        const a = document.createElement('a');
+        a.className = 'led-panel';
+        a.href = `/board?stop=${encodeURIComponent(s.slug)}`;
+        a.innerHTML = `<div class="nm led glow-white"></div><div class="nt"></div>`;
+        a.querySelector('.nm').textContent = s.name;
+        a.querySelector('.nt').textContent = `${s.note || ''} 発車標（接近表示つき）`;
+        grid.appendChild(a);
+      }
+      wrap.appendChild(grid);
+    }
+  }
+  renderAreaStops();
   // お気に入り停留所（localStorage）を上部に表示する。
   // 主要80停留所の slug と、それ以外の親停留所IDが混在しうる。
   // 80件に無いIDは名前が分からないため、まずID表示でリンクを出し、
