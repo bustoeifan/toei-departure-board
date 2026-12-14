@@ -8826,20 +8826,6 @@
   "symbol": "A",
   "year": 2010
  },
- "V329": {
-  "depot": "渋谷",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "B",
-  "year": 2010
- },
- "V330": {
-  "depot": "渋谷",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "B",
-  "year": 2010
- },
  "V331": {
   "depot": "渋谷",
   "maker": "三菱ふそう",
@@ -9182,13 +9168,6 @@
   "year": 2011
  },
  "W440": {
-  "depot": "江東",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "L",
-  "year": 2011
- },
- "W441": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
