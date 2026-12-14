@@ -105,8 +105,12 @@
       if (t === '系統から探す' && !h.id) h.id = 'depotSection';
     });
     var groups = document.getElementById('stopGroups');
-    if (groups && !groups.id) groups.id = 'areaSection';
-    if (groups) groups.id = 'areaSection';
+    if (groups && !document.getElementById('areaSection')) {
+      // stopGroups の id はトップページ側の描画で使うため上書きせず、直前にアンカーを置く
+      var anchor = document.createElement('div');
+      anchor.id = 'areaSection';
+      groups.parentNode.insertBefore(anchor, groups);
+    }
   }
 
   function scrollToSection(id) {
