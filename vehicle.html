@@ -120,6 +120,7 @@ async function searchVehicle(id, push) {
       if (info.year) parts.push(`年式：${esc(info.year)}年`);
       meta = `<div class="veh-meta">${parts.join('　')}</div>`;
       if (info.wrap) meta += `<div class="veh-meta">ラッピング：<strong>${esc(info.wrap)}</strong></div>`;
+      if (info.status) meta += `<div class="veh-meta">状態：<strong>${esc(info.status)}</strong></div>`;
     } else {
       meta = '<div class="veh-meta">車両表に登録のない車両です（所属・型式は不明）。</div>';
     }

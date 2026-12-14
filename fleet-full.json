@@ -9479,7 +9479,8 @@
   "maker": "いすゞ",
   "model": "QQG-LV234L3",
   "symbol": "R",
-  "year": 2012
+  "year": 2012,
+  "status": "運用離脱中"
  },
  "X295": {
   "depot": "臨海",
@@ -9647,7 +9648,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "S",
-  "year": 2014
+  "year": 2014,
+  "status": "運用離脱中"
  },
  "Z503": {
   "depot": "小滝橋",

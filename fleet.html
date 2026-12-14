@@ -129,7 +129,9 @@ function vehicleCardHtml(v) {
     const dest = run.headsign ? `${esc(run.headsign)}ゆき` : '';
     runHtml = `<div class="fleet-run">${chip}${dest}<br><span class="fleet-run-where">${esc(runningWhere(run))}</span></div>`;
   } else {
-    runHtml = '<div class="fleet-off">未運行</div>';
+    runHtml = info.status
+      ? `<div class="fleet-off">${esc(info.status)}</div>`
+      : '<div class="fleet-off">未運行</div>';
   }
   return `<button type="button" class="fleet-card${v.running ? '' : ' is-off'}" data-id="${esc(v.id)}">
     <div class="fleet-id led glow-white">${esc(label)}${wrap}</div>
