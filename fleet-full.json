@@ -5937,13 +5937,6 @@
   "year": 2021,
   "wrap": "営業案内"
  },
- "G807": {
-  "depot": "巣鴨",
-  "maker": "三菱ふそう",
-  "model": "2PG-MP38FK",
-  "symbol": "P",
-  "year": 2021
- },
  "G808": {
   "depot": "巣鴨",
   "maker": "三菱ふそう",
@@ -8830,41 +8823,6 @@
   "symbol": "A",
   "year": 2010
  },
- "V323": {
-  "depot": "品川",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "A",
-  "year": 2010
- },
- "V325": {
-  "depot": "品川",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "A",
-  "year": 2010
- },
- "V326": {
-  "depot": "品川",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "A",
-  "year": 2010
- },
- "V327": {
-  "depot": "品川",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "A",
-  "year": 2010
- },
- "V328": {
-  "depot": "渋谷",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "B",
-  "year": 2010
- },
  "V329": {
   "depot": "渋谷",
   "maker": "三菱ふそう",
@@ -8900,42 +8858,7 @@
   "symbol": "V",
   "year": 2010
  },
- "V350": {
-  "depot": "巣鴨",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "P",
-  "year": 2010
- },
- "V351": {
-  "depot": "巣鴨",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "P",
-  "year": 2010
- },
- "V354": {
-  "depot": "北",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "N",
-  "year": 2010
- },
  "V356": {
-  "depot": "北",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "N",
-  "year": 2010
- },
- "V358": {
-  "depot": "北",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "N",
-  "year": 2010
- },
- "V359": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
@@ -8961,41 +8884,6 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "N",
-  "year": 2010
- },
- "V364": {
-  "depot": "北",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "N",
-  "year": 2010
- },
- "V365": {
-  "depot": "北",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "N",
-  "year": 2010
- },
- "V370": {
-  "depot": "北",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "N",
-  "year": 2010
- },
- "V380": {
-  "depot": "江戸川",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "V",
-  "year": 2010
- },
- "V381": {
-  "depot": "江戸川",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "V",
   "year": 2010
  },
  "W393": {
@@ -9166,13 +9054,6 @@
   "symbol": "A",
   "year": 2011
  },
- "W417": {
-  "depot": "品川",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "A",
-  "year": 2011
- },
  "W418": {
   "depot": "品川",
   "maker": "三菱ふそう",
@@ -9222,13 +9103,6 @@
   "symbol": "A",
   "year": 2011
  },
- "W425": {
-  "depot": "品川",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "A",
-  "year": 2011
- },
  "W426": {
   "depot": "千住",
   "maker": "三菱ふそう",
@@ -9248,27 +9122,6 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "H",
-  "year": 2011
- },
- "W429": {
-  "depot": "千住",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "H",
-  "year": 2011
- },
- "W430": {
-  "depot": "千住",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "H",
-  "year": 2011
- },
- "W431": {
-  "depot": "南千住",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "K",
   "year": 2011
  },
  "W432": {
@@ -9306,21 +9159,7 @@
   "symbol": "L",
   "year": 2011
  },
- "W437": {
-  "depot": "江東",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "L",
-  "year": 2011
- },
  "W438": {
-  "depot": "江東",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "L",
-  "year": 2011
- },
- "W439": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
@@ -9460,13 +9299,6 @@
   "symbol": "L",
   "year": 2011
  },
- "W461": {
-  "depot": "南千住",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "K",
-  "year": 2011
- },
  "W462": {
   "depot": "深川",
   "maker": "三菱ふそう",
@@ -9482,20 +9314,6 @@
   "year": 2011
  },
  "W464": {
-  "depot": "南千住",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "K",
-  "year": 2011
- },
- "W465": {
-  "depot": "南千住",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "K",
-  "year": 2011
- },
- "W466": {
   "depot": "南千住",
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
@@ -9549,20 +9367,6 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "Y",
-  "year": 2011
- },
- "W474": {
-  "depot": "渋谷",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "B",
-  "year": 2011
- },
- "W475": {
-  "depot": "渋谷",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "B",
   "year": 2011
  },
  "X270": {
@@ -9647,13 +9451,6 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "S",
-  "year": 2012
- },
- "X290": {
-  "depot": "青戸",
-  "maker": "いすゞ",
-  "model": "QQG-LV234L3",
-  "symbol": "Z",
   "year": 2012
  },
  "X291": {
@@ -10257,5 +10054,201 @@
   "model": "QPG-LV234L3",
   "symbol": "H",
   "year": 2014
+ },
+ "N500": {
+  "depot": "品川",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "A",
+  "year": 2026
+ },
+ "N501": {
+  "depot": "品川",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "A",
+  "year": 2026
+ },
+ "N502": {
+  "depot": "品川",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "A",
+  "year": 2026
+ },
+ "N503": {
+  "depot": "品川",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "A",
+  "year": 2026
+ },
+ "N504": {
+  "depot": "品川",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "A",
+  "year": 2026
+ },
+ "N505": {
+  "depot": "品川",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "A",
+  "year": 2026
+ },
+ "N514": {
+  "depot": "渋谷",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "B",
+  "year": 2026
+ },
+ "N515": {
+  "depot": "渋谷",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "B",
+  "year": 2026
+ },
+ "N516": {
+  "depot": "渋谷",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "B",
+  "year": 2026
+ },
+ "N528": {
+  "depot": "巣鴨",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "P",
+  "year": 2026
+ },
+ "N529": {
+  "depot": "巣鴨",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "P",
+  "year": 2026
+ },
+ "N530": {
+  "depot": "巣鴨",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "P",
+  "year": 2026
+ },
+ "N531": {
+  "depot": "北",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "N",
+  "year": 2026
+ },
+ "N532": {
+  "depot": "北",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "N",
+  "year": 2026
+ },
+ "N533": {
+  "depot": "北",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "N",
+  "year": 2026
+ },
+ "N534": {
+  "depot": "北",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "N",
+  "year": 2026
+ },
+ "N535": {
+  "depot": "北",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "N",
+  "year": 2026
+ },
+ "N536": {
+  "depot": "北",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "N",
+  "year": 2026
+ },
+ "N544": {
+  "depot": "千住",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "H",
+  "year": 2026
+ },
+ "N545": {
+  "depot": "千住",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "H",
+  "year": 2026
+ },
+ "N548": {
+  "depot": "南千住",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "K",
+  "year": 2026
+ },
+ "N550": {
+  "depot": "南千住",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "K",
+  "year": 2026
+ },
+ "N551": {
+  "depot": "南千住",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "K",
+  "year": 2026
+ },
+ "N552": {
+  "depot": "南千住",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "K",
+  "year": 2026
+ },
+ "N553": {
+  "depot": "江東",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "L",
+  "year": 2026
+ },
+ "N554": {
+  "depot": "江東",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "L",
+  "year": 2026
+ },
+ "N567": {
+  "depot": "江戸川",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "V",
+  "year": 2026
+ },
+ "N568": {
+  "depot": "江戸川",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "V",
+  "year": 2026
  }
 }
