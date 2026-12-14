@@ -831,11 +831,17 @@ const server = http.createServer(async (req, res) => {
         hydrogen: (info) => (info.model || '').includes('MUM') || (info.model || '').includes('YV828'),
         newcar: (info) => info.year === 2026,
         wrapping: (info) => !!info.wrap && !info.wrap.includes('燃料電池') && info.wrap !== 'EVバス',
+        genV: (info, id) => id[0] === 'V',
+        genW: (info, id) => id[0] === 'W',
+        genX: (info, id) => id[0] === 'X',
+        genY: (info, id) => id[0] === 'Y',
+        genZ: (info, id) => id[0] === 'Z',
+        genA: (info, id) => id[0] === 'A',
       };
       const categories = {};
       for (const [key, match] of Object.entries(cats)) {
         categories[key] = Object.keys(FLEET)
-          .filter((id) => FLEET[id] && match(FLEET[id]))
+          .filter((id) => FLEET[id] && match(FLEET[id], id))
           .sort()
           .map((id) => {
             const run = running.get(id) || null;
