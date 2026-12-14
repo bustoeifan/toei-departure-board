@@ -126,6 +126,21 @@ function fmtTime(v) {
 function vehLabel(id, info) {
   return info && info.symbol ? `${info.symbol}-${id}` : id;
 }
+// 車両種別バッジ：ラッピング／水素（燃料電池）／EV／スカニアを明記する
+function vehBadges(info) {
+  if (!info) return '';
+  const model = info.model || '';
+  const badges = [];
+  if (model.includes('MUM')) badges.push('<span class="veh-badge h2">水素（燃料電池）</span>');
+  if (model.startsWith('ZAC-') || model.includes('LV828')) badges.push('<span class="veh-badge ev">EV</span>');
+  if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">スカニア</span>');
+  const wrap = info.wrap || '';
+  if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') {
+    badges.push(`<span class="veh-badge wrap">ラッピング：${esc(wrap)}</span>`);
+  }
+  return badges.join('');
+}
+
 
 function renderTabs() {
   const wrap = document.getElementById('dayTabs');
@@ -157,9 +172,15 @@ function groupHtml(g) {
       const mm = String(m.minute == null ? '' : m.minute).padStart(2, '0');
       const last = m.isLast ? '<span class="tt-last" title="最終便">終</span>' : '';
       const title = m.time ? `${esc(m.time)}発${m.isLast ? '（最終便）' : ''}` : '';
-      return m.tripId
+      const veh = m.vehicleId
+        ? `<span class="tt-veh">${esc(vehLabel(m.vehicleId, m.vehicleInfo))}${vehBadges(m.vehicleInfo)}</span>`
+        : (m.vehicleEstimateId
+          ? `<span class="tt-veh est">推定 ${esc(vehLabel(m.vehicleEstimateId, m.vehicleEstimateInfo))}${vehBadges(m.vehicleEstimateInfo)}</span>`
+          : '');
+      const cell = m.tripId
         ? `<button type="button" class="tt-min led glow-amber" data-trip="${esc(m.tripId)}" data-stop="${esc(m.stopId || '')}" title="${title}">${esc(mm)}${last}</button>`
         : `<span class="tt-min led glow-amber" title="${title}">${esc(mm)}${last}</span>`;
+      return `<span class="tt-cell">${cell}${veh}</span>`;
     }).join('');
     return `<div class="tt-hour-row"><span class="tt-hour led glow-cyan">${esc(h.hour)}</span><span class="tt-minutes">${mins}</span></div>`;
   }).join('');

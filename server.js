@@ -900,6 +900,13 @@ const server = http.createServer(async (req, res) => {
       const dayParam = url.searchParams.get('day');
       const day = ['weekday', 'saturday', 'holiday'].includes(dayParam) ? dayParam : today;
       const deps = gtfs.loadedAt ? gtfs.departuresForDayType(stop.parentStopId, day, stop.routes) : [];
+      // 当日の時刻表には車両充当（確定／折り返し推定）を付ける
+      const vehByTrip = new Map();
+      if (day === today && gtfs.loadedAt) {
+        for (const d of buildDepartures(stop).departures) {
+          if (d.tripId) vehByTrip.set(d.tripId, d);
+        }
+      }
       const groupsMap = new Map();
       for (const dep of deps) {
         const key = `${dep.route}|${dep.headsign}|${dep.stopId}`;
@@ -923,7 +930,22 @@ const server = http.createServer(async (req, res) => {
             headsign: g.headsign, platform: g.platform, platformCode: g.platformCode,
             hours: hoursOf(g.entries.map((e) => e.depSec), (sec) => {
               const e = bySec.get(sec);
-              return { tripId: e.tripId, stopId: e.stopId };
+              const entry = { tripId: e.tripId, stopId: e.stopId };
+              const d = vehByTrip.get(e.tripId);
+              if (d && d.vehicleId) {
+                entry.vehicleId = d.vehicleId;
+                entry.vehicleInfo = d.vehicleInfo;
+              } else if (d && d.vehicleEstimateId) {
+                entry.vehicleEstimateId = d.vehicleEstimateId;
+                entry.vehicleEstimateInfo = d.vehicleEstimateInfo;
+              } else {
+                const veh = rt.vehiclesByTrip.get(e.tripId);
+                if (veh && veh.vehicleId) {
+                  entry.vehicleId = veh.vehicleId;
+                  entry.vehicleInfo = FLEET[veh.vehicleId] || null;
+                }
+              }
+              return entry;
             }),
           };
         });

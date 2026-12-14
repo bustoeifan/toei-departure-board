@@ -106,6 +106,21 @@ function esc(s) {
 function vehLabel(id, info) {
   return info && info.symbol ? `${info.symbol}-${id}` : id;
 }
+// 車両種別バッジ：ラッピング／水素（燃料電池）／EV／スカニアを明記する
+function vehBadges(info) {
+  if (!info) return '';
+  const model = info.model || '';
+  const badges = [];
+  if (model.includes('MUM')) badges.push('<span class="veh-badge h2">水素（燃料電池）</span>');
+  if (model.startsWith('ZAC-') || model.includes('LV828')) badges.push('<span class="veh-badge ev">EV</span>');
+  if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">スカニア</span>');
+  const wrap = info.wrap || '';
+  if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') {
+    badges.push(`<span class="veh-badge wrap">ラッピング：${esc(wrap)}</span>`);
+  }
+  return badges.join('');
+}
+
 // バスアイコン（インラインSVG。通常は currentColor でチップの文字色に追随し、
 // ラッピング車両は車体を多色グラデーションで塗って「ラッピングされている」見た目にする）
 // 型式ごとに車種カテゴリを判定し、側面シルエットのアイコンを出し分ける。
@@ -235,11 +250,8 @@ function vehicleHtml(v) {
     ? `「${esc(v.atStopName || '')}」に停車中`
     : `次の停留所「${esc(v.nextStopName || '')}」へ走行中`;
   const cls = v.state === 'stopped' ? 'is-stopped' : 'is-moving';
-  // ラッピング車両はチップ内にバッジで明示する（vehicleInfo.wrap がある場合のみ）
-  const wrap = v.vehicleInfo && v.vehicleInfo.wrap
-    ? `<span class="rm-veh-wrap">ラッピング：${esc(v.vehicleInfo.wrap)}</span>`
-    : '';
-  return `<div class="rm-vehicle ${cls}"><span class="rm-bus-ico${wrapped ? ' is-wrapped' : ''}" title="${esc(icon.name)}${wrapped ? '（ラッピング車）' : ''}">${icon.svg}</span><span class="rm-veh-main"><span class="rm-veh-label">${esc(label)}${model}</span><span class="rm-veh-state">${esc(v.headsign)}ゆき・${state}</span>${wrap}</span></div>`;
+  const badges = vehBadges(v.vehicleInfo);
+  return `<div class="rm-vehicle ${cls}"><span class="rm-bus-ico${wrapped ? ' is-wrapped' : ''}" title="${esc(icon.name)}${wrapped ? '（ラッピング車）' : ''}">${icon.svg}</span><span class="rm-veh-main"><span class="rm-veh-label">${esc(label)}${model}${badges}</span><span class="rm-veh-state">${esc(v.headsign)}ゆき・${state}</span></span></div>`;
 }
 
 function dirHtml(d) {
@@ -342,10 +354,8 @@ function vehiclePopupHtml(v) {
   const state = v.state === 'stopped'
     ? `「${esc(v.atStopName || '')}」に停車中`
     : `次の停留所「${esc(v.nextStopName || '')}」へ走行中`;
-  const wrap = v.vehicleInfo && v.vehicleInfo.wrap
-    ? `<br><span class="vp-wrap">ラッピング：${esc(v.vehicleInfo.wrap)}</span>`
-    : '';
-  return `<div class="veh-popup"><span class="vp-label">${esc(label)}${model}</span><br>${esc(v.headsign || '')}ゆき・${state}${wrap}</div>`;
+  const badges = vehBadges(v.vehicleInfo);
+  return `<div class="veh-popup"><span class="vp-label">${esc(label)}${model}</span>${badges ? `<br>${badges}` : ''}<br>${esc(v.headsign || '')}ゆき・${state}</div>`;
 }
 
 function updateLeafletMap() {
