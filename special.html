@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>特別車両の運用 | 都営バス発車標</title>
+<meta name="description" content="都営バスのエルハイ・スカニア・EV・水素・新車・ラッピング車両が、今どの系統に入っているかをリアルタイムで表示します。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="特別車両の運用 | 都営バス発車標">
+<meta property="og:description" content="特別車両が今どの系統に入っているかを切り替えて確認">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><circle cx='30' cy='38' r='9' fill='%23ffb000'/><circle cx='52' cy='38' r='9' fill='%233dff6e'/><circle cx='74' cy='38' r='9' fill='%2338e1ff'/><circle cx='30' cy='66' r='9' fill='%23f8f8f2'/><circle cx='52' cy='66' r='9' fill='%23ffb000'/><circle cx='74' cy='66' r='9' fill='%23ff5147'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script src="/pwa.js"></script>
+<style>
+  .sp-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+  button.sp-tab {
+    font: inherit; cursor: pointer;
+    background: #101014; color: #e8eaee;
+    border: 1px solid #33333c; border-radius: 999px; padding: 9px 16px;
+    font-size: 15px; font-weight: 700;
+    transition: filter .15s ease;
+  }
+  button.sp-tab:hover, button.sp-tab:active { filter: brightness(1.4); }
+  button.sp-tab.is-active { border-color: var(--led-amber); box-shadow: 0 0 0 1px var(--led-amber); color: #fff; }
+  .sp-summary { color: #c0c5cf; font-size: 13.5px; margin: 10px 0 2px; }
+  .sp-updated { color: #9aa0a8; font-size: 12px; margin: 2px 0 10px; }
+  .sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin: 12px 0 6px; }
+  .sp-card {
+    font: inherit; cursor: pointer; text-align: left;
+    background: #101014; color: #e8eaee;
+    border: 1px solid #33333c; border-radius: 10px; padding: 12px 14px;
+    transition: filter .15s ease, transform .15s ease;
+  }
+  .sp-card:hover, .sp-card:active { filter: brightness(1.3); transform: translateY(-1px); }
+  .sp-card.is-off { opacity: .62; }
+  .sp-id { font-size: 19px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .sp-model { color: #c0c5cf; font-size: 12.5px; margin-top: 3px; }
+  .sp-run { margin-top: 8px; font-size: 14.5px; line-height: 1.7; }
+  .sp-run-where { color: var(--led-cyan); font-size: 13px; }
+  .sp-off { margin-top: 8px; color: #9aa0a8; font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <h1 class="site-title led glow-white">特別車両の運用</h1>
+  <p class="site-sub">エルハイ・スカニア・EV・水素・新車・ラッピング車が、今どの系統に入っているか</p>
+</header>
+<main>
+  <div class="sp-tabs" id="spTabs"></div>
+  <p class="sp-summary" id="spSummary">読み込み中…</p>
+  <p class="sp-updated" id="spUpdated"></p>
+  <div class="sp-grid" id="spGrid"></div>
+  <p class="lead">カードをタップすると車両検索で詳しく見られます。30秒ごとに自動更新します。</p>
+</main>
+<footer class="site-foot">
+  <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。車両の所属・型式は都営バス資料館の公開資料、ラッピング情報は都バス運行情報サービスのラッピングバス検索をもとにしています。</div>
+  <div><a href="/">トップページへ戻る</a></div>
+</footer>
+<script>
+const CATS = [
+  { key: 'eruhai', label: 'エルハイ' },
+  { key: 'scania', label: '◆ スカニア' },
+  { key: 'ev', label: '⚡ EV' },
+  { key: 'hydrogen', label: 'H₂ 水素' },
+  { key: 'newcar', label: '✨ 新車' },
+  { key: 'wrapping', label: '🎨 ラッピング' },
+];
+let data = null;
+let active = new URLSearchParams(location.search).get('cat') || 'eruhai';
+if (!CATS.some((c) => c.key === active)) active = 'eruhai';
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function vehLabel(id, info) {
+  return info && info.symbol ? `${info.symbol}-${id}` : id;
+}
+function vehBadges(info) {
+  if (!info) return '';
+  const model = info.model || '';
+  const badges = [];
+  if (info.year === 2026) badges.push('<span class="veh-badge badge-new">✨ 新車</span>');
+  if (model.includes('MUM') || model.includes('YV828')) badges.push('<span class="veh-badge badge-h2">H₂ 水素（燃料電池）</span>');
+  if (model.includes('ZAC-') || model.includes('LV828')) badges.push('<span class="veh-badge badge-ev">⚡ EV</span>');
+  if (model.includes('NB4X2')) badges.push('<span class="veh-badge badge-scania">◆ スカニア</span>');
+  if (model.includes('QQG-')) badges.push('<span class="veh-badge badge-hybrid">HYBRID</span>');
+  if (info.wrap && !info.wrap.includes('燃料電池') && info.wrap !== 'EVバス') {
+    badges.push(`<span class="veh-badge badge-wrap">🎨 ラッピング：${esc(info.wrap)}</span>`);
+  }
+  return badges.length ? ` ${badges.join(' ')}` : '';
+}
+function chipStyleFor(route, color, textColor) {
+  const bg = color || '#333';
+  const fg = textColor || '#fff';
+  if (route === '都０５－１') return `background:#000;color:${bg};border:2px solid ${bg}`;
+  return `background:${bg};color:${fg}`;
+}
+function runningWhere(run) {
+  if (run.state === 'at' && run.atStopName) return `${run.atStopName} 停車中`;
+  if (run.nextStopName) return `つぎは ${run.nextStopName}`;
+  return '走行中';
+}
+
+function renderTabs() {
+  const wrap = document.getElementById('spTabs');
+  wrap.innerHTML = CATS.map((c) => {
+    const list = data && data.categories ? data.categories[c.key] || [] : [];
+    const running = list.filter((v) => v.running).length;
+    const count = data ? `（${running}/${list.length}台運行中）` : '';
+    return `<button type="button" class="sp-tab${c.key === active ? ' is-active' : ''}" data-cat="${c.key}">${esc(c.label)}${count}</button>`;
+  }).join('');
+  wrap.querySelectorAll('button.sp-tab').forEach((b) => {
+    b.addEventListener('click', () => {
+      active = b.dataset.cat;
+      history.replaceState(null, '', `?cat=${active}`);
+      render();
+    });
+  });
+}
+
+function render() {
+  renderTabs();
+  const grid = document.getElementById('spGrid');
+  const summary = document.getElementById('spSummary');
+  if (!data) { summary.textContent = '読み込み中…'; return; }
+  const list = (data.categories && data.categories[active]) || [];
+  const running = list.filter((v) => v.running);
+  const cat = CATS.find((c) => c.key === active);
+  summary.textContent = `${cat.label}：全${list.length}台中 ${running.length}台が運行中`;
+  document.getElementById('spUpdated').textContent = data.rtUpdatedAt
+    ? `車両位置 ${new Date(data.rtUpdatedAt).toLocaleTimeString('ja-JP')} 時点`
+    : '';
+  const sorted = [...list].sort((a, b) => (b.running ? 1 : 0) - (a.running ? 1 : 0) || a.id.localeCompare(b.id));
+  grid.innerHTML = sorted.map((v) => {
+    const info = v.info || {};
+    let runHtml;
+    if (v.running) {
+      const run = v.running;
+      const chip = run.route
+        ? `<span class="route-chip" style="${chipStyleFor(run.route, run.routeColor, run.routeTextColor)}">${esc(run.route)}</span> `
+        : '';
+      const dest = run.headsign ? `${esc(run.headsign)}ゆき` : '';
+      runHtml = `<div class="sp-run">${chip}${dest}<br><span class="sp-run-where">${esc(runningWhere(run))}</span></div>`;
+    } else {
+      runHtml = `<div class="sp-off">${esc(info.status || '未運行')}</div>`;
+    }
+    return `<button type="button" class="sp-card${v.running ? '' : ' is-off'}" data-id="${esc(v.id)}">
+      <div class="sp-id led glow-white">${esc(vehLabel(v.id, info))}${vehBadges(info)}</div>
+      <div class="sp-model">${esc(info.depot || '')}営業所・${esc(info.model || '型式不明')}</div>
+      ${runHtml}
+    </button>`;
+  }).join('');
+  grid.querySelectorAll('button.sp-card').forEach((b) => {
+    b.addEventListener('click', () => {
+      location.href = `/vehicle.html?id=${encodeURIComponent(b.dataset.id)}`;
+    });
+  });
+}
+
+async function load() {
+  try {
+    const res = await fetch('/api/special');
+    if (!res.ok) throw new Error(res.status);
+    data = await res.json();
+  } catch (e) {
+    if (!data) document.getElementById('spSummary').textContent = '取得できませんでした。少し待って再読み込みしてください。';
+    return;
+  }
+  render();
+}
+render();
+load();
+setInterval(load, 30000);
+</script>
+</body>
+</html>

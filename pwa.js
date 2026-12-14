@@ -91,6 +91,7 @@
     { label: 'マイ発車標', href: '/my.html', match: ['/my.html'] },
     { label: '乗り換え案内', href: '/transfer.html', match: ['/transfer.html'] },
     { label: '車両運用ビュー', href: '/fleet.html', match: ['/fleet.html'] },
+    { label: '特別車両の運用', href: '/special.html', match: ['/special.html'] },
     { label: 'バス位置情報', href: '/positions.html', match: ['/positions.html'] },
     { label: '車両検索・ラッピング', href: '/vehicle.html', match: ['/vehicle.html'] },
     { label: '要望・不具合報告', href: '/feedback.html', match: ['/feedback.html'] },

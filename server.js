@@ -822,6 +822,39 @@ const server = http.createServer(async (req, res) => {
       });
       return;
     }
+    if (url.pathname === '/api/special') {
+      const running = runningIndex();
+      const cats = {
+        eruhai: (info) => (info.model || '').includes('QQG-'),
+        scania: (info) => (info.model || '').includes('NB4X2'),
+        ev: (info) => (info.model || '').includes('ZAC-') || (info.model || '').includes('LV828'),
+        hydrogen: (info) => (info.model || '').includes('MUM') || (info.model || '').includes('YV828'),
+        newcar: (info) => info.year === 2026,
+        wrapping: (info) => !!info.wrap && !info.wrap.includes('燃料電池') && info.wrap !== 'EVバス',
+      };
+      const categories = {};
+      for (const [key, match] of Object.entries(cats)) {
+        categories[key] = Object.keys(FLEET)
+          .filter((id) => FLEET[id] && match(FLEET[id]))
+          .sort()
+          .map((id) => {
+            const run = running.get(id) || null;
+            return {
+              id,
+              info: FLEET[id],
+              running: run
+                ? { route: run.route, routeColor: run.routeColor, routeTextColor: run.routeTextColor, headsign: run.headsign, state: run.state, atStopName: run.atStopName, nextStopName: run.nextStopName }
+                : null,
+            };
+          });
+      }
+      sendJson(res, 200, {
+        categories,
+        generatedAt: new Date().toISOString(),
+        rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null,
+      });
+      return;
+    }
     if (url.pathname === '/api/fleet') {
       const depotParam = (url.searchParams.get('depot') || '').replace(/(営業所|支所)$/, '');
       const running = runningIndex();
