@@ -747,3 +747,19 @@ body.side-menu-open #sideMenu { transform: translateX(0); }
 .fs-max { font-size: 18px; color: #e8eaf0; }
 .sm-font-row { display: flex; align-items: center; gap: 10px; }
 .sm-font-val { color: var(--led-amber); font-size: 14px; min-width: 44px; text-align: right; }
+
+/* ===== 車両種別バッジ（ラッピング／水素／EV／スカニア） ===== */
+.veh-badge {
+  display: inline-block; margin-left: 6px; padding: 1px 8px;
+  border-radius: 999px; font-size: 11px; font-weight: 700;
+  font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+  vertical-align: middle; white-space: nowrap;
+}
+.veh-badge.h2 { background: #0b3d4a; color: #4de3ff; border: 1px solid #1b7f9e; }
+.veh-badge.ev { background: #0d3d1e; color: #4dff88; border: 1px solid #1e9e4a; }
+.veh-badge.scania { background: #3d2a0b; color: #ffb84d; border: 1px solid #9e6a1b; }
+.veh-badge.wrap {
+  color: #fff; border: 1px solid #555;
+  background: linear-gradient(90deg, #e33, #f90, #fd0, #3c3, #39f, #93c);
+  text-shadow: 0 1px 2px rgba(0,0,0,.8);
+}

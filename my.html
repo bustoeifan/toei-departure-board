@@ -104,12 +104,26 @@ function vehText(id, info) {
   const label = info && info.symbol ? `${info.symbol}-${id}` : id;
   return `車両 ${label}${info && info.model ? `（${info.model}）` : ''}`;
 }
+// 車両種別バッジ：ラッピング／水素（燃料電池）／EV／スカニアを明記する
+function vehBadges(info) {
+  if (!info) return '';
+  const model = info.model || '';
+  const badges = [];
+  if (model.includes('MUM')) badges.push('<span class="veh-badge h2">水素（燃料電池）</span>');
+  if (model.startsWith('ZAC-') || model.includes('LV828')) badges.push('<span class="veh-badge ev">EV</span>');
+  if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">スカニア</span>');
+  const wrap = info.wrap || '';
+  if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') {
+    badges.push(`<span class="veh-badge wrap">ラッピング：${esc(wrap)}</span>`);
+  }
+  return badges.join('');
+}
 
 function depHtml(d, isFirst) {
   const veh = d.vehicleId
-    ? `<span class="my-veh">${esc(vehText(d.vehicleId, d.vehicleInfo))}</span>`
+    ? `<span class="my-veh">${esc(vehText(d.vehicleId, d.vehicleInfo))}${vehBadges(d.vehicleInfo)}</span>`
     : (d.vehicleEstimateId
-      ? `<span class="my-veh est">${esc(vehText(d.vehicleEstimateId, d.vehicleEstimateInfo))}（折り返し推定）</span>`
+      ? `<span class="my-veh est">${esc(vehText(d.vehicleEstimateId, d.vehicleEstimateInfo))}（折り返し推定）${vehBadges(d.vehicleEstimateInfo)}</span>`
       : '');
   const lastBadge = d.isLast ? '<span class="last-badge sm">最終</span>' : '';
   // 接近状況は充当車両が運行中な便にのみ表示する（推定車両には付けない）
