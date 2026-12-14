@@ -10282,5 +10282,21 @@
   "symbol": "V",
   "year": 2026,
   "wrap": "燃料電池バス"
+ },
+ "N210": {
+  "depot": "江戸川",
+  "maker": "いすゞ",
+  "model": "ZBC-LV828LA",
+  "symbol": "V",
+  "year": 2026,
+  "wrap": "燃料電池バス"
+ },
+ "N211": {
+  "depot": "江戸川",
+  "maker": "いすゞ",
+  "model": "ZBC-LV828LA",
+  "symbol": "V",
+  "year": 2026,
+  "wrap": "燃料電池バス"
  }
 }

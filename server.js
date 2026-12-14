@@ -827,8 +827,8 @@ const server = http.createServer(async (req, res) => {
       const cats = {
         eruhai: (info) => (info.model || '').includes('QQG-'),
         scania: (info) => (info.model || '').includes('NB4X2'),
-        ev: (info) => (info.model || '').includes('ZAC-') || (info.model || '').includes('LV828'),
-        hydrogen: (info) => (info.model || '').includes('MUM') || (info.model || '').includes('YV828'),
+        ev: (info) => (info.model || '').includes('ZAC-'),
+        hydrogen: (info) => (info.model || '').includes('MUM') || (info.model || '').includes('YV828') || (info.model || '').includes('ZBC-LV828'),
         newcar: (info) => info.year === 2026,
         wrapping: (info) => !!info.wrap && !info.wrap.includes('燃料電池') && info.wrap !== 'EVバス',
         genV: (info, id) => id[0] === 'V',
