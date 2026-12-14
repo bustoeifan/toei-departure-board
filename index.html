@@ -34,10 +34,10 @@
   <p class="lead">都営バスの全停留所に対応しています。停留所名・読みがな・系統名で検索するか、営業所→系統→停留所の順に選んでください。停留所を選ぶと、その停留所の全系統の発車標が見られます。各停留所とも、系統・行先ごとに次の5本までの発車時刻と、バスの接近情報（あと◯つ前／バス到着）をリアルタイムで表示します。</p>
   <div class="font-settings" id="fontSettings">
     <span class="fs-label">表示設定（文字サイズ）</span>
-    <span class="fs-btns">
-      <button type="button" data-font-size-value="standard">標準</button>
-      <button type="button" data-font-size-value="large">大きめ</button>
-      <button type="button" data-font-size-value="xlarge">特大</button>
+    <span class="fs-slider-wrap">
+      <span class="fs-min" aria-hidden="true">小</span>
+      <input id="fontSlider" class="font-slider" type="range" min="70" max="160" step="5" value="100" aria-label="文字サイズ">
+      <span class="fs-max" aria-hidden="true">大</span>
     </span>
     <span class="fs-current" id="fontCurrent"></span>
   </div>
@@ -205,25 +205,18 @@ function initSearchSuggest(input) {
 
 // ===== 表示設定（文字サイズ3段階） =====
 (function initFontSettings() {
-  const wrap = document.getElementById('fontSettings');
-  if (!wrap || !window.FontSettings) return;
-  const LABELS = { standard: '標準', large: '大きめ', xlarge: '特大' };
+  const slider = document.getElementById('fontSlider');
+  if (!slider || !window.FontSettings) return;
   const current = document.getElementById('fontCurrent');
   function sync() {
     const v = window.FontSettings.get();
-    wrap.querySelectorAll('[data-font-size-value]').forEach(b => {
-      const on = b.getAttribute('data-font-size-value') === v;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    if (current) current.textContent = `現在：${LABELS[v] || v}`;
+    slider.value = String(v);
+    if (current) current.textContent = `現在：${v}%`;
   }
-  wrap.querySelectorAll('[data-font-size-value]').forEach(b => {
-    b.addEventListener('click', () => {
-      window.FontSettings.set(b.getAttribute('data-font-size-value'));
-      sync();
-    });
+  slider.addEventListener('input', () => {
+    window.FontSettings.set(Number(slider.value));
   });
+  window.addEventListener('fontSizeChange', sync);
   sync();
 })();
 </script>

@@ -3,33 +3,44 @@
 // このファイルは各ページの <head> で読み込まれる想定で、文字サイズは読み込み即時に
 // html 要素へ適用して表示のちらつき（FOUC）を最小化する。
 (function () {
-  // ===== 表示設定：文字サイズ3段階（標準 / 大きめ / 特大） =====
-  // localStorage キー: fontSize、値は 'standard' | 'large' | 'xlarge'。
-  // 実際の拡大は style.css の html[data-font-size="..."] のルート font-size で行う。
-  const FONT_KEY = 'fontSize';
-  const FONT_VALUES = ['standard', 'large', 'xlarge'];
+  // ===== 表示設定：文字サイズ（スライダー、70%〜160%） =====
+  // localStorage キー: fontSizePct（数値%）。旧3段階設定（fontSize）からは移行する。
+  // ルート font-size を % 指定し、rem 化された主要表示が追随する。
+  const FONT_KEY = 'fontSizePct';
+  const FONT_MIN = 70;
+  const FONT_MAX = 160;
+  function fontClamp(v) {
+    const n = Math.round(Number(v) / 5) * 5;
+    if (!isFinite(n)) return 100;
+    return Math.min(FONT_MAX, Math.max(FONT_MIN, n));
+  }
   function fontGet() {
     try {
       const v = localStorage.getItem(FONT_KEY);
-      return FONT_VALUES.includes(v) ? v : 'standard';
+      if (v !== null) return fontClamp(v);
+      const old = localStorage.getItem('fontSize');
+      if (old === 'large') return 115;
+      if (old === 'xlarge') return 125;
+      return 100;
     } catch (e) {
-      return 'standard';
+      return 100;
     }
   }
-  function fontApply(value) {
-    document.documentElement.setAttribute('data-font-size', value);
+  function fontApply(pct) {
+    document.documentElement.style.fontSize = pct + '%';
+    document.documentElement.setAttribute('data-font-size-pct', String(pct));
   }
   function fontSet(value) {
-    const v = FONT_VALUES.includes(value) ? value : 'standard';
-    try { localStorage.setItem(FONT_KEY, v); } catch (e) { /* 保存できない環境では表示のみ変更 */ }
+    const v = fontClamp(value);
+    try { localStorage.setItem(FONT_KEY, String(v)); } catch (e) { /* 保存できない環境では表示のみ変更 */ }
     fontApply(v);
     try {
-      window.dispatchEvent(new CustomEvent('fontSizeChange', { detail: { fontSize: v } }));
+      window.dispatchEvent(new CustomEvent('fontSizeChange', { detail: { fontSizePct: v } }));
     } catch (e) { /* CustomEvent 非対応環境では何もしない */ }
     return v;
   }
   fontApply(fontGet()); // 読み込み即時に適用
-  window.FontSettings = { get: fontGet, set: fontSet };
+  window.FontSettings = { get: fontGet, set: fontSet, min: FONT_MIN, max: FONT_MAX };
 
   // ===== PWA（Service Worker 登録） =====
   if ('serviceWorker' in navigator) {
@@ -152,30 +163,32 @@
     fsLabel.className = 'sm-font-label';
     fsLabel.textContent = '文字サイズ';
     fsWrap.appendChild(fsLabel);
-    var fsBtns = document.createElement('div');
-    fsBtns.className = 'sm-font-btns';
-    [['standard', '標準'], ['large', '大きめ'], ['xlarge', '特大']].forEach(function (pair) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = pair[1];
-      b.setAttribute('data-font-size-value', pair[0]);
-      b.addEventListener('click', function () {
-        if (window.FontSettings) window.FontSettings.set(pair[0]);
-        syncFont();
-      });
-      fsBtns.appendChild(b);
+    var fsRow = document.createElement('div');
+    fsRow.className = 'sm-font-row';
+    var fsSlider = document.createElement('input');
+    fsSlider.type = 'range';
+    fsSlider.className = 'font-slider';
+    fsSlider.min = '70';
+    fsSlider.max = '160';
+    fsSlider.step = '5';
+    fsSlider.setAttribute('aria-label', '文字サイズ');
+    var fsVal = document.createElement('span');
+    fsVal.className = 'sm-font-val';
+    fsSlider.addEventListener('input', function () {
+      if (window.FontSettings) window.FontSettings.set(Number(fsSlider.value));
     });
-    fsWrap.appendChild(fsBtns);
+    fsRow.appendChild(fsSlider);
+    fsRow.appendChild(fsVal);
+    fsWrap.appendChild(fsRow);
     nav.appendChild(fsWrap);
 
     document.body.appendChild(nav);
     document.body.classList.add('has-side-menu');
 
     function syncFont() {
-      var v = window.FontSettings ? window.FontSettings.get() : 'standard';
-      fsBtns.querySelectorAll('button').forEach(function (b) {
-        b.classList.toggle('is-active', b.getAttribute('data-font-size-value') === v);
-      });
+      var v = window.FontSettings ? window.FontSettings.get() : 100;
+      fsSlider.value = String(v);
+      fsVal.textContent = v + '%';
     }
     syncFont();
     window.addEventListener('fontSizeChange', syncFont);
