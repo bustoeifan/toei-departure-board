@@ -8807,7 +8807,8 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "A",
-  "year": 2010
+  "year": 2010,
+  "status": "2027年2月廃車予定"
  },
  "V321": {
   "depot": "品川",
@@ -8863,7 +8864,8 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "N",
-  "year": 2010
+  "year": 2010,
+  "status": "2027年2月廃車予定"
  },
  "V360": {
   "depot": "北",
@@ -8898,7 +8900,8 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "V",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W395": {
   "depot": "江戸川",
@@ -8940,7 +8943,8 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "V",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W401": {
   "depot": "江戸川",
@@ -8954,7 +8958,8 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "F",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W403": {
   "depot": "深川",
@@ -8982,7 +8987,8 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "S",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W407": {
   "depot": "深川",
@@ -9003,7 +9009,8 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "S",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W410": {
   "depot": "有明",
@@ -9052,7 +9059,8 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "A",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W418": {
   "depot": "品川",
@@ -9066,7 +9074,8 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "A",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W420": {
   "depot": "品川",
@@ -9108,14 +9117,16 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "H",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W427": {
   "depot": "千住",
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "H",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W428": {
   "depot": "千住",
@@ -9143,14 +9154,16 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "L",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W435": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "L",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W436": {
   "depot": "江東",
@@ -9199,7 +9212,8 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "E",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W446": {
   "depot": "小滝橋",
@@ -9213,14 +9227,16 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "E",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W448": {
   "depot": "小滝橋",
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "E",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W450": {
   "depot": "渋谷",
@@ -9346,14 +9362,16 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "F",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W471": {
   "depot": "練馬",
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "F",
-  "year": 2011
+  "year": 2011,
+  "status": "2027年2月廃車予定"
  },
  "W472": {
   "depot": "港南",
@@ -9480,7 +9498,7 @@
   "model": "QQG-LV234L3",
   "symbol": "R",
   "year": 2012,
-  "status": "運用離脱中"
+  "status": "運用離脱中・2027年2月廃車予定"
  },
  "X295": {
   "depot": "臨海",
