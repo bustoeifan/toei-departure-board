@@ -755,9 +755,21 @@ body.side-menu-open #sideMenu { transform: translateX(0); }
   font-family: "Hiragino Kaku Gothic ProN", sans-serif;
   vertical-align: middle; white-space: nowrap;
 }
-.veh-badge.h2 { background: #0b3d4a; color: #4de3ff; border: 1px solid #1b7f9e; }
-.veh-badge.ev { background: #0d3d1e; color: #4dff88; border: 1px solid #1e9e4a; }
-.veh-badge.scania { background: #3d2a0b; color: #ffb84d; border: 1px solid #9e6a1b; }
+.veh-badge.h2 {
+  background: linear-gradient(180deg, #0e5a73, #08303f); color: #aef3ff;
+  border: 1px solid #29c7e8; border-radius: 999px;
+  box-shadow: 0 0 8px rgba(41,199,232,.55);
+}
+.veh-badge.ev {
+  background: linear-gradient(180deg, #5c4a08, #332806); color: #ffe98a;
+  border: 1px solid #f5c518; border-radius: 4px;
+  box-shadow: 0 0 8px rgba(245,197,24,.5);
+}
+.veh-badge.scania {
+  background: linear-gradient(180deg, #14532d, #0a2e18); color: #a7ffb8;
+  border: 1px solid #2ee66b; border-radius: 2px;
+  letter-spacing: .08em;
+}
 .veh-badge.wrap {
   color: #fff; border: 1px solid #555;
   background: linear-gradient(90deg, #e33, #f90, #fd0, #3c3, #39f, #93c);
@@ -769,3 +781,9 @@ body.side-menu-open #sideMenu { transform: translateX(0); }
 .tt-veh { font-size: 11px; color: #c9e9ff; font-family: "Hiragino Kaku Gothic ProN", sans-serif; white-space: nowrap; }
 .tt-veh.est { color: #ecc987; }
 .tt-veh .veh-badge { margin-left: 4px; font-size: 10px; padding: 0 6px; }
+.veh-badge.eruhai {
+  /* ハイブリッド＝電気（黄）とエンジン（緑）の半々 */
+  background: linear-gradient(90deg, #f5c518 0 50%, #22c55e 50% 100%);
+  color: #10240f; border: 1px solid #14532d; border-radius: 999px;
+  text-shadow: 0 1px 0 rgba(255,255,255,.45);
+}
