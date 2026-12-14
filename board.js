@@ -78,6 +78,7 @@ function vehBadges(info) {
   if (!info) return '';
   const model = info.model || '';
   const badges = [];
+  if (info.year === 2026) badges.push('<span class="veh-badge badge-new">✨ 新車</span>');
   if (model.includes('MUM') || model.includes('YV828')) badges.push('<span class="veh-badge h2">H₂ 水素（燃料電池）</span>');
   if (model.startsWith('ZAC-') || model.includes('LV828')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">◆ スカニア</span>');
@@ -93,6 +94,7 @@ function vehBadgeText(info) {
   if (!info) return '';
   const model = info.model || '';
   const parts = [];
+  if (info.year === 2026) parts.push('新車');
   if (model.includes('MUM') || model.includes('YV828')) parts.push('水素');
   if (model.startsWith('ZAC-') || model.includes('LV828')) parts.push('EV');
   if (model.includes('NB4X2')) parts.push('スカニア');
