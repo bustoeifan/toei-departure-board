@@ -84,7 +84,16 @@
 // 左側でページ・セクションの選択と文字サイズ切替ができるようにする。
 // 広い画面では常時表示、狭い画面では左上のボタンから開くドロワー。
 (function () {
-  var ITEMS = [
+  var isYokohama = new URLSearchParams(location.search).get('op') === 'yokohama';
+  var ITEMS = isYokohama ? [
+    { label: 'トップページ', href: '/?op=yokohama', match: ['/', '/index.html'] },
+    { label: '系統から探す（営業所）', href: '/?op=yokohama#depotSection', section: 'depotSection' },
+    { label: 'エリアから探す', href: '/?op=yokohama#areaSection', section: 'areaSection' },
+    { label: 'マイ発車標', href: '/my.html', match: ['/my.html'] },
+    { label: '特別車両の運用', href: '/special.html?op=yokohama', match: ['/special.html'] },
+    { label: '要望・不具合報告', href: '/feedback.html', match: ['/feedback.html'] },
+    { label: 'このサイトについて', href: '/about.html', match: ['/about.html'] },
+  ] : [
     { label: 'トップページ', href: '/', match: ['/', '/index.html'] },
     { label: '系統から探す（営業所）', href: '/#depotSection', section: 'depotSection' },
     { label: 'エリアから探す', href: '/#areaSection', section: 'areaSection' },
@@ -140,7 +149,7 @@
 
     var title = document.createElement('div');
     title.className = 'sm-title led glow-amber';
-    title.textContent = '都営バス発車標';
+    title.textContent = isYokohama ? '横浜市営バス発車標' : '都営バス発車標';
     nav.appendChild(title);
 
     var path = location.pathname;

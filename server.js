@@ -1031,7 +1031,7 @@ const server = http.createServer(async (req, res) => {
         const running = yokohamaRunningIndex();
         const cats = {
           eruhaiOld: (info) => /^(QQG|QSG)-/.test(info.model || '') && (info.model || '').includes('LV'),
-          buruhaiOld: (info) => (info.model || '').includes('HU8J') || (info.model || '').includes('KX525'),
+          buruhaiOld: (info) => (info.model || '').includes('HU8J'),
           lv234l2: (info) => (info.model || '').includes('LV234L2'),
           kv234l2: (info) => (info.model || '').includes('KV234L2'),
           // 幕車＝あかいくつ専用車のうち方向幕式（2018年度導入まで）。2023年度以降の専用車はフルカラーLEDのため除外

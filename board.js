@@ -114,7 +114,8 @@ function hybridBadge(model, maker) {
       : { cls: 'eruhai-new', label: 'HYBRID エルハイ（新）' };
   }
   if (model.startsWith('2SG-') && model.includes('LV')) return { cls: 'eruhai-new', label: 'HYBRID エルハイ（新）' };
-  if (model.includes('HU8J') || model.includes('KX525')) return { cls: 'buruhai', label: 'HYBRID ブルハイ（旧）' };
+  if (model.includes('KX525')) return { cls: 'buruhai-new', label: 'HYBRID ブルハイ（新）' };
+  if (model.includes('HU8J')) return { cls: 'buruhai', label: 'HYBRID ブルハイ（旧）' };
   return null;
 }
 // 車両種別バッジ：ラッピング／水素（燃料電池）／EV／スカニアを明記する
