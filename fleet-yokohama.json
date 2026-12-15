@@ -614,7 +614,7 @@
  "1-2690": {
   "maker": "三菱",
   "model": "LKG-MP37FK",
-  "wrap": "あかいくつ"
+  "note": "あかいくつ"
  },
  "1-2691": {
   "maker": "三菱",
@@ -991,8 +991,8 @@
  "2-3363": {
   "maker": "日野",
   "model": "QPG-KV234L3",
-  "wrap": "あかいくつ",
-  "makusha": true
+  "makusha": true,
+  "note": "あかいくつ"
  },
  "2-3365": {
   "maker": "日野",
@@ -1431,12 +1431,12 @@
  "3-3567": {
   "maker": "日野",
   "model": "2SG-HL2ANBP",
-  "wrap": "あかいくつ"
+  "note": "あかいくつ"
  },
  "3-3568": {
   "maker": "日野",
   "model": "2SG-HL2ANBP",
-  "wrap": "あかいくつ"
+  "note": "あかいくつ"
  },
  "4-1787": {
   "maker": "いすゞ",
@@ -1538,18 +1538,18 @@
  "4-3569": {
   "maker": "日野",
   "model": "2SG-HL2ANBP",
-  "wrap": "あかいくつ"
+  "note": "あかいくつ"
  },
  "4-3570": {
   "maker": "日野",
   "model": "2SG-HL2ANBP",
-  "wrap": "あかいくつ"
+  "note": "あかいくつ"
  },
  "4-3772": {
   "maker": "日野",
   "model": "PB-HR7JHAE改",
-  "wrap": "あかいくつ",
-  "makusha": true
+  "makusha": true,
+  "note": "あかいくつ"
  },
  "5-1300": {
   "maker": "いすゞ",
@@ -1961,12 +1961,12 @@
  "5-3576": {
   "maker": "いすゞ",
   "model": "2RG-KV290N4",
-  "wrap": "あかいくつ"
+  "note": "あかいくつ"
  },
  "5-3577": {
   "maker": "いすゞ",
   "model": "2RG-KV290N4",
-  "wrap": "あかいくつ"
+  "note": "あかいくつ"
  },
  "6-1352": {
   "maker": "いすゞ",
@@ -2159,7 +2159,7 @@
  "6-3462": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "あかいくつ"
+  "note": "あかいくつ"
  },
  "6-3463": {
   "maker": "日野",
@@ -2313,8 +2313,8 @@
  "6-3499": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "あかいくつ",
-  "makusha": true
+  "makusha": true,
+  "note": "あかいくつ"
  },
  "7-1809": {
   "maker": "いすゞ",
@@ -2776,14 +2776,14 @@
  "8-3512": {
   "maker": "日野",
   "model": "2DG-KV290N2",
-  "wrap": "あかいくつ",
-  "makusha": true
+  "makusha": true,
+  "note": "あかいくつ"
  },
  "8-3905": {
   "maker": "日野",
   "model": "BDG-HR7JPBE",
-  "wrap": "あかいくつ",
-  "makusha": true
+  "makusha": true,
+  "note": "あかいくつ"
  },
  "8-3906": {
   "maker": "日野",
