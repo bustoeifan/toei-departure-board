@@ -518,15 +518,16 @@ function buildRoutesList(op = OPERATORS.toei) {
   return out;
 }
 
-// 系統運行状況（バス位置情報）
-function buildRoutePositions(routeName) {
-  const patterns = gtfs.routePatterns(routeName);
+// 系統運行状況（バス位置情報）。都営・横浜市営共通。
+function buildRoutePositions(op, routeName) {
+  if (typeof op === 'string') { routeName = op; op = OPERATORS.toei; }
+  const patterns = op.gtfs.routePatterns(routeName);
   if (!patterns.length) return null;
   let routeColor = null;
   let routeTextColor = null;
-  const routeIds = new Set(gtfs.routeIdsByShortName.get(routeName) || []);
+  const routeIds = new Set(op.gtfs.routeIdsByShortName.get(routeName) || []);
   for (const routeId of routeIds) {
-    const r = gtfs.routes.get(routeId);
+    const r = op.gtfs.routes.get(routeId);
     if (r && routeColor === null) { routeColor = r.color; routeTextColor = r.textColor; }
   }
   const dirs = patterns.map((p) => ({
@@ -535,16 +536,17 @@ function buildRoutePositions(routeName) {
     stops: p.stops,
     shape: p.shape || [],
     indexByStopId: new Map(p.stops.map((s, i) => [s.stopId, i])),
+    // 代表列と「のりば」が違う便（横浜市営等）でも親停留所で位置づけられるようにする
+    indexByParentId: new Map(p.stops.map((s, i) => [s.parentId || s.stopId, i]).reverse()),
     vehicles: [],
   }));
   const dirByKey = new Map(dirs.map((d) => [d.direction, d]));
-  for (const [tripId, v] of rt.vehiclesByTrip) {
+  for (const [tripId, v] of op.rt.vehiclesByTrip) {
     if (!v.vehicleId) continue;
-    const trip = gtfs.trips.get(tripId);
+    const trip = op.gtfs.trips.get(tripId);
     if (!trip || !routeIds.has(trip.routeId)) continue;
-    const dir = dirByKey.get(trip.direction || '');
-    if (!dir) continue;
-    const stops = gtfs.tripStopsList(tripId);
+    let dir = dirByKey.get(trip.direction || '');
+    const stops = op.gtfs.tripStopsList(tripId);
     if (!stops || stops.length === 0) continue;
     let target = null;
     if (v.stopId) {
@@ -556,11 +558,25 @@ function buildRoutePositions(routeName) {
       if (s) target = { index: v.seq - 1, stopId: s.stopId };
     }
     if (!target) continue;
-    const repIndex = dir.indexByStopId.get(target.stopId);
+    if (!dir) {
+      // 方向推定できなかった便（循環・途中始発等）は、行き先が一致する方向、
+      // 無ければ現在位置の親停留所を含む方向へ配置する
+      const parentId = op.gtfs.parentOf.get(target.stopId) || target.stopId;
+      dir = dirs.find((d) => d.headsign === trip.headsign)
+        || dirs.find((d) => d.indexByParentId.has(parentId))
+        || null;
+      if (!dir) continue;
+    }
+    let repIndex = dir.indexByStopId.get(target.stopId);
+    if (repIndex === undefined) {
+      const parentId = op.gtfs.parentOf.get(target.stopId) || target.stopId;
+      repIndex = dir.indexByParentId.get(parentId);
+    }
     if (repIndex === undefined) continue;
+    const vehDisp = op.vehicleDisplay(v.vehicleId);
     const base = {
-      vehicleId: v.vehicleId,
-      vehicleInfo: FLEET[v.vehicleId] || null,
+      vehicleId: vehDisp.displayId,
+      vehicleInfo: vehDisp.info,
       tripId,
       headsign: trip.headsign,
       lat: typeof v.lat === 'number' ? v.lat : null,
@@ -574,7 +590,10 @@ function buildRoutePositions(routeName) {
       });
     } else {
       const prev = stops[target.index - 1] || null;
-      const prevRep = prev ? dir.indexByStopId.get(prev.stopId) : undefined;
+      let prevRep = prev ? dir.indexByStopId.get(prev.stopId) : undefined;
+      if (prev && prevRep === undefined) {
+        prevRep = dir.indexByParentId.get(op.gtfs.parentOf.get(prev.stopId) || prev.stopId);
+      }
       dir.vehicles.push({
         ...base, state: 'moving',
         atIndex: null,
@@ -591,10 +610,14 @@ function buildRoutePositions(routeName) {
       return pa - pb;
     });
     delete d.indexByStopId;
+    delete d.indexByParentId;
   }
   return {
+    op: op.id, operatorName: op.name,
     route: routeName, routeColor, routeTextColor, directions: dirs,
-    delaySummary: routeDelaySummaries().get(routeName) || null,
+    delaySummary: routeDelaySummaries(op).get(routeName) || null,
+    // 横浜市営はTripUpdateの実遅延、都営は車両位置からの推定
+    delayActual: op.rt.delaysByTrip.size > 0,
   };
 }
 
@@ -784,6 +807,7 @@ const server = http.createServer(async (req, res) => {
       const urls = [
         `${base}/`, `${base}/about.html`, `${base}/positions.html`, `${base}/vehicle.html`,
         `${base}/timetable.html`, `${base}/my.html`, `${base}/fleet.html`, `${base}/transfer.html`,
+        `${base}/positions.html?op=yokohama`,
         ...config.stops.map((s) => `${base}/board?stop=${encodeURIComponent(s.slug)}`),
         ...OPERATORS.yokohama.majorStops.map((s) => `${base}/board?op=yokohama&stop=${encodeURIComponent(s.slug)}`),
       ];
@@ -907,45 +931,48 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if (url.pathname === '/api/route') {
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
       const routeName = url.searchParams.get('route') || '';
-      if (!gtfs.routeIdsByShortName.has(routeName)) {
+      if (!op.gtfs.routeIdsByShortName.has(routeName)) {
         sendJson(res, 404, { error: 'unknown route' });
         return;
       }
-      const today = todayDayType();
+      const today = todayDayType(op);
       const dayParam = url.searchParams.get('day');
       const day = ['weekday', 'saturday', 'holiday'].includes(dayParam) ? dayParam : today;
-      const route = gtfs.routes.get(gtfs.routeIdsByShortName.get(routeName)[0]);
-      const directions = gtfs.routePatterns(routeName).map((d) => ({
+      const route = op.gtfs.routes.get(op.gtfs.routeIdsByShortName.get(routeName)[0]);
+      const directions = op.gtfs.routePatterns(routeName).map((d) => ({
         direction: d.direction,
         headsign: d.headsign,
         stops: d.stops.map((s) => ({
           stopId: s.stopId,
           parentId: s.parentId,
-          slug: configStopByParent.has(s.parentId) ? configStopByParent.get(s.parentId).slug : null,
+          slug: op.majorByParent.has(s.parentId) ? op.majorByParent.get(s.parentId).slug : null,
           name: s.name,
           platformCode: s.platformCode,
           lat: s.lat,
           lon: s.lon,
         })),
       }));
-      const timetable = gtfs.routeTimetable(routeName, day).map((g) => ({
+      const timetable = op.gtfs.routeTimetable(routeName, day).map((g) => ({
         direction: g.direction,
         headsign: g.headsign,
         fromStopName: g.fromStopName,
         platformCode: g.platformCode,
         hours: hoursOf(g.depSecs),
       }));
-      const routeIds = new Set(gtfs.routeIdsByShortName.get(routeName));
+      const routeIds = new Set(op.gtfs.routeIdsByShortName.get(routeName));
       const vehicles = [];
-      for (const [tripId, v] of rt.vehiclesByTrip) {
+      for (const [tripId, v] of op.rt.vehiclesByTrip) {
         if (!v.vehicleId) continue;
-        const trip = gtfs.trips.get(tripId);
+        const trip = op.gtfs.trips.get(tripId);
         if (!trip || !routeIds.has(trip.routeId)) continue;
-        const run = runningInfoOf(v.vehicleId);
+        const run = runningInfoOf(v.vehicleId, op);
+        const vehDisp = op.vehicleDisplay(v.vehicleId);
         vehicles.push({
-          vehicleId: v.vehicleId,
-          vehicleInfo: FLEET[v.vehicleId] || null,
+          vehicleId: vehDisp.displayId,
+          vehicleInfo: vehDisp.info,
           headsign: trip.headsign,
           state: run ? run.state : (v.status === 1 ? 'stopped' : 'moving'),
           atStopName: run ? run.atStopName : null,
@@ -956,24 +983,29 @@ const server = http.createServer(async (req, res) => {
       }
       vehicles.sort((a, b) => a.vehicleId.localeCompare(b.vehicleId));
       sendJson(res, 200, {
+        op: op.id,
+        operatorName: op.name,
         route: routeName,
         routeColor: route ? route.color : null,
         routeTextColor: route ? route.textColor : null,
-        offices: gtfs.officesForRoute(routeName),
+        offices: op.gtfs.officesForRoute(routeName),
         todayDayType: today,
         day,
-        delaySummary: routeDelaySummaries().get(routeName) || null,
+        delaySummary: routeDelaySummaries(op).get(routeName) || null,
+        delayActual: op.rt.delaysByTrip.size > 0,
         directions,
         timetable,
         vehicles,
         generatedAt: new Date().toISOString(),
-        rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null,
+        rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null,
       });
       return;
     }
     if (url.pathname === '/api/route-positions') {
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
       const routeName = url.searchParams.get('route') || '';
-      const built = gtfs.loadedAt ? buildRoutePositions(routeName) : null;
+      const built = op.gtfs.loadedAt ? buildRoutePositions(op, routeName) : null;
       if (!built) {
         sendJson(res, 404, { error: 'unknown route' });
         return;
@@ -981,8 +1013,8 @@ const server = http.createServer(async (req, res) => {
       sendJson(res, 200, {
         ...built,
         generatedAt: new Date().toISOString(),
-        rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null,
-        gtfsLoaded: !!gtfs.loadedAt,
+        rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null,
+        gtfsLoaded: !!op.gtfs.loadedAt,
       });
       return;
     }

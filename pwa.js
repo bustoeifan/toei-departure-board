@@ -91,6 +91,7 @@
     { label: 'エリアから探す', href: '/?op=yokohama#areaSection', section: 'areaSection' },
     { label: 'マイ発車標', href: '/my.html', match: ['/my.html'] },
     { label: '特別車両の運用', href: '/special.html?op=yokohama', match: ['/special.html'] },
+    { label: 'バス位置情報', href: '/positions.html?op=yokohama', match: ['/positions.html'] },
     { label: '要望・不具合報告', href: '/feedback.html', match: ['/feedback.html'] },
     { label: 'このサイトについて', href: '/about.html', match: ['/about.html'] },
   ] : [

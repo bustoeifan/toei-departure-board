@@ -222,7 +222,7 @@ function lineHtml(g) {
     : '';
   return `<div class="led-block" style="--rc:${esc(color)}">
     <div class="block-head">
-      <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
+      ${routeChipHtml(g.route, chipStyle)}
       <span class="headsign led glow-white"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
       ${delayBadge}
       ${platformBadge(g.platformCode)}
@@ -244,13 +244,18 @@ function chipStyleFor(route, routeColorValue, routeTextColorValue) {
     : `background:${color};color:${textColor}`;
 }
 
+// 系統チップ（系統ページへのリンク。都営・横浜市営共通）
+function routeChipHtml(route, chipStyle) {
+  return `<a class="route-chip route-chip-link" style="${chipStyle}" href="/route.html${opQuery({ route })}" title="${esc(route)} 系統ページ">${esc(route)}</a>`;
+}
+
 // 運行終了グループのブロック（最終便の時刻つき、控えめな表示）
 function endedHtml(g) {
   const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
   const last = g.lastTime ? `（最終 ${fmtTime(g.lastTime)}）` : '';
   return `<div class="led-block ended" style="--rc:${esc(g.routeColor || '#555')}">
     <div class="block-head">
-      <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
+      ${routeChipHtml(g.route, chipStyle)}
       <span class="headsign led"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
       ${platformBadge(g.platformCode)}
     </div>
@@ -263,7 +268,7 @@ function suspendedHtml(g) {
   const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
   return `<div class="led-block suspended" style="--rc:${esc(g.routeColor || '#555')}">
     <div class="block-head">
-      <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
+      ${routeChipHtml(g.route, chipStyle)}
       <span class="headsign led"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
       ${platformBadge(g.platformCode)}
     </div>
@@ -376,7 +381,7 @@ function renderLastBus() {
     else if (typeof g.minutesUntil === 'number') until = `あと${Math.round(g.minutesUntil)}分`;
     else until = '';
     return `<div class="last-bus-row${ended ? ' is-ended' : ''}">
-      <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
+      ${routeChipHtml(g.route, chipStyle)}
       <span class="lb-headsign">${esc(g.headsign)}<small>ゆき</small></span>
       ${platformBadge(g.platformCode)}
       <span class="lb-time led glow-amber">${g.lastTime ? fmtTime(g.lastTime) : '--:--'}</span>
@@ -451,9 +456,7 @@ function initSearchSuggest(input) {
       for (const r of routes) {
         const a = document.createElement('a');
         a.className = 'suggest-item';
-        a.href = currentOp === 'toei'
-          ? `/route.html?route=${encodeURIComponent(r.route)}`
-          : `/?op=${encodeURIComponent(currentOp)}`;
+        a.href = `/route.html${opQuery({ route: r.route })}`;
         const chip = document.createElement('span');
         chip.className = 'route-chip';
         chip.style.cssText = chipStyleFor(r.route, r.routeColor, r.routeTextColor);

@@ -82,8 +82,8 @@
       <div class="nt">出発停留所から到着停留所までのバスの乗り換え経路を調べられます</div>
     </a>
   </div>
-  <h2 class="area-title toei-only" style="--ac:#38e1ff">バス位置情報（系統運行状況）</h2>
-  <a class="led-panel pos-entry toei-only" href="/positions.html">
+  <h2 class="area-title" style="--ac:#38e1ff">バス位置情報（系統運行状況）</h2>
+  <a class="led-panel pos-entry" id="positionsEntry" href="/positions.html">
     <div class="nm led glow-white">系統運行状況を見る</div>
     <div class="nt">系統を選ぶと、その系統を今走っているバスの位置が停留所の並びで分かります（リアルタイム）</div>
   </a>
@@ -134,6 +134,8 @@ function boardUrl(stop) { return `/board${opQuery({ stop })}`; }
     if (search) search.placeholder = '停留所・系統を検索（例：横浜駅、上大岡、001系統）';
     const specialEntry = document.getElementById('specialEntry');
     if (specialEntry) specialEntry.href = '/special.html?op=yokohama';
+    const positionsEntry = document.getElementById('positionsEntry');
+    if (positionsEntry) positionsEntry.href = '/positions.html?op=yokohama';
     const specialNote = document.getElementById('specialEntryNote');
     if (specialNote) specialNote.textContent = '横浜市営バスのエルハイ（旧）・ブルハイ（旧）・LV234L2・KV234L2・幕車・水素・連接バス・ラッピング・LKG-MP37・LV234L3・KV234L3・Q尺ワンステLV234が、今どの系統に入っているか切り替えて確認できます';
     const src = document.getElementById('footerSource');
@@ -215,14 +217,7 @@ function initSearchSuggest(input) {
       for (const r of routes) {
         const a = document.createElement('a');
         a.className = 'suggest-item';
-        a.href = currentOp === 'toei' ? `/route.html?route=${encodeURIComponent(r.route)}` : '#';
-        if (currentOp !== 'toei') {
-          a.addEventListener('click', (e) => {
-            e.preventDefault();
-            hide();
-            if (window.__openRoute) window.__openRoute(r.route);
-          });
-        }
+        a.href = `/route.html${opQuery({ route: r.route })}`;
         const chip = document.createElement('span');
         chip.className = 'route-chip';
         chip.style.cssText = chipStyleForSearch(r.route, r.routeColor, r.routeTextColor);
@@ -541,12 +536,17 @@ fetch(`/api/routes${opQuery()}`).then(r => r.json()).then(data => {
     chip.style.cssText = chipStyle(r);
     chip.textContent = r.route;
     head.appendChild(chip);
-    if (currentOp === 'toei') {
+    {
       const pageLink = document.createElement('a');
       pageLink.className = 'route-page-link';
-      pageLink.href = `/route.html?route=${encodeURIComponent(r.route)}`;
+      pageLink.href = `/route.html${opQuery({ route: r.route })}`;
       pageLink.textContent = '系統ページ（運行状況）を見る →';
       head.appendChild(pageLink);
+      const posLink = document.createElement('a');
+      posLink.className = 'route-page-link';
+      posLink.href = `/positions.html${opQuery({ route: r.route })}`;
+      posLink.textContent = 'バス位置情報を見る →';
+      head.appendChild(posLink);
     }
     wrap.appendChild(head);
     const loading = document.createElement('div');

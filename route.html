@@ -78,7 +78,7 @@ a.rm-vehicle:hover, a.rm-vehicle:active { filter: brightness(1.18); }
 </head>
 <body>
 <header class="site">
-  <h1><a href="/">都営バス発車標</a></h1>
+  <h1><a href="/" id="siteHomeLink">都営バス発車標</a></h1>
 </header>
 <main id="routeMain">
   <div class="route-head">
@@ -94,7 +94,7 @@ a.rm-vehicle:hover, a.rm-vehicle:active { filter: brightness(1.18); }
   <section class="rt-section" id="vehiclesSection" hidden>
     <h3 class="rt-section-title led glow-white">運行中の車両<span class="rm-count" id="vehiclesCount"></span></h3>
     <div id="routeVehicles"></div>
-    <p class="rt-section-note">車両を押すと車両検索ページで詳細が見られます。30秒ごとに自動更新します。位置は公式GTFS-RT（車両位置）の実データです。</p>
+    <p class="rt-section-note" id="vehiclesNote">車両を押すと車両検索ページで詳細が見られます。30秒ごとに自動更新します。位置は公式GTFS-RT（車両位置）の実データです。</p>
   </section>
 
   <section class="rt-section" id="stopsSection" hidden>
@@ -114,16 +114,71 @@ a.rm-vehicle:hover, a.rm-vehicle:active { filter: brightness(1.18); }
     <p class="rt-section-note">始発停留所の発車時刻です。「終」は最終バスです。途中の停留所の時刻は、各停留所の発車標でご確認ください。</p>
   </section>
 
-  <p class="lead"><a href="/">トップページへ戻る</a></p>
+  <p class="lead"><a href="/" id="routeTopLink">トップページへ戻る</a></p>
 </main>
 <footer class="site">
-  <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。遅れ表示は車両位置からの推定です。実際の運行状況は東京都交通局の公式情報をご確認ください。</div>
+  <div id="routeFooterSource">データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。遅れ表示は車両位置からの推定です。実際の運行状況は東京都交通局の公式情報をご確認ください。</div>
   <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
   <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
 </footer>
 <script>
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+// 事業者（都営バス／横浜市営バス）
+const currentOp = new URLSearchParams(location.search).get('op') === 'yokohama' ? 'yokohama' : 'toei';
+const operatorName = currentOp === 'yokohama' ? '横浜市営バス' : '都営バス';
+function opQuery(extra) {
+  const q = new URLSearchParams(extra || {});
+  if (currentOp !== 'toei') q.set('op', currentOp);
+  const str = q.toString();
+  return str ? `?${str}` : '';
+}
+(function initOperatorChrome() {
+  if (currentOp !== 'yokohama') return;
+  document.title = '系統情報（停留所・時刻表・運行中車両） | 横浜市営バス発車標';
+  const home = document.getElementById('siteHomeLink');
+  if (home) { home.textContent = '横浜市営バス発車標'; home.href = '/?op=yokohama'; }
+  const top = document.getElementById('routeTopLink');
+  if (top) top.href = '/?op=yokohama';
+  const note = document.getElementById('vehiclesNote');
+  if (note) note.textContent = '30秒ごとに自動更新します。位置は公式GTFS-RT（車両位置）の実データです。車両の型式は「横浜市営バス全車両写真館」の公開資料を参考に作成しています。';
+  const src = document.getElementById('routeFooterSource');
+  if (src) src.textContent = 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。遅れ表示はGTFS-RTの実遅延に基づきます。実際の運行状況は横浜市交通局の公式情報をご確認ください。';
+})();
+// ハイブリッド細分：エルハイ旧(QQG/QSG-LV)／エルハイ新(2SG-LV)／ブルハイ(HU8J・HL2A・連節KX525)
+function hybridBadge(model, maker) {
+  if (/^(QQG|QSG)-/.test(model) && model.includes('LV')) return { cls: 'eruhai-old', label: 'HYBRID エルハイ（旧）' };
+  if (model.startsWith('2SG-') && model.includes('HL2A')) {
+    return maker === '日野'
+      ? { cls: 'buruhai-new', label: 'HYBRID ブルハイ（新）' }
+      : { cls: 'eruhai-new', label: 'HYBRID エルハイ（新）' };
+  }
+  if (model.startsWith('2SG-') && model.includes('LV')) return { cls: 'eruhai-new', label: 'HYBRID エルハイ（新）' };
+  if (model.includes('KX525')) return { cls: 'buruhai-new', label: 'HYBRID ブルハイ（新）' };
+  if (model.includes('HU8J')) return { cls: 'buruhai', label: 'HYBRID ブルハイ（旧）' };
+  return null;
+}
+// 車両種別バッジ（発車標・位置情報と共通）
+function vehBadges(info) {
+  if (!info) return '';
+  const model = info.model || '';
+  const badges = [];
+  if (info.year === 2026 || info.era === 'new') badges.push(`<span class="veh-badge badge-new"${info.eraEstimated ? ' title="型式からの推定"' : ''}>✨ 新車</span>`);
+  if ((info.year && info.year <= 2014) || info.era === 'veteran') badges.push(`<span class="veh-badge badge-veteran"${info.eraEstimated ? ' title="型式からの推定"' : ''}>🕰 古参車</span>`);
+  if (info.note) badges.push(`<span class="veh-badge badge-note">⭐ ${esc(info.note)}</span>`);
+  if (info.makusha) badges.push('<span class="veh-badge badge-makusha">▭ 幕車</span>');
+  if (model.includes('LV234Q3')) badges.push('<span class="veh-badge badge-lv234q3">Q尺LV234</span>');
+  if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge h2">H₂ 水素（燃料電池）</span>');
+  if (model.startsWith('ZAC-') || model.includes('LV828')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
+  if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">◆ スカニア</span>');
+  const hb = hybridBadge(model, info.maker); if (hb) badges.push(`<span class="veh-badge ${hb.cls}">${hb.label}</span>`);
+  if (model.includes('KX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
+  const wrap = info.wrap || '';
+  if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') {
+    badges.push(`<span class="veh-badge wrap">🎨 ラッピング：${esc(wrap)}</span>`);
+  }
+  return badges.join('');
 }
 // 車両表示ラベル：営業所記号があれば「S-M453」形式、無ければ車番のみ（発車標・位置情報と共通）
 function vehLabel(id, info) {
@@ -166,6 +221,12 @@ const BUS_BODY_PATHS = {
     + 'M8.2 7.4h25.6v4.4H8.2ZM35.6 7.4h5.6v4.8h-5.6Z'
     + 'M13 12.6c1.7 2.1 2.5 3.3 2.5 4.4a2.5 2.5 0 1 1 -5 0c0-1.1.8-2.3 2.5-4.4Z'
     + wheelHole(12) + wheelHole(36),
+  blueribbon: 'M3 17V8.5A3.5 3.5 0 0 1 6.5 5H34l9 6v6Z'
+    + 'M6.2 7.4h6.2v4.4H6.2ZM13.8 7.4H20v4.4h-6.2ZM21.4 7.4h6.2v4.4h-6.2ZM29 7.4h4.6l5.2 3.6H29ZM35.8 12.2h5.4V17h-5.4Z'
+    + wheelHole(11) + wheelHole(37),
+  articulated: 'M2 17V8.5A3.5 3.5 0 0 1 5.5 5H40a5 5 0 0 1 5 5v7Z'
+    + 'M5 7.4h5.6v4.4H5ZM12 7.4h5.6v4.4H12ZM19 7.4h5.6v4.4H19ZM26 7.4h1.6v9.6H26ZM29 7.4h5.6v4.4H29ZM36 7.4h6.6v4.8H36Z'
+    + wheelHole(9) + wheelHole(23) + wheelHole(39),
   scania: 'M3 17V7a3 3 0 0 1 3-2.5h34L45 10v7Z'
     + 'M6 6.6h6.8v4.4H6ZM14.2 6.6H21v4.4h-6.8ZM22.4 6.6h6.8v4.4h-6.8ZM30.6 6.6h5.6v4.4h-5.6ZM38 6.6h6v5.4h-6Z'
     + wheelHole(11) + wheelHole(37),
@@ -178,17 +239,25 @@ function frontSvg(wrapped) {
   }
   return `<svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="${GENERIC_BODY_PATH}"/></svg>`;
 }
-function busIconFor(model, wrapped) {
+function busIconFor(model, wrapped, maker) {
   const m = String(model || '');
   if (m.includes('MUM')) return { svg: sideSvg(BUS_BODY_PATHS.sora, wrapped), name: '燃料電池バス' };
-  if (m.includes('NB')) return { svg: sideSvg(BUS_BODY_PATHS.scania, wrapped), name: 'スカニア' };
-  if (m.includes('LR')) return { svg: sideSvg(BUS_BODY_PATHS.medium, wrapped), name: '中型車' };
+  if (m.includes('KX525')) return { svg: sideSvg(BUS_BODY_PATHS.articulated, wrapped), name: '連接バス（ブルーリボン ハイブリッド）' };
+  if (m.includes('NB4X2')) return { svg: sideSvg(BUS_BODY_PATHS.scania, wrapped), name: 'スカニア' };
+  if (m.includes('LR') || m.includes('KR') || m.includes('HR')) return { svg: sideSvg(BUS_BODY_PATHS.medium, wrapped), name: '中型車' };
+  if (m.includes('HL2A')) return maker === '日野'
+    ? { svg: sideSvg(BUS_BODY_PATHS.blueribbon, wrapped), name: 'ブルーリボン系' }
+    : { svg: sideSvg(BUS_BODY_PATHS.erga, wrapped), name: 'エルガ系' };
   if (m.includes('LV')) return { svg: sideSvg(BUS_BODY_PATHS.erga, wrapped), name: 'エルガ系' };
-  if (m.includes('MP')) return { svg: sideSvg(BUS_BODY_PATHS.aero, wrapped), name: 'エアロスター系' };
+  if (m.includes('KV') || m.includes('HU8J') || m.includes('HX')) return { svg: sideSvg(BUS_BODY_PATHS.blueribbon, wrapped), name: 'ブルーリボン系' };
+  if (m.includes('MP') || m.includes('MS')) return { svg: sideSvg(BUS_BODY_PATHS.aero, wrapped), name: 'エアロスター系' };
   return { svg: frontSvg(wrapped), name: 'バス' };
 }
 function chipStyleFor(route, colorValue, textColorValue) {
   const color = colorValue || '#666666';
+  if (currentOp === 'yokohama') {
+    return `background:#050505;border:2px solid ${color};color:${color};text-shadow:0 0 6px ${color}`;
+  }
   const textColor = textColorValue || '#000';
   // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
   return route === '都０５－１'
@@ -216,13 +285,14 @@ function showNotFound() {
 }
 
 // 遅延サマリ（車両位置からの推定）。delaySummary が無い／null のときは表示しない
-function renderDelaySummary(ds) {
+function renderDelaySummary(ds, delayActual) {
   const el = document.getElementById('routeDelay');
   if (!ds || typeof ds.medianMin !== 'number' || !ds.count) { el.hidden = true; el.textContent = ''; return; }
   const mins = Math.round(ds.medianMin * 10) / 10;
+  const basis = delayActual ? 'GTFS-RTの実遅延' : '車両位置からの推定';
   el.textContent = mins > 0
-    ? `この系統は現在 約${mins}分遅れ気味です（車両位置からの推定・${ds.count}台）`
-    : `この系統は現在 ほぼ定刻で運行しています（車両位置からの推定・${ds.count}台）`;
+    ? `この系統は現在 約${mins}分遅れ気味です（${basis}・${ds.count}台）`
+    : `この系統は現在 ほぼ定刻で運行しています（${basis}・${ds.count}台）`;
   el.hidden = false;
 }
 
@@ -230,18 +300,19 @@ function vehicleHtml(v) {
   const label = vehLabel(v.vehicleId, v.vehicleInfo);
   const model = v.vehicleInfo && v.vehicleInfo.model ? `（${esc(v.vehicleInfo.model)}）` : '';
   const wrapped = !!(v.vehicleInfo && v.vehicleInfo.wrap);
-  const icon = busIconFor(v.vehicleInfo && v.vehicleInfo.model, wrapped);
+  const icon = busIconFor(v.vehicleInfo && v.vehicleInfo.model, wrapped, v.vehicleInfo && v.vehicleInfo.maker);
   const state = v.state === 'stopped'
     ? `「${esc(v.atStopName || '')}」に停車中`
     : `次の停留所「${esc(v.nextStopName || '')}」へ走行中`;
   const cls = v.state === 'stopped' ? 'is-stopped' : 'is-moving';
-  const wrap = wrapped
-    ? `<span class="rm-veh-wrap">ラッピング：${esc(v.vehicleInfo.wrap)}</span>`
-    : '';
-  return `<a class="rm-vehicle ${cls}" href="/vehicle.html?id=${encodeURIComponent(v.vehicleId)}">`
-    + `<span class="rm-bus-ico${wrapped ? ' is-wrapped' : ''}" title="${esc(icon.name)}${wrapped ? '（ラッピング車）' : ''}">${icon.svg}</span>`
-    + `<span class="rm-veh-main"><span class="rm-veh-label">${esc(label)}${model}</span>`
-    + `<span class="rm-veh-state">${esc(v.headsign || '')}ゆき・${state}</span>${wrap}</span></a>`;
+  const badges = vehBadges(v.vehicleInfo);
+  const inner = `<span class="rm-bus-ico${wrapped ? ' is-wrapped' : ''}" title="${esc(icon.name)}${wrapped ? '（ラッピング車）' : ''}">${icon.svg}</span>`
+    + `<span class="rm-veh-main"><span class="rm-veh-label">${esc(label)}${model}${badges}</span>`
+    + `<span class="rm-veh-state">${esc(v.headsign || '')}ゆき・${state}</span></span>`;
+  // 車両検索ページは都営のみ。横浜市営はリンクにしない
+  return currentOp === 'toei'
+    ? `<a class="rm-vehicle ${cls}" href="/vehicle.html?id=${encodeURIComponent(v.vehicleId)}">${inner}</a>`
+    : `<div class="rm-vehicle ${cls}">${inner}</div>`;
 }
 
 function stopsHtml(directions) {
@@ -253,7 +324,7 @@ function stopsHtml(directions) {
       const plat = s.platformCode ? `<span class="platform-badge">${esc(s.platformCode)}</span>` : '';
       const terminal = (i === 0 || i === stops.length - 1) ? ' is-terminal' : '';
       html += `<div class="rm-stop rt-stop${terminal}"><span class="rm-node"></span>`
-        + `<a class="rt-stop-link" href="/board?stop=${encodeURIComponent(target)}"><span>${esc(s.name)}</span>${plat}</a></div>`;
+        + `<a class="rt-stop-link" href="/board${opQuery({ stop: target })}"><span>${esc(s.name)}</span>${plat}</a></div>`;
     });
     html += '</div></div>';
     return html;
@@ -301,7 +372,7 @@ function render(data) {
   hasData = true;
   todayDayType = data.todayDayType || todayDayType;
   currentDay = data.day || currentDay || todayDayType;
-  document.title = `${data.route} 系統情報（停留所・時刻表・運行中車両） | 都営バス発車標`;
+  document.title = `${data.route} 系統情報（停留所・時刻表・運行中車両） | ${operatorName}発車標`;
   // 系統の公式カラーを、路線図の線・車両チップ・時刻表のアクセント色として使う
   mainEl.style.setProperty('--rc', data.routeColor || '#ffb000');
   mainEl.style.setProperty('--rtc', data.routeTextColor || '#000');
@@ -322,7 +393,7 @@ function render(data) {
     officesEl.hidden = true;
   }
 
-  renderDelaySummary(data.delaySummary);
+  renderDelaySummary(data.delaySummary, data.delayActual);
 
   const updatedEl = document.getElementById('routeUpdated');
   const rt = data.rtUpdatedAt ? `・車両位置 ${new Date(data.rtUpdatedAt).toLocaleTimeString('ja-JP')} 時点` : '';
@@ -333,7 +404,7 @@ function render(data) {
   leadEl.textContent = `方向別の全停留所（延べ${totalStops}停留所）・始発停留所基準の時刻表・現在運行中の車両を表示します。`;
 
   const posWrap = document.getElementById('routePositions');
-  document.getElementById('routePositionsLink').href = `/positions.html?route=${encodeURIComponent(data.route)}`;
+  document.getElementById('routePositionsLink').href = `/positions.html${opQuery({ route: data.route })}`;
   posWrap.hidden = false;
 
   const vehicles = data.vehicles || [];
@@ -355,6 +426,7 @@ async function loadRoute() {
   if (!routeName) { showNotFound(); return; }
   const seq = ++fetchSeq;
   const params = new URLSearchParams({ route: routeName });
+  if (currentOp !== 'toei') params.set('op', currentOp);
   if (currentDay) params.set('day', currentDay);
   try {
     const res = await fetch(`/api/route?${params.toString()}`);

@@ -59,7 +59,7 @@
 </head>
 <body>
 <header class="site">
-  <h1><a href="/">都営バス発車標</a></h1>
+  <h1><a href="/" id="siteHomeLink">都営バス発車標</a></h1>
 </header>
 <main>
   <h2 class="pos-page-title led glow-white">系統運行状況（バス位置情報）</h2>
@@ -89,11 +89,11 @@
     </div>
   </section>
 
-  <p class="lead pos-official">東京都交通局の公式サービスでも確認できます：<a href="https://tobus.jp/blsys/navi?VCD=ctop&ECD=rsinfo&LCD=" target="_blank" rel="noopener">都バス運行情報サービス（系統運行状況）</a></p>
-  <p class="lead"><a href="/">トップページへ戻る</a></p>
+  <p class="lead pos-official" id="posOfficial">東京都交通局の公式サービスでも確認できます：<a href="https://tobus.jp/blsys/navi?VCD=ctop&ECD=rsinfo&LCD=" target="_blank" rel="noopener">都バス運行情報サービス（系統運行状況）</a></p>
+  <p class="lead"><a href="/" id="posTopLink">トップページへ戻る</a></p>
 </main>
 <footer class="site">
-  <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。バスの位置はGTFS-RTの実データに基づきますが、反映まで最大で数十秒の遅れがあります。実際の運行状況は東京都交通局の公式情報をご確認ください。</div>
+  <div id="posFooterSource">データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。バスの位置はGTFS-RTの実データに基づきますが、反映まで最大で数十秒の遅れがあります。実際の運行状況は東京都交通局の公式情報をご確認ください。</div>
   <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
   <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
 </footer>
@@ -102,6 +102,27 @@
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+// 事業者（都営バス／横浜市営バス）
+const currentOp = new URLSearchParams(location.search).get('op') === 'yokohama' ? 'yokohama' : 'toei';
+const operatorName = currentOp === 'yokohama' ? '横浜市営バス' : '都営バス';
+function opQuery(extra) {
+  const q = new URLSearchParams(extra || {});
+  if (currentOp !== 'toei') q.set('op', currentOp);
+  const str = q.toString();
+  return str ? `?${str}` : '';
+}
+(function initOperatorChrome() {
+  if (currentOp !== 'yokohama') return;
+  document.title = '系統運行状況（バス位置情報） | 横浜市営バス発車標';
+  const home = document.getElementById('siteHomeLink');
+  if (home) { home.textContent = '横浜市営バス発車標'; home.href = '/?op=yokohama'; }
+  const top = document.getElementById('posTopLink');
+  if (top) top.href = '/?op=yokohama';
+  const official = document.getElementById('posOfficial');
+  if (official) official.innerHTML = '横浜市交通局の公式サービスでも確認できます：<a href="https://www.city.yokohama.lg.jp/kotsu/bus/" target="_blank" rel="noopener">横浜市営バス（横浜市交通局）</a>';
+  const src = document.getElementById('posFooterSource');
+  if (src) src.textContent = 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式は「横浜市営バス全車両写真館」の公開資料を参考に作成しています。バスの位置はGTFS-RTの実データに基づきますが、反映まで最大で数十秒の遅れがあります。実際の運行状況は横浜市交通局の公式情報をご確認ください。';
+})();
 // 車両表示ラベル：営業所記号があれば「S-M453」形式、無ければ車番のみ（発車標と共通）
 function vehLabel(id, info) {
   return info && info.symbol ? `${info.symbol}-${id}` : id;
@@ -124,8 +145,8 @@ function vehBadges(info) {
   if (!info) return '';
   const model = info.model || '';
   const badges = [];
-  if (info.year === 2026) badges.push('<span class="veh-badge badge-new">✨ 新車</span>');
-  if (info.year && info.year <= 2014) badges.push('<span class="veh-badge badge-veteran">🕰 古参車</span>');
+  if (info.year === 2026 || info.era === 'new') badges.push(`<span class="veh-badge badge-new"${info.eraEstimated ? ' title="型式からの推定"' : ''}>✨ 新車</span>`);
+  if ((info.year && info.year <= 2014) || info.era === 'veteran') badges.push(`<span class="veh-badge badge-veteran"${info.eraEstimated ? ' title="型式からの推定"' : ''}>🕰 古参車</span>`);
   if (info.note) badges.push(`<span class="veh-badge badge-note">⭐ ${esc(info.note)}</span>`);
   if (info.makusha) badges.push('<span class="veh-badge badge-makusha">▭ 幕車</span>');
   if (model.includes('LV234Q3')) badges.push('<span class="veh-badge badge-lv234q3">Q尺LV234</span>');
@@ -133,6 +154,7 @@ function vehBadges(info) {
   if (model.startsWith('ZAC-') || model.includes('LV828')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">◆ スカニア</span>');
   const hb = hybridBadge(model, info.maker); if (hb) badges.push(`<span class="veh-badge ${hb.cls}">${hb.label}</span>`);
+  if (model.includes('KX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
   const wrap = info.wrap || '';
   if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') {
     badges.push(`<span class="veh-badge wrap">🎨 ラッピング：${esc(wrap)}</span>`);
@@ -193,6 +215,14 @@ const BUS_BODY_PATHS = {
     + 'M8.2 7.4h25.6v4.4H8.2ZM35.6 7.4h5.6v4.8h-5.6Z'
     + 'M13 12.6c1.7 2.1 2.5 3.3 2.5 4.4a2.5 2.5 0 1 1 -5 0c0-1.1.8-2.3 2.5-4.4Z'
     + wheelHole(12) + wheelHole(36),
+  // ブルーリボン系（日野 KV/HL2A/HU8J/HX）：エルガと見分けられるよう前面を大きく傾斜させた形
+  blueribbon: 'M3 17V8.5A3.5 3.5 0 0 1 6.5 5H34l9 6v6Z'
+    + 'M6.2 7.4h6.2v4.4H6.2ZM13.8 7.4H20v4.4h-6.2ZM21.4 7.4h6.2v4.4h-6.2ZM29 7.4h4.6l5.2 3.6H29ZM35.8 12.2h5.4V17h-5.4Z'
+    + wheelHole(11) + wheelHole(37),
+  // 連接バス（日野 KX525）：長い車体＋蛇腹の継ぎ目
+  articulated: 'M2 17V8.5A3.5 3.5 0 0 1 5.5 5H40a5 5 0 0 1 5 5v7Z'
+    + 'M5 7.4h5.6v4.4H5ZM12 7.4h5.6v4.4H12ZM19 7.4h5.6v4.4H19ZM26 7.4h1.6v9.6H26ZM29 7.4h5.6v4.4H29ZM36 7.4h6.6v4.8H36Z'
+    + wheelHole(9) + wheelHole(23) + wheelHole(39),
   // スカニア：背が高く角ばったフルフラット車体
   scania: 'M3 17V7a3 3 0 0 1 3-2.5h34L45 10v7Z'
     + 'M6 6.6h6.8v4.4H6ZM14.2 6.6H21v4.4h-6.8ZM22.4 6.6h6.8v4.4h-6.8ZM30.6 6.6h5.6v4.4h-5.6ZM38 6.6h6v5.4h-6Z'
@@ -209,17 +239,27 @@ function frontSvg(wrapped) {
 }
 // 型式文字列からアイコン（SVGとカテゴリ名）を返す。
 // wrapped=true のときは型式別の形（シルエット）はそのままに、車体の塗りだけをラッピング調（多色グラデーション）にする
-function busIconFor(model, wrapped) {
+function busIconFor(model, wrapped, maker) {
   const m = String(model || '');
   if (m.includes('MUM')) return { svg: sideSvg(BUS_BODY_PATHS.sora, wrapped), name: '燃料電池バス' };
-  if (m.includes('NB')) return { svg: sideSvg(BUS_BODY_PATHS.scania, wrapped), name: 'スカニア' };
-  if (m.includes('LR')) return { svg: sideSvg(BUS_BODY_PATHS.medium, wrapped), name: '中型車' };
+  if (m.includes('KX525')) return { svg: sideSvg(BUS_BODY_PATHS.articulated, wrapped), name: '連接バス（ブルーリボン ハイブリッド）' };
+  if (m.includes('NB4X2')) return { svg: sideSvg(BUS_BODY_PATHS.scania, wrapped), name: 'スカニア' };
+  if (m.includes('LR') || m.includes('KR') || m.includes('HR')) return { svg: sideSvg(BUS_BODY_PATHS.medium, wrapped), name: '中型車' };
+  // HL2AはJ-BUS共通車体：いすゞ=エルガ ハイブリッド、日野=ブルーリボン ハイブリッド
+  if (m.includes('HL2A')) return maker === '日野'
+    ? { svg: sideSvg(BUS_BODY_PATHS.blueribbon, wrapped), name: 'ブルーリボン系' }
+    : { svg: sideSvg(BUS_BODY_PATHS.erga, wrapped), name: 'エルガ系' };
   if (m.includes('LV')) return { svg: sideSvg(BUS_BODY_PATHS.erga, wrapped), name: 'エルガ系' };
-  if (m.includes('MP')) return { svg: sideSvg(BUS_BODY_PATHS.aero, wrapped), name: 'エアロスター系' };
+  if (m.includes('KV') || m.includes('HU8J') || m.includes('HX')) return { svg: sideSvg(BUS_BODY_PATHS.blueribbon, wrapped), name: 'ブルーリボン系' };
+  if (m.includes('MP') || m.includes('MS')) return { svg: sideSvg(BUS_BODY_PATHS.aero, wrapped), name: 'エアロスター系' };
   return { svg: frontSvg(wrapped), name: 'バス' };
 }
 function chipStyleFor(route, colorValue, textColorValue) {
   const color = colorValue || '#666666';
+  // 横浜市営バス実物LED再現：黒地に黄色（アンバー）文字。あかいくつは赤文字。
+  if (currentOp === 'yokohama') {
+    return `background:#050505;border:2px solid ${color};color:${color};text-shadow:0 0 6px ${color}`;
+  }
   const textColor = textColorValue || '#000';
   // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
   return route === '都０５－１'
@@ -236,7 +276,7 @@ async function loadPositions() {
   const body = document.getElementById('posBody');
   const updated = document.getElementById('posUpdated');
   try {
-    const res = await fetch(`/api/route-positions?route=${encodeURIComponent(currentRoute)}`);
+    const res = await fetch(`/api/route-positions${opQuery({ route: currentRoute })}`);
     if (!res.ok) throw new Error('api error');
     const data = await res.json();
     // 系統の公式カラーを、路線図の線・バスチップのアクセント色として使う
@@ -253,7 +293,7 @@ async function loadPositions() {
     const rt = data.rtUpdatedAt ? `・車両位置 ${new Date(data.rtUpdatedAt).toLocaleTimeString('ja-JP')} 時点` : '';
     updated.textContent = `最終更新 ${new Date().toLocaleTimeString('ja-JP')}${rt}・25秒ごとに自動更新`;
     lastPosData = data;
-    renderDelaySummary(data.delaySummary);
+    renderDelaySummary(data.delaySummary, data.delayActual);
     renderPositions();
   } catch (e) {
     updated.textContent = '情報を取得できませんでした。再試行します。';
@@ -264,7 +304,7 @@ function vehicleHtml(v) {
   const label = vehLabel(v.vehicleId, v.vehicleInfo);
   const model = v.vehicleInfo ? `（${esc(v.vehicleInfo.model)}）` : '';
   const wrapped = !!(v.vehicleInfo && v.vehicleInfo.wrap);
-  const icon = busIconFor(v.vehicleInfo && v.vehicleInfo.model, wrapped);
+  const icon = busIconFor(v.vehicleInfo && v.vehicleInfo.model, wrapped, v.vehicleInfo && v.vehicleInfo.maker);
   const state = v.state === 'stopped'
     ? `「${esc(v.atStopName || '')}」に停車中`
     : `次の停留所「${esc(v.nextStopName || '')}」へ走行中`;
@@ -316,14 +356,15 @@ function safeColor(c, fallback) {
 }
 
 // 遅延サマリ（車両位置からの推定）。delaySummary が無い／null のときは表示しない
-function renderDelaySummary(ds) {
+function renderDelaySummary(ds, delayActual) {
   const el = document.getElementById('posDelay');
   if (!el) return;
   if (!ds || typeof ds.medianMin !== 'number' || !ds.count) { el.hidden = true; el.textContent = ''; return; }
   const mins = Math.round(ds.medianMin * 10) / 10;
+  const basis = delayActual ? 'GTFS-RTの実遅延' : '車両位置からの推定';
   el.textContent = mins > 0
-    ? `この系統は現在 約${mins}分遅れ気味です（車両位置からの推定・${ds.count}台）`
-    : `この系統は現在 ほぼ定刻で運行しています（車両位置からの推定・${ds.count}台）`;
+    ? `この系統は現在 約${mins}分遅れ気味です（${basis}・${ds.count}台）`
+    : `この系統は現在 ほぼ定刻で運行しています（${basis}・${ds.count}台）`;
   el.hidden = false;
 }
 
@@ -452,7 +493,7 @@ function selectRoute(route) {
   mapNeedFit = true;
   renderDelaySummary(null);
   if (leafletLayer) leafletLayer.clearLayers();
-  history.replaceState(null, '', `/positions.html?route=${encodeURIComponent(route)}`);
+  history.replaceState(null, '', `/positions.html${opQuery({ route })}`);
   loadPositions();
   if (refreshTimer) clearInterval(refreshTimer);
   refreshTimer = setInterval(loadPositions, 25000);
@@ -460,7 +501,7 @@ function selectRoute(route) {
 }
 
 // ===== 系統選択（営業所→系統の2段階UI。トップページと同方式） =====
-fetch('/api/routes').then(r => r.json()).then(data => {
+fetch(`/api/routes${opQuery()}`).then(r => r.json()).then(data => {
   const wrap = document.getElementById('routeChips');
   const bar = document.getElementById('depotBar');
   const current = document.getElementById('depotCurrent');
