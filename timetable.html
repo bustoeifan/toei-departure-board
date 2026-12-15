@@ -133,6 +133,18 @@ function fmtTime(v) {
 function vehLabel(id, info) {
   return info && info.symbol ? `${info.symbol}-${id}` : id;
 }
+// ハイブリッド細分：エルハイ旧(QQG/QSG-LV)／エルハイ新(2SG-LV)／ブルハイ(HU8J・HL2A・連節KX525)
+function hybridBadge(model, maker) {
+  if (/^(QQG|QSG)-/.test(model) && model.includes('LV')) return { cls: 'eruhai-old', label: 'HYBRID エルハイ（旧）' };
+  if (model.startsWith('2SG-') && model.includes('HL2A')) {
+    return maker === '日野'
+      ? { cls: 'buruhai-new', label: 'HYBRID ブルハイ（新）' }
+      : { cls: 'eruhai-new', label: 'HYBRID エルハイ（新）' };
+  }
+  if (model.startsWith('2SG-') && model.includes('LV')) return { cls: 'eruhai-new', label: 'HYBRID エルハイ（新）' };
+  if (model.includes('HU8J') || model.includes('KX525')) return { cls: 'buruhai', label: 'HYBRID ブルハイ（旧）' };
+  return null;
+}
 // 車両種別バッジ：ラッピング／水素（燃料電池）／EV／スカニアを明記する
 function vehBadges(info) {
   if (!info) return '';
@@ -144,8 +156,7 @@ function vehBadges(info) {
   if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge h2">H₂ 水素（燃料電池）</span>');
   if (model.startsWith('ZAC-')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">◆ スカニア</span>');
-  // HYBRID: エルガハイブリッド(QQG)／ブルーリボンシティハイブリッド(HU8J)／連節ハイブリッド(KX525Z1)
-  if (model.startsWith('QQG-') || model.includes('HU8J') || model.includes('KX525')) badges.push('<span class="veh-badge eruhai">HYBRID</span>');
+  const hb = hybridBadge(model, info.maker); if (hb) badges.push(`<span class="veh-badge ${hb.cls}">${hb.label}</span>`);
   if (model.includes('KX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
   const wrap = info.wrap || '';
   if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') {

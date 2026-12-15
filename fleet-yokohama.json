@@ -613,7 +613,8 @@
  },
  "1-2690": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "wrap": "あかいくつ"
  },
  "1-2691": {
   "maker": "三菱",
@@ -989,7 +990,8 @@
  },
  "2-3363": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "wrap": "あかいくつ"
  },
  "2-3365": {
   "maker": "日野",
@@ -1017,11 +1019,13 @@
  },
  "2-3371": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "wrap": "ぶらり三渓園BUS"
  },
  "2-3372": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "wrap": "ぶらり三渓園BUS"
  },
  "2-3373": {
   "maker": "日野",
@@ -1425,11 +1429,13 @@
  },
  "3-3567": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "wrap": "あかいくつ"
  },
  "3-3568": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "wrap": "あかいくつ"
  },
  "4-1787": {
   "maker": "いすゞ",
@@ -1497,7 +1503,8 @@
  },
  "4-3405": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "wrap": "旧塗装風"
  },
  "4-3406": {
   "maker": "日野",
@@ -1529,15 +1536,18 @@
  },
  "4-3569": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "wrap": "あかいくつ"
  },
  "4-3570": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "wrap": "あかいくつ"
  },
  "4-3772": {
   "maker": "日野",
-  "model": "PB-HR7JHAE改"
+  "model": "PB-HR7JHAE改",
+  "wrap": "あかいくつ"
  },
  "5-1300": {
   "maker": "いすゞ",
@@ -1841,11 +1851,13 @@
  },
  "5-3417": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "5-3418": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "5-3419": {
   "maker": "日野",
@@ -1853,23 +1865,28 @@
  },
  "5-3420": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "5-3421": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "5-3422": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "5-3423": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "5-3424": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "5-3425": {
   "maker": "日野",
@@ -1941,11 +1958,13 @@
  },
  "5-3576": {
   "maker": "いすゞ",
-  "model": "2RG-KV290N4"
+  "model": "2RG-KV290N4",
+  "wrap": "あかいくつ"
  },
  "5-3577": {
   "maker": "いすゞ",
-  "model": "2RG-KV290N4"
+  "model": "2RG-KV290N4",
+  "wrap": "あかいくつ"
  },
  "6-1352": {
   "maker": "いすゞ",
@@ -2061,11 +2080,13 @@
  },
  "6-3444": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "6-3445": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "6-3446": {
   "maker": "日野",
@@ -2073,7 +2094,8 @@
  },
  "6-3447": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "6-3448": {
   "maker": "日野",
@@ -2081,11 +2103,13 @@
  },
  "6-3450": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "6-3451": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "6-3452": {
   "maker": "日野",
@@ -2097,15 +2121,18 @@
  },
  "6-3454": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "ピアライン"
  },
  "6-3455": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "ピアライン"
  },
  "6-3456": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "6-3457": {
   "maker": "日野",
@@ -2129,7 +2156,8 @@
  },
  "6-3462": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "あかいくつ"
  },
  "6-3463": {
   "maker": "日野",
@@ -2149,11 +2177,13 @@
  },
  "6-3467": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "ピアライン"
  },
  "6-3468": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "ピアライン"
  },
  "6-3469": {
   "maker": "日野",
@@ -2181,7 +2211,8 @@
  },
  "6-3475": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "ピアライン"
  },
  "6-3476": {
   "maker": "日野",
@@ -2197,11 +2228,13 @@
  },
  "6-3479": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "6-3480": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "クルーズ船送迎"
  },
  "6-3481": {
   "maker": "日野",
@@ -2277,7 +2310,8 @@
  },
  "6-3499": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "あかいくつ"
  },
  "7-1809": {
   "maker": "いすゞ",
@@ -2401,7 +2435,8 @@
  },
  "7-1839": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "wrap": "市電保存館"
  },
  "7-1840": {
   "maker": "いすゞ",
@@ -2737,11 +2772,13 @@
  },
  "8-3512": {
   "maker": "日野",
-  "model": "2DG-KV290N2"
+  "model": "2DG-KV290N2",
+  "wrap": "あかいくつ"
  },
  "8-3905": {
   "maker": "日野",
-  "model": "BDG-HR7JPBE"
+  "model": "BDG-HR7JPBE",
+  "wrap": "あかいくつ"
  },
  "8-3906": {
   "maker": "日野",

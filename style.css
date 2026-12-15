@@ -788,6 +788,14 @@ body.side-menu-open #sideMenu { transform: translateX(0); }
   text-shadow: 0 1px 0 rgba(255,255,255,.45);
 }
 
+.veh-badge.eruhai-old { background: linear-gradient(90deg, #d9a514 0 50%, #1c7a3d 50% 100%); color: #10240f; border: 1px solid #14532d; border-radius: 999px; text-shadow: 0 1px 0 rgba(255,255,255,.45); }
+.veh-badge.eruhai-new { background: linear-gradient(90deg, #ffe45e 0 50%, #4ade80 50% 100%); color: #0b2e16; border: 1px solid #22c55e; border-radius: 999px; box-shadow: 0 0 8px rgba(74,222,128,.65); text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+.veh-badge.buruhai { background: linear-gradient(90deg, #f5c518 0 50%, #2563eb 50% 100%); color: #fff; border: 1px solid #1e3a8a; border-radius: 999px; text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+.veh-badge.buruhai-new { background: linear-gradient(90deg, #ffe45e 0 50%, #38bdf8 50% 100%); color: #fff; border: 1px solid #0369a1; border-radius: 999px; text-shadow: 0 1px 2px rgba(0,0,0,.55); box-shadow: 0 0 6px rgba(56,189,248,.8); }
+.veh-badge.badge-h2 { background: linear-gradient(180deg,#0e5a73,#08303f); color:#aef3ff; border:1px solid #29c7e8; }
+.veh-badge.badge-ev { background: linear-gradient(180deg,#5c4a08,#332806); color:#ffe98a; border:1px solid #f5c518; border-radius:4px; }
+.veh-badge.badge-scania { background: linear-gradient(180deg,#14532d,#0a2e18); color:#a7ffb8; border:1px solid #2ee66b; border-radius:2px; }
+.veh-badge.badge-wrap { color:#fff; border:1px solid #555; background: linear-gradient(90deg,#e33,#f90,#fd0,#3c3,#39f,#93c); text-shadow:0 1px 2px rgba(0,0,0,.8); }
 .veh-badge.badge-new { background: linear-gradient(135deg, #ffd54d, #ff9f1a); color: #4a2c00; border: 1px solid #ffe9a8; border-radius: 4px; box-shadow: 0 0 6px rgba(255, 190, 60, .55); }
 
 .veh-badge.badge-veteran { background: linear-gradient(135deg, #8a5a2b, #5d3a17); color: #ffe9c9; border: 1px solid #c98f4e; border-radius: 4px; }
