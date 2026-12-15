@@ -54,10 +54,10 @@
     <input id="stopSearch" class="stop-search" type="search" placeholder="停留所・系統を検索（例：豊洲、浅草、都０５）" autocomplete="off">
     <div id="searchSuggest" class="search-suggest" hidden></div>
   </div>
-  <h2 class="area-title toei-only" style="--ac:#ff8ac2">特別車両の運用</h2>
-  <a class="led-panel pos-entry toei-only" href="/special.html">
+  <h2 class="area-title" id="specialTitle" style="--ac:#ff8ac2">特別車両の運用</h2>
+  <a class="led-panel pos-entry" id="specialEntry" href="/special.html">
     <div class="nm led glow-white">特別車両の運用を見る</div>
-    <div class="nt">エルハイ・スカニア・EV・水素・新車・ラッピング・古参車（V〜A代）・特別塗装が、今どの系統に入っているか切り替えて確認できます</div>
+    <div class="nt" id="specialEntryNote">エルハイ・スカニア・EV・水素・新車・ラッピング・古参車（V〜A代）・特別塗装が、今どの系統に入っているか切り替えて確認できます</div>
   </a>
   <h2 class="area-title">系統から探す</h2>
   <p class="lead">まず営業所を選んでください。その営業所の系統だけが表示されます。系統を選ぶと、その系統の停留所一覧が表示され、停留所を選ぶと、その停留所の全系統の発車標が見られます。</p>
@@ -129,6 +129,10 @@ function boardUrl(stop) { return `/board${opQuery({ stop })}`; }
     if (heroSub) heroSub.textContent = '横浜市営バス全停留所の発車時刻とバスの接近情報を、フルカラーLED風にリアルタイムでお届けします。';
     const search = document.getElementById('stopSearch');
     if (search) search.placeholder = '停留所・系統を検索（例：横浜駅、上大岡、001系統）';
+    const specialEntry = document.getElementById('specialEntry');
+    if (specialEntry) specialEntry.href = '/special.html?op=yokohama';
+    const specialNote = document.getElementById('specialEntryNote');
+    if (specialNote) specialNote.textContent = '横浜市営バスのエルハイ（旧）・ブルハイ（旧）・LV234L2・KV234L2・幕車・水素・連接バス・ラッピングが、今どの系統に入っているか切り替えて確認できます';
     const src = document.getElementById('footerSource');
     if (src) src.textContent = 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式は「横浜市営バス全車両写真館」の公開資料を参考に作成しています。実際の運行状況は横浜市交通局の公式情報をご確認ください。';
   }

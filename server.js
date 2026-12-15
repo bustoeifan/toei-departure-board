@@ -603,20 +603,20 @@ function normalizeVehicleId(raw) {
   return s;
 }
 
-function runningInfoOf(vehicleId) {
-  for (const [tripId, v] of rt.vehiclesByTrip) {
+function runningInfoOf(vehicleId, op = OPERATORS.toei) {
+  for (const [tripId, v] of op.rt.vehiclesByTrip) {
     if (!v.vehicleId || v.vehicleId !== vehicleId) continue;
-    const trip = gtfs.trips.get(tripId);
-    const route = trip ? gtfs.routes.get(trip.routeId) : null;
+    const trip = op.gtfs.trips.get(tripId);
+    const route = trip ? op.gtfs.routes.get(trip.routeId) : null;
     let atStopName = null;
     let nextStopName = null;
-    const stops = gtfs.tripStopsList(tripId);
+    const stops = op.gtfs.tripStopsList(tripId);
     if (stops && stops.length) {
       let target = null;
       if (v.stopId) target = stops.find((s) => s.stopId === v.stopId) || null;
       if (!target && v.seq) target = stops[v.seq - 1] || null;
       if (target) {
-        const name = gtfs.stopNames.get(target.stopId) || target.stopId;
+        const name = op.gtfs.stopNames.get(target.stopId) || target.stopId;
         if (v.status === 1) atStopName = name; else nextStopName = name;
       }
     }
@@ -648,6 +648,21 @@ function runningIndex() {
   }
   for (const vehicleId of map.keys()) map.set(vehicleId, runningInfoOf(vehicleId));
   runningIndexCache = { rtUpdatedAt: rtKey, map };
+  return map;
+}
+
+// 横浜市営バス用：RT車両ID（局番末尾4桁）-> runningInfo の索引。RT更新ごとに作る。
+let yokohamaRunningIndexCache = { rtUpdatedAt: null, map: new Map() };
+function yokohamaRunningIndex() {
+  const op = OPERATORS.yokohama;
+  const rtKey = op.rt.updatedAt ? op.rt.updatedAt.getTime() : null;
+  if (yokohamaRunningIndexCache.rtUpdatedAt === rtKey && rtKey !== null) return yokohamaRunningIndexCache.map;
+  const map = new Map();
+  for (const v of op.rt.vehiclesByTrip.values()) {
+    if (v.vehicleId && !map.has(String(v.vehicleId))) map.set(String(v.vehicleId), null);
+  }
+  for (const tail of map.keys()) map.set(tail, runningInfoOf(tail, op));
+  yokohamaRunningIndexCache = { rtUpdatedAt: rtKey, map };
   return map;
 }
 
@@ -1007,6 +1022,44 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if (url.pathname === '/api/special') {
+      if ((url.searchParams.get('op') || '') === 'yokohama') {
+        const op = OPERATORS.yokohama;
+        const running = yokohamaRunningIndex();
+        const cats = {
+          eruhaiOld: (info) => /^(QQG|QSG)-/.test(info.model || '') && (info.model || '').includes('LV'),
+          buruhaiOld: (info) => (info.model || '').includes('HU8J') || (info.model || '').includes('KX525'),
+          lv234l2: (info) => (info.model || '').includes('LV234L2'),
+          kv234l2: (info) => (info.model || '').includes('KV234L2'),
+          // 幕車＝あかいくつ専用車のうち方向幕式（2018年度導入まで）。2023年度以降の専用車はフルカラーLEDのため除外
+          makusha: (info, id) => ['4-3772', '8-3905', '2-3363', '6-3499', '8-3512'].includes(id),
+          hydrogen: (info) => (info.model || '').includes('MUM'),
+          articulated: (info) => (info.model || '').includes('KX525'),
+          wrapping: (info) => !!info.wrap,
+        };
+        const categories = {};
+        for (const [key, match] of Object.entries(cats)) {
+          categories[key] = Object.keys(FLEET_YOKOHAMA)
+            .filter((id) => FLEET_YOKOHAMA[id] && match(FLEET_YOKOHAMA[id], id))
+            .sort()
+            .map((id) => {
+              const run = running.get(id.split('-').pop()) || null;
+              return {
+                id,
+                info: yokohamaEraInfo(FLEET_YOKOHAMA[id]),
+                running: run
+                  ? { route: run.route, routeColor: run.routeColor, routeTextColor: run.routeTextColor, headsign: run.headsign, state: run.state, atStopName: run.atStopName, nextStopName: run.nextStopName }
+                  : null,
+              };
+            });
+        }
+        sendJson(res, 200, {
+          op: 'yokohama',
+          categories,
+          generatedAt: new Date().toISOString(),
+          rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null,
+        });
+        return;
+      }
       const running = runningIndex();
       const cats = {
         eruhai: (info) => (info.model || '').includes('QQG-'),
