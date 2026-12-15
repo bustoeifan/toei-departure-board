@@ -36,13 +36,17 @@ for (const [kyokuban, info] of Object.entries(FLEET_YOKOHAMA)) {
 }
 
 // 横浜車両は年式データが無いため、型式の排出ガス規制記号から年代を推定して
-// 古参車（概ね2015年以前）／新車（最新規制2WG=2023年以降）バッジ用フラグを付ける。
+// 古参車（2014年以前）／新車（最新規制2WG=2023年以降）バッジ用フラグを付ける。
+// 古参車は2014年以前と確実に言える範囲のみ：PB/BDG/PKG/PDG（〜2000年代）と
+// LKG/SKG/SDG/LJG/LNG（ポスト新長期、2012年頃まで）、加えてユーザー指定の
+// LV234L3・KV234L3（QPG/QQG/QSG）。QDG（KV290/LV290）・QPG-LV234Q3等、
+// 2015年以降の製造も含み得て断定できない型式は古参車にしない。
 // 推定であることはクライアント側で title 属性に明示する。
 function yokohamaEraInfo(info) {
   if (!info || !info.model) return info;
   const m = info.model;
   let era = null;
-  if (/^(PKG|PDG|PB-|BDG|LKG|SKG|LJG|LNG)-/.test(m)) era = 'veteran';
+  if (/^(PB|BDG|PKG|PDG|LKG|SKG|SDG|LJG|LNG)-/.test(m) || m.includes('LV234L3') || m.includes('KV234L3')) era = 'veteran';
   else if (/^2WG-/.test(m)) era = 'new';
   return era ? { ...info, era, eraEstimated: true } : info;
 }
@@ -1035,6 +1039,9 @@ const server = http.createServer(async (req, res) => {
           hydrogen: (info) => (info.model || '').includes('MUM'),
           articulated: (info) => (info.model || '').includes('KX525'),
           wrapping: (info) => !!info.wrap,
+          lkgMp37: (info) => (info.model || '').includes('LKG-MP37'),
+          lv234l3: (info) => (info.model || '').includes('LV234L3'),
+          kv234l3: (info) => (info.model || '').includes('KV234L3'),
         };
         const categories = {};
         for (const [key, match] of Object.entries(cats)) {

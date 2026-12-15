@@ -991,7 +991,8 @@
  "2-3363": {
   "maker": "日野",
   "model": "QPG-KV234L3",
-  "wrap": "あかいくつ"
+  "wrap": "あかいくつ",
+  "makusha": true
  },
  "2-3365": {
   "maker": "日野",
@@ -1547,7 +1548,8 @@
  "4-3772": {
   "maker": "日野",
   "model": "PB-HR7JHAE改",
-  "wrap": "あかいくつ"
+  "wrap": "あかいくつ",
+  "makusha": true
  },
  "5-1300": {
   "maker": "いすゞ",
@@ -2311,7 +2313,8 @@
  "6-3499": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "あかいくつ"
+  "wrap": "あかいくつ",
+  "makusha": true
  },
  "7-1809": {
   "maker": "いすゞ",
@@ -2773,12 +2776,14 @@
  "8-3512": {
   "maker": "日野",
   "model": "2DG-KV290N2",
-  "wrap": "あかいくつ"
+  "wrap": "あかいくつ",
+  "makusha": true
  },
  "8-3905": {
   "maker": "日野",
   "model": "BDG-HR7JPBE",
-  "wrap": "あかいくつ"
+  "wrap": "あかいくつ",
+  "makusha": true
  },
  "8-3906": {
   "maker": "日野",
