@@ -26,7 +26,7 @@
 <header class="site hero">
   <div class="hero-inner">
     <div class="hero-dots" aria-hidden="true"><span class="dot dot-amber"></span><span class="dot dot-green"></span><span class="dot dot-cyan"></span><span class="dot dot-white"></span><span class="dot dot-red"></span></div>
-    <h1 class="led glow-white">都営バス発車標</h1>
+    <h1 class="led glow-white" id="siteTitle">都営バス発車標</h1>
     <p class="hero-sub">都営バス全停留所の発車時刻とバスの接近情報を、フルカラーLED風にリアルタイムでお届けします。</p>
   </div>
 </header>
@@ -125,6 +125,9 @@ function boardUrl(stop) { return `/board${opQuery({ stop })}`; }
     document.querySelectorAll('.toei-only').forEach((el) => { el.hidden = true; });
     const lead = document.getElementById('leadText');
     if (lead) lead.textContent = '横浜市営バスの全停留所に対応しています。停留所名・読みがな・系統名で検索するか、営業所→系統→停留所の順に選んでください。停留所を選ぶと、その停留所の全系統の発車標が見られます。各停留所とも、系統・行先ごとに次の5本までの発車時刻、バスの接近情報（あと◯つ前／バス到着）、充当車両（局番・型式）をリアルタイムで表示します。';
+    const siteTitle = document.getElementById('siteTitle');
+    if (siteTitle) siteTitle.textContent = '横浜市営バス発車標';
+    document.title = '横浜市営バス発車標 | リアルタイム接近表示つき';
     const heroSub = document.querySelector('.hero-sub');
     if (heroSub) heroSub.textContent = '横浜市営バス全停留所の発車時刻とバスの接近情報を、フルカラーLED風にリアルタイムでお届けします。';
     const search = document.getElementById('stopSearch');
