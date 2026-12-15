@@ -21,6 +21,21 @@ let lastSuspended = [];
 let lastBusGroups = []; // /api/departures の lastGroups（本日の最終バス）
 let lastStopName = '';
 let routeFilterName = null;
+// 方向フィルタ（フォーム要望対応）：'all' | '0'（上り） | '1'（下り）
+// URLパラメータ dir を優先し、無ければ localStorage の前回選択を使う
+let directionFilter = (() => {
+  const d = params.get('dir');
+  if (d === '0' || d === '1') return d;
+  try {
+    const saved = localStorage.getItem('directionFilter');
+    if (saved === '0' || saved === '1') return saved;
+  } catch (e) { /* localStorage不可環境では全て表示 */ }
+  return 'all';
+})();
+// 方向不明（循環系統など direction=''）のグループは、上り/下り選択時も表示する
+function directionMatch(g) {
+  return directionFilter === 'all' || !g.direction || g.direction === directionFilter;
+}
 
 const ROUTE_COLORS = ['#ffb000', '#3dff6e', '#38e1ff', '#ff8ac2', '#c792ff', '#ffd93d', '#8dff57', '#ffa07a', '#7dd3fc', '#fca5a5'];
 function routeColor(route) {
@@ -127,6 +142,7 @@ function vehBadges(info) {
   if ((info.year && info.year <= 2014) || info.era === 'veteran') badges.push(`<span class="veh-badge badge-veteran"${info.eraEstimated ? ' title="型式からの推定"' : ''}>🕰 古参車</span>`);
   if (info.note) badges.push(`<span class="veh-badge badge-note">⭐ ${esc(info.note)}</span>`);
   if (info.makusha) badges.push('<span class="veh-badge badge-makusha">▭ 幕車</span>');
+  if (model.includes('LV234Q3')) badges.push('<span class="veh-badge badge-lv234q3">Q尺LV234</span>');
   if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge h2">H₂ 水素（燃料電池）</span>');
   if (model.startsWith('ZAC-')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">◆ スカニア</span>');
@@ -147,6 +163,7 @@ function vehBadgeText(info) {
   if ((info.year && info.year <= 2014) || info.era === 'veteran') parts.push('古参車');
   if (info.note) parts.push(info.note);
   if (info.makusha) parts.push('幕車');
+  if (model.includes('LV234Q3')) parts.push('Q尺LV234');
   if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) parts.push('水素');
   if (model.startsWith('ZAC-')) parts.push('EV');
   if (model.includes('NB4X2')) parts.push('スカニア');
@@ -254,6 +271,35 @@ function suspendedHtml(g) {
   </div>`;
 }
 
+// 方向フィルタ（全て／上り／下り）。系統フィルタと併用でき、自動更新でも維持される
+function renderDirectionFilter() {
+  const wrap = document.getElementById('directionFilter');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  const label = document.createElement('span');
+  label.className = 'rf-label';
+  label.textContent = '方向で絞る：';
+  wrap.appendChild(label);
+  for (const [value, text] of [['all', '全て'], ['0', '上りのみ'], ['1', '下りのみ']]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'rf-all' + (directionFilter === value ? ' rf-active' : '');
+    b.textContent = text;
+    b.addEventListener('click', () => {
+      directionFilter = value;
+      try { localStorage.setItem('directionFilter', value); } catch (e) { /* 保存不可でも表示は切替 */ }
+      const url = new URL(location.href);
+      if (value === 'all') url.searchParams.delete('dir');
+      else url.searchParams.set('dir', value);
+      history.replaceState(null, '', url);
+      renderDirectionFilter();
+      renderBoard();
+      renderLastBus();
+    });
+    wrap.appendChild(b);
+  }
+}
+
 // 系統フィルタチップ行（「すべて」＋この停留所を通る系統）。取得済みデータに対して絞り込む
 function renderRouteFilter() {
   const wrap = document.getElementById('routeFilter');
@@ -270,7 +316,7 @@ function renderRouteFilter() {
   all.type = 'button';
   all.className = 'rf-all' + (routeFilterName ? '' : ' rf-active');
   all.textContent = 'すべて';
-  all.addEventListener('click', () => { routeFilterName = null; renderRouteFilter(); renderBoard(); });
+  all.addEventListener('click', () => { routeFilterName = null; renderRouteFilter(); renderBoard(); renderLastBus(); });
   wrap.appendChild(all);
   const seen = new Set();
   for (const g of allGroupsList) {
@@ -285,6 +331,7 @@ function renderRouteFilter() {
       routeFilterName = routeFilterName === g.route ? null : g.route;
       renderRouteFilter();
       renderBoard();
+      renderLastBus();
     });
     wrap.appendChild(b);
   }
@@ -292,13 +339,13 @@ function renderRouteFilter() {
 
 function renderBoard() {
   const board = document.getElementById('board');
-  const match = (g) => !routeFilterName || g.route === routeFilterName;
+  const match = (g) => (!routeFilterName || g.route === routeFilterName) && directionMatch(g);
   const active = lastGroups.filter(match);
   const ended = lastEnded.filter(match);
   const suspended = lastSuspended.filter(match);
   if (!active.length && !ended.length && !suspended.length) {
-    board.innerHTML = routeFilterName
-      ? '<div class="empty led glow-amber">この系統の発車はもうありません</div>'
+    board.innerHTML = (routeFilterName || directionFilter !== 'all')
+      ? '<div class="empty led glow-amber">条件に合う発車はもうありません</div>'
       : '<div class="empty led glow-amber">本日の運行は終了しました</div>';
     return;
   }
@@ -315,10 +362,12 @@ function renderLastBus() {
   const list = document.getElementById('lastBusList');
   const count = document.getElementById('lastBusCount');
   if (!sec || !list) return;
-  if (!lastBusGroups.length) { sec.hidden = true; list.innerHTML = ''; return; }
+  const filtered = lastBusGroups.filter((g) =>
+    (!routeFilterName || g.route === routeFilterName) && directionMatch(g));
+  if (!filtered.length) { sec.hidden = true; list.innerHTML = ''; return; }
   sec.hidden = false;
-  if (count) count.textContent = `（${lastBusGroups.length}件）`;
-  list.innerHTML = lastBusGroups.map((g) => {
+  if (count) count.textContent = `（${filtered.length}件）`;
+  list.innerHTML = filtered.map((g) => {
     const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
     const ended = g.ended || (typeof g.minutesUntil === 'number' && g.minutesUntil < 0);
     let until;
@@ -648,6 +697,7 @@ async function refresh() {
     lastBusGroups = data.lastGroups || [];
     // 絞り込み中の系統が新しいデータに無くなっていたら解除する
     if (routeFilterName && ![...lastGroups, ...lastEnded, ...lastSuspended].some((g) => g.route === routeFilterName)) routeFilterName = null;
+    renderDirectionFilter();
     renderRouteFilter();
     renderBoard();
     renderLastBus();

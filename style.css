@@ -801,6 +801,7 @@ body.side-menu-open #sideMenu { transform: translateX(0); }
 .veh-badge.badge-veteran { background: linear-gradient(135deg, #8a5a2b, #5d3a17); color: #ffe9c9; border: 1px solid #c98f4e; border-radius: 4px; }
 
 .veh-badge.badge-note { background: linear-gradient(135deg, #2b2b3a, #101018); color: #ffd54d; border: 1px solid #ffd54d; border-radius: 4px; }
+.veh-badge.badge-lv234q3 { background: linear-gradient(90deg, #0e7490, #155e75); color: #ecfeff; border: 1px solid #22d3ee; border-radius: 4px; font-weight: 700; }
 .veh-badge.badge-makusha { background: linear-gradient(180deg, #fffdf4, #e8e2cf); color: #141414; border: 1px solid #8a8266; border-radius: 2px; font-weight: 700; }
 
 /* ===== 事業者選択（都営バス／横浜市営バス） ===== */

@@ -128,6 +128,7 @@ function vehBadges(info) {
   if (info.year && info.year <= 2014) badges.push('<span class="veh-badge badge-veteran">🕰 古参車</span>');
   if (info.note) badges.push(`<span class="veh-badge badge-note">⭐ ${esc(info.note)}</span>`);
   if (info.makusha) badges.push('<span class="veh-badge badge-makusha">▭ 幕車</span>');
+  if (model.includes('LV234Q3')) badges.push('<span class="veh-badge badge-lv234q3">Q尺LV234</span>');
   if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge h2">H₂ 水素（燃料電池）</span>');
   if (model.startsWith('ZAC-') || model.includes('LV828')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">◆ スカニア</span>');

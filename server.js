@@ -39,14 +39,14 @@ for (const [kyokuban, info] of Object.entries(FLEET_YOKOHAMA)) {
 // 古参車（2014年以前）／新車（最新規制2WG=2023年以降）バッジ用フラグを付ける。
 // 古参車は2014年以前と確実に言える範囲のみ：PB/BDG/PKG/PDG（〜2000年代）と
 // LKG/SKG/SDG/LJG/LNG（ポスト新長期、2012年頃まで）、加えてユーザー指定の
-// LV234L3・KV234L3（QPG/QQG/QSG）。QDG（KV290/LV290）・QPG-LV234Q3等、
+// LV234L3・KV234L3・LV234Q3（QPG/QQG/QSG）。QDG（KV290/LV290）等、
 // 2015年以降の製造も含み得て断定できない型式は古参車にしない。
 // 推定であることはクライアント側で title 属性に明示する。
 function yokohamaEraInfo(info) {
   if (!info || !info.model) return info;
   const m = info.model;
   let era = null;
-  if (/^(PB|BDG|PKG|PDG|LKG|SKG|SDG|LJG|LNG)-/.test(m) || m.includes('LV234L3') || m.includes('KV234L3')) era = 'veteran';
+  if (/^(PB|BDG|PKG|PDG|LKG|SKG|SDG|LJG|LNG)-/.test(m) || m.includes('LV234L3') || m.includes('KV234L3') || m.includes('LV234Q3')) era = 'veteran';
   else if (/^2WG-/.test(m)) era = 'new';
   return era ? { ...info, era, eraEstimated: true } : info;
 }
@@ -360,7 +360,7 @@ function buildDepartures(op, stopCfg) {
     if (!g) {
       g = {
         route: dep.route, routeColor: dep.routeColor || null, routeTextColor: dep.routeTextColor || null,
-        headsign: dep.headsign, platform: dep.stopId, platformCode: dep.platformCode || null,
+        headsign: dep.headsign, direction: dep.direction || '', platform: dep.stopId, platformCode: dep.platformCode || null,
         lastDepMs: 0, lastTripId: null, hasRemaining: false,
       };
       todayGroups.set(key, g);
@@ -390,6 +390,7 @@ function buildDepartures(op, stopCfg) {
       routeColor: dep.routeColor || null,
       routeTextColor: dep.routeTextColor || null,
       headsign: dep.headsign,
+      direction: dep.direction || '',
       platform: dep.stopId,
       platformCode: dep.platformCode || null,
       tripId: dep.tripId,
@@ -411,7 +412,7 @@ function buildDepartures(op, stopCfg) {
   for (const g of todayGroups.values()) {
     lastGroups.push({
       route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
-      headsign: g.headsign, platform: g.platform, platformCode: g.platformCode || null,
+      headsign: g.headsign, direction: g.direction || '', platform: g.platform, platformCode: g.platformCode || null,
       lastTime: new Date(g.lastDepMs).toISOString(),
       minutesUntil: Math.round((g.lastDepMs - now) / 60000),
       ended: !g.hasRemaining,
@@ -419,7 +420,7 @@ function buildDepartures(op, stopCfg) {
     if (g.hasRemaining) continue;
     endedGroups.push({
       route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
-      headsign: g.headsign, platform: g.platform, platformCode: g.platformCode || null,
+      headsign: g.headsign, direction: g.direction || '', platform: g.platform, platformCode: g.platformCode || null,
       lastTime: new Date(g.lastDepMs).toISOString(),
     });
   }
@@ -430,7 +431,7 @@ function buildDepartures(op, stopCfg) {
     .filter((g) => !todayGroups.has(groupKeyOf(g.route, g.headsign, g.stopId)))
     .map((g) => ({
       route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
-      headsign: g.headsign, platform: g.stopId, platformCode: g.platformCode || null,
+      headsign: g.headsign, direction: g.direction || '', platform: g.stopId, platformCode: g.platformCode || null,
     }));
   suspendedGroups.sort((a, b) => a.route.localeCompare(b.route, 'ja') || a.headsign.localeCompare(b.headsign, 'ja'));
   return { departures: result, endedGroups, suspendedGroups, lastGroups };
@@ -444,7 +445,7 @@ function groupDepartures(op, flat) {
     if (!groups.has(key)) {
       groups.set(key, {
         route: dep.route, routeColor: dep.routeColor || null, routeTextColor: dep.routeTextColor || null,
-        headsign: dep.headsign, platform: dep.platform, platformCode: dep.platformCode || null,
+        headsign: dep.headsign, direction: dep.direction || '', platform: dep.platform, platformCode: dep.platformCode || null,
         delayMin: delayBadgeMin(op, dep.route),
         delayActual: op.rt.delaysByTrip.size > 0,
         departures: [],
@@ -1042,6 +1043,7 @@ const server = http.createServer(async (req, res) => {
           lkgMp37: (info) => (info.model || '').includes('LKG-MP37'),
           lv234l3: (info) => (info.model || '').includes('LV234L3'),
           kv234l3: (info) => (info.model || '').includes('KV234L3'),
+          lv234q3: (info) => (info.model || '').includes('LV234Q3'),
         };
         const categories = {};
         for (const [key, match] of Object.entries(cats)) {

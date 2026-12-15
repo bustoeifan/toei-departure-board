@@ -92,6 +92,7 @@ const CATS_YOKOHAMA = [
   { key: 'lkgMp37', label: 'LKG-MP37' },
   { key: 'lv234l3', label: 'LV234L3' },
   { key: 'kv234l3', label: 'KV234L3' },
+  { key: 'lv234q3', label: 'Q尺ワンステLV234' },
 ];
 const CATS = currentOp === 'yokohama' ? CATS_YOKOHAMA : CATS_TOEI;
 let data = null;
@@ -99,7 +100,7 @@ let active = new URLSearchParams(location.search).get('cat') || CATS[0].key;
 if (!CATS.some((c) => c.key === active)) active = CATS[0].key;
 if (currentOp === 'yokohama') {
   document.title = '特別車両の運用（横浜市営バス） | 都営バス発車標';
-  document.getElementById('spSub').textContent = '横浜市営バスのエルハイ（旧）・ブルハイ（旧）・LV234L2・KV234L2・幕車・水素・連接バス・ラッピング・LKG-MP37・LV234L3・KV234L3が、今どの系統に入っているか';
+  document.getElementById('spSub').textContent = '横浜市営バスのエルハイ（旧）・ブルハイ（旧）・LV234L2・KV234L2・幕車・水素・連接バス・ラッピング・LKG-MP37・LV234L3・KV234L3・Q尺ワンステLV234が、今どの系統に入っているか';
   document.getElementById('spLead').textContent = '30秒ごとに自動更新します。';
   document.getElementById('spSource').textContent = 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式・ラッピング情報は「横浜市営バス全車両写真館」の公開資料を参考に作成しています。';
   document.getElementById('spBack').href = '/?op=yokohama';
@@ -131,6 +132,7 @@ function vehBadges(info) {
   if ((info.year && info.year <= 2014) || info.era === 'veteran') badges.push(`<span class="veh-badge badge-veteran"${info.eraEstimated ? ' title="型式からの推定"' : ''}>🕰 古参車</span>`);
   if (info.note) badges.push(`<span class="veh-badge badge-note">⭐ ${esc(info.note)}</span>`);
   if (info.makusha) badges.push('<span class="veh-badge badge-makusha">▭ 幕車</span>');
+  if (model.includes('LV234Q3')) badges.push('<span class="veh-badge badge-lv234q3">Q尺LV234</span>');
   if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge badge-h2">H₂ 水素（燃料電池）</span>');
   if (model.includes('ZAC-')) badges.push('<span class="veh-badge badge-ev">⚡ EV</span>');
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge badge-scania">◆ スカニア</span>');

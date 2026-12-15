@@ -596,6 +596,46 @@ class GtfsData {
       }
     }
 
+    // ---- direction_id が無い便の方向推定（横浜市営は全便空、都営も一部空） ----
+    // 系統ごとに起終点（親停留所）から2つのターミナルを特定し、
+    // 始発がターミナルAの便を '0'（上り）、Bの便を '1'（下り）とする。
+    // 途中始発の便は終着ターミナルで判定（B終着='0'、A終着='1'）。
+    // 循環系統（始発=終着が過半数）と判定できない便は ''（方向不明）のまま。
+    {
+      const parentAt = (pos) => {
+        const childId = stopIds[tsStopIdx[pos]];
+        return parentOf.get(childId) || childId;
+      };
+      const byRoute = new Map();
+      for (let ti = 0; ti < tripIds.length; ti++) {
+        const trip = trips.get(tripIds[ti]);
+        const start = tripStopStart[ti];
+        const end = tripStopStart[ti + 1];
+        if (end - start < 2) continue;
+        const first = parentAt(start);
+        const last = parentAt(end - 1);
+        let r = byRoute.get(trip.routeId);
+        if (!r) { r = { origins: new Map(), loop: 0, total: 0, list: [] }; byRoute.set(trip.routeId, r); }
+        r.total++;
+        if (first === last) r.loop++;
+        r.origins.set(first, (r.origins.get(first) || 0) + 1);
+        r.list.push({ trip, first, last });
+      }
+      for (const r of byRoute.values()) {
+        if (r.loop * 2 > r.total) continue; // 循環系統は方向不明のまま
+        const terminals = [...r.origins.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([id]) => id);
+        if (terminals.length < 2) continue;
+        const [termA, termB] = terminals;
+        for (const { trip, first, last } of r.list) {
+          if (trip.direction) continue; // GTFSのdirection_idを優先
+          if (first === termA) trip.direction = '0';
+          else if (first === termB) trip.direction = '1';
+          else if (last === termB) trip.direction = '0';
+          else if (last === termA) trip.direction = '1';
+        }
+      }
+    }
+
     // ---- 親停留所→通る系統（検索・一覧用） ----
     for (let ti = 0; ti < tripIds.length; ti++) {
       const trip = trips.get(tripIds[ti]);
@@ -744,6 +784,7 @@ class GtfsData {
           routeColor: route ? route.color : null,
           routeTextColor: route ? route.textColor : null,
           headsign: trip.headsign,
+          direction: trip.direction || '',
           depSec: this.tsDepSec[p],
           arrSec: this.tsArrSec[p],
         });
@@ -930,6 +971,7 @@ class GtfsData {
             routeColor: route.color,
             routeTextColor: route.textColor,
             headsign: trip.headsign,
+            direction: trip.direction || '',
             stopId: childId,
             platformCode: this.platformCodes.get(childId) || null,
           });
