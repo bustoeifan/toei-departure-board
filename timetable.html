@@ -90,6 +90,13 @@
 'use strict';
 const params = new URLSearchParams(location.search);
 const stopParam = params.get('stop') || '';
+const currentOp = params.get('op') || 'toei';
+const operatorName = currentOp === 'yokohama' ? '横浜市営バス' : '都営バス';
+function opParams(extra) {
+  const q = new URLSearchParams(extra || {});
+  if (currentOp !== 'toei') q.set('op', currentOp);
+  return q;
+}
 const DAY_TYPES = [
   { key: 'weekday', label: '平日' },
   { key: 'saturday', label: '土曜' },
@@ -131,13 +138,15 @@ function vehBadges(info) {
   if (!info) return '';
   const model = info.model || '';
   const badges = [];
-  if (info.year === 2026) badges.push('<span class="veh-badge badge-new">✨ 新車</span>');
-  if (info.year && info.year <= 2015) badges.push('<span class="veh-badge badge-veteran">🕰 古参車</span>');
+  if (info.year === 2026 || info.era === 'new') badges.push(`<span class="veh-badge badge-new"${info.eraEstimated ? ' title="型式からの推定"' : ''}>✨ 新車</span>`);
+  if ((info.year && info.year <= 2015) || info.era === 'veteran') badges.push(`<span class="veh-badge badge-veteran"${info.eraEstimated ? ' title="型式からの推定"' : ''}>🕰 古参車</span>`);
   if (info.note) badges.push(`<span class="veh-badge badge-note">⭐ ${esc(info.note)}</span>`);
   if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge h2">H₂ 水素（燃料電池）</span>');
-  if (model.startsWith('ZAC-') || model.includes('LV828')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
+  if (model.startsWith('ZAC-')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">◆ スカニア</span>');
-  if (model.startsWith('QQG-')) badges.push('<span class="veh-badge eruhai">HYBRID</span>');
+  // HYBRID: エルガハイブリッド(QQG)／ブルーリボンシティハイブリッド(HU8J)／連節ハイブリッド(KX525Z1)
+  if (model.startsWith('QQG-') || model.includes('HU8J') || model.includes('KX525')) badges.push('<span class="veh-badge eruhai">HYBRID</span>');
+  if (model.includes('KX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
   const wrap = info.wrap || '';
   if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') {
     badges.push(`<span class="veh-badge wrap">🎨 ラッピング：${esc(wrap)}</span>`);
@@ -201,7 +210,7 @@ function groupHtml(g) {
 async function load() {
   const body = document.getElementById('ttBody');
   body.innerHTML = '<div class="tt-msg">読み込み中…</div>';
-  const q = new URLSearchParams({ stop: stopParam });
+  const q = opParams({ stop: stopParam });
   // day 未指定の初回はサーバー側で今日の種別を判定させる
   if (currentDay) q.set('day', currentDay);
   try {
@@ -220,12 +229,12 @@ async function load() {
     if (!currentDay && d.day) currentDay = d.day;
     renderTabs();
     // URL に現在の停留所・曜日種別を反映する（共有・再読み込み用）
-    const url = new URLSearchParams({ stop: stopParam });
+    const url = opParams({ stop: stopParam });
     if (currentDay) url.set('day', currentDay);
     history.replaceState(null, '', `/timetable.html?${url.toString()}`);
 
     document.getElementById('stopName').textContent = stop.name || '時刻表';
-    document.title = `${stop.name || '停留所'} 時刻表 | 都営バス発車標`;
+    document.title = `${stop.name || '停留所'} 時刻表 | ${operatorName}発車標`;
     const metaParts = [];
     if (stop.area) metaParts.push(stop.area);
     if (stop.note) metaParts.push(stop.note);
@@ -235,7 +244,7 @@ async function load() {
 
     const boardStop = stopSlug || stopParam;
     document.getElementById('backLinks').innerHTML =
-      `<a href="/board?stop=${encodeURIComponent(boardStop)}">発車標へ戻る</a>　<a href="/">トップページへ戻る</a>`;
+      `<a href="/board?${opParams({ stop: boardStop }).toString()}">発車標へ戻る</a>　<a href="/?op=${encodeURIComponent(currentOp)}">トップページへ戻る</a>`;
 
     const groups = d.groups || [];
     body.innerHTML = groups.length
@@ -267,7 +276,7 @@ async function showTrip(tripId, fromStopId) {
   body.innerHTML = '<div class="trip-loading">読み込み中…</div>';
   m.classList.add('open');
   try {
-    const res = await fetch(`/api/trip?tripId=${encodeURIComponent(tripId)}&stopId=${encodeURIComponent(fromStopId || '')}`);
+    const res = await fetch(`/api/trip?${opParams({ tripId, stopId: fromStopId || '' }).toString()}`);
     if (!res.ok) throw new Error('api error');
     const d = await res.json();
     const chipStyle = chipStyleFor(d.route, d.routeColor, d.routeTextColor);

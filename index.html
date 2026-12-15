@@ -31,7 +31,11 @@
   </div>
 </header>
 <main>
-  <p class="lead">都営バスの全停留所に対応しています。停留所名・読みがな・系統名で検索するか、営業所→系統→停留所の順に選んでください。停留所を選ぶと、その停留所の全系統の発車標が見られます。各停留所とも、系統・行先ごとに次の5本までの発車時刻と、バスの接近情報（あと◯つ前／バス到着）をリアルタイムで表示します。</p>
+  <div class="operator-select" role="tablist" aria-label="バス事業者選択">
+    <button type="button" class="operator-btn" data-op="toei" role="tab">都営バス</button>
+    <button type="button" class="operator-btn" data-op="yokohama" role="tab">横浜市営バス</button>
+  </div>
+  <p class="lead" id="leadText">都営バスの全停留所に対応しています。停留所名・読みがな・系統名で検索するか、営業所→系統→停留所の順に選んでください。停留所を選ぶと、その停留所の全系統の発車標が見られます。各停留所とも、系統・行先ごとに次の5本までの発車時刻と、バスの接近情報（あと◯つ前／バス到着）をリアルタイムで表示します。</p>
   <div class="font-settings" id="fontSettings">
     <span class="fs-label">表示設定（文字サイズ）</span>
     <span class="fs-slider-wrap">
@@ -50,8 +54,8 @@
     <input id="stopSearch" class="stop-search" type="search" placeholder="停留所・系統を検索（例：豊洲、浅草、都０５）" autocomplete="off">
     <div id="searchSuggest" class="search-suggest" hidden></div>
   </div>
-  <h2 class="area-title" style="--ac:#ff8ac2">特別車両の運用</h2>
-  <a class="led-panel pos-entry" href="/special.html">
+  <h2 class="area-title toei-only" style="--ac:#ff8ac2">特別車両の運用</h2>
+  <a class="led-panel pos-entry toei-only" href="/special.html">
     <div class="nm led glow-white">特別車両の運用を見る</div>
     <div class="nt">エルハイ・スカニア・EV・水素・新車・ラッピング・古参車（V〜A代）・特別塗装が、今どの系統に入っているか切り替えて確認できます</div>
   </a>
@@ -63,8 +67,8 @@
   </div>
   <div id="routeChips" class="route-chips"><div class="tab-none">読み込み中…</div></div>
   <div id="stopGroups"></div>
-  <h2 class="area-title" style="--ac:#3dff6e">便利な機能</h2>
-  <div class="feature-grid">
+  <h2 class="area-title toei-only" style="--ac:#3dff6e">便利な機能</h2>
+  <div class="feature-grid toei-only">
     <a class="led-panel feature-entry" style="--ac:#ffb000" href="/my.html">
       <div class="nm led glow-white">マイ発車標</div>
       <div class="nt">お気に入り登録した停留所の発車標を、まとめて一画面で確認できます</div>
@@ -78,28 +82,61 @@
       <div class="nt">出発停留所から到着停留所までのバスの乗り換え経路を調べられます</div>
     </a>
   </div>
-  <h2 class="area-title" style="--ac:#38e1ff">バス位置情報（系統運行状況）</h2>
-  <a class="led-panel pos-entry" href="/positions.html">
+  <h2 class="area-title toei-only" style="--ac:#38e1ff">バス位置情報（系統運行状況）</h2>
+  <a class="led-panel pos-entry toei-only" href="/positions.html">
     <div class="nm led glow-white">系統運行状況を見る</div>
     <div class="nt">系統を選ぶと、その系統を今走っているバスの位置が停留所の並びで分かります（リアルタイム）</div>
   </a>
-  <h2 class="area-title" style="--ac:#ffb000">車両検索・ラッピング車両</h2>
-  <a class="led-panel vehicle-entry" href="/vehicle.html">
+  <h2 class="area-title toei-only" style="--ac:#ffb000">車両検索・ラッピング車両</h2>
+  <a class="led-panel vehicle-entry toei-only" href="/vehicle.html">
     <div class="nm led glow-white">車番から探す</div>
     <div class="nt">車両番号（例：M453、S-M453）で、所属・型式と今走っている系統が分かります。ラッピング車両の一覧もこちら</div>
   </a>
   <div class="ad-slot" id="adSlot">広告スペース</div>
 </main>
 <footer class="site">
-  <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。遅れ表示は車両位置からの推定です。実際の運行状況は東京都交通局の公式情報をご確認ください。</div>
+  <div id="footerSource">データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。遅れ表示は車両位置からの推定です。実際の運行状況は東京都交通局の公式情報をご確認ください。</div>
   <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
   <div class="feedback-note">不具合・ご要望は、SNSへの投稿・返信ではなくフォームからお願いします。</div>
   <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
 </footer>
 <script>
+// ===== 事業者選択（都営バス／横浜市営バス） =====
+const currentOp = new URLSearchParams(location.search).get('op') === 'yokohama' ? 'yokohama' : 'toei';
+const operatorName = currentOp === 'yokohama' ? '横浜市営バス' : '都営バス';
+function opQuery(extra) {
+  const q = new URLSearchParams(extra || {});
+  if (currentOp !== 'toei') q.set('op', currentOp);
+  const str = q.toString();
+  return str ? `?${str}` : '';
+}
+function boardUrl(stop) { return `/board${opQuery({ stop })}`; }
+(function initOperatorSelect() {
+  document.querySelectorAll('.operator-btn').forEach((b) => {
+    const on = b.dataset.op === currentOp;
+    b.classList.toggle('is-active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.addEventListener('click', () => {
+      if (b.dataset.op === currentOp) return;
+      location.href = b.dataset.op === 'toei' ? '/' : `/?op=${encodeURIComponent(b.dataset.op)}`;
+    });
+  });
+  if (currentOp !== 'toei') {
+    document.querySelectorAll('.toei-only').forEach((el) => { el.hidden = true; });
+    const lead = document.getElementById('leadText');
+    if (lead) lead.textContent = '横浜市営バスの全停留所に対応しています。停留所名・読みがな・系統名で検索するか、営業所→系統→停留所の順に選んでください。停留所を選ぶと、その停留所の全系統の発車標が見られます。各停留所とも、系統・行先ごとに次の5本までの発車時刻、バスの接近情報（あと◯つ前／バス到着）、充当車両（局番・型式）をリアルタイムで表示します。';
+    const heroSub = document.querySelector('.hero-sub');
+    if (heroSub) heroSub.textContent = '横浜市営バス全停留所の発車時刻とバスの接近情報を、フルカラーLED風にリアルタイムでお届けします。';
+    const search = document.getElementById('stopSearch');
+    if (search) search.placeholder = '停留所・系統を検索（例：横浜駅、上大岡、001系統）';
+    const src = document.getElementById('footerSource');
+    if (src) src.textContent = 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式は「横浜市営バス全車両写真館」の公開資料を参考に作成しています。実際の運行状況は横浜市交通局の公式情報をご確認ください。';
+  }
+})();
 // ===== 停留所・系統の検索候補（/api/search、全停留所対応） =====
 function chipStyleForSearch(route, colorValue, textColorValue) {
   const color = colorValue || '#666666';
+  if (currentOp === 'yokohama') return `background:#050505;border:2px solid ${color};color:${color};text-shadow:0 0 6px ${color}`;
   const textColor = textColorValue || '#000';
   // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
   return route === '都０５－１'
@@ -129,7 +166,7 @@ function initSearchSuggest(input) {
       for (const s of stops) {
         const a = document.createElement('a');
         a.className = 'suggest-item';
-        a.href = `/board?stop=${encodeURIComponent(s.slug || s.id)}`;
+        a.href = boardUrl(s.slug || s.id);
         const head = document.createElement('div');
         const nm = document.createElement('span');
         nm.className = 'sg-name';
@@ -171,7 +208,14 @@ function initSearchSuggest(input) {
       for (const r of routes) {
         const a = document.createElement('a');
         a.className = 'suggest-item';
-        a.href = `/route.html?route=${encodeURIComponent(r.route)}`;
+        a.href = currentOp === 'toei' ? `/route.html?route=${encodeURIComponent(r.route)}` : '#';
+        if (currentOp !== 'toei') {
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            hide();
+            if (window.__openRoute) window.__openRoute(r.route);
+          });
+        }
         const chip = document.createElement('span');
         chip.className = 'route-chip';
         chip.style.cssText = chipStyleForSearch(r.route, r.routeColor, r.routeTextColor);
@@ -196,7 +240,7 @@ function initSearchSuggest(input) {
     if (!q) { seq++; hide(); return; }
     timer = setTimeout(() => {
       const mySeq = ++seq;
-      fetch(`/api/search?q=${encodeURIComponent(q)}&limit=12`)
+      fetch(`/api/search${opQuery({ q, limit: 12 })}`)
         .then(r => (r.ok ? r.json() : null))
         .then(d => { if (mySeq === seq && d) renderSuggest(d); })
         .catch(() => { if (mySeq === seq) hide(); });
@@ -226,12 +270,73 @@ function initSearchSuggest(input) {
 })();
 </script>
 <script>
-fetch('/api/stops').then(r => r.json()).then(data => {
+fetch(`/api/stops${opQuery()}`).then(r => r.json()).then(data => {
   const AREA_ORDER = ['東京・新橋・品川', '湾岸（豊洲・有明・晴海）', '深川・門前仲町・錦糸町', '浅草・上野・北千住', '葛西・小岩・新小岩・金町', '渋谷・新宿・目黒', '池袋・王子・巣鴨・春日', 'その他'];
   const AREA_COLORS = { '東京・新橋・品川': '#ffb000', '湾岸（豊洲・有明・晴海）': '#38e1ff', '深川・門前仲町・錦糸町': '#3dff6e', '浅草・上野・北千住': '#ff8ac2', '葛西・小岩・新小岩・金町': '#c792ff', '渋谷・新宿・目黒': '#ffa040', '池袋・王子・巣鴨・春日': '#7ee787', 'その他': '#9aa0a8' };
   const wrap = document.getElementById('stopGroups');
   function renderAreaStops() {
     wrap.innerHTML = '';
+    if (currentOp !== 'toei') {
+      const ac = '#38e1ff';
+      const h = document.createElement('h2');
+      h.className = 'area-title';
+      h.style.setProperty('--ac', ac);
+      h.textContent = `${operatorName} 主要停留所`;
+      wrap.appendChild(h);
+      const grid = document.createElement('div');
+      grid.className = 'stop-grid';
+      grid.style.setProperty('--ac', ac);
+      for (const s of (data.stops || [])) {
+        const a = document.createElement('a');
+        a.className = 'led-panel';
+        a.href = boardUrl(s.slug);
+        a.innerHTML = `<div class="nm led glow-white"></div><div class="nt"></div>`;
+        a.querySelector('.nm').textContent = s.name;
+        a.querySelector('.nt').textContent = `${s.note || ''} 発車標（接近表示つき）`;
+        grid.appendChild(a);
+      }
+      wrap.appendChild(grid);
+      // エリアから探す（全停留所。エリアを選ぶと停留所一覧を読み込む）
+      const ah = document.createElement('h2');
+      ah.className = 'area-title';
+      ah.style.setProperty('--ac', '#ffb000');
+      ah.textContent = 'エリアから探す（全停留所）';
+      wrap.appendChild(ah);
+      for (const area of (data.areas || [])) {
+        const det = document.createElement('details');
+        det.className = 'yoko-area';
+        const sum = document.createElement('summary');
+        sum.textContent = `${area.name}（${area.count}停留所）`;
+        det.appendChild(sum);
+        const body = document.createElement('div');
+        body.className = 'stop-grid';
+        body.style.setProperty('--ac', '#ffb000');
+        det.appendChild(body);
+        let loaded = false;
+        det.addEventListener('toggle', () => {
+          if (!det.open || loaded) return;
+          loaded = true;
+          body.innerHTML = '<div class="tab-none">読み込み中…</div>';
+          fetch(`/api/area-stops${opQuery({ area: area.name })}`)
+            .then(r => r.json())
+            .then(d => {
+              body.innerHTML = '';
+              for (const s of (d.stops || [])) {
+                const a = document.createElement('a');
+                a.className = 'led-panel';
+                a.href = boardUrl(s.id);
+                a.innerHTML = '<div class="nm led glow-white"></div><div class="nt"></div>';
+                a.querySelector('.nm').textContent = s.name;
+                a.querySelector('.nt').textContent = s.kana || '発車標（接近表示つき）';
+                body.appendChild(a);
+              }
+            })
+            .catch(() => { body.innerHTML = '<div class="tab-none">読み込めませんでした</div>'; loaded = false; });
+        });
+        wrap.appendChild(det);
+      }
+      return;
+    }
     for (const area of AREA_ORDER) {
       const list = (data.stops || []).filter(s => (s.area || 'その他') === area);
       if (!list.length) continue;
@@ -247,7 +352,7 @@ fetch('/api/stops').then(r => r.json()).then(data => {
       for (const s of list) {
         const a = document.createElement('a');
         a.className = 'led-panel';
-        a.href = `/board?stop=${encodeURIComponent(s.slug)}`;
+        a.href = boardUrl(s.slug);
         a.innerHTML = `<div class="nm led glow-white"></div><div class="nt"></div>`;
         a.querySelector('.nm').textContent = s.name;
         a.querySelector('.nt').textContent = `${s.note || ''} 発車標（接近表示つき）`;
@@ -275,7 +380,10 @@ fetch('/api/stops').then(r => r.json()).then(data => {
       const known = (data.stops || []).find(s => s.slug === key);
       const a = document.createElement('a');
       a.className = 'led-panel';
-      a.href = `/board?stop=${encodeURIComponent(key)}`;
+      const favMatch = key.match(/^([a-z]+):(.+)$/);
+      a.href = favMatch && favMatch[1] !== 'toei'
+        ? `/board?op=${encodeURIComponent(favMatch[1])}&stop=${encodeURIComponent(favMatch[2])}`
+        : `/board?stop=${encodeURIComponent(key)}`;
       a.innerHTML = '<div class="nm led glow-white"></div><div class="nt"></div>';
       const nm = a.querySelector('.nm');
       nm.textContent = '★ ' + (known ? known.name : `停留所ID：${key}`);
@@ -327,7 +435,7 @@ fetch('/api/stops').then(r => r.json()).then(data => {
 });
 </script>
 <script>
-fetch('/api/routes').then(r => r.json()).then(data => {
+fetch(`/api/routes${opQuery()}`).then(r => r.json()).then(data => {
   const wrap = document.getElementById('routeChips');
   const bar = document.getElementById('depotBar');
   const current = document.getElementById('depotCurrent');
@@ -379,6 +487,7 @@ fetch('/api/routes').then(r => r.json()).then(data => {
 
   function chipStyle(r) {
     const color = r.routeColor || '#666666';
+    if (currentOp === 'yokohama') return `background:#050505;border:2px solid ${color};color:${color};text-shadow:0 0 6px ${color}`;
     const textColor = r.routeTextColor || '#000';
     // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
     return r.route === '都０５－１'
@@ -425,18 +534,20 @@ fetch('/api/routes').then(r => r.json()).then(data => {
     chip.style.cssText = chipStyle(r);
     chip.textContent = r.route;
     head.appendChild(chip);
-    const pageLink = document.createElement('a');
-    pageLink.className = 'route-page-link';
-    pageLink.href = `/route.html?route=${encodeURIComponent(r.route)}`;
-    pageLink.textContent = '系統ページ（運行状況）を見る →';
-    head.appendChild(pageLink);
+    if (currentOp === 'toei') {
+      const pageLink = document.createElement('a');
+      pageLink.className = 'route-page-link';
+      pageLink.href = `/route.html?route=${encodeURIComponent(r.route)}`;
+      pageLink.textContent = '系統ページ（運行状況）を見る →';
+      head.appendChild(pageLink);
+    }
     wrap.appendChild(head);
     const loading = document.createElement('div');
     loading.className = 'tab-none';
     loading.textContent = '停留所を読み込み中…';
     wrap.appendChild(loading);
     const mySeq = ++routeStopsSeq;
-    fetch(`/api/route-stops?route=${encodeURIComponent(r.route)}`)
+    fetch(`/api/route-stops${opQuery({ route: r.route })}`)
       .then(res => (res.ok ? res.json() : Promise.reject(new Error('api error'))))
       .then(d => {
         if (mySeq !== routeStopsSeq || wrap.className !== 'route-stop-list') return; // 戻る操作等で画面が変わっていたら何もしない
@@ -455,7 +566,7 @@ fetch('/api/routes').then(r => r.json()).then(data => {
         for (const st of stops) {
           const a = document.createElement('a');
           a.className = 'route-stop-item';
-          a.href = `/board?stop=${encodeURIComponent(st.slug || st.id)}`;
+          a.href = boardUrl(st.slug || st.id);
           const nm = document.createElement('span');
           nm.className = 'rs-name';
           nm.textContent = st.name || '';
@@ -483,6 +594,17 @@ fetch('/api/routes').then(r => r.json()).then(data => {
       });
   }
 
+  // 検索候補から系統の停留所一覧を開く（横浜市営用）
+  window.__openRoute = (routeName) => {
+    for (const d of depotList) {
+      const r = d.routes.find((x) => x.route === routeName);
+      if (r) {
+        showRouteStops(d, r);
+        document.getElementById('routeChips').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+  };
   showDepots();
 }).catch(() => {
   document.getElementById('routeChips').innerHTML = '<div class="tab-none">系統情報を読み込めませんでした</div>';

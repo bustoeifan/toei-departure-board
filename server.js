@@ -9,24 +9,146 @@ try { FLEET = JSON.parse(fs.readFileSync(path.join(__dirname, 'fleet-full.json')
 const { GtfsData, fetchBuffer } = require('./gtfs');
 const { RtFeed } = require('./rt');
 
-const gtfs = new GtfsData(config.stops.map((s) => s.parentStopId));
-const rt = new RtFeed(config.rtFeedUrl);
-let gtfsLoading = null;
-
-async function loadGtfs() {
-  if (gtfsLoading) return gtfsLoading;
-  gtfsLoading = (async () => {
-    // GTFS_ZIP_PATH が設定されている場合はローカルzipを読む（検証用。本番では未設定）
-    const buf = process.env.GTFS_ZIP_PATH
-      ? fs.readFileSync(process.env.GTFS_ZIP_PATH)
-      : await fetchBuffer(config.gtfsZipUrl);
-    await gtfs.loadFromZipBuffer(buf);
-    console.log(`[gtfs] loaded at ${gtfs.loadedAt.toISOString()} stats=${JSON.stringify(gtfs.stats)}`);
-  })().catch((e) => {
-    console.error('[gtfs] load failed:', e.message);
-  }).finally(() => { gtfsLoading = null; });
-  return gtfsLoading;
+// ===== 事業者（都営バス／横浜市営バス。将来の事業者追加はここに足す） =====
+// 横浜市営バスのデータはODPT経由でアクセストークン（環境変数 ODPT_KEY）が必要。
+// キーはサーバー側でのみ使い、クライアント・リポジトリには含めない。
+// ローカル検証用: YOKOHAMA_GTFS_ZIP_PATH（静的GTFS zip）/ ODPT_KEY_FILE（キーファイル）。
+function odptKey() {
+  if (process.env.ODPT_KEY) return process.env.ODPT_KEY.trim();
+  if (process.env.ODPT_KEY_FILE) {
+    try { return fs.readFileSync(process.env.ODPT_KEY_FILE, 'utf8').trim(); } catch (e) { return ''; }
+  }
+  return '';
 }
+function odptUrl(base) {
+  const key = odptKey();
+  return key ? `${base}${base.includes('?') ? '&' : '?'}acl:consumerKey=${encodeURIComponent(key)}` : null;
+}
+
+// 横浜市営バス車両諸元（局番→メーカー・型式）。出典：横浜市営バス全車両写真館
+// RTの車両IDは局番末尾4桁のみのため、末尾4桁→局番の対応表を作る（実測で一意）。
+let FLEET_YOKOHAMA = {};
+try { FLEET_YOKOHAMA = JSON.parse(fs.readFileSync(path.join(__dirname, 'fleet-yokohama.json'), 'utf8')); } catch (e) { FLEET_YOKOHAMA = {}; }
+const yokohamaByTail = new Map();
+for (const [kyokuban, info] of Object.entries(FLEET_YOKOHAMA)) {
+  const tail = kyokuban.split('-').pop();
+  if (!yokohamaByTail.has(tail)) yokohamaByTail.set(tail, { kyokuban, info });
+}
+
+// 横浜車両は年式データが無いため、型式の排出ガス規制記号から年代を推定して
+// 古参車（概ね2015年以前）／新車（最新規制2WG=2023年以降）バッジ用フラグを付ける。
+// 推定であることはクライアント側で title 属性に明示する。
+function yokohamaEraInfo(info) {
+  if (!info || !info.model) return info;
+  const m = info.model;
+  let era = null;
+  if (/^(PKG|PDG|PB-|BDG|LKG|SKG|LJG|LNG)-/.test(m)) era = 'veteran';
+  else if (/^2WG-/.test(m)) era = 'new';
+  return era ? { ...info, era, eraEstimated: true } : info;
+}
+
+// 横浜市営バスのエリア分け（停留所座標による方面区分。区境界の近似）
+const YOKOHAMA_AREAS = [
+  '北部（港北・都筑・青葉・緑）',
+  '東部（鶴見・神奈川）',
+  '中央（西・中・南・保土ケ谷）',
+  '西部（旭・瀬谷・泉・戸塚）',
+  '南部（港南・磯子・金沢・栄）',
+];
+function yokohamaAreaOf(lat, lon) {
+  if (lat == null || lon == null) return YOKOHAMA_AREAS[2];
+  if (lat >= 35.515) return YOKOHAMA_AREAS[0];
+  if (lat < 35.425) return YOKOHAMA_AREAS[4];
+  if (lon < 139.555) return YOKOHAMA_AREAS[3];
+  if (lat >= 35.465 && lon >= 139.615) return YOKOHAMA_AREAS[1];
+  return YOKOHAMA_AREAS[2];
+}
+
+const OPERATORS = {
+  toei: {
+    id: 'toei',
+    name: '都営バス',
+    gtfs: new GtfsData(config.stops.map((s) => s.parentStopId)),
+    rt: new RtFeed(config.rtFeedUrl),
+    majorStops: config.stops,
+    // RT車両ID -> { displayId, info }
+    vehicleDisplay(rawId) {
+      return { displayId: rawId, info: FLEET[rawId] || null };
+    },
+    loading: null,
+    async load() {
+      // GTFS_ZIP_PATH が設定されている場合はローカルzipを読む（検証用。本番では未設定）
+      const buf = process.env.GTFS_ZIP_PATH
+        ? fs.readFileSync(process.env.GTFS_ZIP_PATH)
+        : await fetchBuffer(config.gtfsZipUrl);
+      await this.gtfs.loadFromZipBuffer(buf);
+    },
+  },
+  yokohama: {
+    id: 'yokohama',
+    name: '横浜市営バス',
+    gtfs: new GtfsData([], { parentGrouping: 'prefix', useRouteDepots: false, translationsByValue: true,
+      // 横浜市営の実物LEDは一般路線が黒地に黄色（アンバー）一色表示（フルカラーLED車も同様）。
+      // GTFSの route_color（ほぼ青0000ff）は実物と異なるため実物優先で上書きする。
+      // あかいくつ（271系統）のみ赤系。
+      routeColorOverride: (shortName) => (shortName.includes('あかいくつ') || shortName.startsWith('271'))
+        ? { color: '#e60012', textColor: '#ffffff' }
+        : { color: '#ffb000', textColor: '#000000' },
+    }),
+    rt: new RtFeed(
+      () => odptUrl('https://api.odpt.org/api/v4/gtfs/realtime/YokohamaMunicipalBus_vehicle'),
+      { tripUpdateUrl: () => odptUrl('https://api.odpt.org/api/v4/gtfs/realtime/YokohamaMunicipalBus_trip_update') },
+    ),
+    majorStops: [
+      { slug: 'yokohama-ekimae', name: '横浜駅前', parentStopId: '7812', note: '横浜市営バス', area: '横浜市営バス' },
+      { slug: 'yokohama-eki-nishiguchi', name: '横浜駅西口', parentStopId: '7813', note: '横浜市営バス', area: '横浜市営バス' },
+      { slug: 'kamiooka-ekimae', name: '上大岡駅前', parentStopId: '1046', note: '横浜市営バス', area: '横浜市営バス' },
+      { slug: 'sakuragicho-ekimae', name: '桜木町駅前', parentStopId: '2014', note: '横浜市営バス', area: '横浜市営バス' },
+      { slug: 'hodogaya-shako-mae', name: '保土ケ谷車庫前', parentStopId: '5806', note: '横浜市営バス', area: '横浜市営バス' },
+      { slug: 'shin-yokohama-ekimae', name: '新横浜駅前', parentStopId: '2268', note: '横浜市営バス', area: '横浜市営バス' },
+    ],
+    vehicleDisplay(rawId) {
+      const hit = yokohamaByTail.get(String(rawId));
+      if (hit) return { displayId: hit.kyokuban, info: yokohamaEraInfo(hit.info) };
+      return { displayId: rawId, info: null };
+    },
+    loading: null,
+    async load() {
+      if (process.env.YOKOHAMA_GTFS_ZIP_PATH) {
+        await this.gtfs.loadFromZipBuffer(fs.readFileSync(process.env.YOKOHAMA_GTFS_ZIP_PATH));
+        return;
+      }
+      const url = odptUrl('https://api.odpt.org/api/v4/files/odpt/YokohamaMunicipal/Bus.zip?date=20261101');
+      if (!url) throw new Error('ODPT_KEY not set');
+      await this.gtfs.loadFromZipBuffer(await fetchBuffer(url));
+    },
+  },
+};
+for (const op of Object.values(OPERATORS)) {
+  op.majorBySlug = new Map(op.majorStops.map((s) => [s.slug, s]));
+  op.majorByParent = new Map(op.majorStops.map((s) => [s.parentStopId, s]));
+  op.delayCache = { rtUpdatedAt: null, map: new Map() };
+}
+// 既存の都営専用処理向けエイリアス
+const gtfs = OPERATORS.toei.gtfs;
+const rt = OPERATORS.toei.rt;
+
+function parseOperator(url) {
+  const v = url.searchParams.get('op') || 'toei';
+  return OPERATORS[v] || null;
+}
+
+async function loadOperator(op) {
+  if (op.loading) return op.loading;
+  op.loading = (async () => {
+    await op.load();
+    console.log(`[gtfs:${op.id}] loaded at ${op.gtfs.loadedAt.toISOString()} stats=${JSON.stringify(op.gtfs.stats)}`);
+  })().catch((e) => {
+    console.error(`[gtfs:${op.id}] load failed:`, e.message);
+  }).finally(() => { op.loading = null; });
+  return op.loading;
+}
+async function loadGtfs() { return loadOperator(OPERATORS.toei); }
 
 // JSTのサービス日（3時始まり）を返す。
 // 戻り値は「サービス日をUTCの日付として持つDate」（サーバーのTZに依存しない）。
@@ -43,7 +165,7 @@ function baseMsOf(serviceDate) {
 
 // 今日の曜日種別（時刻表タブの初期表示用）。
 // 祝日は calendar_dates の例外（平日ダイヤ運休＋休日ダイヤ運行）から判定する。
-function todayDayType(serviceDate = serviceDateJst()) {
+function todayDayType(op = OPERATORS.toei, serviceDate = serviceDateJst()) {
   const dow = serviceDate.getUTCDay();
   if (dow === 6) return 'saturday';
   if (dow === 0) return 'holiday';
@@ -53,14 +175,14 @@ function todayDayType(serviceDate = serviceDateJst()) {
   const yyyymmdd = `${y}${m}${d}`;
   let weekdayOff = 0;
   let holidayOn = 0;
-  for (const [key, ex] of gtfs.calendarDates) {
+  for (const [key, ex] of op.gtfs.calendarDates) {
     const [serviceId, date] = key.split('|');
     if (date !== yyyymmdd) continue;
-    const suffix = serviceId.split('-').pop();
-    if (suffix === '170' && ex === 2) weekdayOff++;
-    if (suffix === '100' && ex === 1) holidayOn++;
+    const type = op.gtfs.serviceDayType.get(serviceId);
+    if (type === 'weekday' && ex === 2) weekdayOff++;
+    if (type === 'holiday' && ex === 1) holidayOn++;
   }
-  if (weekdayOff >= 5 && holidayOn >= 5) return 'holiday';
+  if (weekdayOff >= 3 && holidayOn >= 3) return 'holiday';
   return 'weekday';
 }
 
@@ -70,13 +192,14 @@ function formatSec(sec) {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
 }
 
-// 停留所指定（主要80停留所のslug、親停留所ID、子のりばID）を解決する
+// 停留所指定（主要停留所のslug、親停留所ID、子のりばID）を解決する
 const configStopBySlug = new Map(config.stops.map((s) => [s.slug, s]));
 const configStopByParent = new Map(config.stops.map((s) => [s.parentStopId, s]));
-function resolveStop(value) {
+function resolveStop(op, value) {
+  if (typeof op === 'string' || op == null) { value = op; op = OPERATORS.toei; }
   const v = String(value || '').trim();
   if (!v) return null;
-  const bySlug = configStopBySlug.get(v);
+  const bySlug = op.majorBySlug.get(v);
   if (bySlug) {
     return {
       key: bySlug.slug, slug: bySlug.slug, parentStopId: bySlug.parentStopId,
@@ -84,24 +207,26 @@ function resolveStop(value) {
       routes: bySlug.routes || null,
     };
   }
-  const parentId = gtfs.parentStopById.has(v) ? v : (gtfs.parentOf.get(v) || null);
-  if (parentId && gtfs.parentStopById.has(parentId)) {
-    const parent = gtfs.parentStopById.get(parentId);
-    const cfg = configStopByParent.get(parentId);
+  const parentId = op.gtfs.parentStopById.has(v) ? v : (op.gtfs.parentOf.get(v) || null);
+  if (parentId && op.gtfs.parentStopById.has(parentId)) {
+    const parent = op.gtfs.parentStopById.get(parentId);
+    const cfg = op.majorByParent.get(parentId);
     return {
       key: cfg ? cfg.slug : parentId,
       slug: cfg ? cfg.slug : null,
       parentStopId: parentId,
       name: cfg ? cfg.name : parent.name,
-      note: cfg ? (cfg.note || '') : '都営バス',
+      note: cfg ? (cfg.note || '') : op.name,
       area: cfg ? (cfg.area || '') : '',
       routes: cfg ? (cfg.routes || null) : null,
     };
   }
   return null;
 }
-function stopSummary(stop) {
+function stopSummary(op, stop) {
+  if (typeof op === 'object' && stop === undefined) { stop = op; op = OPERATORS.toei; }
   return {
+    op: op.id, operatorName: op.name,
     slug: stop.key, name: stop.name, parentStopId: stop.parentStopId,
     note: stop.note, area: stop.area,
   };
@@ -109,18 +234,21 @@ function stopSummary(stop) {
 
 // 車両位置とダイヤのズレから遅延を推定する（都営バスRTには遅延情報がないため推定値）
 // 戻り値: 2分以上の遅れが見込まれる場合のみ分数、それ以外は null
-function estimateDelayMin(dep, baseMs) {
-  const raw = rawDelayMin(dep.tripId, baseMs);
+function estimateDelayMin(op, dep, baseMs) {
+  const raw = rawDelayMin(op, dep.tripId, baseMs);
   if (raw === null) return null;
   const delayMin = Math.round(raw);
   return delayMin >= 2 ? delayMin : null;
 }
 
 // 1便分の遅れ推定（分、小数）。推定できない場合は null。
-function rawDelayMin(tripId, baseMs) {
-  const v = rt.vehiclesByTrip.get(tripId);
+function rawDelayMin(op, tripId, baseMs) {
+  // TripUpdateの実遅延があればそれを使う（横浜市営）
+  const actual = op.rt.delaysByTrip.get(tripId);
+  if (typeof actual === 'number') return actual / 60;
+  const v = op.rt.vehiclesByTrip.get(tripId);
   if (!v || !v.seq) return null;
-  const stops = gtfs.tripStopsList(tripId);
+  const stops = op.gtfs.tripStopsList(tripId);
   if (!stops || stops.length === 0) return null;
   // 基準時刻: 停車中はその停留所の到着予定、走行中は直前停留所の発車予定と
   // 次停留所の到着予定の中間（区間走行時間を遅れに数えないため）
@@ -141,18 +269,17 @@ function rawDelayMin(tripId, baseMs) {
 }
 
 // 系統ごとの遅れ推定サマリ（中央値）。RT更新ごとに再計算してキャッシュする。
-let delaySummaryCache = { rtUpdatedAt: null, map: new Map() };
-function routeDelaySummaries() {
-  const rtKey = rt.updatedAt ? rt.updatedAt.getTime() : null;
-  if (delaySummaryCache.rtUpdatedAt === rtKey && rtKey !== null) return delaySummaryCache.map;
+function routeDelaySummaries(op = OPERATORS.toei) {
+  const rtKey = op.rt.updatedAt ? op.rt.updatedAt.getTime() : null;
+  if (op.delayCache.rtUpdatedAt === rtKey && rtKey !== null) return op.delayCache.map;
   const baseMs = baseMsOf(serviceDateJst());
   const byRoute = new Map();
-  for (const tripId of rt.vehiclesByTrip.keys()) {
-    const trip = gtfs.trips.get(tripId);
+  for (const tripId of op.rt.vehiclesByTrip.keys()) {
+    const trip = op.gtfs.trips.get(tripId);
     if (!trip) continue;
-    const route = gtfs.routes.get(trip.routeId);
+    const route = op.gtfs.routes.get(trip.routeId);
     if (!route) continue;
-    const delay = rawDelayMin(tripId, baseMs);
+    const delay = rawDelayMin(op, tripId, baseMs);
     if (delay === null) continue;
     if (!byRoute.has(route.shortName)) byRoute.set(route.shortName, []);
     byRoute.get(route.shortName).push(delay);
@@ -165,31 +292,31 @@ function routeDelaySummaries() {
     const median = delays.length % 2 ? delays[mid] : (delays[mid - 1] + delays[mid]) / 2;
     map.set(routeName, { medianMin: Math.round(median * 10) / 10, count: delays.length });
   }
-  delaySummaryCache = { rtUpdatedAt: rtKey, map };
+  op.delayCache = { rtUpdatedAt: rtKey, map };
   return map;
 }
-function delayBadgeMin(routeName) {
-  const s = routeDelaySummaries().get(routeName);
+function delayBadgeMin(op, routeName) {
+  const s = routeDelaySummaries(op).get(routeName);
   if (!s || s.medianMin < 2) return null;
   return Math.round(s.medianMin);
 }
 
-function routeShortNameOfTrip(tripId) {
-  const trip = gtfs.trips.get(tripId);
+function routeShortNameOfTrip(op, tripId) {
+  const trip = op.gtfs.trips.get(tripId);
   if (!trip) return null;
-  const route = gtfs.routes.get(trip.routeId);
+  const route = op.gtfs.routes.get(trip.routeId);
   return route ? route.shortName : null;
 }
 
 // 折り返し推定：この停留所（親）に到着する便の車両が、そのまま発車便に充当される可能性。
 // 確定情報ではないので、表示側では「推定」と明示すること。
-function turnaroundCandidates(parentStopId, svc) {
+function turnaroundCandidates(op, parentStopId, svc) {
   const out = [];
-  for (const [tripId, v] of rt.vehiclesByTrip) {
+  for (const [tripId, v] of op.rt.vehiclesByTrip) {
     if (!v.vehicleId) continue;
-    const end = gtfs.tripEnd(tripId, svc);
+    const end = op.gtfs.tripEnd(tripId, svc);
     if (end && end.parentId === parentStopId) {
-      out.push({ vehicleId: v.vehicleId, arrMs: end.arrMs, route: routeShortNameOfTrip(tripId) });
+      out.push({ vehicleId: v.vehicleId, arrMs: end.arrMs, route: routeShortNameOfTrip(op, tripId) });
     }
   }
   return out;
@@ -213,14 +340,14 @@ function pickTurnaround(candidates, depMs, used, depRoute) {
   return best ? best.vehicleId : null;
 }
 
-function buildDepartures(stopCfg) {
+function buildDepartures(op, stopCfg) {
   const now = Date.now();
   const svc = serviceDateJst();
   const baseMs = baseMsOf(svc);
   const routeFilter = stopCfg.routes || null;
-  const turnCands = turnaroundCandidates(stopCfg.parentStopId, svc);
+  const turnCands = turnaroundCandidates(op, stopCfg.parentStopId, svc);
   const usedEst = new Set();
-  const deps = gtfs.departuresFor(stopCfg.parentStopId, svc, routeFilter);
+  const deps = op.gtfs.departuresFor(stopCfg.parentStopId, svc, routeFilter);
   const groupKeyOf = (route, headsign, stopId) => `${route}|${headsign}|${stopId}`;
   const todayGroups = new Map();
   for (const dep of deps) {
@@ -236,20 +363,22 @@ function buildDepartures(stopCfg) {
     }
     if (dep.depMs >= g.lastDepMs) { g.lastDepMs = dep.depMs; g.lastTripId = dep.tripId; }
     if (dep.depMs >= now - 3 * 60 * 1000) {
-      const st = rt.statusFor(dep);
+      const st = op.rt.statusFor(dep);
       if (!(st && st.kind === 'departed')) g.hasRemaining = true;
     }
   }
   const horizon = now + 3 * 3600 * 1000;
   const result = [];
   for (const dep of deps) {
-    const st = rt.statusFor(dep);
+    const st = op.rt.statusFor(dep);
     if (st && st.kind === 'departed') continue;
     if (dep.depMs < now - 3 * 60 * 1000) continue;
     if (dep.depMs > horizon) break;
-    const veh = rt.vehiclesByTrip.get(dep.tripId);
+    const veh = op.rt.vehiclesByTrip.get(dep.tripId);
     const estId = !(veh && veh.vehicleId) ? pickTurnaround(turnCands, dep.depMs, usedEst, dep.route) : null;
     if (estId) usedEst.add(estId);
+    const vehDisp = veh && veh.vehicleId ? op.vehicleDisplay(veh.vehicleId) : null;
+    const estDisp = estId ? op.vehicleDisplay(estId) : null;
     result.push({
       time: new Date(dep.depMs).toISOString(),
       minutes: Math.max(0, Math.round((dep.depMs - now) / 60000)),
@@ -261,13 +390,14 @@ function buildDepartures(stopCfg) {
       platformCode: dep.platformCode || null,
       tripId: dep.tripId,
       stopId: dep.stopId,
-      vehicleId: veh && veh.vehicleId ? veh.vehicleId : null,
-      vehicleInfo: veh && veh.vehicleId ? (FLEET[veh.vehicleId] || null) : null,
-      vehicleEstimateId: estId,
-      vehicleEstimateInfo: estId ? (FLEET[estId] || null) : null,
+      vehicleId: vehDisp ? vehDisp.displayId : null,
+      vehicleInfo: vehDisp ? vehDisp.info : null,
+      vehicleEstimateId: estDisp ? estDisp.displayId : null,
+      vehicleEstimateInfo: estDisp ? estDisp.info : null,
       status: st ? st.label : null,
       statusKind: st ? st.kind : null,
-      delayMin: estimateDelayMin(dep, baseMs),
+      delayMin: estimateDelayMin(op, dep, baseMs),
+      delayActual: typeof op.rt.delaysByTrip.get(dep.tripId) === 'number',
       isLast: todayGroups.get(groupKeyOf(dep.route, dep.headsign, dep.stopId)).lastTripId === dep.tripId,
     });
     if (result.length >= 60) break;
@@ -291,7 +421,7 @@ function buildDepartures(stopCfg) {
   }
   endedGroups.sort((a, b) => b.lastTime.localeCompare(a.lastTime));
   lastGroups.sort((a, b) => a.lastTime.localeCompare(b.lastTime));
-  const suspendedGroups = gtfs.stopGroups(stopCfg.parentStopId)
+  const suspendedGroups = op.gtfs.stopGroups(stopCfg.parentStopId)
     .filter((g) => !routeFilter || routeFilter.includes(g.route))
     .filter((g) => !todayGroups.has(groupKeyOf(g.route, g.headsign, g.stopId)))
     .map((g) => ({
@@ -303,7 +433,7 @@ function buildDepartures(stopCfg) {
 }
 
 // 系統・行先ごとに、次の5本の発車時刻をまとめる
-function groupDepartures(flat) {
+function groupDepartures(op, flat) {
   const groups = new Map();
   for (const dep of flat) {
     const key = `${dep.route}|${dep.headsign}|${dep.platform}`;
@@ -311,7 +441,8 @@ function groupDepartures(flat) {
       groups.set(key, {
         route: dep.route, routeColor: dep.routeColor || null, routeTextColor: dep.routeTextColor || null,
         headsign: dep.headsign, platform: dep.platform, platformCode: dep.platformCode || null,
-        delayMin: delayBadgeMin(dep.route),
+        delayMin: delayBadgeMin(op, dep.route),
+        delayActual: op.rt.delaysByTrip.size > 0,
         departures: [],
       });
     }
@@ -357,12 +488,12 @@ function sendJson(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-// 全系統の一覧（系統名・公式カラー・担当営業所・主要80停留所のうち通るもの）
-function buildRoutesList() {
-  const stopByParent = new Map(config.stops.map((s) => [s.parentStopId, s]));
-  const serving = gtfs.routesServingStops(config.stops.map((s) => s.parentStopId));
+// 全系統の一覧（系統名・公式カラー・担当営業所・主要停留所のうち通るもの）
+function buildRoutesList(op = OPERATORS.toei) {
+  const stopByParent = op.majorByParent;
+  const serving = op.gtfs.routesServingStops(op.majorStops.map((s) => s.parentStopId));
   const out = [];
-  for (const r of gtfs.allRoutes()) {
+  for (const r of op.gtfs.allRoutes()) {
     const entry = serving.get(r.route);
     const stops = entry
       ? [...entry.stops]
@@ -370,7 +501,7 @@ function buildRoutesList() {
         .filter(Boolean)
         .map((s) => ({ slug: s.slug, name: s.name, area: s.area || '' }))
       : [];
-    stops.sort((a, b) => config.stops.findIndex((s) => s.slug === a.slug) - config.stops.findIndex((s) => s.slug === b.slug));
+    stops.sort((a, b) => op.majorStops.findIndex((s) => s.slug === a.slug) - op.majorStops.findIndex((s) => s.slug === b.slug));
     out.push({
       route: r.route,
       routeColor: r.routeColor,
@@ -634,6 +765,7 @@ const server = http.createServer(async (req, res) => {
         `${base}/`, `${base}/about.html`, `${base}/positions.html`, `${base}/vehicle.html`,
         `${base}/timetable.html`, `${base}/my.html`, `${base}/fleet.html`, `${base}/transfer.html`,
         ...config.stops.map((s) => `${base}/board?stop=${encodeURIComponent(s.slug)}`),
+        ...OPERATORS.yokohama.majorStops.map((s) => `${base}/board?op=yokohama&stop=${encodeURIComponent(s.slug)}`),
       ];
       const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
         + urls.map((u) => `  <url><loc>${xmlEsc(u)}</loc></url>`).join('\n') + '\n</urlset>\n';
@@ -642,62 +774,114 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if (url.pathname === '/health') {
+      const operators = {};
+      for (const op of Object.values(OPERATORS)) {
+        operators[op.id] = {
+          name: op.name,
+          gtfsLoaded: !!op.gtfs.loadedAt,
+          gtfsStats: op.gtfs.stats,
+          rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null,
+          rtVehicles: op.rt.vehiclesByTrip.size,
+          rtError: op.rt.error,
+        };
+      }
       sendJson(res, 200, {
         ok: true,
         gtfsLoaded: !!gtfs.loadedAt,
         gtfsStats: gtfs.stats,
         rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null,
+        operators,
         rssMB: Math.round(process.memoryUsage().rss / 1048576),
         historyEnabled,
       });
       return;
     }
     if (url.pathname === '/api/stops') {
-      sendJson(res, 200, { siteName: config.siteName, stops: config.stops, adsenseClient: config.adsenseClient, adsenseSlot: config.adsenseSlot });
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      let areas = null;
+      if (op.id === 'yokohama') {
+        if (!op.gtfs.loadedAt) await loadOperator(op);
+        const counts = new Map(YOKOHAMA_AREAS.map((a) => [a, 0]));
+        for (const p of op.gtfs.parentStops) counts.set(yokohamaAreaOf(p.lat, p.lon), (counts.get(yokohamaAreaOf(p.lat, p.lon)) || 0) + 1);
+        areas = YOKOHAMA_AREAS.map((name) => ({ name, count: counts.get(name) || 0 }));
+      }
+      sendJson(res, 200, {
+        areas,
+        siteName: config.siteName,
+        op: op.id,
+        operatorName: op.name,
+        operators: Object.values(OPERATORS).map((o) => ({ id: o.id, name: o.name })),
+        stops: op.majorStops,
+        adsenseClient: config.adsenseClient,
+        adsenseSlot: config.adsenseSlot,
+      });
       return;
     }
 
-    // ここから先のAPIはGTFS読み込みが必要
+    // ここから先のAPIはGTFS読み込みが必要（op指定時はその事業者、無指定は都営）
     if (url.pathname.startsWith('/api/')) {
+      const op = parseOperator(url);
+      if (op && !op.gtfs.loadedAt) await loadOperator(op);
       if (!gtfs.loadedAt) await loadGtfs();
     }
 
+    if (url.pathname === '/api/area-stops') {
+      const op = parseOperator(url);
+      if (!op || op.id !== 'yokohama') { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const area = url.searchParams.get('area') || '';
+      const stops = op.gtfs.parentStops
+        .filter((p) => yokohamaAreaOf(p.lat, p.lon) === area)
+        .map((p) => ({ id: p.id, name: p.name, kana: p.kana || '' }))
+        .sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+      sendJson(res, 200, { op: op.id, area, stops });
+      return;
+    }
     if (url.pathname === '/api/routes') {
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
       sendJson(res, 200, {
+        op: op.id,
         generatedAt: new Date().toISOString(),
-        routes: gtfs.loadedAt ? buildRoutesList() : [],
-        gtfsLoaded: !!gtfs.loadedAt,
+        routes: op.gtfs.loadedAt ? buildRoutesList(op) : [],
+        gtfsLoaded: !!op.gtfs.loadedAt,
       });
       return;
     }
     if (url.pathname === '/api/search') {
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
       const q = url.searchParams.get('q') || '';
       const limit = Math.min(50, Math.max(1, Number(url.searchParams.get('limit')) || 20));
-      const found = gtfs.loadedAt ? gtfs.search(q, limit) : { stops: [], routes: [] };
+      const found = op.gtfs.loadedAt ? op.gtfs.search(q, limit) : { stops: [], routes: [] };
       sendJson(res, 200, {
+        op: op.id,
         query: q,
         stops: found.stops.map((s) => ({
           ...s,
-          slug: configStopByParent.has(s.id) ? configStopByParent.get(s.id).slug : null,
+          slug: op.majorByParent.has(s.id) ? op.majorByParent.get(s.id).slug : null,
         })),
         routes: found.routes,
       });
       return;
     }
     if (url.pathname === '/api/route-stops') {
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
       const routeName = url.searchParams.get('route') || '';
-      if (!gtfs.routeIdsByShortName.has(routeName)) {
+      if (!op.gtfs.routeIdsByShortName.has(routeName)) {
         sendJson(res, 404, { error: 'unknown route' });
         return;
       }
-      const route = gtfs.routes.get(gtfs.routeIdsByShortName.get(routeName)[0]);
+      const route = op.gtfs.routes.get(op.gtfs.routeIdsByShortName.get(routeName)[0]);
       sendJson(res, 200, {
+        op: op.id,
         route: routeName,
         routeColor: route ? route.color : null,
         routeTextColor: route ? route.textColor : null,
-        stops: gtfs.routeStops(routeName).map((s) => ({
+        stops: op.gtfs.routeStops(routeName).map((s) => ({
           ...s,
-          slug: configStopByParent.has(s.id) ? configStopByParent.get(s.id).slug : null,
+          slug: op.majorByParent.has(s.id) ? op.majorByParent.get(s.id).slug : null,
         })),
       });
       return;
@@ -909,41 +1093,46 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if (url.pathname === '/api/departures') {
-      const stop = resolveStop(url.searchParams.get('stop') || '');
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const stop = resolveStop(op, url.searchParams.get('stop') || '');
       if (!stop) {
         sendJson(res, 404, { error: 'unknown stop' });
         return;
       }
-      const built = gtfs.loadedAt
-        ? buildDepartures(stop)
+      const built = op.gtfs.loadedAt
+        ? buildDepartures(op, stop)
         : { departures: [], endedGroups: [], suspendedGroups: [], lastGroups: [] };
       sendJson(res, 200, {
-        stop: stopSummary(stop),
+        op: op.id,
+        stop: stopSummary(op, stop),
         generatedAt: new Date().toISOString(),
-        rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null,
+        rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null,
         departures: built.departures,
-        groups: groupDepartures(built.departures),
+        groups: groupDepartures(op, built.departures),
         endedGroups: built.endedGroups,
         suspendedGroups: built.suspendedGroups,
         lastGroups: built.lastGroups,
-        gtfsLoaded: !!gtfs.loadedAt,
+        gtfsLoaded: !!op.gtfs.loadedAt,
       });
       return;
     }
     if (url.pathname === '/api/timetable') {
-      const stop = resolveStop(url.searchParams.get('stop') || '');
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const stop = resolveStop(op, url.searchParams.get('stop') || '');
       if (!stop) {
         sendJson(res, 404, { error: 'unknown stop' });
         return;
       }
-      const today = todayDayType();
+      const today = todayDayType(op);
       const dayParam = url.searchParams.get('day');
       const day = ['weekday', 'saturday', 'holiday'].includes(dayParam) ? dayParam : today;
-      const deps = gtfs.loadedAt ? gtfs.departuresForDayType(stop.parentStopId, day, stop.routes) : [];
+      const deps = op.gtfs.loadedAt ? op.gtfs.departuresForDayType(stop.parentStopId, day, stop.routes) : [];
       // 当日の時刻表には車両充当（確定／折り返し推定）を付ける
       const vehByTrip = new Map();
-      if (day === today && gtfs.loadedAt) {
-        for (const d of buildDepartures(stop).departures) {
+      if (day === today && op.gtfs.loadedAt) {
+        for (const d of buildDepartures(op, stop).departures) {
           if (d.tripId) vehByTrip.set(d.tripId, d);
         }
       }
@@ -979,10 +1168,11 @@ const server = http.createServer(async (req, res) => {
                 entry.vehicleEstimateId = d.vehicleEstimateId;
                 entry.vehicleEstimateInfo = d.vehicleEstimateInfo;
               } else {
-                const veh = rt.vehiclesByTrip.get(e.tripId);
+                const veh = op.rt.vehiclesByTrip.get(e.tripId);
                 if (veh && veh.vehicleId) {
-                  entry.vehicleId = veh.vehicleId;
-                  entry.vehicleInfo = FLEET[veh.vehicleId] || null;
+                  const disp = op.vehicleDisplay(veh.vehicleId);
+                  entry.vehicleId = disp.displayId;
+                  entry.vehicleInfo = disp.info;
                 }
               }
               return entry;
@@ -990,7 +1180,8 @@ const server = http.createServer(async (req, res) => {
           };
         });
       sendJson(res, 200, {
-        stop: stopSummary(stop),
+        op: op.id,
+        stop: stopSummary(op, stop),
         day,
         todayDayType: today,
         generatedAt: new Date().toISOString(),
@@ -1003,14 +1194,20 @@ const server = http.createServer(async (req, res) => {
       const boards = [];
       const unknown = [];
       for (const value of values) {
-        const stop = resolveStop(value);
+        // お気に入りキーは都営=従来どおり slug/ID、他事業者は "yokohama:<slug/ID>" 形式
+        let op = OPERATORS.toei;
+        let stopValue = value;
+        const m = value.match(/^([a-z]+):(.+)$/);
+        if (m && OPERATORS[m[1]]) { op = OPERATORS[m[1]]; stopValue = m[2]; }
+        if (!op.gtfs.loadedAt) await loadOperator(op);
+        const stop = resolveStop(op, stopValue);
         if (!stop) { unknown.push(value); continue; }
-        const built = gtfs.loadedAt
-          ? buildDepartures(stop)
+        const built = op.gtfs.loadedAt
+          ? buildDepartures(op, stop)
           : { departures: [], endedGroups: [], suspendedGroups: [] };
         boards.push({
-          stop: stopSummary(stop),
-          groups: groupDepartures(built.departures).map((g) => ({
+          stop: stopSummary(op, stop),
+          groups: groupDepartures(op, built.departures).map((g) => ({
             ...g,
             departures: g.departures.slice(0, 3),
           })),
@@ -1081,25 +1278,27 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if (url.pathname === '/api/trip') {
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
       const tripId = url.searchParams.get('tripId') || '';
-      const detail = gtfs.loadedAt ? gtfs.tripDetail(tripId, serviceDateJst()) : null;
+      const detail = op.gtfs.loadedAt ? op.gtfs.tripDetail(tripId, serviceDateJst()) : null;
       if (!detail) {
         sendJson(res, 404, { error: 'unknown trip' });
         return;
       }
-      const veh = rt.vehiclesByTrip.get(tripId);
+      const veh = op.rt.vehiclesByTrip.get(tripId);
       let estId = null;
       const fromStopId = url.searchParams.get('stopId') || '';
       if (!(veh && veh.vehicleId)) {
-        const parent = gtfs.parentOf.get(fromStopId) || null;
+        const parent = op.gtfs.parentOf.get(fromStopId) || null;
         const depStop = detail.stops.find((s) => s.stopId === fromStopId);
-        if (parent && depStop) estId = pickTurnaround(turnaroundCandidates(parent, serviceDateJst()), depStop.depMs, null, detail.route);
+        if (parent && depStop) estId = pickTurnaround(turnaroundCandidates(op, parent, serviceDateJst()), depStop.depMs, null, detail.route);
       }
       let isLast = false;
       {
-        const parent = gtfs.parentOf.get(fromStopId) || null;
+        const parent = op.gtfs.parentOf.get(fromStopId) || null;
         if (parent) {
-          const dayDeps = gtfs.departuresFor(parent, serviceDateJst());
+          const dayDeps = op.gtfs.departuresFor(parent, serviceDateJst());
           const mine = dayDeps.find((d) => d.tripId === tripId && d.stopId === fromStopId);
           if (mine) {
             const groupDeps = dayDeps.filter((d) => d.route === mine.route && d.headsign === mine.headsign && d.stopId === mine.stopId);
@@ -1114,10 +1313,10 @@ const server = http.createServer(async (req, res) => {
         routeTextColor: detail.routeTextColor,
         headsign: detail.headsign,
         isLast,
-        vehicleId: veh && veh.vehicleId ? veh.vehicleId : null,
-        vehicleInfo: veh && veh.vehicleId ? (FLEET[veh.vehicleId] || null) : null,
-        vehicleEstimateId: estId,
-        vehicleEstimateInfo: estId ? (FLEET[estId] || null) : null,
+        vehicleId: veh && veh.vehicleId ? op.vehicleDisplay(veh.vehicleId).displayId : null,
+        vehicleInfo: veh && veh.vehicleId ? op.vehicleDisplay(veh.vehicleId).info : null,
+        vehicleEstimateId: estId ? op.vehicleDisplay(estId).displayId : null,
+        vehicleEstimateInfo: estId ? op.vehicleDisplay(estId).info : null,
         stops: detail.stops.map((s) => ({
           seq: s.seq,
           stopId: s.stopId,
@@ -1152,12 +1351,16 @@ const server = http.createServer(async (req, res) => {
     }
     // 発車標ページは停留所ごとのタイトル・説明・OGP・canonicalを差し込む
     if (filePath === '/board.html') {
-      const stop = resolveStop(url.searchParams.get('stop') || '');
+      const op = parseOperator(url) || OPERATORS.toei;
+      if (!op.gtfs.loadedAt) await loadOperator(op);
+      const stop = resolveStop(op, url.searchParams.get('stop') || '');
       let html = fs.readFileSync(full, 'utf8');
       if (stop) {
-        const pageUrl = `${baseUrl(req)}/board?stop=${encodeURIComponent(stop.key)}`;
-        const title = `${stop.name} 発車標（都営バス）| リアルタイム接近表示`;
-        const desc = `${stop.name}の都営バス発車時刻をリアルタイム表示。系統・行先ごとに次の5本までの時刻と、バスの接近情報（あと◯つ前／バス到着）が分かります。`;
+        const pageUrl = op.id === 'toei'
+          ? `${baseUrl(req)}/board?stop=${encodeURIComponent(stop.key)}`
+          : `${baseUrl(req)}/board?op=${op.id}&stop=${encodeURIComponent(stop.key)}`;
+        const title = `${stop.name} 発車標（${op.name}）| リアルタイム接近表示`;
+        const desc = `${stop.name}の${op.name}発車時刻をリアルタイム表示。系統・行先ごとに次の5本までの時刻と、バスの接近情報（あと◯つ前／バス到着）が分かります。`;
         html = html
           .replace('<title>発車標 | 都営バス発車標</title>', `<title>${xmlEsc(title)}</title>`)
           .replace('content="都営バスの発車時刻とバスの接近情報をリアルタイム表示する発車標です。"', `content="${xmlEsc(desc)}"`)
@@ -1181,15 +1384,16 @@ const server = http.createServer(async (req, res) => {
 });
 
 async function main() {
-  await loadGtfs();
-  await rt.poll();
+  // 全事業者の静的GTFSを読み込む（横浜市営はODPT_KEY未設定なら失敗をログして都営のみで継続）
+  await Promise.all(Object.values(OPERATORS).map((op) => loadOperator(op)));
+  await Promise.all(Object.values(OPERATORS).map((op) => op.rt.poll()));
   await recordHistory();
   setInterval(async () => {
-    await rt.poll();
+    await Promise.all(Object.values(OPERATORS).map((op) => op.rt.poll()));
     await recordHistory();
   }, (config.rtPollSeconds || 30) * 1000);
   // 静的GTFSは毎日更新されるため、6時間ごとに再取得
-  setInterval(() => { loadGtfs(); }, 6 * 3600 * 1000);
+  setInterval(() => { for (const op of Object.values(OPERATORS)) loadOperator(op); }, 6 * 3600 * 1000);
   const port = process.env.PORT || config.port || 8080;
   server.listen(port, () => console.log(`[server] listening on :${port}`));
 }

@@ -1,6 +1,18 @@
 'use strict';
 
 const params = new URLSearchParams(location.search);
+const currentOp = params.get('op') || 'toei';
+const OPERATOR_NAMES = { toei: '都営バス', yokohama: '横浜市営バス' };
+const operatorName = OPERATOR_NAMES[currentOp] || '都営バス';
+function opQuery(extra) {
+  const q = new URLSearchParams(extra || {});
+  if (currentOp !== 'toei') q.set('op', currentOp);
+  const str = q.toString();
+  return str ? `?${str}` : '';
+}
+function boardUrl(stop) {
+  return `/board${opQuery({ stop })}`;
+}
 let currentStop = params.get('stop') || null;
 let stops = [];
 let lastGroups = [];
@@ -41,6 +53,26 @@ function renderTabs(filter = '') {
   const nav = document.getElementById('stopTabs');
   nav.innerHTML = '';
   const q = String(filter || '').trim();
+  if (currentOp !== 'toei') {
+    const group = document.createElement('div');
+    group.className = 'tab-group';
+    const label = document.createElement('div');
+    label.className = 'tab-group-name';
+    label.textContent = `${operatorName} 主要停留所`;
+    group.appendChild(label);
+    const row = document.createElement('div');
+    row.className = 'tab-row';
+    for (const s of stops.filter((x) => !q || x.name.includes(q))) {
+      const a = document.createElement('a');
+      a.href = boardUrl(s.slug);
+      a.textContent = s.name;
+      if (s.slug === currentStop) a.className = 'active';
+      row.appendChild(a);
+    }
+    group.appendChild(row);
+    nav.appendChild(group);
+    return;
+  }
   for (const area of AREA_ORDER) {
     const inArea = stops.filter((s) => (s.area || 'その他') === area && (!q || s.name.includes(q)));
     if (inArea.length === 0) continue;
@@ -78,13 +110,15 @@ function vehBadges(info) {
   if (!info) return '';
   const model = info.model || '';
   const badges = [];
-  if (info.year === 2026) badges.push('<span class="veh-badge badge-new">✨ 新車</span>');
-  if (info.year && info.year <= 2015) badges.push('<span class="veh-badge badge-veteran">🕰 古参車</span>');
+  if (info.year === 2026 || info.era === 'new') badges.push(`<span class="veh-badge badge-new"${info.eraEstimated ? ' title="型式からの推定"' : ''}>✨ 新車</span>`);
+  if ((info.year && info.year <= 2015) || info.era === 'veteran') badges.push(`<span class="veh-badge badge-veteran"${info.eraEstimated ? ' title="型式からの推定"' : ''}>🕰 古参車</span>`);
   if (info.note) badges.push(`<span class="veh-badge badge-note">⭐ ${esc(info.note)}</span>`);
   if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge h2">H₂ 水素（燃料電池）</span>');
-  if (model.startsWith('ZAC-') || model.includes('LV828')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
+  if (model.startsWith('ZAC-')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">◆ スカニア</span>');
-  if (model.startsWith('QQG-')) badges.push('<span class="veh-badge eruhai">HYBRID</span>');
+  // HYBRID: エルガハイブリッド(QQG)／ブルーリボンシティハイブリッド(HU8J)／連節ハイブリッド(KX525Z1)
+  if (model.startsWith('QQG-') || model.includes('HU8J') || model.includes('KX525')) badges.push('<span class="veh-badge eruhai">HYBRID</span>');
+  if (model.includes('KX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
   const wrap = info.wrap || '';
   if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') {
     badges.push(`<span class="veh-badge wrap">🎨 ラッピング：${esc(wrap)}</span>`);
@@ -96,13 +130,14 @@ function vehBadgeText(info) {
   if (!info) return '';
   const model = info.model || '';
   const parts = [];
-  if (info.year === 2026) parts.push('新車');
-  if (info.year && info.year <= 2015) parts.push('古参車');
+  if (info.year === 2026 || info.era === 'new') parts.push('新車');
+  if ((info.year && info.year <= 2015) || info.era === 'veteran') parts.push('古参車');
   if (info.note) parts.push(info.note);
   if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) parts.push('水素');
-  if (model.startsWith('ZAC-') || model.includes('LV828')) parts.push('EV');
+  if (model.startsWith('ZAC-')) parts.push('EV');
   if (model.includes('NB4X2')) parts.push('スカニア');
-  if (model.startsWith('QQG-')) parts.push('HYBRID');
+  if (model.startsWith('QQG-') || model.includes('HU8J') || model.includes('KX525')) parts.push('HYBRID');
+  if (model.includes('KX525')) parts.push('連節バス');
   const wrap = info.wrap || '';
   if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') parts.push(`ラッピング：${wrap}`);
   return parts.length ? `［${parts.join('・')}］` : '';
@@ -133,7 +168,7 @@ function depRowHtml(d, isFirst, platformCode) {
     if (d.minutes <= 0) countdown = '<span class="countdown led glow-red blink">まもなく発車</span>';
     else if (d.minutes <= 2) countdown = `<span class="countdown led glow-red blink">あと${d.minutes}分</span>`;
     else countdown = `<span class="countdown led glow-cyan">あと${d.minutes}分</span>`;
-    const delay = d.delayMin ? `<span class="delay led glow-orange">約${d.delayMin}分遅れ（推定）</span>` : '';
+    const delay = d.delayMin ? `<span class="delay led glow-orange">約${d.delayMin}分遅れ${d.delayActual ? '' : '（推定）'}</span>` : '';
     extra = countdown + delay;
   }
   return `<div class="dep-row${isFirst ? ' is-first' : ''}">
@@ -152,7 +187,7 @@ function lineHtml(g) {
   const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
   const rows = deps.map((d, i) => depRowHtml(d, i === 0, g.platformCode)).join('');
   const delayBadge = g.delayMin > 0
-    ? `<span class="delay-badge">約${esc(Math.round(g.delayMin))}分遅れ（推定）</span>`
+    ? `<span class="delay-badge">約${esc(Math.round(g.delayMin))}分遅れ${g.delayActual ? '' : '（推定）'}</span>`
     : '';
   return `<div class="led-block" style="--rc:${esc(color)}">
     <div class="block-head">
@@ -167,6 +202,10 @@ function lineHtml(g) {
 
 function chipStyleFor(route, routeColorValue, routeTextColorValue) {
   const color = routeColorValue || routeColor(route);
+  // 横浜市営バス実物LED再現：黒地に黄色（アンバー）文字。あかいくつは赤文字。
+  if (currentOp === 'yokohama') {
+    return `background:#050505;border:2px solid ${color};color:${color};text-shadow:0 0 6px ${color}`;
+  }
   const textColor = routeTextColorValue || '#000';
   // 都05-1 は実物のフルカラーLEDと同様に「枠線のみ」で表示する
   return route === '都０５－１'
@@ -307,7 +346,7 @@ function initSearchSuggest(input) {
       for (const st of stopsList) {
         const a = document.createElement('a');
         a.className = 'suggest-item';
-        a.href = `/board?stop=${encodeURIComponent(st.slug || st.id)}`;
+        a.href = boardUrl(st.slug || st.id);
         const head = document.createElement('div');
         const nm = document.createElement('span');
         nm.className = 'sg-name';
@@ -349,7 +388,9 @@ function initSearchSuggest(input) {
       for (const r of routes) {
         const a = document.createElement('a');
         a.className = 'suggest-item';
-        a.href = `/route.html?route=${encodeURIComponent(r.route)}`;
+        a.href = currentOp === 'toei'
+          ? `/route.html?route=${encodeURIComponent(r.route)}`
+          : `/?op=${encodeURIComponent(currentOp)}`;
         const chip = document.createElement('span');
         chip.className = 'route-chip';
         chip.style.cssText = chipStyleFor(r.route, r.routeColor, r.routeTextColor);
@@ -374,7 +415,7 @@ function initSearchSuggest(input) {
     if (!q) { seq++; hide(); return; }
     timer = setTimeout(() => {
       const mySeq = ++seq;
-      fetch(`/api/search?q=${encodeURIComponent(q)}&limit=12`)
+      fetch(`/api/search${opQuery({ q, limit: 12 })}`)
         .then(r => (r.ok ? r.json() : null))
         .then(d => { if (mySeq === seq && d) renderSuggest(d); })
         .catch(() => { if (mySeq === seq) hide(); });
@@ -428,7 +469,7 @@ async function drawShareImage() {
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#f8f8f2';
   ctx.font = `56px ${LED}`;
-  ctx.fillText(lastStopName || '都営バス発車標', PAD, 72, W - PAD * 2 - 300);
+  ctx.fillText(lastStopName || `${operatorName}発車標`, PAD, 72, W - PAD * 2 - 300);
   ctx.fillStyle = '#ffb000';
   ctx.font = `40px ${LED}`;
   ctx.textAlign = 'right';
@@ -436,7 +477,7 @@ async function drawShareImage() {
   ctx.textAlign = 'left';
   ctx.fillStyle = '#9aa0a8';
   ctx.font = `26px ${SANS}`;
-  ctx.fillText('都営バス リアルタイム発車案内', PAD, 140);
+  ctx.fillText(`${operatorName} リアルタイム発車案内`, PAD, 140);
   ctx.strokeStyle = '#2c2c34';
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -530,7 +571,7 @@ async function drawShareImage() {
   ctx.fillText('※ 遅れ・折り返し車両は推定です。実際の運行状況は公式情報をご確認ください。', PAD, H - 96, W - PAD * 2);
   ctx.fillStyle = '#f8f8f2';
   ctx.font = `30px ${LED}`;
-  ctx.fillText('都営バス発車標', PAD, H - 48);
+  ctx.fillText(`${operatorName}発車標`, PAD, H - 48);
   ctx.fillStyle = '#38e1ff';
   ctx.font = `26px ${SANS}`;
   ctx.textAlign = 'right';
@@ -551,8 +592,8 @@ async function shareBoardImage() {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({
         files: [file],
-        title: `${lastStopName || ''} 都営バス発車標`,
-        text: `${lastStopName || ''}の都営バス発車標 https://toei-departure-board.onrender.com`,
+        title: `${lastStopName || ''} ${operatorName}発車標`,
+        text: `${lastStopName || ''}の${operatorName}発車標 https://toei-departure-board.onrender.com`,
       });
     } else {
       const url = URL.createObjectURL(blob);
@@ -577,12 +618,12 @@ async function shareBoardImage() {
 async function refresh() {
   if (!currentStop) return;
   try {
-    const res = await fetch(`/api/departures?stop=${encodeURIComponent(currentStop)}`);
+    const res = await fetch(`/api/departures${opQuery({ stop: currentStop })}`);
     if (!res.ok) throw new Error('api error');
     const data = await res.json();
     document.getElementById('stopName').textContent = data.stop.name;
     lastStopName = data.stop.name || '';
-    document.title = `${data.stop.name} 発車標 | 都営バス発車標`;
+    document.title = `${data.stop.name} 発車標 | ${operatorName}発車標`;
     const now = new Date();
     const rt = data.rtUpdatedAt ? `・接近情報 ${new Date(data.rtUpdatedAt).toLocaleTimeString('ja-JP')} 時点` : '';
     document.getElementById('updatedAt').textContent =
@@ -597,8 +638,8 @@ async function refresh() {
     renderBoard();
     renderLastBus();
     const tt = document.getElementById('timetableLink');
-    if (tt && currentStop) tt.href = `/timetable.html?stop=${encodeURIComponent(currentStop)}`;
-    const shareText = encodeURIComponent(`${data.stop.name}の都営バス発車標（リアルタイム接近表示つき）`);
+    if (tt && currentStop) tt.href = `/timetable.html${opQuery({ stop: currentStop })}`;
+    const shareText = encodeURIComponent(`${data.stop.name}の${operatorName}発車標（リアルタイム接近表示つき）`);
     const shareUrl = encodeURIComponent(location.href);
     document.getElementById('shareX').href = `https://x.com/intent/post?text=${shareText}&url=${shareUrl}`;
     document.getElementById('shareLine').href = `https://social-plugins.line.me/lineit/share?url=${shareUrl}`;
@@ -608,18 +649,27 @@ async function refresh() {
 }
 
 // お気に入りボタン（localStorage。pwa.js の FavStops を使う）
+function favKey() {
+  return currentOp === 'toei' ? currentStop : `${currentOp}:${currentStop}`;
+}
 function updateFavBtn() {
   const btn = document.getElementById('favBtn');
   if (!btn || !window.FavStops || !currentStop) return;
-  const on = window.FavStops.has(currentStop);
+  const on = window.FavStops.has(favKey());
   btn.textContent = on ? '★ お気に入り登録中' : '☆ お気に入り';
   btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   btn.classList.toggle('is-fav', on);
 }
 
 async function init() {
+  const opLabel = document.getElementById('operatorLabel');
+  if (opLabel) opLabel.textContent = `${operatorName} リアルタイム発車案内`;
+  const src = document.getElementById('boardSource');
+  if (src && currentOp === 'yokohama') {
+    src.textContent = 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。遅れ表示はGTFS-RTの遅延情報によります。実際の運行状況は横浜市交通局の公式情報をご確認ください。';
+  }
   const tt = document.getElementById('timetableLink');
-  if (tt && currentStop) tt.href = `/timetable.html?stop=${encodeURIComponent(currentStop)}`;
+  if (tt && currentStop) tt.href = `/timetable.html${opQuery({ stop: currentStop })}`;
   const shareBtn = document.getElementById('shareImageBtn');
   if (shareBtn) shareBtn.addEventListener('click', shareBoardImage);
   initSearchSuggest(document.getElementById('stopSearch'));
@@ -627,17 +677,17 @@ async function init() {
   if (favBtn) {
     favBtn.addEventListener('click', () => {
       if (!window.FavStops || !currentStop) return;
-      window.FavStops.toggle(currentStop);
+      window.FavStops.toggle(favKey());
       updateFavBtn();
     });
   }
   try {
-    const res = await fetch('/api/stops');
+    const res = await fetch(`/api/stops${opQuery()}`);
     const data = await res.json();
     stops = data.stops || [];
     if (!currentStop && stops.length > 0) {
       currentStop = stops[0].slug;
-      history.replaceState(null, '', `/board?stop=${encodeURIComponent(currentStop)}`);
+      history.replaceState(null, '', boardUrl(currentStop));
     }
     renderTabs();
     updateFavBtn();
@@ -690,7 +740,7 @@ async function showTrip(tripId, fromStopId) {
   body.innerHTML = '<div class="trip-loading">読み込み中…</div>';
   m.classList.add('open');
   try {
-    const res = await fetch(`/api/trip?tripId=${encodeURIComponent(tripId)}&stopId=${encodeURIComponent(fromStopId || '')}`);
+    const res = await fetch(`/api/trip${opQuery({ tripId, stopId: fromStopId || '' })}`);
     if (!res.ok) throw new Error('api error');
     const d = await res.json();
     const color = d.routeColor || '#666';

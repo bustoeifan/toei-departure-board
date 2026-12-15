@@ -100,8 +100,18 @@ const ROUTE_OFFICE_OVERRIDES = {
 
 class GtfsData {
   // focusParentStopIds は後方互換のため受け取るが、Ver.5.0 では全停留所を保持する。
-  constructor(focusParentStopIds = []) {
+  // opts.parentGrouping: 'prefix' の場合、parent_station が無いGTFS（横浜市営）向けに
+  //   stop_id の "_" 前（停留所コード）で親停留所を合成する。同名で近接（500m以内）の
+  //   コード同士は同一停留所として統合する（例：保土ケ谷車庫前）。
+  // opts.useRouteDepots: false の場合、都営用の系統→営業所上書き・route-depot.json を使わない。
+  // opts.translationsByValue: translations.txt の record_id が空で field_value=停留所名の
+  //   形式（横浜市営）の場合に true。
+  constructor(focusParentStopIds = [], opts = {}) {
     this.focusParents = new Set(focusParentStopIds);
+    this.parentGrouping = opts.parentGrouping || null;
+    this.useRouteDepots = opts.useRouteDepots !== false;
+    this.translationsByValue = !!opts.translationsByValue;
+    this.routeColorOverride = opts.routeColorOverride || null;
     this.loadedAt = null;
     this.stats = null;
     // メタデータ
@@ -189,6 +199,7 @@ class GtfsData {
   }
 
   loadRouteDepots() {
+    if (!this.useRouteDepots) return;
     if (this.routeDepotsLoadAttempted) return;
     this.routeDepotsLoadAttempted = true;
     const candidates = [
@@ -260,9 +271,71 @@ class GtfsData {
         parentStopById.set(p.id, p);
       }
     }
+    // parent_station が無いGTFS（横浜市営）: stop_id の "_" 前のコードで親を合成する。
+    // 同名かつ近接（500m以内）のコードは同一停留所として統合する。
+    if (this.parentGrouping === 'prefix') {
+      const byPrefix = new Map(); // prefix -> { name, latSum, lonSum, n, children: [] }
+      for (const s of stopRows) {
+        if (s.parent_station || s.location_type === '1') continue;
+        const prefix = s.stop_id.split('_')[0];
+        let g = byPrefix.get(prefix);
+        if (!g) { g = { name: s.stop_name || prefix, latSum: 0, lonSum: 0, n: 0, children: [] }; byPrefix.set(prefix, g); }
+        const c = stopCoords.get(s.stop_id);
+        if (c) { g.latSum += c.lat; g.lonSum += c.lon; g.n++; }
+        g.children.push(s.stop_id);
+      }
+      // 同名・近接コードの統合（union-find）
+      const prefixes = [...byPrefix.keys()];
+      const uf = new Map(prefixes.map((p) => [p, p]));
+      const find = (x) => { while (uf.get(x) !== x) { uf.set(x, uf.get(uf.get(x))); x = uf.get(x); } return x; };
+      const byName = new Map();
+      for (const p of prefixes) {
+        const name = byPrefix.get(p).name;
+        if (!byName.has(name)) byName.set(name, []);
+        byName.get(name).push(p);
+      }
+      const center = (p) => {
+        const g = byPrefix.get(p);
+        return g.n ? { lat: g.latSum / g.n, lon: g.lonSum / g.n } : null;
+      };
+      for (const list of byName.values()) {
+        for (let i = 0; i < list.length; i++) {
+          for (let j = i + 1; j < list.length; j++) {
+            const a = center(list[i]);
+            const b = center(list[j]);
+            if (!a || !b) continue;
+            const distM = Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 91000);
+            if (distM <= 500) uf.set(find(list[j]), find(list[i]));
+          }
+        }
+      }
+      const merged = new Map(); // root prefix -> { name, lat, lon, children }
+      for (const p of prefixes) {
+        const root = find(p);
+        const g = byPrefix.get(p);
+        let m = merged.get(root);
+        if (!m) {
+          const c = center(root);
+          m = { name: g.name, lat: c ? c.lat : null, lon: c ? c.lon : null, children: [] };
+          merged.set(root, m);
+        }
+        m.children.push(...g.children);
+      }
+      for (const [root, m] of merged) {
+        if (parentStopById.has(root)) continue;
+        const p = {
+          id: root, name: m.name, kana: '', english: '',
+          lat: m.lat, lon: m.lon, routes: new Set(), searchText: '',
+        };
+        parentStops.push(p);
+        parentStopById.set(root, p);
+        stopChildren.set(root, m.children);
+        for (const childId of m.children) parentOf.set(childId, root);
+      }
+    }
     // 親が無い子停留所（念のため）は自分自身を親として扱えるよう登録する
     for (const s of stopRows) {
-      if (s.location_type !== '1' && !s.parent_station && !parentStopById.has(s.stop_id)) {
+      if (s.location_type !== '1' && !s.parent_station && !parentOf.has(s.stop_id) && !parentStopById.has(s.stop_id)) {
         const c = stopCoords.get(s.stop_id);
         const p = {
           id: s.stop_id, name: s.stop_name || s.stop_id, kana: '', english: '',
@@ -276,14 +349,34 @@ class GtfsData {
 
     // ---- translations（停留所名の読み・英語名を親停留所へ集約） ----
     if (texts['translations.txt']) {
-      for (const t of parseCsv(texts['translations.txt'])) {
-        if (t.table_name !== 'stops' || t.field_name !== 'stop_name') continue;
-        if (t.language !== 'ja-Hrkt' && t.language !== 'en') continue;
-        const parentId = parentOf.get(t.record_id) || t.record_id;
-        const p = parentStopById.get(parentId);
-        if (!p) continue;
-        if (t.language === 'ja-Hrkt' && !p.kana) p.kana = t.translation || '';
-        if (t.language === 'en' && !p.english) p.english = t.translation || '';
+      if (this.translationsByValue) {
+        // record_id が空で field_value=停留所名 の形式（横浜市営）
+        const byName = new Map();
+        for (const t of parseCsv(texts['translations.txt'])) {
+          if (t.table_name !== 'stops' || t.field_name !== 'stop_name') continue;
+          if (t.language !== 'ja-Hrkt' && t.language !== 'en') continue;
+          if (!t.field_value) continue;
+          let e = byName.get(t.field_value);
+          if (!e) { e = { kana: '', english: '' }; byName.set(t.field_value, e); }
+          if (t.language === 'ja-Hrkt' && !e.kana) e.kana = t.translation || '';
+          if (t.language === 'en' && !e.english) e.english = t.translation || '';
+        }
+        for (const p of parentStops) {
+          const e = byName.get(p.name);
+          if (!e) continue;
+          if (!p.kana) p.kana = e.kana;
+          if (!p.english) p.english = e.english;
+        }
+      } else {
+        for (const t of parseCsv(texts['translations.txt'])) {
+          if (t.table_name !== 'stops' || t.field_name !== 'stop_name') continue;
+          if (t.language !== 'ja-Hrkt' && t.language !== 'en') continue;
+          const parentId = parentOf.get(t.record_id) || t.record_id;
+          const p = parentStopById.get(parentId);
+          if (!p) continue;
+          if (t.language === 'ja-Hrkt' && !p.kana) p.kana = t.translation || '';
+          if (t.language === 'en' && !p.english) p.english = t.translation || '';
+        }
       }
     }
 
@@ -292,11 +385,13 @@ class GtfsData {
     const routeIdsByShortName = new Map();
     for (const r of parseCsv(texts['routes.txt'])) {
       const shortName = r.route_short_name || r.route_long_name || r.route_id;
-      routes.set(r.route_id, {
-        shortName,
-        color: r.route_color ? `#${r.route_color}` : null,
-        textColor: r.route_text_color ? `#${r.route_text_color}` : null,
-      });
+      let color = r.route_color ? `#${r.route_color}` : null;
+      let textColor = r.route_text_color ? `#${r.route_text_color}` : null;
+      if (this.routeColorOverride) {
+        const o = this.routeColorOverride(shortName, color, r);
+        if (o) { color = o.color; textColor = o.textColor; }
+      }
+      routes.set(r.route_id, { shortName, color, textColor });
       if (!routeIdsByShortName.has(shortName)) routeIdsByShortName.set(shortName, []);
       routeIdsByShortName.get(shortName).push(r.route_id);
     }
@@ -313,7 +408,8 @@ class GtfsData {
         index,
         routeId: t.route_id,
         serviceId: t.service_id,
-        headsign: t.trip_headsign || '',
+        // 横浜市営は「○○ 行」形式のため、表示側の「ゆき」と重複しないよう末尾を除く
+        headsign: (t.trip_headsign || '').replace(/\s+行$/, ''),
         direction: t.direction_id || '',
         shapeId: t.shape_id || '',
         officeId: (t.jp_office_id || '').trim(),
@@ -782,7 +878,7 @@ class GtfsData {
 
   // 系統の担当営業所一覧。優先順位: 上書き → route-depot.json → GTFS jp_office_id 集計
   officesForRoute(shortName) {
-    const override = ROUTE_OFFICE_OVERRIDES[shortName];
+    const override = this.useRouteDepots ? ROUTE_OFFICE_OVERRIDES[shortName] : null;
     if (override) {
       return override.map((name) => {
         let id = '';

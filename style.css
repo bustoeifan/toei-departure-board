@@ -793,3 +793,21 @@ body.side-menu-open #sideMenu { transform: translateX(0); }
 .veh-badge.badge-veteran { background: linear-gradient(135deg, #8a5a2b, #5d3a17); color: #ffe9c9; border: 1px solid #c98f4e; border-radius: 4px; }
 
 .veh-badge.badge-note { background: linear-gradient(135deg, #2b2b3a, #101018); color: #ffd54d; border: 1px solid #ffd54d; border-radius: 4px; }
+
+/* ===== 事業者選択（都営バス／横浜市営バス） ===== */
+.operator-select { display: flex; gap: 10px; margin: 14px 0 4px; }
+.operator-btn {
+  flex: 1; padding: 14px 10px; font-size: 1.1rem; font-weight: bold;
+  background: #101014; color: #9aa0a8; border: 2px solid #2c2c34; border-radius: 12px;
+  cursor: pointer; transition: filter .15s ease, transform .15s ease;
+}
+.operator-btn:hover { filter: brightness(1.4); }
+.operator-btn.is-active {
+  background: #ffb000; color: #000; border-color: #ffb000;
+  box-shadow: 0 0 14px rgba(255, 176, 0, .45);
+}
+
+.veh-badge.badge-articulated { background: linear-gradient(90deg,#0b5fa5,#38e1ff); color:#fff; border-radius: 3px; }
+details.yoko-area { margin: 10px 0; border: 1px solid #2c2c34; border-radius: 10px; padding: 10px 12px; background: #101014; }
+details.yoko-area summary { cursor: pointer; font-weight: 700; color: #ffb000; padding: 4px 0; }
+details.yoko-area .stop-grid { margin-top: 10px; }
