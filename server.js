@@ -127,6 +127,100 @@ const OPERATORS = {
       await this.gtfs.loadFromZipBuffer(await fetchBuffer(url));
     },
   },
+  // 西武バス・京王バス・関東バス（ODPT GTFS静的＋GTFS-RT、基本ライセンス）。
+  // 車両表（社番→型式）は未整備のため車番のみ表示。shapes.txt が無いため
+  // 位置情報の地図は停留所座標を結ぶ折れ線になる。
+  seibu: {
+    id: 'seibu',
+    name: '西武バス',
+    gtfs: new GtfsData([], { parentGrouping: 'prefix', parentSeparator: '-', useRouteDepots: false }),
+    rt: new RtFeed(
+      () => odptUrl('https://api.odpt.org/api/v4/gtfs/realtime/SeibuBus_vehicle'),
+      { tripUpdateUrl: () => odptUrl('https://api.odpt.org/api/v4/gtfs/realtime/SeibuBus_trip_update') },
+    ),
+    majorStops: [
+      { slug: 'seibu-ikebukuro', name: '西武百貨店前（池袋駅）', parentStopId: '20001', note: '西武バス', area: '西武バス' },
+      { slug: 'nerima-ekimae', name: '練馬駅北口', parentStopId: '20056', note: '西武バス', area: '西武バス' },
+      { slug: 'narimasu-ekimae', name: '成増駅南口', parentStopId: '20104', note: '西武バス', area: '西武バス' },
+      { slug: 'tokorozawa-eki-higashiguchi', name: '所沢駅東口', parentStopId: '110046', note: '西武バス', area: '西武バス' },
+      { slug: 'omiya-eki-nishiguchi', name: '大宮駅西口', parentStopId: '120001', note: '西武バス', area: '西武バス' },
+      { slug: 'kawagoe-eki-nishiguchi', name: '川越駅西口', parentStopId: '130065', note: '西武バス', area: '西武バス' },
+      { slug: 'tachikawa-eki-kitaguchi', name: '立川駅北口', parentStopId: '70131', note: '西武バス', area: '西武バス' },
+    ],
+    vehicleDisplay(rawId) { return { displayId: rawId, info: null }; },
+    loading: null,
+    async load() {
+      if (process.env.SEIBU_GTFS_ZIP_PATH) {
+        await this.gtfs.loadFromZipBuffer(fs.readFileSync(process.env.SEIBU_GTFS_ZIP_PATH));
+        return;
+      }
+      const url = odptUrl('https://api.odpt.org/api/v4/files/SeibuBus/data/SeibuBus-GTFS.zip');
+      if (!url) throw new Error('ODPT_KEY not set');
+      await this.gtfs.loadFromZipBuffer(await fetchBuffer(url));
+    },
+  },
+  keio: {
+    id: 'keio',
+    name: '京王バス',
+    // 京王は route_color が空。実車LEDはオレンジ系単色が基本のため単色で表示する。
+    gtfs: new GtfsData([], { parentGrouping: 'prefix', useRouteDepots: false, translationsByValue: true,
+      routeColorOverride: () => ({ color: '#ff8c00', textColor: '#000000' }),
+    }),
+    rt: new RtFeed(
+      () => odptUrl('https://api.odpt.org/api/v4/gtfs/realtime/odpt_KeioBus_AllLines_vehicle'),
+      { tripUpdateUrl: () => odptUrl('https://api.odpt.org/api/v4/gtfs/realtime/odpt_KeioBus_AllLines_trip_update'), vehicleLabel: true },
+    ),
+    majorStops: [
+      { slug: 'shinjuku-eki-nishiguchi', name: '新宿駅西口', parentStopId: '0572', note: '京王バス', area: '京王バス' },
+      { slug: 'shibuya-eki', name: '渋谷駅', parentStopId: '0492', note: '京王バス', area: '京王バス' },
+      { slug: 'chofu-eki-kitaguchi', name: '調布駅北口', parentStopId: '0787', note: '京王バス', area: '京王バス' },
+      { slug: 'fuchu-eki', name: '府中駅', parentStopId: '1258', note: '京王バス', area: '京王バス' },
+      { slug: 'hachioji-eki-kitaguchi', name: '八王子駅北口', parentStopId: '1107', note: '京王バス', area: '京王バス' },
+      { slug: 'seiseki-sakuragaoka-eki', name: '聖蹟桜ヶ丘駅', parentStopId: '0631', note: '京王バス', area: '京王バス' },
+    ],
+    vehicleDisplay(rawId) { return { displayId: rawId, info: null }; },
+    loading: null,
+    async load() {
+      if (process.env.KEIO_GTFS_ZIP_PATH) {
+        await this.gtfs.loadFromZipBuffer(fs.readFileSync(process.env.KEIO_GTFS_ZIP_PATH));
+        return;
+      }
+      const url = odptUrl('https://api.odpt.org/api/v4/files/odpt/KeioBus/AllLines.zip?date=current');
+      if (!url) throw new Error('ODPT_KEY not set');
+      await this.gtfs.loadFromZipBuffer(await fetchBuffer(url));
+    },
+  },
+  kanto: {
+    id: 'kanto',
+    name: '関東バス',
+    // 関東は実車LEDがオレンジ単色（フルカラーは3台のみ）のためGTFSの路線色は使わない
+    gtfs: new GtfsData([], { useRouteDepots: false, translationsByValue: true,
+      routeColorOverride: () => ({ color: '#ff8c00', textColor: '#000000' }),
+    }),
+    rt: new RtFeed(
+      () => odptUrl('https://api.odpt.org/api/v4/gtfs/realtime/odpt_KantoBus_AllLines_vehicle'),
+      { tripUpdateUrl: () => odptUrl('https://api.odpt.org/api/v4/gtfs/realtime/odpt_KantoBus_AllLines_trip_update') },
+    ),
+    majorStops: [
+      { slug: 'kichijoji-eki-kitaguchi', name: '吉祥寺駅北口', parentStopId: '2101', note: '関東バス', area: '関東バス' },
+      { slug: 'mitaka-eki', name: '三鷹駅', parentStopId: '2531', note: '関東バス', area: '関東バス' },
+      { slug: 'nakano-eki', name: '中野駅', parentStopId: '1251', note: '関東バス', area: '関東バス' },
+      { slug: 'ogikubo-eki-minamiguchi', name: '荻窪駅南口', parentStopId: '5101', note: '関東バス', area: '関東バス' },
+      { slug: 'koenji-eki-minamiguchi', name: '高円寺駅南口', parentStopId: '5505', note: '関東バス', area: '関東バス' },
+      { slug: 'musashi-sakai-eki', name: '武蔵境駅', parentStopId: '2533', note: '関東バス', area: '関東バス' },
+    ],
+    vehicleDisplay(rawId) { return { displayId: rawId, info: null }; },
+    loading: null,
+    async load() {
+      if (process.env.KANTO_GTFS_ZIP_PATH) {
+        await this.gtfs.loadFromZipBuffer(fs.readFileSync(process.env.KANTO_GTFS_ZIP_PATH));
+        return;
+      }
+      const url = odptUrl('https://api.odpt.org/api/v4/files/odpt/KantoBus/AllLines.zip?date=current');
+      if (!url) throw new Error('ODPT_KEY not set');
+      await this.gtfs.loadFromZipBuffer(await fetchBuffer(url));
+    },
+  },
 };
 for (const op of Object.values(OPERATORS)) {
   op.majorBySlug = new Map(op.majorStops.map((s) => [s.slug, s]));
@@ -807,9 +901,10 @@ const server = http.createServer(async (req, res) => {
       const urls = [
         `${base}/`, `${base}/about.html`, `${base}/positions.html`, `${base}/vehicle.html`,
         `${base}/timetable.html`, `${base}/my.html`, `${base}/fleet.html`, `${base}/transfer.html`,
-        `${base}/positions.html?op=yokohama`,
+        ...Object.values(OPERATORS).filter((o) => o.id !== 'toei').map((o) => `${base}/positions.html?op=${o.id}`),
         ...config.stops.map((s) => `${base}/board?stop=${encodeURIComponent(s.slug)}`),
-        ...OPERATORS.yokohama.majorStops.map((s) => `${base}/board?op=yokohama&stop=${encodeURIComponent(s.slug)}`),
+        ...Object.values(OPERATORS).filter((o) => o.id !== 'toei')
+          .flatMap((o) => o.majorStops.map((s) => `${base}/board?op=${o.id}&stop=${encodeURIComponent(s.slug)}`)),
       ];
       const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
         + urls.map((u) => `  <url><loc>${xmlEsc(u)}</loc></url>`).join('\n') + '\n</urlset>\n';
@@ -1479,7 +1574,7 @@ const server = http.createServer(async (req, res) => {
 
 async function main() {
   // 全事業者の静的GTFSを読み込む（横浜市営はODPT_KEY未設定なら失敗をログして都営のみで継続）
-  await Promise.all(Object.values(OPERATORS).map((op) => loadOperator(op)));
+  for (const op of Object.values(OPERATORS)) await loadOperator(op); // メモリピーク抑制のため逐次読み込み
   await Promise.all(Object.values(OPERATORS).map((op) => op.rt.poll()));
   await recordHistory();
   setInterval(async () => {

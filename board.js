@@ -2,7 +2,7 @@
 
 const params = new URLSearchParams(location.search);
 const currentOp = params.get('op') || 'toei';
-const OPERATOR_NAMES = { toei: '都営バス', yokohama: '横浜市営バス' };
+const OPERATOR_NAMES = { toei: '都営バス', yokohama: '横浜市営バス', seibu: '西武バス', keio: '京王バス', kanto: '関東バス' };
 const operatorName = OPERATOR_NAMES[currentOp] || '都営バス';
 function opQuery(extra) {
   const q = new URLSearchParams(extra || {});

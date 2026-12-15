@@ -8,6 +8,7 @@ class RtFeed {
   constructor(url, opts = {}) {
     this.url = url;
     this.tripUpdateUrl = opts.tripUpdateUrl || null;
+    this.vehicleLabel = !!opts.vehicleLabel; // 京王バス等、社番がlabel側にある場合
     this.vehiclesByTrip = new Map(); // trip_id -> { stopId, seq, status, ts, vehicleId, lat, lon }
     this.delaysByTrip = new Map(); // trip_id -> delaySec（TripUpdate由来の実遅延。便内では一様）
     this.updatedAt = null;
@@ -33,7 +34,7 @@ class RtFeed {
           seq: v.currentStopSequence || 0,
           status: v.currentStatus, // 0=INCOMING_AT,1=STOPPED_AT,2=IN_TRANSIT_TO
           ts: v.timestamp ? Number(v.timestamp) * 1000 : null,
-          vehicleId: (v.vehicle && v.vehicle.id) || '',
+          vehicleId: (v.vehicle && (this.vehicleLabel ? (v.vehicle.label || v.vehicle.id) : v.vehicle.id)) || '',
           // GTFS-RT の position（緯度経度）。都営バスのフィードには全車両分含まれている（2026-12-13確認）。
           // 無い場合は null のままにし、位置を推測で作らない。
           lat: v.position && typeof v.position.latitude === 'number' ? v.position.latitude : null,

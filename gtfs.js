@@ -109,6 +109,7 @@ class GtfsData {
   constructor(focusParentStopIds = [], opts = {}) {
     this.focusParents = new Set(focusParentStopIds);
     this.parentGrouping = opts.parentGrouping || null;
+    this.parentSeparator = opts.parentSeparator || '_';
     this.useRouteDepots = opts.useRouteDepots !== false;
     this.translationsByValue = !!opts.translationsByValue;
     this.routeColorOverride = opts.routeColorOverride || null;
@@ -159,15 +160,28 @@ class GtfsData {
   async loadFromZipBuffer(buf) {
     const dir = await unzipper.Open.buffer(buf);
     const wanted = ['routes.txt', 'trips.txt', 'stops.txt', 'calendar.txt', 'calendar_dates.txt'];
-    const optional = ['office_jp.txt', 'translations.txt', 'shapes.txt'];
+    const optional = ['office_jp.txt', 'shapes.txt'];
     const texts = {};
     let hasStopTimes = false;
+    let translationsEntry = null;
     for (const file of dir.files) {
       const base = path.basename(file.path);
       if (base === 'stop_times.txt') { hasStopTimes = true; continue; }
+      if (base === 'translations.txt') { translationsEntry = file; continue; }
       if (wanted.includes(base) || optional.includes(base)) {
         texts[base] = (await file.buffer()).toString('utf8');
       }
+    }
+    // translations.txt は巨大な事業者がある（京王約59MB）ため、停留所名の
+    // 読み・英語名だけをストリームで抽出して小さなCSVに再構成する。
+    if (translationsEntry) {
+      const kept = [];
+      let header = null;
+      await streamLines(translationsEntry.stream(), (line) => {
+        if (!header) { header = line.replace(/^\uFEFF/, ''); kept.push(header); return; }
+        if (line.startsWith('stops,stop_name,ja-Hrkt,') || line.startsWith('stops,stop_name,en,')) kept.push(line);
+      });
+      if (kept.length > 1) texts['translations.txt'] = kept.join('\n');
     }
     for (const name of wanted) {
       if (!texts[name]) throw new Error(`GTFS zip missing ${name}`);
@@ -277,7 +291,7 @@ class GtfsData {
       const byPrefix = new Map(); // prefix -> { name, latSum, lonSum, n, children: [] }
       for (const s of stopRows) {
         if (s.parent_station || s.location_type === '1') continue;
-        const prefix = s.stop_id.split('_')[0];
+        const prefix = s.stop_id.split(this.parentSeparator)[0];
         let g = byPrefix.get(prefix);
         if (!g) { g = { name: s.stop_name || prefix, latSum: 0, lonSum: 0, n: 0, children: [] }; byPrefix.set(prefix, g); }
         const c = stopCoords.get(s.stop_id);
@@ -634,6 +648,16 @@ class GtfsData {
           else if (last === termA) trip.direction = '1';
         }
       }
+    }
+
+    // ---- 行先表示が空の便（京王バス等）は終着停留所名を行先にする ----
+    for (let ti = 0; ti < tripIds.length; ti++) {
+      const trip = trips.get(tripIds[ti]);
+      if (trip.headsign) continue;
+      const end = tripStopStart[ti + 1];
+      if (end - tripStopStart[ti] < 1) continue;
+      const lastId = stopIds[tsStopIdx[end - 1]];
+      trip.headsign = stopNames.get(lastId) || '';
     }
 
     // ---- 親停留所→通る系統（検索・一覧用） ----

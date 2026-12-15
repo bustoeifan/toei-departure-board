@@ -126,8 +126,9 @@ function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 // 事業者（都営バス／横浜市営バス）
-const currentOp = new URLSearchParams(location.search).get('op') === 'yokohama' ? 'yokohama' : 'toei';
-const operatorName = currentOp === 'yokohama' ? '横浜市営バス' : '都営バス';
+const OPERATOR_NAMES = { toei: '都営バス', yokohama: '横浜市営バス', seibu: '西武バス', keio: '京王バス', kanto: '関東バス' };
+const currentOp = OPERATOR_NAMES[new URLSearchParams(location.search).get('op')] ? new URLSearchParams(location.search).get('op') : 'toei';
+const operatorName = OPERATOR_NAMES[currentOp];
 function opQuery(extra) {
   const q = new URLSearchParams(extra || {});
   if (currentOp !== 'toei') q.set('op', currentOp);
@@ -135,12 +136,12 @@ function opQuery(extra) {
   return str ? `?${str}` : '';
 }
 (function initOperatorChrome() {
-  if (currentOp !== 'yokohama') return;
-  document.title = '系統情報（停留所・時刻表・運行中車両） | 横浜市営バス発車標';
+  if (currentOp === 'toei') return;
+  document.title = `系統情報（停留所・時刻表・運行中車両） | ${operatorName}発車標`;
   const home = document.getElementById('siteHomeLink');
-  if (home) { home.textContent = '横浜市営バス発車標'; home.href = '/?op=yokohama'; }
+  if (home) { home.textContent = `${operatorName}発車標`; home.href = `/?op=${currentOp}`; }
   const top = document.getElementById('routeTopLink');
-  if (top) top.href = '/?op=yokohama';
+  if (top) top.href = `/?op=${currentOp}`;
   const note = document.getElementById('vehiclesNote');
   if (note) note.textContent = '30秒ごとに自動更新します。位置は公式GTFS-RT（車両位置）の実データです。車両の型式は「横浜市営バス全車両写真館」の公開資料を参考に作成しています。';
   const src = document.getElementById('routeFooterSource');

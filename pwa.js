@@ -84,17 +84,19 @@
 // 左側でページ・セクションの選択と文字サイズ切替ができるようにする。
 // 広い画面では常時表示、狭い画面では左上のボタンから開くドロワー。
 (function () {
-  var isYokohama = new URLSearchParams(location.search).get('op') === 'yokohama';
-  var ITEMS = isYokohama ? [
-    { label: 'トップページ', href: '/?op=yokohama', match: ['/', '/index.html'] },
-    { label: '系統から探す（営業所）', href: '/?op=yokohama#depotSection', section: 'depotSection' },
-    { label: 'エリアから探す', href: '/?op=yokohama#areaSection', section: 'areaSection' },
+  var OPERATOR_NAMES = { toei: '都営バス', yokohama: '横浜市営バス', seibu: '西武バス', keio: '京王バス', kanto: '関東バス' };
+  var currentOp = OPERATOR_NAMES[new URLSearchParams(location.search).get('op')] ? new URLSearchParams(location.search).get('op') : 'toei';
+  var isYokohama = currentOp === 'yokohama';
+  var ITEMS = currentOp !== 'toei' ? [
+    { label: 'トップページ', href: '/?op=' + currentOp, match: ['/', '/index.html'] },
+    { label: '系統から探す（営業所）', href: '/?op=' + currentOp + '#depotSection', section: 'depotSection' },
+    { label: 'エリアから探す', href: '/?op=' + currentOp + '#areaSection', section: 'areaSection' },
     { label: 'マイ発車標', href: '/my.html', match: ['/my.html'] },
-    { label: '特別車両の運用', href: '/special.html?op=yokohama', match: ['/special.html'] },
-    { label: 'バス位置情報', href: '/positions.html?op=yokohama', match: ['/positions.html'] },
+  ].concat(isYokohama ? [{ label: '特別車両の運用', href: '/special.html?op=yokohama', match: ['/special.html'] }] : []).concat([
+    { label: 'バス位置情報', href: '/positions.html?op=' + currentOp, match: ['/positions.html'] },
     { label: '要望・不具合報告', href: '/feedback.html', match: ['/feedback.html'] },
     { label: 'このサイトについて', href: '/about.html', match: ['/about.html'] },
-  ] : [
+  ]) : [
     { label: 'トップページ', href: '/', match: ['/', '/index.html'] },
     { label: '系統から探す（営業所）', href: '/#depotSection', section: 'depotSection' },
     { label: 'エリアから探す', href: '/#areaSection', section: 'areaSection' },
@@ -150,7 +152,7 @@
 
     var title = document.createElement('div');
     title.className = 'sm-title led glow-amber';
-    title.textContent = isYokohama ? '横浜市営バス発車標' : '都営バス発車標';
+    title.textContent = OPERATOR_NAMES[currentOp] + '発車標';
     nav.appendChild(title);
 
     var path = location.pathname;
