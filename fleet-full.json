@@ -464,7 +464,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "R",
-  "year": 2015
+  "year": 2015,
+  "note": "網目ルーバー"
  },
  "A636": {
   "depot": "臨海",
