@@ -84,7 +84,7 @@
 // 左側でページ・セクションの選択と文字サイズ切替ができるようにする。
 // 広い画面では常時表示、狭い画面では左上のボタンから開くドロワー。
 (function () {
-  var OPERATOR_NAMES = { toei: '都営バス', yokohama: '横浜市営バス', seibu: '西武バス', keio: '京王バス', kanto: '関東バス' };
+  var OPERATOR_NAMES = { toei: '都営バス', yokohama: '横浜市営バス', seibu: '西武バス', kawasaki: '川崎市バス', rinko: '川崎鶴見臨港バス', keio: '京王バス', kanto: '関東バス' };
   var currentOp = OPERATOR_NAMES[new URLSearchParams(location.search).get('op')] ? new URLSearchParams(location.search).get('op') : 'toei';
   var isYokohama = currentOp === 'yokohama';
   var ITEMS = currentOp !== 'toei' ? [
@@ -92,7 +92,7 @@
     { label: '系統から探す（営業所）', href: '/?op=' + currentOp + '#depotSection', section: 'depotSection' },
     { label: 'エリアから探す', href: '/?op=' + currentOp + '#areaSection', section: 'areaSection' },
     { label: 'マイ発車標', href: '/my.html', match: ['/my.html'] },
-  ].concat(isYokohama ? [{ label: '特別車両の運用', href: '/special.html?op=yokohama', match: ['/special.html'] }] : []).concat([
+  ].concat([{ label: '特別車両の運用', href: '/special.html?op=' + currentOp, match: ['/special.html'] }]).concat([
     { label: 'バス位置情報', href: '/positions.html?op=' + currentOp, match: ['/positions.html'] },
     { label: '要望・不具合報告', href: '/feedback.html', match: ['/feedback.html'] },
     { label: 'このサイトについて', href: '/about.html', match: ['/about.html'] },
