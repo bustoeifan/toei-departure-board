@@ -64,7 +64,7 @@
   <div><a id="spBack" href="/">トップページへ戻る</a></div>
 </footer>
 <script>
-const currentOp = ['yokohama','seibu'].includes(new URLSearchParams(location.search).get('op')) ? new URLSearchParams(location.search).get('op') : 'toei';
+const currentOp = ['yokohama','seibu','kawasaki','rinko'].includes(new URLSearchParams(location.search).get('op')) ? new URLSearchParams(location.search).get('op') : 'toei';
 const CATS_TOEI = [
   { key: 'eruhai', label: 'エルハイ' },
   { key: 'scania', label: '◆ スカニア' },
@@ -105,7 +105,32 @@ const CATS_SEIBU = [
   { key: 'veteran', label: '🕰 古参車' },
   { key: 'newcar', label: '✨ 新車' },
 ];
-const CATS = currentOp === 'yokohama' ? CATS_YOKOHAMA : currentOp === 'seibu' ? CATS_SEIBU : CATS_TOEI;
+const CATS_KAWASAKI = [
+  { key: 'eruhaiOld', label: 'エルハイ（旧）' },
+  { key: 'eruhaiNew', label: 'エルハイ（新）' },
+  { key: 'buruhaiNew', label: 'ブルハイ（新）' },
+  { key: 'buruhaiOld', label: 'ブルハイ（旧）' },
+  { key: 'ev', label: '⚡ EV' },
+  { key: 'mp37', label: 'MP37' },
+  { key: 'kv234l2', label: 'KV234L2' },
+  { key: 'lv234l3', label: 'LV234L3' },
+  { key: 'kv234l3', label: 'KV234L3' },
+  { key: 'veteran', label: '🕰 古参車' },
+];
+const CATS_RINKO = [
+  { key: 'buruhaiNew', label: 'ブルハイ（新）' },
+  { key: 'ev', label: '⚡ EV' },
+  { key: 'articulated', label: '連節バス' },
+  { key: 'mp35', label: 'MP35' },
+  { key: 'mp37', label: 'MP37' },
+  { key: 'lv234l2', label: 'LV234L2' },
+  { key: 'kv234l2', label: 'KV234L2' },
+  { key: 'lv234l3', label: 'LV234L3' },
+  { key: 'kv234l3', label: 'KV234L3' },
+  { key: 'veteran', label: '🕰 古参車' },
+  { key: 'newcar', label: '✨ 新車' },
+];
+const CATS = currentOp === 'yokohama' ? CATS_YOKOHAMA : currentOp === 'seibu' ? CATS_SEIBU : currentOp === 'kawasaki' ? CATS_KAWASAKI : currentOp === 'rinko' ? CATS_RINKO : CATS_TOEI;
 let data = null;
 let active = new URLSearchParams(location.search).get('cat') || CATS[0].key;
 if (!CATS.some((c) => c.key === active)) active = CATS[0].key;
@@ -122,6 +147,16 @@ if (currentOp === 'seibu') {
   document.getElementById('spLead').textContent = '30秒ごとに自動更新します。';
   document.getElementById('spSource').textContent = 'データ出典：西武バス「西武バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式・所属営業所データは、管理人の許可を得て「西武バス車両wiki」の公開資料を参考に作成しています。';
   document.getElementById('spBack').href = '/?op=seibu';
+}
+if (currentOp === 'kawasaki' || currentOp === 'rinko') {
+  const opName = currentOp === 'kawasaki' ? '川崎市バス' : '川崎鶴見臨港バス';
+  document.title = `特別車両の運用（${opName}） | 都営バス発車標`;
+  document.getElementById('spSub').textContent = `${opName}のエルハイ・ブルハイ・EV・MP35・MP37・LV234・KV234・古参車・新車が、今どの系統に入っているか`;
+  document.getElementById('spLead').textContent = '30秒ごとに自動更新します。';
+  document.getElementById('spSource').textContent = currentOp === 'kawasaki'
+    ? 'データ出典：川崎市バス「GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式・所属営業所データは「引用元：川崎市バスwiki」の公開資料を参考に作成しています。'
+    : 'データ出典：川崎鶴見臨港バス「GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両データは公開資料を参考に作成しています。';
+  document.getElementById('spBack').href = `/?op=${currentOp}`;
 }
 
 function esc(s) {
@@ -152,7 +187,7 @@ function vehBadges(info) {
   if (info.makusha) badges.push('<span class="veh-badge badge-makusha">▭ 幕車</span>');
   if (model.includes('LV234Q3')) badges.push('<span class="veh-badge badge-lv234q3">Q尺LV234</span>');
   if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge badge-h2">H₂ 水素（燃料電池）</span>');
-  if (info.ev || info.maker === 'BYD' || info.maker === 'アルファバス' || model.startsWith('ZAC-')) badges.push('<span class="veh-badge badge-ev">⚡ EV</span>');
+  if (info.ev || info.maker === 'BYD' || info.maker === 'アルファバス' || info.maker === 'EVモーターズ・ジャパン' || model.startsWith('ZAC-')) badges.push('<span class="veh-badge badge-ev">⚡ EV</span>');
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge badge-scania">◆ スカニア</span>');
   const hb = hybridBadge(model, info.maker); if (hb) badges.push(`<span class="veh-badge ${hb.cls}">${hb.label}</span>`);
   if (model.includes('KX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');

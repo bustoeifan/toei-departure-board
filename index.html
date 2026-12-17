@@ -142,7 +142,7 @@ function boardUrl(stop) { return `/board${opQuery({ stop })}`; }
     if (specialEntry) specialEntry.href = `/special.html?op=${currentOp}`;
     const positionsEntry = document.getElementById('positionsEntry');
     if (positionsEntry) positionsEntry.href = `/positions.html?op=${currentOp}`;
-    if (currentOp !== 'yokohama' && currentOp !== 'seibu') {
+    if (!['yokohama','seibu','kawasaki','rinko'].includes(currentOp)) {
       const st = document.getElementById('specialTitle');
       if (st) st.hidden = true;
       if (specialEntry) specialEntry.hidden = true;

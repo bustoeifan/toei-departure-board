@@ -967,6 +967,21 @@ function seibuRunningIndex() {
   return map;
 }
 
+// 汎用：RT車両ID -> runningInfo の索引（川崎市バス・臨港バス用）
+const genericRunningIndexCaches = new Map();
+function genericRunningIndex(op) {
+  const rtKey = op.rt.updatedAt ? op.rt.updatedAt.getTime() : null;
+  const cache = genericRunningIndexCaches.get(op.id);
+  if (cache && cache.rtUpdatedAt === rtKey && rtKey !== null) return cache.map;
+  const map = new Map();
+  for (const v of op.rt.vehiclesByTrip.values()) {
+    if (v.vehicleId && !map.has(String(v.vehicleId))) map.set(String(v.vehicleId), null);
+  }
+  for (const vid of map.keys()) map.set(vid, runningInfoOf(vid, op));
+  genericRunningIndexCaches.set(op.id, { rtUpdatedAt: rtKey, map });
+  return map;
+}
+
 // ===== 過去の運行記録（Supabase、環境変数が設定されている場合のみ） =====
 // SUPABASE_URL / SUPABASE_SERVICE_KEY が未設定なら完全なno-op。
 // テーブル vehicle_history のDDL案は DEPLOY.md を参照。
@@ -1407,6 +1422,53 @@ const server = http.createServer(async (req, res) => {
         }
         sendJson(res, 200, {
           op: 'seibu',
+          categories,
+          generatedAt: new Date().toISOString(),
+          rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null,
+        });
+        return;
+      }
+      if (['kawasaki', 'rinko'].includes(url.searchParams.get('op') || '')) {
+        const opId = url.searchParams.get('op');
+        const op = OPERATORS[opId];
+        const fleet = opId === 'kawasaki' ? FLEET_KAWASAKI : FLEET_RINKO;
+        const running = genericRunningIndex(op);
+        const serialOf = (id) => opId === 'kawasaki' ? id.split('-').pop() : id.slice(-3);
+        const cats = {
+          eruhaiOld: (info) => /^(QQG|QSG)-/.test(info.model || '') && (info.model || '').includes('LV'),
+          eruhaiNew: (info) => (info.model || '').includes('HL2ANBD'),
+          buruhaiNew: (info) => (info.model || '').includes('HL2ANBP') || (info.model || '').includes('HL2ASBP'),
+          buruhaiOld: (info) => (info.model || '').includes('HU8J'),
+          ev: (info) => info.maker === 'BYD' || info.maker === 'EVモーターズ・ジャパン' || (info.model || '').startsWith('ZAC-') || (info.model || '').includes('WSD6105') || (info.model || '').startsWith('B10A'),
+          articulated: (info) => (info.model || '').includes('KX525') || (info.model || '').includes('LX525'),
+          mp35: (info) => (info.model || '').includes('MP35'),
+          mp37: (info) => (info.model || '').includes('MP37'),
+          lv234l2: (info) => (info.model || '').includes('LV234L2'),
+          kv234l2: (info) => (info.model || '').includes('KV234L2'),
+          lv234l3: (info) => (info.model || '').includes('LV234L3'),
+          kv234l3: (info) => (info.model || '').includes('KV234L3'),
+          veteran: (info) => info.year && info.year <= 2014,
+          newcar: (info) => info.year === 2026,
+        };
+        const categories = {};
+        for (const [key, match] of Object.entries(cats)) {
+          categories[key] = Object.keys(fleet)
+            .filter((id) => fleet[id] && match(fleet[id], id))
+            .sort()
+            .map((id) => {
+              const serial = serialOf(id);
+              const run = running.get(serial) || running.get(serial.replace(/^0+/, '')) || running.get(serial.padStart(4, '0')) || null;
+              return {
+                id,
+                info: enrichFleetInfo(fleet[id]),
+                running: run
+                  ? { route: run.route, routeColor: run.routeColor, routeTextColor: run.routeTextColor, headsign: run.headsign, state: run.state, atStopName: run.atStopName, nextStopName: run.nextStopName }
+                  : null,
+              };
+            });
+        }
+        sendJson(res, 200, {
+          op: opId,
           categories,
           generatedAt: new Date().toISOString(),
           rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null,
