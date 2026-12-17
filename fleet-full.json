@@ -331,7 +331,7 @@
   "model": "QPG-LV234L3",
   "symbol": "P",
   "year": 2015,
-  "wrap": "企業告知"
+  "wrap": "SKY"
  },
  "A617": {
   "depot": "巣鴨",
@@ -699,14 +699,16 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "S",
-  "year": 2015
+  "year": 2015,
+  "wrap": "肉のたかさご"
  },
  "A671": {
   "depot": "深川",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "S",
-  "year": 2015
+  "year": 2015,
+  "wrap": "肉のたかさご"
  },
  "B700": {
   "depot": "南千住",
@@ -945,7 +947,8 @@
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
   "symbol": "P",
-  "year": 2016
+  "year": 2016,
+  "wrap": "朝日信用金庫"
  },
  "B736": {
   "depot": "巣鴨",
@@ -1093,7 +1096,9 @@
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
   "symbol": "L",
-  "year": 2016
+  "year": 2016,
+  "wrap": "すしざんまい",
+  "note": "白色LED"
  },
  "B759": {
   "depot": "江東",
@@ -1254,7 +1259,8 @@
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
   "symbol": "S",
-  "year": 2016
+  "year": 2016,
+  "wrap": "交通安全"
  },
  "B782": {
   "depot": "深川",
@@ -3013,7 +3019,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "Y",
-  "year": 2019
+  "year": 2019,
+  "wrap": "THC"
  },
  "E372": {
   "depot": "港南",
@@ -3570,7 +3577,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "R",
-  "year": 2019
+  "year": 2019,
+  "wrap": "東進"
  },
  "E460": {
   "depot": "臨海",
@@ -3614,7 +3622,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "S",
-  "year": 2019
+  "year": 2019,
+  "wrap": "東進"
  },
  "E466": {
   "depot": "深川",
@@ -4018,7 +4027,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "S",
-  "year": 2019
+  "year": 2019,
+  "wrap": "武蔵野大学"
  },
  "E541": {
   "depot": "南千住",
@@ -4647,7 +4657,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "N",
-  "year": 2020
+  "year": 2020,
+  "wrap": "リブふわ"
  },
  "F602": {
   "depot": "北",
@@ -5229,7 +5240,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2021
+  "year": 2021,
+  "wrap": "リブふわ"
  },
  "G703": {
   "depot": "深川",
@@ -9415,7 +9427,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "S",
-  "year": 2012
+  "year": 2012,
+  "wrap": "肉のたかさご"
  },
  "X275": {
   "depot": "深川",
@@ -9997,7 +10010,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "V",
-  "year": 2014
+  "year": 2014,
+  "wrap": "朝日信用金庫"
  },
  "Z553": {
   "depot": "江戸川",
@@ -10018,7 +10032,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "V",
-  "year": 2014
+  "year": 2014,
+  "wrap": "朝日信用金庫"
  },
  "Z556": {
   "depot": "江戸川",
@@ -10032,7 +10047,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "V",
-  "year": 2014
+  "year": 2014,
+  "wrap": "朝日信用金庫"
  },
  "Z558": {
   "depot": "江戸川",
