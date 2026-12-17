@@ -64,6 +64,9 @@ function loadFleetFile(name) {
 const FLEET_KEIO = loadFleetFile('fleet-keio.json');
 const FLEET_SEIBU = loadFleetFile('fleet-seibu.json');
 const FLEET_KANTO = loadFleetFile('fleet-kanto.json');
+// 川崎市バス：川崎市バスWiki（出典明記で自由使用可と明記）。臨港バス：複数公開資料の事実データ。
+const FLEET_KAWASAKI = loadFleetFile('fleet-kawasaki.json');
+const FLEET_RINKO = loadFleetFile('fleet-rinko.json');
 const KEIO_FLEET_ENABLED = process.env.KEIO_FLEET_ENABLED === '1';
 const KANTO_FLEET_ENABLED = process.env.KANTO_FLEET_ENABLED === '1';
 const SEIBU_FLEET_ENABLED = process.env.SEIBU_FLEET_ENABLED !== '0';
@@ -79,13 +82,25 @@ for (const [number, info] of Object.entries(FLEET_KANTO)) {
   const digits = number.replace(/^[A-Za-z]/, '');
   if (!kantoByDigits.has(digits)) kantoByDigits.set(digits, { number, info });
 }
+// 川崎市バスRT車両IDは局番の数字部分のみのため、数字→局番の逆引き表を作る
+const kawasakiByDigits = new Map();
+for (const [number, info] of Object.entries(FLEET_KAWASAKI)) {
+  const digits = number.split('-').pop();
+  if (!kawasakiByDigits.has(digits)) kawasakiByDigits.set(digits, { number, info });
+}
+// 臨港バスRT車両IDは固有番号（ゼロ埋め）のため、固有番号→社番の逆引き表を作る
+const rinkoBySerial = new Map();
+for (const [number, info] of Object.entries(FLEET_RINKO)) {
+  const serial = number.slice(-3);
+  if (!rinkoBySerial.has(serial)) rinkoBySerial.set(serial, { number, info });
+}
 // バッジ判定用フラグ付与と、⭐特別塗装バッジに適さない備考の整理。
 // note は特別塗装等の表示用に残し、それ以外は noteText に退避する。
 function enrichFleetInfo(info) {
   if (!info) return null;
   const out = { ...info };
   const model = out.model || '';
-  if (out.maker === 'BYD' || out.maker === 'アルファバス' || model.startsWith('ZAC-')) out.ev = true;
+  if (out.maker === 'BYD' || out.maker === 'アルファバス' || out.maker === 'EVモーターズ・ジャパン' || model.startsWith('ZAC-') || model.includes('WSD6105') || model.startsWith('B10A')) out.ev = true;
   if (model.includes('MUM') || model.includes('ZBC-LV828')) out.hydrogen = true;
   if (model.includes('KX525') || model.includes('LX525')) out.articulated = true;
   if (model.includes('HL2A') || model.includes('LX525')) out.hybrid = true;
@@ -301,6 +316,71 @@ const OPERATORS = {
         return;
       }
       const url = odptUrl('https://api.odpt.org/api/v4/files/odpt/KantoBus/AllLines.zip?date=current');
+      if (!url) throw new Error('ODPT_KEY not set');
+      await this.gtfs.loadFromZipBuffer(await fetchBuffer(url));
+    },
+  },
+  kawasaki: {
+    id: 'kawasaki',
+    name: '川崎市バス',
+    gtfs: new GtfsData([], { parentGrouping: 'prefix', parentSeparator: '_', useRouteDepots: false, translationsByValue: true,
+      routeColorOverride: () => ({ color: '#ffb000', textColor: '#000000' }),
+    }),
+    rt: new RtFeed(
+      () => odptUrl('https://api.odpt.org/api/v4/gtfs/realtime/odpt_TransportationBureau_CityOfKawasaki_AllLines_vehicle'),
+      { tripUpdateUrl: () => odptUrl('https://api.odpt.org/api/v4/gtfs/realtime/odpt_TransportationBureau_CityOfKawasaki_AllLines_trip_update') },
+    ),
+    majorStops: [
+      { slug: 'kawasaki-eki', name: '川崎駅', parentStopId: '94', note: '川崎市バス', area: '川崎市バス' },
+      { slug: 'kawasaki-eki-nishiguchi', name: '川崎駅西口', parentStopId: '95', note: '川崎市バス', area: '川崎市バス' },
+      { slug: 'mizonokuchi-eki-mae', name: '溝口駅前', parentStopId: '433', note: '川崎市バス', area: '川崎市バス' },
+      { slug: 'noborito-eki', name: '登戸駅（生田緑地口）', parentStopId: '362', note: '川崎市バス', area: '川崎市バス' },
+      { slug: 'miyamaedaira-eki', name: '宮前平駅', parentStopId: '461', note: '川崎市バス', area: '川崎市バス' },
+    ],
+    vehicleDisplay(rawId) {
+      const hit = kawasakiByDigits.get(String(rawId).replace(/^0+/, '') || String(rawId)) || kawasakiByDigits.get(String(rawId));
+      if (hit) return { displayId: hit.number, info: enrichFleetInfo(hit.info) };
+      return { displayId: rawId, info: null };
+    },
+    loading: null,
+    async load() {
+      if (process.env.KAWASAKI_GTFS_ZIP_PATH) {
+        await this.gtfs.loadFromZipBuffer(fs.readFileSync(process.env.KAWASAKI_GTFS_ZIP_PATH));
+        return;
+      }
+      const url = odptUrl('https://api.odpt.org/api/v4/files/odpt/TransportationBureau_CityOfKawasaki/AllLines.zip?date=current');
+      if (!url) throw new Error('ODPT_KEY not set');
+      await this.gtfs.loadFromZipBuffer(await fetchBuffer(url));
+    },
+  },
+  rinko: {
+    id: 'rinko',
+    name: '川崎鶴見臨港バス',
+    gtfs: new GtfsData([], { parentGrouping: 'prefix', parentSeparator: '_', useRouteDepots: false, translationsByValue: true }),
+    rt: new RtFeed(
+      () => odptUrl('https://api.odpt.org/api/v4/gtfs/realtime/odpt_KawasakiTsurumiRinkoBus_allrinko_vehicle'),
+      { tripUpdateUrl: () => odptUrl('https://api.odpt.org/api/v4/gtfs/realtime/odpt_KawasakiTsurumiRinkoBus_allrinko_trip_update') },
+    ),
+    majorStops: [
+      { slug: 'kawasaki-eki-mae', name: '川崎駅前', parentStopId: '10', note: '川崎鶴見臨港バス', area: '川崎鶴見臨港バス' },
+      { slug: 'kawasaki-eki-nishiguchi', name: '川崎駅西口', parentStopId: '1510', note: '川崎鶴見臨港バス', area: '川崎鶴見臨港バス' },
+      { slug: 'tsurumi-eki-nishiguchi', name: '鶴見駅西口', parentStopId: '2510', note: '川崎鶴見臨港バス', area: '川崎鶴見臨港バス' },
+      { slug: 'tsurumi-eki-higashiguchi', name: '鶴見駅東口', parentStopId: '3240', note: '川崎鶴見臨港バス', area: '川崎鶴見臨港バス' },
+      { slug: 'hamakawasaki-eki-mae', name: '浜川崎駅前', parentStopId: '170', note: '川崎鶴見臨港バス', area: '川崎鶴見臨港バス' },
+    ],
+    vehicleDisplay(rawId) {
+      const serial = String(rawId).padStart(3, '0').slice(-3);
+      const hit = rinkoBySerial.get(serial);
+      if (hit) return { displayId: hit.number, info: enrichFleetInfo(hit.info) };
+      return { displayId: rawId, info: null };
+    },
+    loading: null,
+    async load() {
+      if (process.env.RINKO_GTFS_ZIP_PATH) {
+        await this.gtfs.loadFromZipBuffer(fs.readFileSync(process.env.RINKO_GTFS_ZIP_PATH));
+        return;
+      }
+      const url = odptUrl('https://api.odpt.org/api/v4/files/odpt/KawasakiTsurumiRinkoBus/allrinko.zip?date=current');
       if (!url) throw new Error('ODPT_KEY not set');
       await this.gtfs.loadFromZipBuffer(await fetchBuffer(url));
     },
