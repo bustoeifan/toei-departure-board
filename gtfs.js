@@ -1069,9 +1069,7 @@ class GtfsData {
         if (!cur || p.count > cur.count || (p.count === cur.count && p.length > cur.length)) bestByHeadsign.set(h, p);
       }
       const chosen = [...bestByHeadsign.entries()]
-        .filter(([, p]) => p.count >= Math.max(3, totalDir * 0.03))
-        .sort((a, b) => b[1].count - a[1].count)
-        .slice(0, 4);
+        .sort((a, b) => b[1].count - a[1].count);
       if (!chosen.length) continue;
       for (const [headsign, best] of chosen) {
       let shapeId = '';
