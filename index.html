@@ -140,13 +140,13 @@ function boardUrl(stop) { return `/board${opQuery({ stop })}`; }
     if (specialEntry) specialEntry.href = `/special.html?op=${currentOp}`;
     const positionsEntry = document.getElementById('positionsEntry');
     if (positionsEntry) positionsEntry.href = `/positions.html?op=${currentOp}`;
-    if (currentOp !== 'yokohama') {
+    if (currentOp !== 'yokohama' && currentOp !== 'seibu') {
       const st = document.getElementById('specialTitle');
       if (st) st.hidden = true;
       if (specialEntry) specialEntry.hidden = true;
     }
     const specialNote = document.getElementById('specialEntryNote');
-    if (specialNote) specialNote.textContent = '横浜市営バスのエルハイ（旧）・ブルハイ（旧）・LV234L2・KV234L2・幕車・水素・連接バス・ラッピング・LKG-MP37・LV234L3・KV234L3・Q尺ワンステLV234が、今どの系統に入っているか切り替えて確認できます';
+    if (specialNote) specialNote.textContent = currentOp === 'seibu' ? '西武バスのエルハイ（新）・ブルハイ（新旧）・EV・MP35・MP37・LV234L3・古参車・新車が、今どの系統に入っているか切り替えて確認できます' : '横浜市営バスのエルハイ（旧）・ブルハイ（旧）・LV234L2・KV234L2・幕車・水素・連接バス・ラッピング・LKG-MP37・LV234L3・KV234L3・Q尺ワンステLV234が、今どの系統に入っているか切り替えて確認できます';
     const src = document.getElementById('footerSource');
     if (src) src.textContent = currentOp === 'yokohama' ? 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式は「横浜市営バス全車両写真館」の公開資料を参考に作成しています。実際の運行状況は横浜市交通局の公式情報をご確認ください。' : `データ出典：${operatorName}「GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。実際の運行状況は${operatorName}の公式情報をご確認ください。`;
   }

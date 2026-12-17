@@ -872,6 +872,21 @@ function yokohamaRunningIndex() {
   return map;
 }
 
+// 西武バス用：RT車両ID（固有番号）-> runningInfo の索引。RT更新ごとに作る。
+let seibuRunningIndexCache = { rtUpdatedAt: null, map: new Map() };
+function seibuRunningIndex() {
+  const op = OPERATORS.seibu;
+  const rtKey = op.rt.updatedAt ? op.rt.updatedAt.getTime() : null;
+  if (seibuRunningIndexCache.rtUpdatedAt === rtKey && rtKey !== null) return seibuRunningIndexCache.map;
+  const map = new Map();
+  for (const v of op.rt.vehiclesByTrip.values()) {
+    if (v.vehicleId && !map.has(String(v.vehicleId))) map.set(String(v.vehicleId), null);
+  }
+  for (const serial of map.keys()) map.set(serial, runningInfoOf(serial, op));
+  seibuRunningIndexCache = { rtUpdatedAt: rtKey, map };
+  return map;
+}
+
 // ===== 過去の運行記録（Supabase、環境変数が設定されている場合のみ） =====
 // SUPABASE_URL / SUPABASE_SERVICE_KEY が未設定なら完全なno-op。
 // テーブル vehicle_history のDDL案は DEPLOY.md を参照。
@@ -1274,6 +1289,44 @@ const server = http.createServer(async (req, res) => {
         }
         sendJson(res, 200, {
           op: 'yokohama',
+          categories,
+          generatedAt: new Date().toISOString(),
+          rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null,
+        });
+        return;
+      }
+      if ((url.searchParams.get('op') || '') === 'seibu') {
+        const op = OPERATORS.seibu;
+        const running = seibuRunningIndex();
+        const cats = {
+          eruhaiNew: (info) => (info.model || '').includes('HL2ANBD'),
+          buruhaiNew: (info) => (info.model || '').includes('HL2ANBP'),
+          buruhaiOld: (info) => (info.model || '').includes('HU8J'),
+          ev: (info) => info.maker === 'BYD' || info.maker === 'アルファバス' || (info.model || '').startsWith('ZAC-'),
+          mp35: (info) => (info.model || '').includes('MP35'),
+          mp37: (info) => (info.model || '').includes('MP37'),
+          lv234l3: (info) => (info.model || '').includes('LV234L3'),
+          veteran: (info) => info.year && info.year <= 2014,
+          newcar: (info) => info.year === 2026,
+        };
+        const categories = {};
+        for (const [key, match] of Object.entries(cats)) {
+          categories[key] = Object.keys(FLEET_SEIBU)
+            .filter((id) => FLEET_SEIBU[id] && match(FLEET_SEIBU[id], id))
+            .sort()
+            .map((id) => {
+              const run = running.get(id.split('-').pop()) || null;
+              return {
+                id,
+                info: enrichFleetInfo(FLEET_SEIBU[id]),
+                running: run
+                  ? { route: run.route, routeColor: run.routeColor, routeTextColor: run.routeTextColor, headsign: run.headsign, state: run.state, atStopName: run.atStopName, nextStopName: run.nextStopName }
+                  : null,
+              };
+            });
+        }
+        sendJson(res, 200, {
+          op: 'seibu',
           categories,
           generatedAt: new Date().toISOString(),
           rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null,
