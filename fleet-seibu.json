@@ -1,0 +1,5329 @@
+{
+ "1027": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "2TG-MS06GP"
+ },
+ "1028": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "2TG-MS06GP"
+ },
+ "1193": {
+  "depot": "新座",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FM"
+ },
+ "1287": {
+  "depot": "川越",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FM"
+ },
+ "1288": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FM"
+ },
+ "1389": {
+  "depot": "狭山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FM"
+ },
+ "1443": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "QRG-RU1ESBJ"
+ },
+ "1444": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "QRG-RU1ESBJ"
+ },
+ "1447": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "QRG-RU1ESBJ"
+ },
+ "1450": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "QRG-RU1ESBJ"
+ },
+ "1451": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "QRG-RU1ESBJ"
+ },
+ "1452": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "2TG-MS06GP"
+ },
+ "1453": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "2TG-MS06GP"
+ },
+ "1561": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "QRG-RU1ESBJ"
+ },
+ "1562": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "QRG-RU1ESBJ"
+ },
+ "1563": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "QRG-RU1ESBJ"
+ },
+ "1564": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "QRG-RU1ESBJ"
+ },
+ "1565": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "QRG-RU1ESBJ"
+ },
+ "1573": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "2TG-MS06GP"
+ },
+ "1574": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "2TG-MS06GP"
+ },
+ "1575": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "2TG-MS06GP"
+ },
+ "1576": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "2TG-MS06GP"
+ },
+ "1672": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QRG-MS96VP"
+ },
+ "1677": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "QRG-RU1ESBJ"
+ },
+ "1679": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2PG-RU1ASDJ"
+ },
+ "1680": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2PG-RU1ASDJ"
+ },
+ "1681": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2PG-RU1ASDJ"
+ },
+ "1682": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2PG-RU1ASDJ"
+ },
+ "1730": {
+  "depot": "所沢",
+  "maker": "UDトラックス",
+  "model": "PB-RM360GAN"
+ },
+ "1731": {
+  "depot": "所沢",
+  "maker": "UDトラックス",
+  "model": "PB-RM360GAN"
+ },
+ "1736": {
+  "depot": "飯能",
+  "maker": "UDトラックス",
+  "model": "KC-UA460HSN",
+  "note": "幕式3ドア"
+ },
+ "1779": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "QRG-RU1ESBJ"
+ },
+ "1783": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QTG-MS96VP"
+ },
+ "1791": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QTG-MS96VP"
+ },
+ "1792": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QTG-MS96VP"
+ },
+ "1804": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2TG-RU1ASDJ"
+ },
+ "1810": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-RU1ESDJ"
+ },
+ "1813": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-RU1ESDJ"
+ },
+ "1834": {
+  "depot": "滝山",
+  "maker": "三菱ふそう",
+  "model": "PKG-AP35UM"
+ },
+ "1873": {
+  "depot": "本社",
+  "maker": "いすゞ",
+  "model": "KC-LV280Q",
+  "note": "教習車"
+ },
+ "1886": {
+  "depot": "練馬",
+  "maker": "日野",
+  "model": "BJG-HU8JLFP"
+ },
+ "1889": {
+  "depot": "本社",
+  "maker": "いすゞ",
+  "model": "KC-LV280Q",
+  "note": "教習車"
+ },
+ "1932": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "PKG-AP35UM"
+ },
+ "1935": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "PKG-AP35UM"
+ },
+ "A0-126": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020
+ },
+ "A0-127": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-137": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-138": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-139": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2020
+ },
+ "A0-140": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020
+ },
+ "A0-143": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-144": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2020
+ },
+ "A0-147": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-148": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-152": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2020
+ },
+ "A0-154": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-156": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2020
+ },
+ "A0-157": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2020
+ },
+ "A0-158": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-159": {
+  "depot": "滝山",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020
+ },
+ "A0-161": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-162": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2020,
+  "note": "にじバス"
+ },
+ "A0-165": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2020,
+  "note": "はなバス"
+ },
+ "A0-167": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020,
+  "note": "S-tory初号車（エアロスター）"
+ },
+ "A0-171": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020,
+  "note": "S-tory初号車（エルガ）"
+ },
+ "A0-174": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-175": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-176": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020
+ },
+ "A0-177": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020
+ },
+ "A0-178": {
+  "depot": "飯能",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020
+ },
+ "A0-179": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020
+ },
+ "A0-180": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-181": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2020
+ },
+ "A0-182": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2020
+ },
+ "A0-183": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2020
+ },
+ "A0-184": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020
+ },
+ "A0-185": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020
+ },
+ "A0-186": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-187": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-189": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-190": {
+  "depot": "飯能",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020
+ },
+ "A0-192": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020
+ },
+ "A0-193": {
+  "depot": "滝山",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020
+ },
+ "A0-194": {
+  "depot": "飯能",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2020
+ },
+ "A0-195": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020,
+  "note": "型式・年式要確認（出典表記2RG）"
+ },
+ "A0-196": {
+  "depot": "所沢",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2020,
+  "note": "ところバス"
+ },
+ "A0-198": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-199": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-205": {
+  "depot": "所沢",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2020,
+  "note": "ところバス"
+ },
+ "A0-206": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2020
+ },
+ "A0-208": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2020
+ },
+ "A0-209": {
+  "depot": "所沢",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2020,
+  "note": "ところバス"
+ },
+ "A0-210": {
+  "depot": "所沢",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2020,
+  "note": "ところバス"
+ },
+ "A0-211": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2020
+ },
+ "A0-215": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2020,
+  "note": "グリーンロードバス"
+ },
+ "A0-216": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2020
+ },
+ "A0-217": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2020
+ },
+ "A0-220": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2020
+ },
+ "A0-221": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2020
+ },
+ "A0-223": {
+  "depot": "練馬",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2020
+ },
+ "A0-224": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2020
+ },
+ "A0-225": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2020
+ },
+ "A1-226": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2021,
+  "note": "みどりバス"
+ },
+ "A1-227": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2021,
+  "note": "みどりバス"
+ },
+ "A1-228": {
+  "depot": "狭山",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2021,
+  "note": "てぃーろーど"
+ },
+ "A1-229": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2021,
+  "note": "みどりバス"
+ },
+ "A1-230": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2021,
+  "note": "みどりバス"
+ },
+ "A1-231": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2021,
+  "note": "はなバス"
+ },
+ "A1-232": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2021,
+  "note": "にじバス"
+ },
+ "A1-234": {
+  "depot": "練馬",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2021
+ },
+ "A1-235": {
+  "depot": "練馬",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2021
+ },
+ "A1-236": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2021
+ },
+ "A1-237": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2021,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A1-238": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2021
+ },
+ "A1-239": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2021
+ },
+ "A1-240": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2021
+ },
+ "A1-243": {
+  "depot": "飯能",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2021
+ },
+ "A1-244": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2021
+ },
+ "A1-245": {
+  "depot": "滝山",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2021
+ },
+ "A1-246": {
+  "depot": "新座",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2021
+ },
+ "A1-248": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2021
+ },
+ "A1-250": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2021,
+  "note": "はなバス"
+ },
+ "A1-251": {
+  "depot": "滝山",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2021
+ },
+ "A1-252": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2021
+ },
+ "A1-254": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2021
+ },
+ "A1-256": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2021
+ },
+ "A1-257": {
+  "depot": "狭山",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2021,
+  "note": "茶の花号"
+ },
+ "A1-561": {
+  "depot": "所沢",
+  "maker": "UDトラックス",
+  "model": "BDG-RX6JFBA",
+  "year": 2001,
+  "note": "ところバス"
+ },
+ "A1-565": {
+  "depot": "所沢",
+  "maker": "UDトラックス",
+  "model": "BDG-RX6JFBA",
+  "year": 2001,
+  "note": "ところバス"
+ },
+ "A1-575": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP37FK",
+  "year": 2011
+ },
+ "A2-260": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2022,
+  "note": "みどりバス"
+ },
+ "A2-261": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2022,
+  "note": "みどりバス"
+ },
+ "A2-262": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2022,
+  "note": "みどりバス"
+ },
+ "A2-263": {
+  "depot": "所沢",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2022,
+  "note": "ところバス"
+ },
+ "A2-264": {
+  "depot": "所沢",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2022,
+  "note": "ところバス"
+ },
+ "A2-266": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2022
+ },
+ "A2-268": {
+  "depot": "立川",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2022
+ },
+ "A2-270": {
+  "depot": "新座",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2022
+ },
+ "A2-271": {
+  "depot": "新座",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2022
+ },
+ "A2-272": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2022,
+  "note": "グリーンロードバス"
+ },
+ "A2-273": {
+  "depot": "狭山",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2022,
+  "note": "てぃーろーど"
+ },
+ "A2-274": {
+  "depot": "新座",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2022,
+  "note": "きよバス"
+ },
+ "A2-275": {
+  "depot": "新座",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2022
+ },
+ "A2-276": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2022,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A2-277": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2022,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A2-278": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2022,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A2-279": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2022,
+  "note": "みどりバス"
+ },
+ "A2-280": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-283": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-284": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-286": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-292": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-293": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-295": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-296": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-297": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-301": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-302": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-304": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-308": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-309": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-310": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-312": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-3126": {
+  "depot": "本社",
+  "maker": "UDトラックス",
+  "model": "KK-RX4JFEA",
+  "year": 2002,
+  "note": "教習車"
+ },
+ "A2-316": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-318": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-319": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-320": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-322": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-325": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2022
+ },
+ "A2-326": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-327": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-329": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-332": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-335": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-336": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-338": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2022
+ },
+ "A2-339": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2022
+ },
+ "A2-385": {
+  "depot": "新座",
+  "maker": "BYD",
+  "model": "BYD-K8"
+ },
+ "A2-386": {
+  "depot": "新座",
+  "maker": "BYD",
+  "model": "BYD-K8",
+  "year": 2022,
+  "note": "EV（大型電気バス）"
+ },
+ "A2-655": {
+  "depot": "狭山",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP37FK",
+  "year": 2012
+ },
+ "A2-704": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2012
+ },
+ "A2-750": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2012,
+  "note": "イオンモール東久留米シャトル"
+ },
+ "A2-804": {
+  "depot": "所沢",
+  "maker": "UDトラックス",
+  "model": "KK-RX4JFEA",
+  "year": 2002,
+  "note": "コミバス予備"
+ },
+ "A3-11": {
+  "depot": "立川",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A3-3": {
+  "depot": "本社",
+  "maker": "いすゞ",
+  "model": "KC-RU4FSCB",
+  "year": 1993,
+  "note": "教習車"
+ },
+ "A3-313": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2013,
+  "note": "コミバス予備"
+ },
+ "A3-314": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2013,
+  "note": "コミバス予備"
+ },
+ "A3-340": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2023
+ },
+ "A3-341": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-343": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-344": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2023
+ },
+ "A3-345": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-346": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-348": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-351": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-353": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-354": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2023
+ },
+ "A3-355": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2023
+ },
+ "A3-356": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-357": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-358": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-359": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-360": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-361": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2023
+ },
+ "A3-363": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2023
+ },
+ "A3-364": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-365": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-366": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-371": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-372": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-374": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-379": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N3",
+  "year": 2023
+ },
+ "A3-380": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2023
+ },
+ "A3-381": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2023
+ },
+ "A3-387": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-388": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-389": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-391": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-392": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-393": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-394": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-395": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-396": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-397": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-402": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-404": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-405": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-406": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-409": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-410": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-411": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-414": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-415": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-419": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-430": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-431": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-435": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-440": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-443": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-446": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-448": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-450": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-451": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2023
+ },
+ "A3-455": {
+  "depot": "滝山",
+  "maker": "アルファバス",
+  "model": "ECITY-L10",
+  "year": 2023,
+  "note": "EV"
+ },
+ "A3-456": {
+  "depot": "滝山",
+  "maker": "アルファバス",
+  "model": "ECITY-L10",
+  "year": 2023,
+  "note": "EV"
+ },
+ "A3-457": {
+  "depot": "新座",
+  "maker": "BYD",
+  "model": "BYD-J6",
+  "year": 2023,
+  "note": "きよバス"
+ },
+ "A3-504": {
+  "depot": "狭山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A3-505": {
+  "depot": "狭山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A3-506": {
+  "depot": "狭山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A3-517": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A3-626": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A3-644": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A3-645": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "SDG-LR290J1",
+  "year": 2013
+ },
+ "A3-646": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A3-648": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A3-649": {
+  "depot": "飯能",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A3-653": {
+  "depot": "狭山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A3-664": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "QQG-LV234L3",
+  "year": 2013
+ },
+ "A3-671": {
+  "depot": "狭山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A3-77": {
+  "depot": "飯能",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FM",
+  "year": 2013
+ },
+ "A3-981": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A3-988": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "A4-462": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-463": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-464": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-468": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-472": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-473": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-474": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-475": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-476": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-477": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-479": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-480": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-483": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "year": 2024,
+  "note": "みどりバス"
+ },
+ "A4-486": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2024,
+  "note": "はなバス"
+ },
+ "A4-487": {
+  "depot": "狭山",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2024,
+  "note": "てぃーろーど"
+ },
+ "A4-490": {
+  "depot": "所沢",
+  "maker": "BYD",
+  "model": "BYD-J6",
+  "note": "ところバス"
+ },
+ "A4-491": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2024,
+  "note": "にじバス"
+ },
+ "A4-492": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2024,
+  "note": "グリーンロードバス"
+ },
+ "A4-493": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-495": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-496": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-497": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-498": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-499": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-507": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-508": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024
+ },
+ "A4-512": {
+  "depot": "立川",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A4-513": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-514": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-515": {
+  "depot": "練馬",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024
+ },
+ "A4-518": {
+  "depot": "練馬",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A4-519": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024
+ },
+ "A4-522": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024
+ },
+ "A4-524": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-529": {
+  "depot": "練馬",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A4-530": {
+  "depot": "練馬",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A4-531": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A4-532": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A4-533": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024,
+  "note": "エルガハイブリッド"
+ },
+ "A4-534": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-535": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A4-536": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A4-540": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-541": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-542": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-543": {
+  "depot": "練馬",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A4-544": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024,
+  "note": "エルガハイブリッド"
+ },
+ "A4-546": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024,
+  "note": "エルガハイブリッド"
+ },
+ "A4-547": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A4-549": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A4-550": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024,
+  "note": "エルガハイブリッド"
+ },
+ "A4-551": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024,
+  "note": "エルガハイブリッド"
+ },
+ "A4-552": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024,
+  "note": "エルガハイブリッド"
+ },
+ "A4-557": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024,
+  "note": "エルガハイブリッド"
+ },
+ "A4-566": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024,
+  "note": "エルガハイブリッド"
+ },
+ "A4-567": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024,
+  "note": "エルガハイブリッド"
+ },
+ "A4-570": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2SG-HL2ANBD",
+  "year": 2024,
+  "note": "エルガハイブリッド"
+ },
+ "A4-571": {
+  "depot": "立川",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2024,
+  "note": "ブルーリボンハイブリッド"
+ },
+ "A4-578": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-579": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-581": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-582": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-584": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-586": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-588": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-592": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-598": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-599": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-603": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-605": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-607": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-625": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2024
+ },
+ "A4-638": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "year": 2024,
+  "note": "みどりバス"
+ },
+ "A4-675": {
+  "depot": "川越",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-677": {
+  "depot": "川越",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-679": {
+  "depot": "川越",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-680": {
+  "depot": "川越",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-686": {
+  "depot": "川越",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-690": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-691": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-692": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-697": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-698": {
+  "depot": "狭山",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2014,
+  "note": "コミバス予備"
+ },
+ "A4-699": {
+  "depot": "狭山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-700": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-703": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-709": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-710": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-712": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FM",
+  "year": 2014,
+  "note": "運用離脱"
+ },
+ "A4-713": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-716": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-719": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-720": {
+  "depot": "川越",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-721": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-722": {
+  "depot": "川越",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-723": {
+  "depot": "滝山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FM",
+  "year": 2014
+ },
+ "A4-728": {
+  "depot": "飯能",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-729": {
+  "depot": "新座",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-731": {
+  "depot": "狭山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-733": {
+  "depot": "狭山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-734": {
+  "depot": "狭山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-735": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-736": {
+  "depot": "立川",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-737": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-738": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-739": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-746": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-747": {
+  "depot": "川越",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-752": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-754": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-755": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-757": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2014
+ },
+ "A4-758": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2014,
+  "note": "運用離脱"
+ },
+ "A4-761": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2014
+ },
+ "A4-762": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2014
+ },
+ "A4-763": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QKG-LV234L3",
+  "year": 2014
+ },
+ "A4-764": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QKG-LV234L3",
+  "year": 2014
+ },
+ "A4-765": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "QKG-LV234L3",
+  "year": 2014
+ },
+ "A4-766": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2014
+ },
+ "A4-767": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2014
+ },
+ "A4-768": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2014
+ },
+ "A4-770": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2014
+ },
+ "A4-771": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "QKG-LV234L3",
+  "year": 2014
+ },
+ "A4-773": {
+  "depot": "川越",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2014
+ },
+ "A4-774": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2014
+ },
+ "A4-776": {
+  "depot": "立川",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2014
+ },
+ "A4-778": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2014,
+  "note": "ちょこバス"
+ },
+ "A4-783": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2014
+ },
+ "A4-784": {
+  "depot": "新座",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2014
+ },
+ "A4-785": {
+  "depot": "新座",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2014
+ },
+ "A5-111": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-112": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-136": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2025,
+  "note": "はなバス"
+ },
+ "A5-141": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2025,
+  "note": "はなバス"
+ },
+ "A5-145": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-15": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-155": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-16": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-160": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-163": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-164": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-166": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-168": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-17": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-188": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-203": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-204": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-207": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-212": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-213": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-214": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-218": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-219": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-233": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-253": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-258": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-265": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-267": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-269": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-28": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-291": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-337": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "ZAC-LV828L1",
+  "year": 2025,
+  "note": "EV（エルガEV）"
+ },
+ "A5-347": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "ZAC-LV828L1",
+  "year": 2025,
+  "note": "EV（エルガEV）"
+ },
+ "A5-57": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-62": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-622": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-639": {
+  "depot": "練馬",
+  "maker": "アルファバス",
+  "model": "ECITY-L10",
+  "year": 2025,
+  "note": "EV（ECITY L10）"
+ },
+ "A5-640": {
+  "depot": "練馬",
+  "maker": "アルファバス",
+  "model": "ECITY-L10",
+  "year": 2025,
+  "note": "EV（ECITY L10）"
+ },
+ "A5-641": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-657": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-662": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-666": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-67": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-673": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-674": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-676": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-683": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-687": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-688": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-689": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-694": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-695": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-696": {
+  "depot": "練馬",
+  "maker": "アルファバス",
+  "model": "ECITY-L10",
+  "year": 2025,
+  "note": "EV（ECITY L10）"
+ },
+ "A5-732": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-745": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-749": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-760": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-788": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015,
+  "note": "運用離脱"
+ },
+ "A5-790": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-792": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-793": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-794": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-795": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-796": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QKG-LV234L3",
+  "year": 2015
+ },
+ "A5-800": {
+  "depot": "所沢",
+  "maker": "BYD",
+  "model": "BYD-J6",
+  "note": "ところバス"
+ },
+ "A5-806": {
+  "depot": "新座",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-807": {
+  "depot": "新座",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-808": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QKG-LV234L3",
+  "year": 2015
+ },
+ "A5-809": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-81": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-810": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-811": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QKG-LV234L3",
+  "year": 2015
+ },
+ "A5-812": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QKG-LV234L3",
+  "year": 2015
+ },
+ "A5-813": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QKG-LV234L3",
+  "year": 2015
+ },
+ "A5-814": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2015,
+  "note": "ちょこバス"
+ },
+ "A5-815": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-816": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2025,
+  "note": "グリーンロードバス"
+ },
+ "A5-817": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2025,
+  "note": "ちょこバス"
+ },
+ "A5-818": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-820": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-822": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-824": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-825": {
+  "depot": "滝山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FM",
+  "year": 2015
+ },
+ "A5-826": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-827": {
+  "depot": "立川",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-828": {
+  "depot": "立川",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-829": {
+  "depot": "新座",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-830": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-831": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-832": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-833": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-835": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-836": {
+  "depot": "滝山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FM",
+  "year": 2015
+ },
+ "A5-837": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-838": {
+  "depot": "滝山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FM",
+  "year": 2015
+ },
+ "A5-839": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-840": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-841": {
+  "depot": "新座",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FM",
+  "year": 2015
+ },
+ "A5-843": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "QKG-LV234L3",
+  "year": 2015
+ },
+ "A5-844": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-845": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-846": {
+  "depot": "狭山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-847": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-848": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-849": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-850": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2015,
+  "note": "ちょこバス"
+ },
+ "A5-851": {
+  "depot": "立川",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-852": {
+  "depot": "立川",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-853": {
+  "depot": "新座",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-854": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-855": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-856": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2015
+ },
+ "A5-857": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-858": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-859": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2015
+ },
+ "A5-860": {
+  "depot": "新座",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FM",
+  "year": 2015
+ },
+ "A5-861": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-862": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-863": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-864": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2015
+ },
+ "A5-865": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2015
+ },
+ "A5-868": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2015
+ },
+ "A5-875": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-88": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-883": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-90": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-930": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-94": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-945": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-959": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-960": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-983": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-987": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A5-989": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2025
+ },
+ "A6-1": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-169": {
+  "depot": "新座",
+  "maker": "日野",
+  "model": "ADG-HX6JLAE",
+  "year": 2006,
+  "note": "きよバス"
+ },
+ "A6-191": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2026,
+  "note": "グリーンロードバス"
+ },
+ "A6-2": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-21": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-23": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016,
+  "note": "きいろいバス"
+ },
+ "A6-24": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-299": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-303": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-311": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-324": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-333": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-334": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-362": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-368": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-370": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-376": {
+  "depot": "練馬",
+  "maker": "アルファバス",
+  "model": "ECITY-L10"
+ },
+ "A6-377": {
+  "depot": "練馬",
+  "maker": "アルファバス",
+  "model": "ECITY-L10",
+  "year": 2026,
+  "note": "EV（ECITY L10）"
+ },
+ "A6-378": {
+  "depot": "練馬",
+  "maker": "アルファバス",
+  "model": "ECITY-L10"
+ },
+ "A6-384": {
+  "depot": "狭山",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2026,
+  "note": "茶の花号"
+ },
+ "A6-403": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-407": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-408": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-412": {
+  "depot": "所沢",
+  "maker": "BYD",
+  "model": "BYD-J6",
+  "note": "ところバス"
+ },
+ "A6-413": {
+  "depot": "新座",
+  "maker": "BYD",
+  "model": "BYD-J6",
+  "note": "きよバス"
+ },
+ "A6-418": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-432": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-433": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-439": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-441": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-447": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-452": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-453": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-459": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-460": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "year": 2026,
+  "note": "みどりバス"
+ },
+ "A6-478": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-526": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-555": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-556": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-558": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-563": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-568": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-569": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "year": 2026
+ },
+ "A6-572": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-574": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-583": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-589": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-591": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-593": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-594": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-596": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-6": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-602": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-608": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-609": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-610": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "year": 2026
+ },
+ "A6-611": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-613": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-614": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-615": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-616": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-619": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-620": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-621": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-623": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-628": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-629": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-630": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "year": 2026
+ },
+ "A6-631": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2WG-LV290N5",
+  "year": 2026
+ },
+ "A6-633": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2WG-LR290J6",
+  "year": 2026
+ },
+ "A6-634": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2WG-LV290N5",
+  "year": 2026
+ },
+ "A6-7": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-8": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-870": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-871": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-872": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-873": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "QSG-LV234L3",
+  "year": 2016,
+  "note": "エルガハイブリッド"
+ },
+ "A6-874": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-876": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-878": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FM",
+  "year": 2016
+ },
+ "A6-880": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FM",
+  "year": 2016
+ },
+ "A6-881": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-884": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FK",
+  "year": 2016
+ },
+ "A6-885": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-887": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-888": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-889": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-890": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-891": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2016,
+  "note": "はなバス"
+ },
+ "A6-892": {
+  "depot": "川越",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2016,
+  "note": "川越シャトル"
+ },
+ "A6-893": {
+  "depot": "川越",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2016,
+  "note": "川越シャトル"
+ },
+ "A6-894": {
+  "depot": "狭山",
+  "maker": "日野",
+  "model": "SDG-HX9JHBE",
+  "year": 2016,
+  "note": "茶の花号"
+ },
+ "A6-897": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FM",
+  "year": 2016
+ },
+ "A6-898": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FK",
+  "year": 2016
+ },
+ "A6-899": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-9": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-900": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-901": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-903": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-905": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-919": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-920": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-921": {
+  "depot": "立川",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-922": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-939": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-940": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-943": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-944": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-948": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-949": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-951": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-952": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-953": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-954": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-955": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-956": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-957": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-958": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-962": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-964": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-965": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-966": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-967": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016,
+  "note": "きいろいバス"
+ },
+ "A6-968": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-969": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-971": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-972": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-973": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-974": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-977": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-978": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-979": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-980": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-984": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-985": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-986": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2016
+ },
+ "A6-990": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-991": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-992": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-995": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2016
+ },
+ "A6-996": {
+  "depot": "所沢",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2016,
+  "note": "ところバス"
+ },
+ "A6-999": {
+  "depot": "所沢",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2016,
+  "note": "ところバス"
+ },
+ "A7-100": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-105": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-106": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-110": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "SKG-LR290J2",
+  "year": 2017
+ },
+ "A7-113": {
+  "depot": "川越",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2017,
+  "note": "川越シャトル"
+ },
+ "A7-114": {
+  "depot": "新座",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2017,
+  "note": "わくわく号"
+ },
+ "A7-115": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-116": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-117": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-118": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-119": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-129": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-130": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-131": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-132": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-133": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-134": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-135": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "SKG-LR290J2",
+  "year": 2017
+ },
+ "A7-146": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2017
+ },
+ "A7-149": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2017
+ },
+ "A7-150": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2017
+ },
+ "A7-151": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "SDG-HX9JHBE",
+  "year": 2017,
+  "note": "グリーンロードバス"
+ },
+ "A7-153": {
+  "depot": "立川",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2017
+ },
+ "A7-172": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2017
+ },
+ "A7-173": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2017
+ },
+ "A7-197": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2017
+ },
+ "A7-249": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2017
+ },
+ "A7-25": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-255": {
+  "depot": "新座",
+  "maker": "日野",
+  "model": "BDG-HX6JLAE",
+  "year": 2007,
+  "note": "コミバス予備"
+ },
+ "A7-26": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-285": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2017
+ },
+ "A7-289": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2017
+ },
+ "A7-290": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2017
+ },
+ "A7-294": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2017
+ },
+ "A7-298": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2017
+ },
+ "A7-30": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-300": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J3",
+  "year": 2017
+ },
+ "A7-305": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J3",
+  "year": 2017,
+  "note": "運用離脱"
+ },
+ "A7-307": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2017
+ },
+ "A7-31": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-34": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-35": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-38": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-41": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-45": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-46": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-56": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-59": {
+  "depot": "新座",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "year": 2017,
+  "note": "わくわく号"
+ },
+ "A7-60": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-64": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-78": {
+  "depot": "大宮",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-79": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-82": {
+  "depot": "大宮",
+  "maker": "日野",
+  "model": "SDG-HX9JHBE",
+  "year": 2017,
+  "note": "さいたま市コミュニティバス"
+ },
+ "A7-83": {
+  "depot": "大宮",
+  "maker": "日野",
+  "model": "SDG-HX9JHBE",
+  "year": 2017,
+  "note": "さいたま市コミュニティバス"
+ },
+ "A7-84": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-85": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-86": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-91": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A7-93": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-95": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-96": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-98": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "year": 2017
+ },
+ "A7-99": {
+  "depot": "所沢",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FK",
+  "year": 2017
+ },
+ "A8-301": {
+  "depot": "本社",
+  "maker": "UDトラックス",
+  "model": "BDG-RX6JFBA",
+  "year": 2008,
+  "note": "教習車"
+ },
+ "A8-302": {
+  "depot": "本社",
+  "maker": "UDトラックス",
+  "model": "BDG-RX6JFBA",
+  "year": 2008,
+  "note": "教習車"
+ },
+ "A8-317": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-321": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "BDG-HX6JLAE",
+  "year": 2008,
+  "note": "イオンモール東久留米シャトル"
+ },
+ "A8-323": {
+  "depot": "本社",
+  "maker": "日野",
+  "model": "BDG-HX6JHAE",
+  "year": 2008,
+  "note": "教習車"
+ },
+ "A8-328": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-369": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-382": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J3",
+  "year": 2018
+ },
+ "A8-399": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-401": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-416": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-436": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-437": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-438": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-454": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-461": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-469": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-488": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-489": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-500": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-501": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-509": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-521": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-528": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-545": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-548": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-553": {
+  "depot": "川越",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2018
+ },
+ "A8-554": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2018,
+  "note": "はなバス"
+ },
+ "A8-559": {
+  "depot": "狭山",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2018,
+  "note": "てぃーろーど"
+ },
+ "A8-564": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-576": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-577": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-595": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-618": {
+  "depot": "立川",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2018
+ },
+ "A8-632": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-650": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-665": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-711": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-725": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-726": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-781": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-786": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-787": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-789": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-797": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-801": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2018
+ },
+ "A8-802": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2018
+ },
+ "A8-803": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-819": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-834": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-882": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-895": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-896": {
+  "depot": "西原",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-904": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-907": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-908": {
+  "depot": "小平",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J3",
+  "year": 2018
+ },
+ "A8-909": {
+  "depot": "上石神井",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-910": {
+  "depot": "滝山",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-911": {
+  "depot": "滝山",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-912": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-913": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-914": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-915": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-917": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-923": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-924": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-925": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-926": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-927": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-928": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-929": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-931": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-932": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-933": {
+  "depot": "川越",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2018,
+  "note": "川越シャトル"
+ },
+ "A8-934": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-935": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2018
+ },
+ "A8-936": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A8-937": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2018
+ },
+ "A9-101": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-102": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-103": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-104": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2019
+ },
+ "A9-107": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-108": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-109": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2019
+ },
+ "A9-12": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2019,
+  "note": "みどりバス"
+ },
+ "A9-120": {
+  "depot": "立川",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2019
+ },
+ "A9-121": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-122": {
+  "depot": "飯能",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-124": {
+  "depot": "川越",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2019,
+  "note": "川越シャトル"
+ },
+ "A9-125": {
+  "depot": "川越",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2019,
+  "note": "川越シャトル"
+ },
+ "A9-13": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2019,
+  "note": "みどりバス"
+ },
+ "A9-14": {
+  "depot": "上石神井",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2019,
+  "note": "みどりバス"
+ },
+ "A9-18": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-19": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-20": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2019
+ },
+ "A9-22": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-33": {
+  "depot": "飯能",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2019
+ },
+ "A9-36": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-367": {
+  "depot": "狭山",
+  "maker": "日野",
+  "model": "BDG-HX6JHAE",
+  "year": 2009,
+  "note": "てぃーろーど"
+ },
+ "A9-37": {
+  "depot": "滝山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-375": {
+  "depot": "立川",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274KAN",
+  "year": 2009
+ },
+ "A9-39": {
+  "depot": "飯能",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2019
+ },
+ "A9-40": {
+  "depot": "飯能",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2019
+ },
+ "A9-44": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-47": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-48": {
+  "depot": "飯能",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2019
+ },
+ "A9-49": {
+  "depot": "飯能",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2019
+ },
+ "A9-5": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-50": {
+  "depot": "小平",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2019
+ },
+ "A9-51": {
+  "depot": "立川",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-52": {
+  "depot": "所沢",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-53": {
+  "depot": "狭山",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-54": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-55": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-58": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-61": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-63": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-65": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2019
+ },
+ "A9-66": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2019
+ },
+ "A9-70": {
+  "depot": "西原",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-72": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-73": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-74": {
+  "depot": "大宮",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2019
+ },
+ "A9-75": {
+  "depot": "川越",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J4",
+  "year": 2019
+ },
+ "A9-80": {
+  "depot": "小平",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2019,
+  "note": "グリーンロードバス"
+ },
+ "A9-87": {
+  "depot": "大宮",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2019,
+  "note": "さいたま市コミュニティバス"
+ },
+ "A9-89": {
+  "depot": "練馬",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2019
+ },
+ "A9-92": {
+  "depot": "西原",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N3",
+  "year": 2019
+ },
+ "A9-938": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2019
+ },
+ "A9-941": {
+  "depot": "滝山",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2019
+ },
+ "A9-946": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-947": {
+  "depot": "練馬",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-950": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-97": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2019
+ },
+ "A9-970": {
+  "depot": "立川",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "year": 2019
+ },
+ "A9-976": {
+  "depot": "滝山",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FK",
+  "year": 2019
+ },
+ "A9-982": {
+  "depot": "新座",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-993": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-994": {
+  "depot": "上石神井",
+  "maker": "いすゞ",
+  "model": "2PG-LV290N2",
+  "year": 2019
+ },
+ "A9-997": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2DG-HX9JHCE",
+  "year": 2019,
+  "note": "はなバス"
+ },
+ "A9-998": {
+  "depot": "滝山",
+  "maker": "日野",
+  "model": "2DG-HX9JLCE",
+  "year": 2019,
+  "note": "はなバス"
+ }
+}
