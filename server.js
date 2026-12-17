@@ -91,6 +91,7 @@ for (const [number, info] of Object.entries(FLEET_KAWASAKI)) {
 // 臨港バスRT車両IDは固有番号（ゼロ埋め）のため、固有番号→社番の逆引き表を作る
 const rinkoBySerial = new Map();
 for (const [number, info] of Object.entries(FLEET_RINKO)) {
+  if (/^20\d\d$/.test(number)) continue; // BRT連節は完全一致でのみ引く（BYD末尾衝突回避）
   const serial = number.slice(-3);
   if (!rinkoBySerial.has(serial)) rinkoBySerial.set(serial, { number, info });
 }
@@ -369,7 +370,9 @@ const OPERATORS = {
       { slug: 'hamakawasaki-eki-mae', name: '浜川崎駅前', parentStopId: '170', note: '川崎鶴見臨港バス', area: '川崎鶴見臨港バス' },
     ],
     vehicleDisplay(rawId) {
-      const serial = String(rawId).padStart(3, '0').slice(-3);
+      const raw = String(rawId);
+      if (FLEET_RINKO[raw]) return { displayId: raw, info: enrichFleetInfo(FLEET_RINKO[raw]) };
+      const serial = raw.padStart(3, '0').slice(-3);
       const hit = rinkoBySerial.get(serial);
       if (hit) return { displayId: hit.number, info: enrichFleetInfo(hit.info) };
       return { displayId: rawId, info: null };
@@ -1813,7 +1816,7 @@ const server = http.createServer(async (req, res) => {
     if (filePath === '/transfer') filePath = '/transfer.html';
     if (filePath === '/route') filePath = '/route.html';
     const full = path.join(__dirname, path.normalize(filePath).replace(/^([/\\])+/, ''));
-    if (!full.startsWith(__dirname) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
+    if (!full.startsWith(path.join(__dirname, 'public')) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Not Found');
       return;

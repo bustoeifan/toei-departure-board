@@ -659,18 +659,6 @@
   "model": "PKG-KV234L2",
   "year": 2010
  },
- "2A439": {
-  "depot": "塩浜",
-  "maker": "日野",
-  "model": "LKG-KV234L3",
-  "year": 2011
- },
- "2A440": {
-  "depot": "塩浜",
-  "maker": "日野",
-  "model": "LKG-KV234L3",
-  "year": 2011
- },
  "2A441": {
   "depot": "塩浜",
   "maker": "日野",
@@ -706,12 +694,6 @@
   "maker": "日野",
   "model": "QDG-KV234L3",
   "year": 2012
- },
- "2A471": {
-  "depot": "塩浜",
-  "maker": "日野",
-  "model": "QKG-KV234L3",
-  "year": 2013
  },
  "2A477": {
   "depot": "塩浜",
@@ -1402,5 +1384,23 @@
   "maker": "BYD",
   "model": "B10A01",
   "year": 2026
+ },
+ "2T439": {
+  "depot": "鶴見",
+  "maker": "日野",
+  "model": "LKG-KV234L3",
+  "year": 2011
+ },
+ "2T440": {
+  "depot": "鶴見",
+  "maker": "日野",
+  "model": "LKG-KV234L3",
+  "year": 2011
+ },
+ "2T471": {
+  "depot": "鶴見",
+  "maker": "日野",
+  "model": "QKG-KV234L3",
+  "year": 2013
  }
 }
