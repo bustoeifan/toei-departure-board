@@ -194,7 +194,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "L",
-  "year": 2015
+  "year": 2015,
+  "wrap": "かね貞"
  },
  "A598": {
   "depot": "杉並",
@@ -314,7 +315,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "P",
-  "year": 2015
+  "year": 2015,
+  "wrap": "東進"
  },
  "A615": {
   "depot": "巣鴨",
@@ -2303,7 +2305,7 @@
   "model": "2DG-LV290N2",
   "symbol": "B",
   "year": 2018,
-  "wrap": "営業案内"
+  "wrap": "高須クリニック"
  },
  "D330": {
   "depot": "渋谷",
@@ -3888,7 +3890,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "J",
-  "year": 2019
+  "year": 2019,
+  "wrap": "銀座リプロ外科"
  },
  "E523": {
   "depot": "有明",
@@ -4062,7 +4065,7 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
   "year": 2020,
-  "wrap": "燃料電池バス"
+  "wrap": "運転士募集"
  },
  "F147": {
   "depot": "江戸川",
@@ -5004,7 +5007,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "S",
-  "year": 2020
+  "year": 2020,
+  "wrap": "森本組"
  },
  "F656": {
   "depot": "深川",
@@ -9481,7 +9485,8 @@
   "maker": "いすゞ",
   "model": "QQG-LV234L3",
   "symbol": "R",
-  "year": 2012
+  "year": 2012,
+  "wrap": "朝日信用金庫"
  },
  "X294": {
   "depot": "臨海",
@@ -9496,7 +9501,8 @@
   "maker": "いすゞ",
   "model": "QQG-LV234L3",
   "symbol": "R",
-  "year": 2012
+  "year": 2012,
+  "wrap": "朝日信用金庫"
  },
  "X296": {
   "depot": "新宿",
@@ -9729,7 +9735,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "P",
-  "year": 2014
+  "year": 2014,
+  "wrap": "ケーコーポレーション"
  },
  "Z513": {
   "depot": "巣鴨",
