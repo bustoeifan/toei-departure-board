@@ -1816,7 +1816,7 @@ const server = http.createServer(async (req, res) => {
     if (filePath === '/transfer') filePath = '/transfer.html';
     if (filePath === '/route') filePath = '/route.html';
     const full = path.join(__dirname, path.normalize(filePath).replace(/^([/\\])+/, ''));
-    if (!full.startsWith(path.join(__dirname, 'public')) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
+    if (!full.startsWith(__dirname) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Not Found');
       return;
