@@ -103,7 +103,7 @@ function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 // 事業者（都営バス／横浜市営バス）
-const OPERATOR_NAMES = { toei: '都営バス', yokohama: '横浜市営バス', seibu: '西武バス', keio: '京王バス', kanto: '関東バス' };
+const OPERATOR_NAMES = { toei: '都営バス', yokohama: '横浜市営バス', seibu: '西武バス', kawasaki: '川崎市バス', rinko: '川崎鶴見臨港バス', keio: '京王バス', kanto: '関東バス' };
 const currentOp = OPERATOR_NAMES[new URLSearchParams(location.search).get('op')] ? new URLSearchParams(location.search).get('op') : 'toei';
 const operatorName = OPERATOR_NAMES[currentOp];
 function opQuery(extra) {
