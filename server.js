@@ -798,12 +798,12 @@ function buildRoutePositions(op, routeName) {
     indexByParentId: new Map(p.stops.map((s, i) => [s.parentId || s.stopId, i]).reverse()),
     vehicles: [],
   }));
-  const dirByKey = new Map(dirs.map((d) => [d.direction, d]));
+  const dirByKey = new Map(dirs.map((d) => [d.direction + '|' + d.headsign, d]));
   for (const [tripId, v] of op.rt.vehiclesByTrip) {
     if (!v.vehicleId) continue;
     const trip = op.gtfs.trips.get(tripId);
     if (!trip || !routeIds.has(trip.routeId)) continue;
-    let dir = dirByKey.get(trip.direction || '');
+    let dir = dirByKey.get((trip.direction || '') + '|' + trip.headsign) || dirs.find((d) => d.direction === (trip.direction || ''));
     const stops = op.gtfs.tripStopsList(tripId);
     if (!stops || stops.length === 0) continue;
     let target = null;

@@ -1059,14 +1059,21 @@ class GtfsData {
     const out = [];
     for (const dir of [...byDir.keys()].sort()) {
       const d = byDir.get(dir);
-      let best = null;
+      // 行き先ごとに代表パターンを選ぶ（王40丙の赤羽駅東口ゆき等、直通・区間便も方向として出す）
+      const totalDir = d.patterns.reduce((a, p) => a + p.count, 0);
+      const bestByHeadsign = new Map();
       for (const p of d.patterns) {
-        if (!best || p.count > best.count || (p.count === best.count && p.length > best.length)) best = p;
+        let h = ''; let hc = -1;
+        for (const [hh, c] of p.headsigns) { if (c > hc) { hc = c; h = hh; } }
+        const cur = bestByHeadsign.get(h);
+        if (!cur || p.count > cur.count || (p.count === cur.count && p.length > cur.length)) bestByHeadsign.set(h, p);
       }
-      if (!best) continue;
-      let headsign = '';
-      let hsCount = -1;
-      for (const [h, c] of best.headsigns) { if (c > hsCount) { hsCount = c; headsign = h; } }
+      const chosen = [...bestByHeadsign.entries()]
+        .filter(([, p]) => p.count >= Math.max(3, totalDir * 0.03))
+        .sort((a, b) => b[1].count - a[1].count)
+        .slice(0, 4);
+      if (!chosen.length) continue;
+      for (const [headsign, best] of chosen) {
       let shapeId = '';
       let shapeCount = -1;
       for (const [s, c] of best.shapeIds) { if (c > shapeCount) { shapeCount = c; shapeId = s; } }
@@ -1085,6 +1092,7 @@ class GtfsData {
         });
       }
       out.push({ direction: dir, headsign, stops, shape: this.shapePoints(shapeId) });
+      }
     }
     this.routePatternsCache.set(shortName, out);
     return out;
