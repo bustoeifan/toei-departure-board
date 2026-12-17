@@ -143,11 +143,11 @@ function vehBadges(info) {
   if (info.note) badges.push(`<span class="veh-badge badge-note">⭐ ${esc(info.note)}</span>`);
   if (info.makusha) badges.push('<span class="veh-badge badge-makusha">▭ 幕車</span>');
   if (model.includes('LV234Q3')) badges.push('<span class="veh-badge badge-lv234q3">Q尺LV234</span>');
-  if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge h2">H₂ 水素（燃料電池）</span>');
-  if (model.startsWith('ZAC-')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
+  if (info.hydrogen || model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge h2">H₂ 水素（燃料電池）</span>');
+  if (info.ev || info.maker === 'BYD' || info.maker === 'アルファバス' || model.startsWith('ZAC-')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">◆ スカニア</span>');
-  const hb = hybridBadge(model, info.maker); if (hb) badges.push(`<span class="veh-badge ${hb.cls}">${hb.label}</span>`);
-  if (model.includes('KX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
+  const hb = hybridBadge(model, info.maker); if (hb) badges.push(`<span class="veh-badge ${hb.cls}">${hb.label}</span>`); else if (info.hybrid || model.includes('LX525')) badges.push('<span class="veh-badge hybrid-generic">HYBRID</span>');
+  if (info.articulated || model.includes('KX525') || model.includes('LX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
   const wrap = info.wrap || '';
   if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') {
     badges.push(`<span class="veh-badge wrap">🎨 ラッピング：${esc(wrap)}</span>`);
@@ -164,11 +164,11 @@ function vehBadgeText(info) {
   if (info.note) parts.push(info.note);
   if (info.makusha) parts.push('幕車');
   if (model.includes('LV234Q3')) parts.push('Q尺LV234');
-  if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) parts.push('水素');
-  if (model.startsWith('ZAC-')) parts.push('EV');
+  if (info.hydrogen || model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) parts.push('水素');
+  if (info.ev || info.maker === 'BYD' || info.maker === 'アルファバス' || model.startsWith('ZAC-')) parts.push('EV');
   if (model.includes('NB4X2')) parts.push('スカニア');
-  const hb = hybridBadge(model, info.maker); if (hb) parts.push(hb.label);
-  if (model.includes('KX525')) parts.push('連節バス');
+  const hb = hybridBadge(model, info.maker); if (hb) parts.push(hb.label); else if (info.hybrid || model.includes('LX525')) parts.push('HYBRID');
+  if (info.articulated || model.includes('KX525') || model.includes('LX525')) parts.push('連節バス');
   const wrap = info.wrap || '';
   if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') parts.push(`ラッピング：${wrap}`);
   return parts.length ? `［${parts.join('・')}］` : '';
@@ -183,9 +183,9 @@ function platformBadge(code) {
 // ＋最終バッジ＋接近状況。先頭便にはカウントダウン・遅れ推定も付ける。
 function depRowHtml(d, isFirst, platformCode) {
   const veh = d.vehicleId
-    ? `<span class="dep-veh">車両 ${esc(vehLabel(d.vehicleId, d.vehicleInfo))}${d.vehicleInfo ? `（${esc(d.vehicleInfo.model)}）` : ''}${vehBadges(d.vehicleInfo)}</span>`
+    ? `<span class="dep-veh">車両 ${esc(vehLabel(d.vehicleId, d.vehicleInfo))}${d.vehicleInfo && d.vehicleInfo.model ? `（${esc(d.vehicleInfo.model)}）` : ''}${vehBadges(d.vehicleInfo)}</span>`
     : (d.vehicleEstimateId
-      ? `<span class="dep-veh est">車両 ${esc(vehLabel(d.vehicleEstimateId, d.vehicleEstimateInfo))}${d.vehicleEstimateInfo ? `（${esc(d.vehicleEstimateInfo.model)}）` : ''}（折り返し推定）${vehBadges(d.vehicleEstimateInfo)}</span>`
+      ? `<span class="dep-veh est">車両 ${esc(vehLabel(d.vehicleEstimateId, d.vehicleEstimateInfo))}${d.vehicleEstimateInfo && d.vehicleEstimateInfo.model ? `（${esc(d.vehicleEstimateInfo.model)}）` : ''}（折り返し推定）${vehBadges(d.vehicleEstimateInfo)}</span>`
       : '');
   const lastBadge = d.isLast ? '<span class="last-badge sm">最終</span>' : '';
   // 接近状況は充当車両が運行中（GTFS-RTで追跡可能）な便にのみ表示する（推定車両には付けない）
@@ -611,8 +611,8 @@ async function drawShareImage() {
       ctx.fillText(note, PAD + 210, y + DEP_H / 2);
       // 車両表示「S-M453（型式）」。折り返し推定は明記する
       let veh = '';
-      if (d.vehicleId) veh = `車両 ${vehLabel(d.vehicleId, d.vehicleInfo)}${d.vehicleInfo ? `（${d.vehicleInfo.model}）` : ''}${vehBadgeText(d.vehicleInfo)}`;
-      else if (d.vehicleEstimateId) veh = `車両 ${vehLabel(d.vehicleEstimateId, d.vehicleEstimateInfo)}${d.vehicleEstimateInfo ? `（${d.vehicleEstimateInfo.model}）` : ''}（折り返し推定）${vehBadgeText(d.vehicleEstimateInfo)}`;
+      if (d.vehicleId) veh = `車両 ${vehLabel(d.vehicleId, d.vehicleInfo)}${d.vehicleInfo && d.vehicleInfo.model ? `（${d.vehicleInfo.model}）` : ''}${vehBadgeText(d.vehicleInfo)}`;
+      else if (d.vehicleEstimateId) veh = `車両 ${vehLabel(d.vehicleEstimateId, d.vehicleEstimateInfo)}${d.vehicleEstimateInfo && d.vehicleEstimateInfo.model ? `（${d.vehicleEstimateInfo.model}）` : ''}（折り返し推定）${vehBadgeText(d.vehicleEstimateInfo)}`;
       if (veh) {
         ctx.fillStyle = d.vehicleId ? '#c9e9ff' : '#ecc987';
         ctx.font = `27px ${SANS}`;
@@ -816,9 +816,9 @@ async function showTrip(tripId, fromStopId) {
       ? `background:transparent;border:2px solid ${color};color:${color}`
       : `background:${color};color:${textColor}`;
     const veh = d.vehicleId
-      ? `<div class="trip-vehicle">充当車両：<strong>${esc(vehLabel(d.vehicleId, d.vehicleInfo))}</strong>${d.vehicleInfo ? `（${esc(d.vehicleInfo.model)}）` : ''}${vehBadges(d.vehicleInfo)}（運行中）</div>`
+      ? `<div class="trip-vehicle">充当車両：<strong>${esc(vehLabel(d.vehicleId, d.vehicleInfo))}</strong>${d.vehicleInfo && d.vehicleInfo.model ? `（${esc(d.vehicleInfo.model)}）` : ''}${vehBadges(d.vehicleInfo)}（運行中）</div>`
       : (d.vehicleEstimateId
-        ? `<div class="trip-vehicle">充当車両：<strong>${esc(vehLabel(d.vehicleEstimateId, d.vehicleEstimateInfo))}</strong>${d.vehicleEstimateInfo ? `（${esc(d.vehicleEstimateInfo.model)}）` : ''}${vehBadges(d.vehicleEstimateInfo)}（折り返し推定 ※到着した車両がそのまま発車する可能性からの推定で、確定ではありません）</div>`
+        ? `<div class="trip-vehicle">充当車両：<strong>${esc(vehLabel(d.vehicleEstimateId, d.vehicleEstimateInfo))}</strong>${d.vehicleEstimateInfo && d.vehicleEstimateInfo.model ? `（${esc(d.vehicleEstimateInfo.model)}）` : ''}${vehBadges(d.vehicleEstimateInfo)}（折り返し推定 ※到着した車両がそのまま発車する可能性からの推定で、確定ではありません）</div>`
         : '<div class="trip-vehicle">充当車両：運行開始後に分かります</div>');
     let startIdx = 0;
     if (fromStopId) {
