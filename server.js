@@ -51,6 +51,67 @@ function yokohamaEraInfo(info) {
   return era ? { ...info, era, eraEstimated: true } : info;
 }
 
+// 京王・西武・関東バス車両諸元。
+// 京王：KEIO BUS INFORMATION（keiobusinformation.web.fc2.com）由来。転載禁止明記のため
+//   許可取得まで無効（環境変数 KEIO_FLEET_ENABLED=1 で有効化）。
+// 関東：関東バス・アーカイブス「味わい」由来。事前許可制のため許可取得まで無効
+//   （環境変数 KANTO_FLEET_ENABLED=1 で有効化）。現状は2400代中心のサンプル104台。
+// 西武：Kantetsu1931 wiki（リンクフリー明記）の事実データ＋公式発表。141台のみ（約17%）。
+//   環境変数 SEIBU_FLEET_ENABLED=0 で無効化できる。
+function loadFleetFile(name) {
+  try { return JSON.parse(fs.readFileSync(path.join(__dirname, name), 'utf8')); } catch (e) { return {}; }
+}
+const FLEET_KEIO = loadFleetFile('fleet-keio.json');
+const FLEET_SEIBU = loadFleetFile('fleet-seibu.json');
+const FLEET_KANTO = loadFleetFile('fleet-kanto.json');
+const KEIO_FLEET_ENABLED = process.env.KEIO_FLEET_ENABLED === '1';
+const KANTO_FLEET_ENABLED = process.env.KANTO_FLEET_ENABLED === '1';
+const SEIBU_FLEET_ENABLED = process.env.SEIBU_FLEET_ENABLED !== '0';
+// 西武RT車両IDは固有番号のみのため、固有番号→社番の逆引き表を作る（収録141台で重複なし）
+const seibuBySerial = new Map();
+for (const [number, info] of Object.entries(FLEET_SEIBU)) {
+  const serial = number.split('-').pop();
+  if (!seibuBySerial.has(serial)) seibuBySerial.set(serial, { number, info });
+}
+// 関東RT車両IDは営業所記号なし数字のみのため、数字→社番の逆引き表を作る
+const kantoByDigits = new Map();
+for (const [number, info] of Object.entries(FLEET_KANTO)) {
+  const digits = number.replace(/^[A-Za-z]/, '');
+  if (!kantoByDigits.has(digits)) kantoByDigits.set(digits, { number, info });
+}
+// バッジ判定用フラグ付与と、⭐特別塗装バッジに適さない備考の整理。
+// note は特別塗装等の表示用に残し、それ以外は noteText に退避する。
+function enrichFleetInfo(info) {
+  if (!info) return null;
+  const out = { ...info };
+  const model = out.model || '';
+  if (out.maker === 'BYD' || out.maker === 'アルファバス' || model.startsWith('ZAC-')) out.ev = true;
+  if (model.includes('MUM') || model.includes('ZBC-LV828')) out.hydrogen = true;
+  if (model.includes('KX525') || model.includes('LX525')) out.articulated = true;
+  if (model.includes('HL2A') || model.includes('LX525')) out.hybrid = true;
+  if (out.wrap && /^(復刻塗装|京王ライナー塗装)/.test(out.wrap)) {
+    out.note = out.wrap;
+    delete out.wrap;
+  }
+  if (out.note && /ハイブリッド|電気バス|^EV|燃料電池|専用車|特定|教習|中乗り|SORA|要確認/.test(out.note)) {
+    out.noteText = out.note;
+    delete out.note;
+  }
+  delete out.source;
+  return out;
+}
+// 京王の未収録車フォールバック：社番法則でメーカー・年式のみ導出（型式・営業所は出さない）
+function keioDerivedInfo(rawId) {
+  const s = String(rawId);
+  if (!/^\d{5}$/.test(s)) return null;
+  const makers = { 1: 'いすゞ', 2: '日野', 3: '三菱', 4: '日デ', 5: '三菱', 6: '日野', 8: 'いすゞ' };
+  const maker = makers[s[0]];
+  if (!maker) return null;
+  const yy = Number(s.slice(1, 3));
+  const year = yy >= 90 ? 1900 + yy : 2000 + yy;
+  return { maker, year, makerSource: '社番法則', yearSource: '社番法則' };
+}
+
 // 横浜市営バスのエリア分け（停留所座標による方面区分。区境界の近似）
 const YOKOHAMA_AREAS = [
   '北部（港北・都筑・青葉・緑）',
@@ -128,7 +189,7 @@ const OPERATORS = {
     },
   },
   // 西武バス・京王バス・関東バス（ODPT GTFS静的＋GTFS-RT、基本ライセンス）。
-  // 車両表（社番→型式）は未整備のため車番のみ表示。shapes.txt が無いため
+  // 車両表は京王・関東が許可取得まで無効、西武は部分収録（上記FLEET定義参照）。shapes.txt が無いため
   // 位置情報の地図は停留所座標を結ぶ折れ線になる。
   seibu: {
     id: 'seibu',
@@ -147,7 +208,12 @@ const OPERATORS = {
       { slug: 'kawagoe-eki-nishiguchi', name: '川越駅西口', parentStopId: '130065', note: '西武バス', area: '西武バス' },
       { slug: 'tachikawa-eki-kitaguchi', name: '立川駅北口', parentStopId: '70131', note: '西武バス', area: '西武バス' },
     ],
-    vehicleDisplay(rawId) { return { displayId: rawId, info: null }; },
+    vehicleDisplay(rawId) {
+      if (!SEIBU_FLEET_ENABLED) return { displayId: rawId, info: null };
+      const hit = seibuBySerial.get(String(rawId));
+      if (hit) return { displayId: hit.number, info: enrichFleetInfo(hit.info) };
+      return { displayId: rawId, info: null };
+    },
     loading: null,
     async load() {
       if (process.env.SEIBU_GTFS_ZIP_PATH) {
@@ -178,7 +244,16 @@ const OPERATORS = {
       { slug: 'hachioji-eki-kitaguchi', name: '八王子駅北口', parentStopId: '1107', note: '京王バス', area: '京王バス' },
       { slug: 'seiseki-sakuragaoka-eki', name: '聖蹟桜ヶ丘駅', parentStopId: '0631', note: '京王バス', area: '京王バス' },
     ],
-    vehicleDisplay(rawId) { return { displayId: rawId, info: null }; },
+    vehicleDisplay(rawId) {
+      if (!KEIO_FLEET_ENABLED) return { displayId: rawId, info: null };
+      const info = FLEET_KEIO[String(rawId)];
+      if (info) {
+        const enriched = enrichFleetInfo(info);
+        delete enriched.symbol; // 表示は社番（D32641）そのものを使う
+        return { displayId: info.number || rawId, info: enriched };
+      }
+      return { displayId: rawId, info: keioDerivedInfo(rawId) };
+    },
     loading: null,
     async load() {
       if (process.env.KEIO_GTFS_ZIP_PATH) {
@@ -209,7 +284,16 @@ const OPERATORS = {
       { slug: 'koenji-eki-minamiguchi', name: '高円寺駅南口', parentStopId: '5505', note: '関東バス', area: '関東バス' },
       { slug: 'musashi-sakai-eki', name: '武蔵境駅', parentStopId: '2533', note: '関東バス', area: '関東バス' },
     ],
-    vehicleDisplay(rawId) { return { displayId: rawId, info: null }; },
+    vehicleDisplay(rawId) {
+      if (!KANTO_FLEET_ENABLED) return { displayId: rawId, info: null };
+      const hit = kantoByDigits.get(String(rawId));
+      if (hit) {
+        const enriched = enrichFleetInfo(hit.info);
+        delete enriched.symbol;
+        return { displayId: hit.number, info: enriched };
+      }
+      return { displayId: rawId, info: null };
+    },
     loading: null,
     async load() {
       if (process.env.KANTO_GTFS_ZIP_PATH) {
