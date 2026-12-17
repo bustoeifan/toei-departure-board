@@ -576,6 +576,7 @@ function turnaroundCandidates(op, parentStopId, svc) {
   const out = [];
   for (const [tripId, v] of op.rt.vehiclesByTrip) {
     if (!v.vehicleId) continue;
+    if (v.vehicleId === 'A8-301') continue; // 西武総合企画の教習車（一般路線に入らない）
     const end = op.gtfs.tripEnd(tripId, svc);
     if (end && end.parentId === parentStopId) {
       out.push({ vehicleId: v.vehicleId, arrMs: end.arrMs, route: routeShortNameOfTrip(op, tripId) });
