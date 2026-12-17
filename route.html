@@ -143,9 +143,9 @@ function opQuery(extra) {
   const top = document.getElementById('routeTopLink');
   if (top) top.href = `/?op=${currentOp}`;
   const note = document.getElementById('vehiclesNote');
-  if (note) note.textContent = '30秒ごとに自動更新します。位置は公式GTFS-RT（車両位置）の実データです。車両の型式は「横浜市営バス全車両写真館」の公開資料を参考に作成しています。';
+  if (note) note.textContent = currentOp === 'yokohama' ? '30秒ごとに自動更新します。位置は公式GTFS-RT（車両位置）の実データです。車両の型式は「横浜市営バス全車両写真館」の公開資料を参考に作成しています。' : '30秒ごとに自動更新します。位置は公式GTFS-RT（車両位置）の実データです。';
   const src = document.getElementById('routeFooterSource');
-  if (src) src.textContent = 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。遅れ表示はGTFS-RTの実遅延に基づきます。実際の運行状況は横浜市交通局の公式情報をご確認ください。';
+  if (src) src.textContent = currentOp === 'yokohama' ? 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。遅れ表示はGTFS-RTの実遅延に基づきます。実際の運行状況は横浜市交通局の公式情報をご確認ください。' : `データ出典：${operatorName}「GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。遅れ表示はGTFS-RTの実遅延に基づきます。実際の運行状況は${operatorName}の公式情報をご確認ください。`;
 })();
 // ハイブリッド細分：エルハイ旧(QQG/QSG-LV)／エルハイ新(2SG-LV)／ブルハイ(HU8J・HL2A・連節KX525)
 function hybridBadge(model, maker) {

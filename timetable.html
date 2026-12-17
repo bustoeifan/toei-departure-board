@@ -64,7 +64,7 @@
 </head>
 <body>
 <header class="site">
-  <h1><a href="/">都営バス発車標</a></h1>
+  <h1><a href="/" id="siteHomeLink">都営バス発車標</a></h1>
 </header>
 <main>
   <h2 class="pos-page-title led glow-white">時刻表</h2>
@@ -77,11 +77,11 @@
     <div class="tt-tabs" id="dayTabs" role="tablist" aria-label="曜日種別の切り替え"></div>
     <div id="ttBody"><div class="tt-msg">読み込み中…</div></div>
   </section>
-  <p class="tt-note">時刻は時刻表上の予定です（遅れは反映されません）。実際の運行状況は東京都交通局の公式情報をご確認ください。</p>
+  <p class="tt-note" id="ttNote">時刻は時刻表上の予定です（遅れは反映されません）。実際の運行状況は東京都交通局の公式情報をご確認ください。</p>
   <p class="lead tt-back" id="backLinks"><a href="/">トップページへ戻る</a></p>
 </main>
 <footer class="site">
-  <div>データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。</div>
+  <div id="ttSource">データ出典：東京都交通局「都営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、CC BY 4.0）。</div>
   <div class="feedback-note">表示の誤りやご要望は、SNSではなく下記のフォームからお知らせください。</div>
   <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
   <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
@@ -93,6 +93,14 @@ const stopParam = params.get('stop') || '';
 const currentOp = params.get('op') || 'toei';
 const OPERATOR_NAMES = { toei: '都営バス', yokohama: '横浜市営バス', seibu: '西武バス', kawasaki: '川崎市バス', rinko: '川崎鶴見臨港バス', keio: '京王バス', kanto: '関東バス' };
 const operatorName = OPERATOR_NAMES[currentOp] || '都営バス';
+if (currentOp !== 'toei') {
+  const home = document.getElementById('siteHomeLink');
+  if (home) { home.textContent = `${operatorName}発車標`; home.href = `/?op=${currentOp}`; }
+  const note = document.getElementById('ttNote');
+  if (note) note.textContent = `時刻は時刻表上の予定です（遅れは反映されません）。実際の運行状況は${operatorName}の公式情報をご確認ください。`;
+  const src = document.getElementById('ttSource');
+  if (src) src.textContent = `データ出典：${operatorName}「GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。`;
+}
 function opParams(extra) {
   const q = new URLSearchParams(extra || {});
   if (currentOp !== 'toei') q.set('op', currentOp);

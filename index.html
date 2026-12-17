@@ -137,7 +137,7 @@ function boardUrl(stop) { return `/board${opQuery({ stop })}`; }
     const heroSub = document.querySelector('.hero-sub');
     if (heroSub) heroSub.textContent = `${operatorName}全停留所の発車時刻とバスの接近情報を、フルカラーLED風にリアルタイムでお届けします。`;
     const search = document.getElementById('stopSearch');
-    if (search) search.placeholder = '停留所・系統を検索（例：横浜駅、上大岡、001系統）';
+    if (search) search.placeholder = currentOp === 'yokohama' ? '停留所・系統を検索（例：横浜駅、上大岡、001系統）' : '停留所・系統を検索';
     const specialEntry = document.getElementById('specialEntry');
     if (specialEntry) specialEntry.href = `/special.html?op=${currentOp}`;
     const positionsEntry = document.getElementById('positionsEntry');
@@ -148,7 +148,8 @@ function boardUrl(stop) { return `/board${opQuery({ stop })}`; }
       if (specialEntry) specialEntry.hidden = true;
     }
     const specialNote = document.getElementById('specialEntryNote');
-    if (specialNote) specialNote.textContent = currentOp === 'seibu' ? '西武バスのエルハイ（新）・ブルハイ（新旧）・EV・MP35・MP37・LV234L3・古参車・新車が、今どの系統に入っているか切り替えて確認できます' : '横浜市営バスのエルハイ（旧）・ブルハイ（旧）・LV234L2・KV234L2・幕車・水素・連接バス・ラッピング・LKG-MP37・LV234L3・KV234L3・Q尺ワンステLV234が、今どの系統に入っているか切り替えて確認できます';
+    const SPECIAL_NOTES = { yokohama: '横浜市営バスのエルハイ（旧）・ブルハイ（旧）・LV234L2・KV234L2・幕車・水素・連接バス・ラッピング・LKG-MP37・LV234L3・KV234L3・Q尺ワンステLV234が、今どの系統に入っているか切り替えて確認できます', seibu: '西武バスのエルハイ（新）・ブルハイ（新旧）・EV・MP35・MP37・LV234L3・古参車・新車が、今どの系統に入っているか切り替えて確認できます', kawasaki: '川崎市バスのエルハイ（旧・新）・ブルハイ（新旧）・EV・MP37・KV234L2・LV234L3・KV234L3・古参車が、今どの系統に入っているか切り替えて確認できます', rinko: '川崎鶴見臨港バスのブルハイ（新）・EV・連節バス・MP35・MP37・LV234L2・KV234L2・LV234L3・KV234L3・古参車・新車が、今どの系統に入っているか切り替えて確認できます' };
+    if (specialNote && SPECIAL_NOTES[currentOp]) specialNote.textContent = SPECIAL_NOTES[currentOp];
     const src = document.getElementById('footerSource');
     if (src) src.textContent = currentOp === 'yokohama' ? 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式は「横浜市営バス全車両写真館」の公開資料を参考に作成しています。実際の運行状況は横浜市交通局の公式情報をご確認ください。' : `データ出典：${operatorName}「GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。実際の運行状況は${operatorName}の公式情報をご確認ください。`;
   }

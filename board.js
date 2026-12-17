@@ -731,9 +731,13 @@ function updateFavBtn() {
 async function init() {
   const opLabel = document.getElementById('operatorLabel');
   if (opLabel) opLabel.textContent = `${operatorName} リアルタイム発車案内`;
+  const home = document.getElementById('siteHomeLink');
+  if (home && currentOp !== 'toei') { home.textContent = `${operatorName}発車標`; home.href = `/?op=${currentOp}`; }
   const src = document.getElementById('boardSource');
   if (src && currentOp === 'yokohama') {
     src.textContent = 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。遅れ表示はGTFS-RTの遅延情報によります。実際の運行状況は横浜市交通局の公式情報をご確認ください。';
+  } else if (src && currentOp !== 'toei') {
+    src.textContent = `データ出典：${operatorName}「GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。遅れ表示はGTFS-RTの遅延情報によります。実際の運行状況は${operatorName}の公式情報をご確認ください。`;
   }
   const tt = document.getElementById('timetableLink');
   if (tt && currentStop) tt.href = `/timetable.html${opQuery({ stop: currentStop })}`;

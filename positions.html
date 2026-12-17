@@ -120,9 +120,9 @@ function opQuery(extra) {
   const top = document.getElementById('posTopLink');
   if (top) top.href = `/?op=${currentOp}`;
   const official = document.getElementById('posOfficial');
-  if (official) official.innerHTML = '横浜市交通局の公式サービスでも確認できます：<a href="https://www.city.yokohama.lg.jp/kotsu/bus/" target="_blank" rel="noopener">横浜市営バス（横浜市交通局）</a>';
+  if (official) official.innerHTML = currentOp === 'yokohama' ? '横浜市交通局の公式サービスでも確認できます：<a href="https://www.city.yokohama.lg.jp/kotsu/bus/" target="_blank" rel="noopener">横浜市営バス（横浜市交通局）</a>' : `実際の運行状況は${operatorName}の公式情報でも確認できます。`;
   const src = document.getElementById('posFooterSource');
-  if (src) src.textContent = 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式は「横浜市営バス全車両写真館」の公開資料を参考に作成しています。バスの位置はGTFS-RTの実データに基づきますが、反映まで最大で数十秒の遅れがあります。実際の運行状況は横浜市交通局の公式情報をご確認ください。';
+  if (src) src.textContent = currentOp === 'yokohama' ? 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式は「横浜市営バス全車両写真館」の公開資料を参考に作成しています。バスの位置はGTFS-RTの実データに基づきますが、反映まで最大で数十秒の遅れがあります。実際の運行状況は横浜市交通局の公式情報をご確認ください。' : `データ出典：${operatorName}「GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。バスの位置はGTFS-RTの実データに基づきますが、反映まで最大で数十秒の遅れがあります。実際の運行状況は${operatorName}の公式情報をご確認ください。`;
 })();
 // 車両表示ラベル：営業所記号があれば「S-M453」形式、無ければ車番のみ（発車標と共通）
 function vehLabel(id, info) {
