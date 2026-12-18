@@ -45,6 +45,8 @@
   <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
 </footer>
 <script>
+const _op = new URLSearchParams(location.search).get('op');
+if (_op && _op !== 'toei') location.replace('/?op=' + encodeURIComponent(_op));
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }

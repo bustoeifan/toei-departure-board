@@ -135,14 +135,14 @@ let data = null;
 let active = new URLSearchParams(location.search).get('cat') || CATS[0].key;
 if (!CATS.some((c) => c.key === active)) active = CATS[0].key;
 if (currentOp === 'yokohama') {
-  document.title = '特別車両の運用（横浜市営バス） | 都営バス発車標';
+  document.title = '特別車両の運用 | 横浜市営バス発車標';
   document.getElementById('spSub').textContent = '横浜市営バスのエルハイ（旧）・ブルハイ（旧）・LV234L2・KV234L2・幕車・水素・連接バス・ラッピング・LKG-MP37・LV234L3・KV234L3・Q尺ワンステLV234が、今どの系統に入っているか';
   document.getElementById('spLead').textContent = '30秒ごとに自動更新します。';
   document.getElementById('spSource').textContent = 'データ出典：横浜市交通局「横浜市営バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式・ラッピング情報は「横浜市営バス全車両写真館」の公開資料を参考に作成しています。';
   document.getElementById('spBack').href = '/?op=yokohama';
 }
 if (currentOp === 'seibu') {
-  document.title = '特別車両の運用（西武バス） | 都営バス発車標';
+  document.title = '特別車両の運用 | 西武バス発車標';
   document.getElementById('spSub').textContent = '西武バスのエルハイ（新）・ブルハイ（新旧）・EV・MP35・MP37・LV234L3・古参車・新車が、今どの系統に入っているか';
   document.getElementById('spLead').textContent = '30秒ごとに自動更新します。';
   document.getElementById('spSource').textContent = 'データ出典：西武バス「西武バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式・所属営業所データは、管理人の許可を得て「西武バス車両wiki」の公開資料を参考に作成しています。';
@@ -150,7 +150,7 @@ if (currentOp === 'seibu') {
 }
 if (currentOp === 'kawasaki' || currentOp === 'rinko') {
   const opName = currentOp === 'kawasaki' ? '川崎市バス' : '川崎鶴見臨港バス';
-  document.title = `特別車両の運用（${opName}） | 都営バス発車標`;
+  document.title = `特別車両の運用 | ${opName}発車標`;
   document.getElementById('spSub').textContent = `${opName}のエルハイ・ブルハイ・EV・MP35・MP37・LV234・KV234・古参車・新車が、今どの系統に入っているか`;
   document.getElementById('spLead').textContent = '30秒ごとに自動更新します。';
   document.getElementById('spSource').textContent = currentOp === 'kawasaki'
@@ -186,11 +186,11 @@ function vehBadges(info) {
   if (info.note) badges.push(`<span class="veh-badge badge-note">⭐ ${esc(info.note)}</span>`);
   if (info.makusha) badges.push('<span class="veh-badge badge-makusha">▭ 幕車</span>');
   if (model.includes('LV234Q3')) badges.push('<span class="veh-badge badge-lv234q3">Q尺LV234</span>');
-  if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge badge-h2">H₂ 水素（燃料電池）</span>');
+  if (info.hydrogen || model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge badge-h2">H₂ 水素（燃料電池）</span>');
   if (info.ev || info.maker === 'BYD' || info.maker === 'アルファバス' || info.maker === 'EVモーターズ・ジャパン' || model.startsWith('ZAC-')) badges.push('<span class="veh-badge badge-ev">⚡ EV</span>');
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge badge-scania">◆ スカニア</span>');
-  const hb = hybridBadge(model, info.maker); if (hb) badges.push(`<span class="veh-badge ${hb.cls}">${hb.label}</span>`);
-  if (model.includes('KX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
+  const hb = hybridBadge(model, info.maker); if (hb) badges.push(`<span class="veh-badge ${hb.cls}">${hb.label}</span>`); else if (info.hybrid || model.includes('LX525')) badges.push('<span class="veh-badge hybrid-generic">HYBRID</span>');
+  if (info.articulated || model.includes('KX525') || model.includes('LX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
   if (info.wrap && !info.wrap.includes('燃料電池') && info.wrap !== 'EVバス') {
     badges.push(`<span class="veh-badge badge-wrap">🎨 ラッピング：${esc(info.wrap)}</span>`);
   }

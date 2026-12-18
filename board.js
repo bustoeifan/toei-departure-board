@@ -743,7 +743,9 @@ async function init() {
   if (tt && currentStop) tt.href = `/timetable.html${opQuery({ stop: currentStop })}`;
   const shareBtn = document.getElementById('shareImageBtn');
   if (shareBtn) shareBtn.addEventListener('click', shareBoardImage);
-  initSearchSuggest(document.getElementById('stopSearch'));
+  const _ss = document.getElementById('stopSearch');
+  if (_ss && currentOp !== 'toei') _ss.placeholder = '停留所・系統を検索';
+  initSearchSuggest(_ss);
   const favBtn = document.getElementById('favBtn');
   if (favBtn) {
     favBtn.addEventListener('click', () => {

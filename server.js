@@ -398,8 +398,10 @@ for (const op of Object.values(OPERATORS)) {
 const gtfs = OPERATORS.toei.gtfs;
 const rt = OPERATORS.toei.rt;
 
+const PUBLIC_OPERATORS = ['toei', 'yokohama', 'seibu', 'kawasaki', 'rinko'];
 function parseOperator(url) {
   const v = url.searchParams.get('op') || 'toei';
+  if (!PUBLIC_OPERATORS.includes(v)) return null; // 京王・関東は非公開
   return OPERATORS[v] || null;
 }
 
@@ -1099,9 +1101,9 @@ const server = http.createServer(async (req, res) => {
       const urls = [
         `${base}/`, `${base}/about.html`, `${base}/positions.html`, `${base}/vehicle.html`,
         `${base}/timetable.html`, `${base}/my.html`, `${base}/fleet.html`, `${base}/transfer.html`,
-        ...Object.values(OPERATORS).filter((o) => o.id !== 'toei').map((o) => `${base}/positions.html?op=${o.id}`),
+        ...Object.values(OPERATORS).filter((o) => o.id !== 'toei' && PUBLIC_OPERATORS.includes(o.id)).map((o) => `${base}/positions.html?op=${o.id}`),
         ...config.stops.map((s) => `${base}/board?stop=${encodeURIComponent(s.slug)}`),
-        ...Object.values(OPERATORS).filter((o) => o.id !== 'toei')
+        ...Object.values(OPERATORS).filter((o) => o.id !== 'toei' && PUBLIC_OPERATORS.includes(o.id))
           .flatMap((o) => o.majorStops.map((s) => `${base}/board?op=${o.id}&stop=${encodeURIComponent(s.slug)}`)),
       ];
       const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
