@@ -1495,6 +1495,17 @@ const server = http.createServer(async (req, res) => {
         genY: (info, id) => id[0] === 'Y',
         genZ: (info, id) => id[0] === 'Z',
         genA: (info, id) => id[0] === 'A',
+        genB: (info, id) => id[0] === 'B',
+        genC: (info, id) => id[0] === 'C',
+        genD: (info, id) => id[0] === 'D',
+        genE: (info, id) => id[0] === 'E',
+        genF: (info, id) => id[0] === 'F',
+        genG: (info, id) => id[0] === 'G',
+        genH: (info, id) => id[0] === 'H',
+        genK: (info, id) => id[0] === 'K',
+        genL: (info, id) => id[0] === 'L',
+        genM: (info, id) => id[0] === 'M',
+        genN: (info, id) => id[0] === 'N',
         custom: (info) => !!info.note,
       };
       const categories = {};
