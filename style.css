@@ -901,3 +901,30 @@ a{color:#0645ad}
 .sm-font-btns button.is-active{background:#ffb000!important;color:#000!important}
 button.depot-chip{background:#fff!important;color:#111!important}
 .depot-nm{color:#111!important}
+
+/* 白背景 全体総点検（2026-12-20）：薄い灰色文字と黒いパネル/ボタンの残りを一括で白地用に */
+.feature-entry .nt,.stop-grid .nt,.pos-entry .nt,.vehicle-entry .nt,.wrap-card .wmeta,.feedback-note,.pos-updated,.rm-none,.ended-msg,.last-bus .lb-count,.last-bus-row .lb-headsign small,.last-bus-row.is-ended .lb-until,.last-bus-note,.hist-when,.suggest-item .sg-kana,.suggest-item .sg-more,.suggest-item .sg-offices,.suggest-empty,.route-stop-item .rs-kana,.trip-note,.trip-loading,.platform,.next-times .label,.tab-none,.veh-not-running,.font-settings .fs-label,.font-settings .fs-current,.pos-map-note,.sp-summary,.sp-updated,.sp-model,.sp-off,.fleet-depot-count,.fleet-summary,.fleet-updated,.fleet-model,.fleet-off,.tr-label,.tr-cand-sub,.tr-cand-routes,.tr-cand-none,.tt-stop-meta,.tt-platform-name,.tt-note,.rt-offices,.rt-offices .rt-offices-label,.rt-updated,.rt-section-note,.rt-stop-link,.rt-tt-from,.hero-sub,.depot-count{color:#444!important}
+.rm-name{color:#333!important}
+.rm-stop.has-bus .rm-name{color:#111!important}
+.rm-node{background:#fff!important}
+.trip-close{color:#333!important}
+.trip-last,.tt-last{color:#d40000!important}
+.vehicle,.next-times .nv{color:#075985!important}
+.vehicle-est,.next-times .nv.est,.veh-msg,.fleet-msg{color:#92400e!important}
+.feedback-btn,.depot-back,.pos-view-toggle button,.font-settings button,.route-page-link,.sp-tab,.fleet-depot,.fleet-card,.sp-card,.tt-tab,.rt-day-tabs button,.tr-input,.tr-swap,.tr-time,.tr-cands,.veh-search input,.vd-tab,.vd-card{background:#fff!important;color:#111!important;border-color:#cbd5e1!important}
+.feedback-btn:hover,.depot-back:hover,.route-page-link:hover,.tt-tab:hover,.tr-swap:hover{color:#92400e!important;border-color:#d97706!important}
+.sp-tab.is-active,.fleet-depot.is-active{color:#92400e!important;border-color:#d97706!important;box-shadow:0 0 0 1px #d97706!important}
+.tt-tab.is-active,.rt-day-tabs button.is-active,.pos-view-toggle button.is-active,.font-settings button.is-active,.vd-tab.on{background:#ffb000!important;color:#000!important;border-color:#ffb000!important}
+.feedback-notice{background:#fffbeb!important;color:#92400e!important}
+.tr-cand{color:#111!important;border-bottom-color:#e5e7eb!important}
+.tr-cand:hover,.tr-cand:active,.tr-cand:focus{background:#f1f5f9!important}
+.tr-input::placeholder,.veh-search input::placeholder{color:#666!important}
+.tt-msg{color:#111!important}
+.tt-group{border-top-color:#e5e7eb!important}
+.rt-tt-table{border-top-color:#e5e7eb!important}
+.rt-tt-row{border-bottom-color:#f1f5f9!important}
+.delay-summary{color:#92400e!important}
+.sp-run-where,.fleet-run-where,.fleet-depot-count .running{color:#0369a1!important}
+.fleet-depot-symbol{color:#9a5b00!important}
+.ad-slot{background:#fff!important;color:#666!important;border-color:#cbd5e1!important}
+details.yoko-area{background:#fff!important;border-color:#e2e8f0!important}
