@@ -853,3 +853,5 @@ main > p a, footer.site a{color:#0369a1}
 .veh-video-card{background:#15151c;border:1px solid #33333c;border-radius:10px;overflow:hidden;color:#fff;text-decoration:none}
 .veh-video-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .veh-video-card span{display:block;padding:8px;font-size:.85rem;line-height:1.4}
+*{color:#111}
+a{color:#0645ad}
