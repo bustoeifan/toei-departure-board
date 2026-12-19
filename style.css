@@ -826,3 +826,10 @@ details.yoko-area .stop-grid { margin-top: 10px; }
 .veh-badge.hybrid-generic { background: linear-gradient(90deg, #f5c518 0 50%, #2e9e5b 50% 100%); color: #10240f; border: 1px solid #14532d; border-radius: 999px; text-shadow: 0 1px 0 rgba(255,255,255,.45); }
 
 .dep-photo img{width:96px;height:64px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px}
+
+/* Ver.9.0 白背景・見やすさ */
+body{background:#fff!important;color:#111!important}
+.dep-time{font-size:2.2rem!important;font-weight:800}
+.dep-row:not(.is-first) .dep-time{font-size:1.7rem!important}
+.delay{color:#d40000!important;font-weight:800;font-size:1rem!important}
+.dep-photo img{width:128px!important;height:85px!important}
