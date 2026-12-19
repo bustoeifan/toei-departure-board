@@ -11,7 +11,7 @@
 <script>
 const op=new URLSearchParams(location.search).get('op')==='yokohama'?'yokohama':'toei';
 document.getElementById('vdTitle').textContent=(op==='yokohama'?'横浜市営バス':'都営バス')+' 走行音動画';
-fetch('/videos.json').then(r=>r.json()).then(data=>{
+fetch('/videos.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{
  const list=data[op]||[]; const models=[...new Set(list.map(v=>v.model))];
  let active=models[0];
  const tabs=document.getElementById('vdTabs'),grid=document.getElementById('vdGrid');

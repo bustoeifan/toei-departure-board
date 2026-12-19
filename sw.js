@@ -4,7 +4,7 @@
 // - /api/ は常にネットワークから取得し、キャッシュしない（古い発車時刻を出さないため）。
 // - ページ遷移（HTML）はネットワーク優先、オフライン時のみキャッシュにフォールバック。
 // - 静的ファイル（CSS/JS/アイコン等）はキャッシュ優先＋裏で更新（stale-while-revalidate）。
-const CACHE = 'toei-board-v56';
+const CACHE = 'toei-board-v57';
 const PRECACHE = [
   '/',
   '/index.html',
@@ -47,8 +47,8 @@ self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   if (url.origin !== self.location.origin) return; // 外部（フォント等）は素通し
 
-  // API はネットワークのみ（キャッシュしない）
-  if (url.pathname.startsWith('/api/')) {
+  // API と動画一覧はネットワークのみ（キャッシュしない。削除・追加を即反映するため）
+  if (url.pathname.startsWith('/api/') || url.pathname === '/videos.json') {
     e.respondWith(fetch(e.request));
     return;
   }
