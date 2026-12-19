@@ -95,6 +95,20 @@ function historyHtml(d) {
   </div>`;
 }
 
+
+async function modelVideosHtml(info) {
+  if (!info || !info.model) return '';
+  try {
+    const res = await fetch('/videos.json', { cache: 'no-store' });
+    if (!res.ok) return '';
+    const data = await res.json();
+    const list = (data.toei || []).filter(v => v.model === info.model);
+    if (!list.length) return '';
+    const cards = list.map(v => `<a class="veh-video-card" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span>${esc(v.title)}</span></a>`).join('');
+    return `<div class="veh-videos"><h3>この形式（${esc(info.model)}）の走行音動画（${list.length}本）</h3><div class="veh-video-grid">${cards}</div></div>`;
+  } catch (e) { return ''; }
+}
+
 let currentId = new URLSearchParams(location.search).get('id') || '';
 
 async function searchVehicle(id, push) {
@@ -141,10 +155,12 @@ async function searchVehicle(id, push) {
     } else {
       running = '<div class="veh-not-running">現在、運行中の便では確認できません（車庫にいるか、回送・休車中の可能性があります）。</div>';
     }
+    const videos = await modelVideosHtml(info);
+    const photo = info && info.photo ? `<div class="veh-photo-main">${info.photoPost ? `<a href="${esc(info.photoPost)}" target="_blank" rel="noopener"><img src="${esc(info.photo)}" alt=""></a>` : `<img src="${esc(info.photo)}" alt="">`}</div>` : '';
     const rt = d.rtUpdatedAt ? `<div class="veh-meta">車両位置 ${new Date(d.rtUpdatedAt).toLocaleTimeString('ja-JP')} 時点</div>` : '';
     box.innerHTML = `<section class="led-panel veh-result">
       <div class="veh-id led glow-white">${esc(label)}</div>
-      ${meta}${running}${rt}${historyHtml(d)}
+      ${photo}${meta}${running}${rt}${videos}${historyHtml(d)}
     </section>`;
   } catch (e) {
     box.innerHTML = '<div class="veh-msg">情報を取得できませんでした。時間をおいて再度お試しください。</div>';

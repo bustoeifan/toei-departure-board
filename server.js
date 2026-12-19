@@ -1331,7 +1331,7 @@ const server = http.createServer(async (req, res) => {
       }
       sendJson(res, 200, {
         id,
-        info,
+        info: withPhoto('toei', id, info),
         running,
         historyEnabled,
         history: await fetchVehicleHistory(id),

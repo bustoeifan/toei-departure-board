@@ -198,6 +198,15 @@ function renderTabs() {
   }
 }
 
+
+function photoHtml(info, cls) {
+  if (!info || !info.photo) return '';
+  const img = `<img src="${esc(info.photo)}" alt="" loading="lazy">`;
+  return info.photoPost
+    ? `<a class="${cls}" href="${esc(info.photoPost)}" target="_blank" rel="noopener">${img}</a>`
+    : `<span class="${cls}">${img}</span>`;
+}
+
 function groupHtml(g) {
   const color = safeColor(g.routeColor, '#ffb000');
   const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
@@ -209,9 +218,9 @@ function groupHtml(g) {
       const last = m.isLast ? '<span class="tt-last" title="最終便">終</span>' : '';
       const title = m.time ? `${esc(m.time)}発${m.isLast ? '（最終便）' : ''}` : '';
       const veh = m.vehicleId
-        ? `<span class="tt-veh">${esc(vehLabel(m.vehicleId, m.vehicleInfo))}${vehBadges(m.vehicleInfo)}</span>`
+        ? `<span class="tt-veh">${photoHtml(m.vehicleInfo, 'veh-photo veh-photo-sm')}${esc(vehLabel(m.vehicleId, m.vehicleInfo))}${vehBadges(m.vehicleInfo)}</span>`
         : (m.vehicleEstimateId
-          ? `<span class="tt-veh est">推定 ${esc(vehLabel(m.vehicleEstimateId, m.vehicleEstimateInfo))}${vehBadges(m.vehicleEstimateInfo)}</span>`
+          ? `<span class="tt-veh est">${photoHtml(m.vehicleEstimateInfo, 'veh-photo veh-photo-sm')}推定 ${esc(vehLabel(m.vehicleEstimateId, m.vehicleEstimateInfo))}${vehBadges(m.vehicleEstimateInfo)}</span>`
           : '');
       const cell = m.tripId
         ? `<button type="button" class="tt-min led glow-amber" data-trip="${esc(m.tripId)}" data-stop="${esc(m.stopId || '')}" title="${title}">${esc(mm)}${last}</button>`
@@ -325,7 +334,7 @@ async function showTrip(tripId, fromStopId) {
         <span class="route-chip" style="${chipStyle}">${esc(d.route)}</span>
         <span class="headsign led glow-white">${esc(d.headsign)}<small style="font-size:.6em"> ゆき</small></span>
       </div>
-      ${veh}
+      ${veh}${photoHtml(d.vehicleInfo || d.vehicleEstimateInfo, 'veh-photo veh-photo-lg')}
       ${d.isLast ? '<div class="trip-last">この便は本日の最終バスです</div>' : ''}
       <div class="trip-list">${rows}</div>
       <div class="trip-note">時刻は時刻表上の予定です（遅れは反映されません）。</div>`;

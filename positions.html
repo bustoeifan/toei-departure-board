@@ -301,6 +301,15 @@ async function loadPositions() {
   }
 }
 
+
+function photoHtml(info, cls) {
+  if (!info || !info.photo) return '';
+  const img = `<img src="${esc(info.photo)}" alt="" loading="lazy">`;
+  return info.photoPost
+    ? `<a class="${cls}" href="${esc(info.photoPost)}" target="_blank" rel="noopener">${img}</a>`
+    : `<span class="${cls}">${img}</span>`;
+}
+
 function vehicleHtml(v) {
   const label = vehLabel(v.vehicleId, v.vehicleInfo);
   const model = v.vehicleInfo ? `（${esc(v.vehicleInfo.model)}）` : '';
@@ -311,7 +320,7 @@ function vehicleHtml(v) {
     : `次の停留所「${esc(v.nextStopName || '')}」へ走行中`;
   const cls = v.state === 'stopped' ? 'is-stopped' : 'is-moving';
   const badges = vehBadges(v.vehicleInfo);
-  return `<div class="rm-vehicle ${cls}"><span class="rm-bus-ico${wrapped ? ' is-wrapped' : ''}" title="${esc(icon.name)}${wrapped ? '（ラッピング車）' : ''}">${icon.svg}</span><span class="rm-veh-main"><span class="rm-veh-label">${esc(label)}${model}${badges}</span><span class="rm-veh-state">${esc(v.headsign)}ゆき・${state}</span></span></div>`;
+  return `<div class="rm-vehicle ${cls}">${photoHtml(v.vehicleInfo, 'veh-photo')}<span class="rm-bus-ico${wrapped ? ' is-wrapped' : ''}" title="${esc(icon.name)}${wrapped ? '（ラッピング車）' : ''}">${icon.svg}</span><span class="rm-veh-main"><span class="rm-veh-label">${esc(label)}${model}${badges}</span><span class="rm-veh-state">${esc(v.headsign)}ゆき・${state}</span></span></div>`;
 }
 
 function dirHtml(d) {
@@ -416,7 +425,7 @@ function vehiclePopupHtml(v) {
     ? `「${esc(v.atStopName || '')}」に停車中`
     : `次の停留所「${esc(v.nextStopName || '')}」へ走行中`;
   const badges = vehBadges(v.vehicleInfo);
-  return `<div class="veh-popup"><span class="vp-label">${esc(label)}${model}</span>${badges ? `<br>${badges}` : ''}<br>${esc(v.headsign || '')}ゆき・${state}</div>`;
+  return `<div class="veh-popup">${photoHtml(v.vehicleInfo, 'veh-photo veh-photo-lg')}<span class="vp-label">${esc(label)}${model}</span>${badges ? `<br>${badges}` : ''}<br>${esc(v.headsign || '')}ゆき・${state}</div>`;
 }
 
 function updateLeafletMap() {
