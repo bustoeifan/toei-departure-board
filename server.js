@@ -4,6 +4,8 @@ const path = require('path');
 const http = require('http');
 const config = require('./config.json');
 // 車両諸元（社番→所属営業所・年式・メーカー・型式）。出典：都営バス資料館（toeibus.com）の車庫別配置表をもとに作成
+let PHOTOS = {};
+try { PHOTOS = JSON.parse(fs.readFileSync(path.join(__dirname, 'photos.json'), 'utf8')); } catch (e) { PHOTOS = {}; }
 let FLEET = {};
 try { FLEET = JSON.parse(fs.readFileSync(path.join(__dirname, 'fleet-full.json'), 'utf8')); } catch (e) { FLEET = {}; }
 const { GtfsData, fetchBuffer } = require('./gtfs');
@@ -154,7 +156,10 @@ const OPERATORS = {
     majorStops: config.stops,
     // RT車両ID -> { displayId, info }
     vehicleDisplay(rawId) {
-      return { displayId: rawId, info: FLEET[rawId] || null };
+      const info = FLEET[rawId] ? { ...FLEET[rawId] } : null;
+      const ph = PHOTOS.toei && PHOTOS.toei[rawId];
+      if (ph) return { displayId: rawId, info: { ...(info||{}), photo: ph.url, photoPost: ph.post } };
+      return { displayId: rawId, info };
     },
     loading: null,
     async load() {
@@ -190,7 +195,7 @@ const OPERATORS = {
     ],
     vehicleDisplay(rawId) {
       const hit = yokohamaByTail.get(String(rawId));
-      if (hit) return { displayId: hit.kyokuban, info: yokohamaEraInfo(hit.info) };
+      if (hit) { const info = yokohamaEraInfo(hit.info); const ph = PHOTOS.yokohama && PHOTOS.yokohama[hit.kyokuban]; if (ph) { info.photo = ph.url; info.photoPost = ph.post; } return { displayId: hit.kyokuban, info }; }
       return { displayId: rawId, info: null };
     },
     loading: null,
@@ -399,6 +404,8 @@ const gtfs = OPERATORS.toei.gtfs;
 const rt = OPERATORS.toei.rt;
 
 const PUBLIC_OPERATORS = ['toei', 'yokohama', 'seibu', 'kawasaki', 'rinko'];
+// 非公開事業者（京王・関東）はGTFS/RTを読み込まない（メモリ節約・Render上限対策）
+const publicOperators = () => PUBLIC_OPERATORS.map((id) => OPERATORS[id]);
 function parseOperator(url) {
   const v = url.searchParams.get('op') || 'toei';
   if (!PUBLIC_OPERATORS.includes(v)) return null; // 京王・関東は非公開
@@ -1150,7 +1157,7 @@ const server = http.createServer(async (req, res) => {
         siteName: config.siteName,
         op: op.id,
         operatorName: op.name,
-        operators: Object.values(OPERATORS).map((o) => ({ id: o.id, name: o.name })),
+        operators: publicOperators().map((o) => ({ id: o.id, name: o.name })),
         stops: op.majorStops,
         adsenseClient: config.adsenseClient,
         adsenseSlot: config.adsenseSlot,
@@ -1683,7 +1690,7 @@ const server = http.createServer(async (req, res) => {
         let op = OPERATORS.toei;
         let stopValue = value;
         const m = value.match(/^([a-z]+):(.+)$/);
-        if (m && OPERATORS[m[1]]) { op = OPERATORS[m[1]]; stopValue = m[2]; }
+        if (m && PUBLIC_OPERATORS.includes(m[1])) { op = OPERATORS[m[1]]; stopValue = m[2]; }
         if (!op.gtfs.loadedAt) await loadOperator(op);
         const stop = resolveStop(op, stopValue);
         if (!stop) { unknown.push(value); continue; }
@@ -1829,7 +1836,7 @@ const server = http.createServer(async (req, res) => {
     if (filePath === '/transfer') filePath = '/transfer.html';
     if (filePath === '/route') filePath = '/route.html';
     const full = path.join(__dirname, path.normalize(filePath).replace(/^([/\\])+/, ''));
-    if (!full.startsWith(__dirname) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
+    if (!full.startsWith(path.join(__dirname)) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Not Found');
       return;
@@ -1869,16 +1876,16 @@ const server = http.createServer(async (req, res) => {
 });
 
 async function main() {
-  // 全事業者の静的GTFSを読み込む（横浜市営はODPT_KEY未設定なら失敗をログして都営のみで継続）
-  for (const op of Object.values(OPERATORS)) await loadOperator(op); // メモリピーク抑制のため逐次読み込み
-  await Promise.all(Object.values(OPERATORS).map((op) => op.rt.poll()));
+  // 公開事業者の静的GTFSだけを読み込む（非公開の京王・関東は読み込まない）
+  for (const op of publicOperators()) await loadOperator(op); // メモリピーク抑制のため逐次読み込み
+  await Promise.all(publicOperators().map((op) => op.rt.poll()));
   await recordHistory();
   setInterval(async () => {
-    await Promise.all(Object.values(OPERATORS).map((op) => op.rt.poll()));
+    await Promise.all(publicOperators().map((op) => op.rt.poll()));
     await recordHistory();
   }, (config.rtPollSeconds || 30) * 1000);
   // 静的GTFSは毎日更新されるため、6時間ごとに再取得
-  setInterval(() => { for (const op of Object.values(OPERATORS)) loadOperator(op); }, 6 * 3600 * 1000);
+  setInterval(() => { for (const op of publicOperators()) loadOperator(op); }, 6 * 3600 * 1000);
   const port = process.env.PORT || config.port || 8080;
   server.listen(port, () => console.log(`[server] listening on :${port}`));
 }

@@ -182,6 +182,9 @@ function platformBadge(code) {
 // 1便分の行：時刻（クリックで便詳細）＋のりばバッジ＋車両（S-M453（型式）形式、推定は明示）
 // ＋最終バッジ＋接近状況。先頭便にはカウントダウン・遅れ推定も付ける。
 function depRowHtml(d, isFirst, platformCode) {
+  const photo = (d.vehicleInfo && d.vehicleInfo.photo) || (d.vehicleEstimateInfo && d.vehicleEstimateInfo.photo);
+  const photoPost = (d.vehicleInfo && d.vehicleInfo.photoPost) || (d.vehicleEstimateInfo && d.vehicleEstimateInfo.photoPost);
+  const photoHtml = photo ? `<a class="dep-photo" href="${esc(photoPost||photo)}" target="_blank" rel="noopener"><img src="${esc(photo)}" alt="車両写真" loading="lazy"></a>` : '';
   const veh = d.vehicleId
     ? `<span class="dep-veh">車両 ${esc(vehLabel(d.vehicleId, d.vehicleInfo))}${d.vehicleInfo && d.vehicleInfo.model ? `（${esc(d.vehicleInfo.model)}）` : ''}${vehBadges(d.vehicleInfo)}</span>`
     : (d.vehicleEstimateId
@@ -205,7 +208,7 @@ function depRowHtml(d, isFirst, platformCode) {
   return `<div class="dep-row${isFirst ? ' is-first' : ''}">
     <span class="dep-time led glow-amber dep-click" data-trip="${esc(d.tripId || '')}" data-stop="${esc(d.stopId || '')}" title="停留所一覧を表示">${fmtTime(d.time)}</span>
     ${platformBadge(platformCode)}${lastBadge}${status}${extra}
-    ${veh ? `<span class="dep-veh-wrap">${veh}</span>` : ''}
+    ${veh ? `<span class="dep-veh-wrap">${photoHtml}${veh}</span>` : ''}
   </div>`;
 }
 

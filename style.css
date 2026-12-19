@@ -822,3 +822,7 @@ details.yoko-area { margin: 10px 0; border: 1px solid #2c2c34; border-radius: 10
 details.yoko-area summary { cursor: pointer; font-weight: 700; color: #ffb000; padding: 4px 0; }
 details.yoko-area .stop-grid { margin-top: 10px; }
 [hidden] { display: none !important; }
+
+.veh-badge.hybrid-generic { background: linear-gradient(90deg, #f5c518 0 50%, #2e9e5b 50% 100%); color: #10240f; border: 1px solid #14532d; border-radius: 999px; text-shadow: 0 1px 0 rgba(255,255,255,.45); }
+
+.dep-photo img{width:96px;height:64px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px}
