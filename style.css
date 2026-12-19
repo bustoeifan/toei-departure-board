@@ -863,3 +863,39 @@ a{color:#0645ad}
 .stop-name,.dep-dest{color:#111!important}
 .depot-card,.stop-card,.area-card{background:#fff!important;color:#111!important}
 .depot-card *,.stop-card *,.area-card *{color:#111!important}
+
+/* 白背景の残り修正：薄色文字・黒いボタン類を白地で読める色に */
+.led-panel{background:#fff!important;border-color:#d8dde3!important;box-shadow:0 2px 14px rgba(0,0,0,.08)!important}
+.led-panel .glow-white,.led-panel .headsign,.led-panel .hs-name,.led-panel .hs-yuki{color:#111!important}
+.led-panel .glow-amber,.led-panel .clock{color:#9a5b00!important}
+.led-panel .glow-cyan{color:#0369a1!important;font-weight:700}
+.led-panel .glow-red{color:#d40000!important}
+.led-panel .glow-green{color:#15803d!important}
+.led-panel .glow-orange{color:#c2410c!important}
+.dep-veh{color:#075985!important;font-weight:600}
+.dep-veh.est{color:#92400e!important}
+.dep-status{color:#0e7490!important;font-weight:600}
+.dep-status.at-stop{color:#d40000!important}
+.board-sub,.clock-label,.rf-label{color:#444!important}
+.led-block{background:#fff!important;border-top-color:#e2e8f0!important;border-right-color:#e2e8f0!important;border-bottom-color:#e2e8f0!important}
+.dep-row{border-top-color:#e5e7eb!important}
+.fav-btn,.board-actions a,.board-actions button,.share a,.stop-tabs a,.rf-all{background:#fff!important;color:#111!important;border-color:#cbd5e1!important}
+.board-actions .timetable-link{color:#92400e!important;border-color:#d97706!important}
+.rf-all.rf-active,.stop-tabs a.active{background:#ffb000!important;color:#000!important;border-color:#ffb000!important}
+.stop-search{background:#fff!important;color:#111!important;border-color:#cbd5e1!important}
+.trip-panel{background:#fff!important;color:#111!important}
+.trip-name{color:#111!important}
+.trip-vehicle{color:#075985!important}
+.trip-row{border-bottom-color:#e5e7eb!important}
+.tt-veh{color:#075985!important}
+.tt-veh.est{color:#92400e!important}
+.veh-video-card{background:#fff!important;color:#111!important;border-color:#e2e8f0!important}
+#sideMenuBtn{background:#fff!important;color:#9a5b00!important;border-color:#cbd5e1!important;box-shadow:0 2px 10px rgba(0,0,0,.12)!important}
+#sideMenu{background:#fff!important;border-right-color:#e2e8f0!important}
+.sm-title,.sm-item{color:#111!important}
+.sm-item:hover{background:#f1f5f9!important}
+.sm-item.is-current{background:#fef3c7!important;color:#92400e!important}
+.sm-font-label,.fs-min{color:#555!important}
+.fs-max{color:#111!important}
+.sm-font-btns button{background:#fff!important;color:#111!important;border-color:#cbd5e1!important}
+.sm-font-btns button.is-active{background:#ffb000!important;color:#000!important}
