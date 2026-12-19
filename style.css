@@ -861,3 +861,5 @@ a{color:#0645ad}
 .led-panel{background:#fff!important;background-image:none!important}
 .led-panel *{text-shadow:none!important}
 .stop-name,.dep-dest{color:#111!important}
+.depot-card,.stop-card,.area-card{background:#fff!important;color:#111!important}
+.depot-card *,.stop-card *,.area-card *{color:#111!important}
