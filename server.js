@@ -99,6 +99,7 @@ for (const [number, info] of Object.entries(FLEET_RINKO)) {
 }
 // バッジ判定用フラグ付与と、⭐特別塗装バッジに適さない備考の整理。
 // note は特別塗装等の表示用に残し、それ以外は noteText に退避する。
+function withPhoto(op, id, info) { const ph = PHOTOS[op] && PHOTOS[op][id]; return ph ? { ...(info||{}), photo: ph.url, photoPost: ph.post } : info; }
 function enrichFleetInfo(info) {
   if (!info) return null;
   const out = { ...info };
@@ -1347,7 +1348,7 @@ const server = http.createServer(async (req, res) => {
           const run = runningInfoOf(id);
           return {
             id,
-            info: FLEET[id],
+            info: withPhoto('toei', id, FLEET[id]),
             running: run
               ? { route: run.route, routeColor: run.routeColor, routeTextColor: run.routeTextColor, headsign: run.headsign, state: run.state, atStopName: run.atStopName, nextStopName: run.nextStopName }
               : null,
@@ -1388,7 +1389,7 @@ const server = http.createServer(async (req, res) => {
               const run = running.get(id.split('-').pop()) || null;
               return {
                 id,
-                info: yokohamaEraInfo(FLEET_YOKOHAMA[id]),
+                info: withPhoto('yokohama', id, yokohamaEraInfo(FLEET_YOKOHAMA[id])),
                 running: run
                   ? { route: run.route, routeColor: run.routeColor, routeTextColor: run.routeTextColor, headsign: run.headsign, state: run.state, atStopName: run.atStopName, nextStopName: run.nextStopName }
                   : null,
@@ -1524,7 +1525,7 @@ const server = http.createServer(async (req, res) => {
             const run = running.get(id) || null;
             return {
               id,
-              info: FLEET[id],
+              info: withPhoto('toei', id, FLEET[id]),
               running: run
                 ? { route: run.route, routeColor: run.routeColor, routeTextColor: run.routeTextColor, headsign: run.headsign, state: run.state, atStopName: run.atStopName, nextStopName: run.nextStopName }
                 : null,
@@ -1565,7 +1566,7 @@ const server = http.createServer(async (req, res) => {
           const run = running.get(id) || null;
           return {
             id,
-            info: FLEET[id],
+            info: withPhoto('toei', id, FLEET[id]),
             running: run
               ? { route: run.route, routeColor: run.routeColor, routeTextColor: run.routeTextColor, headsign: run.headsign, state: run.state, atStopName: run.atStopName, nextStopName: run.nextStopName }
               : null,

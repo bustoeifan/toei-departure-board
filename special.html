@@ -40,6 +40,7 @@
   }
   .sp-card:hover, .sp-card:active { filter: brightness(1.3); transform: translateY(-1px); }
   .sp-card.is-off { opacity: .62; }
+  .sp-photo{width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:8px}
   .sp-id { font-size: 19px; font-weight: 700; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .sp-model { color: #c0c5cf; font-size: 12.5px; margin-top: 3px; }
   .sp-run { margin-top: 8px; font-size: 14.5px; line-height: 1.7; }
@@ -269,6 +270,7 @@ function render() {
     const tag = currentOp !== 'toei' ? 'div' : 'button';
     const typeAttr = currentOp !== 'toei' ? '' : ' type="button"';
     return `<${tag}${typeAttr} class="sp-card${v.running ? '' : ' is-off'}" data-id="${esc(v.id)}">
+      ${info.photo ? `<img class="sp-photo" src="${esc(info.photo)}" alt="車両写真" loading="lazy">` : ''}
       <div class="sp-id led glow-white">${esc(vehLabel(v.id, info))}${vehBadges(info)}</div>
       <div class="sp-model">${info.depot ? `${esc(info.depot)}営業所・` : (info.maker ? `${esc(info.maker)}・` : '')}${esc(info.model || '型式不明')}</div>
       ${runHtml}
