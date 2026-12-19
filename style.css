@@ -855,3 +855,6 @@ main > p a, footer.site a{color:#0369a1}
 .veh-video-card span{display:block;padding:8px;font-size:.85rem;line-height:1.4}
 *{color:#111}
 a{color:#0645ad}
+.board-wrap,.dep-block{background:#fff!important}
+.board-wrap *,.dep-block *{color:#111}
+.dep-time{color:#b36b00!important}
