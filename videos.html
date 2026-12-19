@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>走行音動画</title><link rel="stylesheet" href="/style.css">
+<style>.vd-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.vd-tab{border:1px solid #33333c;border-radius:999px;padding:9px 16px;background:#15151c;color:#fff;cursor:pointer}.vd-tab.on{border-color:#ffb000;color:#ffb000}.vd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.vd-card{background:#15151c;border:1px solid #33333c;border-radius:12px;overflow:hidden;color:#fff;text-decoration:none}.vd-card img{width:100%;aspect-ratio:16/9;object-fit:cover}.vd-card div{padding:10px}</style>
+</head><body><main class="wrap">
+<h1 id="vdTitle">走行音動画</h1>
+<p>形式ごとに、爆走・高回転の走行音動画を選べます。</p>
+<div class="vd-tabs" id="vdTabs"></div>
+<div class="vd-grid" id="vdGrid"></div>
+</main>
+<script>
+const op=new URLSearchParams(location.search).get('op')==='yokohama'?'yokohama':'toei';
+document.getElementById('vdTitle').textContent=(op==='yokohama'?'横浜市営バス':'都営バス')+' 走行音動画';
+fetch('/videos.json').then(r=>r.json()).then(data=>{
+ const list=data[op]||[]; const models=[...new Set(list.map(v=>v.model))];
+ let active=models[0];
+ const tabs=document.getElementById('vdTabs'),grid=document.getElementById('vdGrid');
+ function render(){
+  tabs.innerHTML=models.map(m=>`<button class="vd-tab${m===active?' on':''}" data-m="${m}">${m}（${list.filter(v=>v.model===m).length}本）</button>`).join('');
+  grid.innerHTML=list.filter(v=>v.model===active).map(v=>`<a class="vd-card" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><div>${v.title}</div></a>`).join('');
+  tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{active=b.dataset.m;render();});
+ }
+ render();
+});
+</script>
+<script src="/pwa.js"></script>
+</body></html>

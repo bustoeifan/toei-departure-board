@@ -92,7 +92,7 @@
     { label: '系統から探す（営業所）', href: '/?op=' + currentOp + '#depotSection', section: 'depotSection' },
     { label: 'エリアから探す', href: '/?op=' + currentOp + '#areaSection', section: 'areaSection' },
     { label: 'マイ発車標', href: '/my.html', match: ['/my.html'] },
-  ].concat([{ label: '特別車両の運用', href: '/special.html?op=' + currentOp, match: ['/special.html'] }]).concat([
+  ].concat([{ label: '特別車両の運用', href: '/special.html?op=' + currentOp, match: ['/special.html'] }]).concat(currentOp === 'yokohama' ? [{ label: '走行音動画', href: '/videos.html?op=yokohama', match: ['/videos.html'] }] : []).concat([
     { label: 'バス位置情報', href: '/positions.html?op=' + currentOp, match: ['/positions.html'] },
     { label: '要望・不具合報告', href: '/feedback.html', match: ['/feedback.html'] },
     { label: 'このサイトについて', href: '/about.html', match: ['/about.html'] },
@@ -104,6 +104,7 @@
     { label: '乗り換え案内', href: '/transfer.html', match: ['/transfer.html'] },
     { label: '車両運用ビュー', href: '/fleet.html', match: ['/fleet.html'] },
     { label: '特別車両の運用', href: '/special.html', match: ['/special.html'] },
+    { label: '走行音動画', href: '/videos.html', match: ['/videos.html'] },
     { label: 'バス位置情報', href: '/positions.html', match: ['/positions.html'] },
     { label: '車両検索・ラッピング', href: '/vehicle.html', match: ['/vehicle.html'] },
     { label: '要望・不具合報告', href: '/feedback.html', match: ['/feedback.html'] },
