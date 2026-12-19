@@ -833,3 +833,23 @@ body{background:#fff!important;color:#111!important}
 .dep-row:not(.is-first) .dep-time{font-size:1.7rem!important}
 .delay{color:#d40000!important;font-weight:800;font-size:1rem!important}
 .dep-photo img{width:128px!important;height:85px!important}
+h1,h2,h3,.pos-dir-head,.stop-name{color:#111!important}
+
+/* Ver.9.0 補完：白背景の可読性・系統色帯・車両写真・形式動画 */
+.led-block{border-left-width:12px!important}
+header.site .glow-white, main > h1.glow-white, main > h2.glow-white, .pos-page-title.glow-white{color:#111!important;text-shadow:none!important}
+.lead{color:#333!important}
+footer.site{color:#444!important}
+.area-title{color:#9a5b00!important}
+main > p a, footer.site a{color:#0369a1}
+.veh-photo{display:inline-block;vertical-align:middle;margin-right:6px}
+.veh-photo img{width:72px;height:48px;object-fit:cover;border-radius:6px;display:block}
+.veh-photo-sm img{width:48px;height:32px}
+.veh-photo-lg{display:block;margin:8px 0}
+.veh-photo-lg img{width:192px;height:128px}
+.veh-photo-main img{width:min(100%,360px);aspect-ratio:3/2;object-fit:cover;border-radius:10px;display:block;margin:10px 0}
+.veh-videos{margin-top:16px}
+.veh-video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.veh-video-card{background:#15151c;border:1px solid #33333c;border-radius:10px;overflow:hidden;color:#fff;text-decoration:none}
+.veh-video-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.veh-video-card span{display:block;padding:8px;font-size:.85rem;line-height:1.4}
