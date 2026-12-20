@@ -65,7 +65,8 @@
  },
  "0-1697": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "wrap": "ヨドバシ"
  },
  "0-1698": {
   "maker": "いすゞ",
@@ -165,7 +166,8 @@
  },
  "0-1722": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "wrap": "東進"
  },
  "0-1723": {
   "maker": "いすゞ",
@@ -185,7 +187,8 @@
  },
  "0-1727": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "wrap": "東進"
  },
  "0-1728": {
   "maker": "いすゞ",
@@ -457,7 +460,8 @@
  },
  "0-3546": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "wrap": "EXPO2027"
  },
  "0-3547": {
   "maker": "日野",
@@ -601,7 +605,8 @@
  },
  "1-2687": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "wrap": "めんたいパーク"
  },
  "1-2688": {
   "maker": "三菱",
@@ -1246,7 +1251,8 @@
  },
  "3-1969": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "wrap": "EXPO2027"
  },
  "3-1970": {
   "maker": "いすゞ",
@@ -1509,15 +1515,18 @@
  },
  "4-3406": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "wrap": "ヨドバシ"
  },
  "4-3407": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "wrap": "ヨドバシ"
  },
  "4-3408": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "wrap": "ヨドバシ"
  },
  "4-3409": {
   "maker": "日野",
@@ -2078,7 +2087,8 @@
  },
  "6-3443": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "いわき"
  },
  "6-3444": {
   "maker": "日野",
@@ -2189,7 +2199,8 @@
  },
  "6-3469": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "wrap": "シグマスタッフ"
  },
  "6-3470": {
   "maker": "日野",
@@ -2318,7 +2329,8 @@
  },
  "7-1809": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "wrap": "エディオン"
  },
  "7-1810": {
   "maker": "いすゞ",
@@ -2338,7 +2350,8 @@
  },
  "7-1814": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "wrap": "カエディア"
  },
  "7-1815": {
   "maker": "いすゞ",
@@ -2551,7 +2564,8 @@
  },
  "7-3503": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "wrap": "EXPO2027"
  },
  "7-3504": {
   "maker": "日野",
@@ -3203,7 +3217,8 @@
  },
  "9-1911": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "wrap": "EXPO2027"
  },
  "9-1912": {
   "maker": "いすゞ",

@@ -81,7 +81,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "Y",
-  "year": 2015
+  "year": 2015,
+  "wrap": "東進"
  },
  "A581": {
   "depot": "港南",
@@ -202,7 +203,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "D",
-  "year": 2015
+  "year": 2015,
+  "wrap": "リブふわ"
  },
  "A599": {
   "depot": "杉並",
@@ -237,7 +239,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "T",
-  "year": 2015
+  "year": 2015,
+  "wrap": "キシリトール"
  },
  "A604": {
   "depot": "早稲田",
@@ -272,7 +275,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "P",
-  "year": 2015
+  "year": 2015,
+  "wrap": "東進"
  },
  "A609": {
   "depot": "巣鴨",
@@ -481,7 +485,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "Z",
-  "year": 2015
+  "year": 2015,
+  "wrap": "東進"
  },
  "A638": {
   "depot": "青戸",
@@ -495,7 +500,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "V",
-  "year": 2015
+  "year": 2015,
+  "wrap": "かね貞"
  },
  "A640": {
   "depot": "江戸川",
@@ -509,7 +515,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "V",
-  "year": 2015
+  "year": 2015,
+  "wrap": "しろひげ在宅診療所"
  },
  "A643": {
   "depot": "江戸川",
@@ -579,14 +586,16 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "L",
-  "year": 2015
+  "year": 2015,
+  "wrap": "日進レンタカー"
  },
  "A654": {
   "depot": "江東",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "L",
-  "year": 2015
+  "year": 2015,
+  "wrap": "東進"
  },
  "A655": {
   "depot": "江東",
@@ -608,7 +617,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "L",
-  "year": 2015
+  "year": 2015,
+  "wrap": "日進レンタカー"
  },
  "A658": {
   "depot": "臨海",
@@ -622,7 +632,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "R",
-  "year": 2015
+  "year": 2015,
+  "wrap": "ヨドバシ"
  },
  "A660": {
   "depot": "臨海",
@@ -1281,7 +1292,8 @@
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
   "symbol": "B",
-  "year": 2016
+  "year": 2016,
+  "wrap": "高麗人参"
  },
  "B785": {
   "depot": "渋谷",
@@ -1302,7 +1314,8 @@
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
   "symbol": "B",
-  "year": 2016
+  "year": 2016,
+  "wrap": "高麗人参"
  },
  "B788": {
   "depot": "渋谷",
@@ -1557,7 +1570,8 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "P",
-  "year": 2017
+  "year": 2017,
+  "wrap": "東京都市開発"
  },
  "C224": {
   "depot": "巣鴨",
@@ -1565,7 +1579,7 @@
   "model": "2DG-LV290N2",
   "symbol": "P",
   "year": 2017,
-  "wrap": "営業案内"
+  "wrap": "ヨドバシ"
  },
  "C225": {
   "depot": "巣鴨",
@@ -1573,7 +1587,7 @@
   "model": "2DG-LV290N2",
   "symbol": "P",
   "year": 2017,
-  "wrap": "営業案内"
+  "wrap": "ヨドバシ"
  },
  "C226": {
   "depot": "巣鴨",
@@ -1581,7 +1595,7 @@
   "model": "2DG-LV290N2",
   "symbol": "P",
   "year": 2017,
-  "wrap": "営業案内"
+  "wrap": "ヨドバシ"
  },
  "C227": {
   "depot": "巣鴨",
@@ -1589,7 +1603,7 @@
   "model": "2DG-LV290N2",
   "symbol": "P",
   "year": 2017,
-  "wrap": "営業案内"
+  "wrap": "ヨドバシ"
  },
  "C228": {
   "depot": "巣鴨",
@@ -1673,7 +1687,8 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "N",
-  "year": 2017
+  "year": 2017,
+  "wrap": "朝日信用金庫"
  },
  "C240": {
   "depot": "北",
@@ -1912,7 +1927,8 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "R",
-  "year": 2017
+  "year": 2017,
+  "wrap": "リブふわ"
  },
  "C276": {
   "depot": "臨海",
@@ -1947,7 +1963,8 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "K",
-  "year": 2017
+  "year": 2017,
+  "wrap": "朝日信用金庫"
  },
  "C283": {
   "depot": "南千住",
@@ -2177,14 +2194,16 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "B",
-  "year": 2018
+  "year": 2018,
+  "wrap": "P3ヒカル"
  },
  "D311": {
   "depot": "渋谷",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "B",
-  "year": 2018
+  "year": 2018,
+  "wrap": "大木ヘルスケア"
  },
  "D312": {
   "depot": "臨海",
@@ -2205,7 +2224,8 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "V",
-  "year": 2018
+  "year": 2018,
+  "wrap": "ナカノヤ"
  },
  "D315": {
   "depot": "江戸川",
@@ -2226,14 +2246,16 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "B",
-  "year": 2018
+  "year": 2018,
+  "wrap": "リブふわ"
  },
  "D318": {
   "depot": "渋谷",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "B",
-  "year": 2018
+  "year": 2018,
+  "wrap": "GOエコノミー"
  },
  "D319": {
   "depot": "港南",
@@ -2296,7 +2318,8 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "B",
-  "year": 2018
+  "year": 2018,
+  "wrap": "高麗人参"
  },
  "D328": {
   "depot": "渋谷",
@@ -2318,7 +2341,8 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "B",
-  "year": 2018
+  "year": 2018,
+  "wrap": "交通安全"
  },
  "D331": {
   "depot": "渋谷",
@@ -2942,7 +2966,7 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "V",
   "year": 2019,
-  "wrap": "燃料電池バス"
+  "wrap": "岩谷産業"
  },
  "E133": {
   "depot": "臨海",
@@ -3076,7 +3100,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "B",
-  "year": 2019
+  "year": 2019,
+  "wrap": "リブふわ"
  },
  "E380": {
   "depot": "渋谷",
@@ -3112,7 +3137,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "B",
-  "year": 2019
+  "year": 2019,
+  "wrap": "Sanco"
  },
  "E385": {
   "depot": "渋谷",
@@ -3141,7 +3167,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "B",
-  "year": 2019
+  "year": 2019,
+  "wrap": "Sanco"
  },
  "E391": {
   "depot": "新宿",
@@ -3328,7 +3355,7 @@
   "model": "2PG-LV290N3",
   "symbol": "N",
   "year": 2019,
-  "wrap": "営業案内"
+  "wrap": "ヨドバシ"
  },
  "E419": {
   "depot": "北",
@@ -3336,7 +3363,7 @@
   "model": "2PG-LV290N3",
   "symbol": "N",
   "year": 2019,
-  "wrap": "営業案内"
+  "wrap": "ヨドバシ"
  },
  "E420": {
   "depot": "北",
@@ -3365,7 +3392,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "N",
-  "year": 2019
+  "year": 2019,
+  "wrap": "東進"
  },
  "E424": {
   "depot": "北",
@@ -3442,7 +3470,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "H",
-  "year": 2019
+  "year": 2019,
+  "wrap": "東京都市開発"
  },
  "E439": {
   "depot": "南千住",
@@ -3870,7 +3899,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "T",
-  "year": 2019
+  "year": 2019,
+  "wrap": "ビックカメラ"
  },
  "E519": {
   "depot": "早稲田",
@@ -3949,7 +3979,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "B",
-  "year": 2019
+  "year": 2019,
+  "wrap": "東進"
  },
  "E530": {
   "depot": "渋谷",
@@ -3970,7 +4001,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "P",
-  "year": 2019
+  "year": 2019,
+  "wrap": "ケーコーポレーション"
  },
  "E533": {
   "depot": "巣鴨",
@@ -4051,7 +4083,7 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
   "year": 2020,
-  "wrap": "燃料電池バス"
+  "wrap": "リブふわ"
  },
  "F144": {
   "depot": "深川",
@@ -4059,7 +4091,7 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
   "year": 2020,
-  "wrap": "燃料電池バス"
+  "wrap": "岩谷産業"
  },
  "F145": {
   "depot": "深川",
@@ -4067,7 +4099,7 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
   "year": 2020,
-  "wrap": "燃料電池バス"
+  "wrap": "リブラボ"
  },
  "F146": {
   "depot": "有明",
@@ -4819,7 +4851,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "P",
-  "year": 2020
+  "year": 2020,
+  "wrap": "ヤマト徽章"
  },
  "F625": {
   "depot": "品川",
@@ -5011,7 +5044,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "S",
-  "year": 2020
+  "year": 2020,
+  "wrap": "ピューラックス"
  },
  "F655": {
   "depot": "深川",
@@ -5226,7 +5260,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2021
+  "year": 2021,
+  "wrap": "東京AMHクリニック銀座"
  },
  "G701": {
   "depot": "深川",
@@ -5332,7 +5367,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2021
+  "year": 2021,
+  "wrap": "太田胃散"
  },
  "G716": {
   "depot": "臨海",
@@ -5374,7 +5410,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "V",
-  "year": 2021
+  "year": 2021,
+  "wrap": "リブふわ"
  },
  "G722": {
   "depot": "江戸川",
@@ -5911,7 +5948,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "P",
-  "year": 2021
+  "year": 2021,
+  "wrap": "リブふわ"
  },
  "G800": {
   "depot": "巣鴨",
@@ -5963,7 +6001,7 @@
   "model": "2PG-MP38FK",
   "symbol": "P",
   "year": 2021,
-  "wrap": "営業案内"
+  "wrap": "ヨドバシ"
  },
  "G808": {
   "depot": "巣鴨",
@@ -6309,7 +6347,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "Y",
-  "year": 2022
+  "year": 2022,
+  "wrap": "リブふわ"
  },
  "H862": {
   "depot": "港南",
@@ -7269,7 +7308,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2023
+  "year": 2023,
+  "wrap": "ロイヤルパークス有明"
  },
  "K258": {
   "depot": "深川",
@@ -7283,7 +7323,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2023
+  "year": 2023,
+  "wrap": "ロイヤルパークス有明"
  },
  "K260": {
   "depot": "深川",
@@ -8827,7 +8868,8 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "S",
-  "year": 2010
+  "year": 2010,
+  "wrap": "日進レンタカー"
  },
  "V319": {
   "depot": "品川",
@@ -9406,7 +9448,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "S",
-  "year": 2012
+  "year": 2012,
+  "wrap": "肉のたかさご"
  },
  "X274": {
   "depot": "深川",
@@ -9819,14 +9862,16 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "R",
-  "year": 2014
+  "year": 2014,
+  "wrap": "ヨドバシ"
  },
  "Z525": {
   "depot": "臨海",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "R",
-  "year": 2014
+  "year": 2014,
+  "wrap": "ヨドバシ"
  },
  "Z527": {
   "depot": "臨海",
@@ -9840,14 +9885,16 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "R",
-  "year": 2014
+  "year": 2014,
+  "wrap": "ヨドバシ"
  },
  "Z529": {
   "depot": "杉並",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "D",
-  "year": 2014
+  "year": 2014,
+  "wrap": "ヨドバシ"
  },
  "Z530": {
   "depot": "杉並",
