@@ -9199,13 +9199,6 @@
   "symbol": "L",
   "year": 2011
  },
- "W440": {
-  "depot": "江東",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "L",
-  "year": 2011
- },
  "W443": {
   "depot": "小滝橋",
   "maker": "三菱ふそう",
@@ -9313,13 +9306,6 @@
   "maker": "三菱ふそう",
   "model": "LKG-MP37FKF",
   "symbol": "D",
-  "year": 2011
- },
- "W460": {
-  "depot": "江東",
-  "maker": "三菱ふそう",
-  "model": "LKG-MP37FKF",
-  "symbol": "L",
   "year": 2011
  },
  "W462": {
@@ -10358,6 +10344,34 @@
   "status": "訓練車（営業運行なし）"
  },
  "N557": {
+  "depot": "江東",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "L",
+  "year": 2026
+ },
+ "N517": {
+  "depot": "渋谷",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "B",
+  "year": 2026
+ },
+ "N518": {
+  "depot": "渋谷",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "B",
+  "year": 2026
+ },
+ "N555": {
+  "depot": "江東",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FK",
+  "symbol": "L",
+  "year": 2026
+ },
+ "N556": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
