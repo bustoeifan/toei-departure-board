@@ -677,7 +677,7 @@ function buildDepartures(op, stopCfg) {
       delayActual: typeof op.rt.delaysByTrip.get(dep.tripId) === 'number',
       isLast: todayGroups.get(groupKeyOf(dep.route, dep.headsign, dep.stopId)).lastTripId === dep.tripId,
     });
-    if (result.length >= 60) break;
+    if (result.length >= 300) break;
   }
   const endedGroups = [];
   const lastGroups = [];
