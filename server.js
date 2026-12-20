@@ -684,7 +684,7 @@ function buildDepartures(op, stopCfg) {
   for (const g of todayGroups.values()) {
     lastGroups.push({
       route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
-      headsign: g.headsign, direction: g.direction || '', platform: g.platform, platformCode: g.platformCode || null,
+      headsign: g.headsign + (g.route.includes('海０１') ? (g.platformCode=='5' ? '（台場二丁目直通）' : g.platformCode=='4' ? '（テレコムセンター経由）' : '') : ''), direction: g.direction || '', platform: g.platform, platformCode: g.platformCode || null,
       lastTime: new Date(g.lastDepMs).toISOString(),
       minutesUntil: Math.round((g.lastDepMs - now) / 60000),
       ended: !g.hasRemaining,
@@ -692,7 +692,7 @@ function buildDepartures(op, stopCfg) {
     if (g.hasRemaining) continue;
     endedGroups.push({
       route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
-      headsign: g.headsign, direction: g.direction || '', platform: g.platform, platformCode: g.platformCode || null,
+      headsign: g.headsign + (g.route.includes('海０１') ? (g.platformCode=='5' ? '（台場二丁目直通）' : g.platformCode=='4' ? '（テレコムセンター経由）' : '') : ''), direction: g.direction || '', platform: g.platform, platformCode: g.platformCode || null,
       lastTime: new Date(g.lastDepMs).toISOString(),
     });
   }
@@ -703,7 +703,7 @@ function buildDepartures(op, stopCfg) {
     .filter((g) => !todayGroups.has(groupKeyOf(g.route, g.headsign, g.stopId)))
     .map((g) => ({
       route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
-      headsign: g.headsign, direction: g.direction || '', platform: g.stopId, platformCode: g.platformCode || null,
+      headsign: g.headsign + (g.route.includes('海０１') ? (g.platformCode=='5' ? '（台場二丁目直通）' : g.platformCode=='4' ? '（テレコムセンター経由）' : '') : ''), direction: g.direction || '', platform: g.stopId, platformCode: g.platformCode || null,
     }));
   suspendedGroups.sort((a, b) => a.route.localeCompare(b.route, 'ja') || a.headsign.localeCompare(b.headsign, 'ja'));
   return { departures: result, endedGroups, suspendedGroups, lastGroups };
