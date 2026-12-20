@@ -65,7 +65,7 @@
   <div><a id="spBack" href="/">トップページへ戻る</a></div>
 </footer>
 <script>
-const currentOp = ['yokohama','seibu','kawasaki','rinko'].includes(new URLSearchParams(location.search).get('op')) ? new URLSearchParams(location.search).get('op') : 'toei';
+const currentOp = ['yokohama','seibu','kawasaki','rinko','kanto'].includes(new URLSearchParams(location.search).get('op')) ? new URLSearchParams(location.search).get('op') : 'toei';
 const CATS_TOEI = [
   { key: 'eruhai', label: 'エルハイ' },
   { key: 'scania', label: '◆ スカニア' },
@@ -142,7 +142,19 @@ const CATS_RINKO = [
   { key: 'veteran', label: '🕰 古参車' },
   { key: 'newcar', label: '✨ 新車' },
 ];
-const CATS = currentOp === 'yokohama' ? CATS_YOKOHAMA : currentOp === 'seibu' ? CATS_SEIBU : currentOp === 'kawasaki' ? CATS_KAWASAKI : currentOp === 'rinko' ? CATS_RINKO : CATS_TOEI;
+const CATS_KANTO = [
+  { key: 'buruhaiNew', label: 'ブルハイ（新）' },
+  { key: 'mp35', label: 'MP35' },
+  { key: 'mp37', label: 'MP37' },
+  { key: 'lv234l2', label: 'LV234L2' },
+  { key: 'kv234l2', label: 'KV234L2' },
+  { key: 'lv234l3', label: 'LV234L3' },
+  { key: 'kv234l3', label: 'KV234L3' },
+  { key: 'wrapping', label: '🎨 ラッピング' },
+  { key: 'veteran', label: '🕰 古参車' },
+  { key: 'newcar', label: '✨ 新車' },
+];
+const CATS = currentOp === 'kanto' ? CATS_KANTO : currentOp === 'yokohama' ? CATS_YOKOHAMA : currentOp === 'seibu' ? CATS_SEIBU : currentOp === 'kawasaki' ? CATS_KAWASAKI : currentOp === 'rinko' ? CATS_RINKO : CATS_TOEI;
 let data = null;
 let active = new URLSearchParams(location.search).get('cat') || CATS[0].key;
 if (!CATS.some((c) => c.key === active)) active = CATS[0].key;
@@ -159,6 +171,13 @@ if (currentOp === 'seibu') {
   document.getElementById('spLead').textContent = '30秒ごとに自動更新します。';
   document.getElementById('spSource').textContent = 'データ出典：西武バス「西武バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式・所属営業所データは公開資料を参考に作成しています。';
   document.getElementById('spBack').href = '/?op=seibu';
+}
+if (currentOp === 'kanto') {
+  document.title = '特別車両の運用 | 関東バス発車標';
+  document.getElementById('spSub').textContent = '関東バスのブルハイ（新）・MP35・MP37・LV234・KV234・ラッピング・古参車・新車が、今どの系統に入っているか';
+  document.getElementById('spLead').textContent = '30秒ごとに自動更新します。';
+  document.getElementById('spSource').innerHTML = 'データ出典：関東バス「GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両データ出典：<a href="https://ajiwai.web.fc2.com/" rel="noopener" target="_blank">関東バス・アーカイブス『味わい』</a>';
+  document.getElementById('spBack').href = '/?op=kanto';
 }
 if (currentOp === 'kawasaki' || currentOp === 'rinko') {
   const opName = currentOp === 'kawasaki' ? '川崎市バス' : '川崎鶴見臨港バス';

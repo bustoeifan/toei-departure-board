@@ -56,8 +56,8 @@ function yokohamaEraInfo(info) {
 // 京王・西武・関東バス車両諸元。
 // 京王：KEIO BUS INFORMATION（keiobusinformation.web.fc2.com）由来。転載禁止明記のため
 //   許可取得まで無効（環境変数 KEIO_FLEET_ENABLED=1 で有効化）。
-// 関東：関東バス・アーカイブス「味わい」由来。事前許可制のため許可取得まで無効
-//   （環境変数 KANTO_FLEET_ENABLED=1 で有効化）。現状は2400代中心のサンプル104台。
+// 関東：関東バス・アーカイブス「味わい」由来。2026-12-20に許可取得済み（出典明記＋トップページリンク条件）。
+//   353台収録。環境変数 KANTO_FLEET_ENABLED=0 で無効化できる（Render側の設定は不要）。
 // 西武：Kantetsu1931 wiki（リンクフリー明記）の事実データ＋公式発表。141台のみ（約17%）。
 //   環境変数 SEIBU_FLEET_ENABLED=0 で無効化できる。
 function loadFleetFile(name) {
@@ -70,7 +70,7 @@ const FLEET_KANTO = loadFleetFile('fleet-kanto.json');
 const FLEET_KAWASAKI = loadFleetFile('fleet-kawasaki.json');
 const FLEET_RINKO = loadFleetFile('fleet-rinko.json');
 const KEIO_FLEET_ENABLED = process.env.KEIO_FLEET_ENABLED === '1';
-const KANTO_FLEET_ENABLED = process.env.KANTO_FLEET_ENABLED === '1';
+const KANTO_FLEET_ENABLED = process.env.KANTO_FLEET_ENABLED !== '0';
 const SEIBU_FLEET_ENABLED = process.env.SEIBU_FLEET_ENABLED !== '0';
 // 西武RT車両IDは固有番号のみのため、固有番号→社番の逆引き表を作る（収録141台で重複なし）
 const seibuBySerial = new Map();
@@ -211,7 +211,7 @@ const OPERATORS = {
     },
   },
   // 西武バス・京王バス・関東バス（ODPT GTFS静的＋GTFS-RT、基本ライセンス）。
-  // 車両表は京王・関東が許可取得まで無効、西武は部分収録（上記FLEET定義参照）。shapes.txt が無いため
+  // 車両表は京王のみ許可取得まで無効（上記FLEET定義参照）。shapes.txt が無いため
   // 位置情報の地図は停留所座標を結ぶ折れ線になる。
   seibu: {
     id: 'seibu',
@@ -404,12 +404,12 @@ for (const op of Object.values(OPERATORS)) {
 const gtfs = OPERATORS.toei.gtfs;
 const rt = OPERATORS.toei.rt;
 
-const PUBLIC_OPERATORS = ['toei', 'yokohama', 'seibu', 'kawasaki', 'rinko'];
-// 非公開事業者（京王・関東）はGTFS/RTを読み込まない（メモリ節約・Render上限対策）
+const PUBLIC_OPERATORS = ['toei', 'yokohama', 'seibu', 'kawasaki', 'rinko', 'kanto'];
+// 非公開事業者（京王）はGTFS/RTを読み込まない（メモリ節約・Render上限対策）。関東は2026-12-20公開。
 const publicOperators = () => PUBLIC_OPERATORS.map((id) => OPERATORS[id]);
 function parseOperator(url) {
   const v = url.searchParams.get('op') || 'toei';
-  if (!PUBLIC_OPERATORS.includes(v)) return null; // 京王・関東は非公開
+  if (!PUBLIC_OPERATORS.includes(v)) return null; // 京王は非公開
   return OPERATORS[v] || null;
 }
 
@@ -1471,12 +1471,12 @@ const server = http.createServer(async (req, res) => {
         });
         return;
       }
-      if (['kawasaki', 'rinko'].includes(url.searchParams.get('op') || '')) {
+      if (['kawasaki', 'rinko', 'kanto'].includes(url.searchParams.get('op') || '')) {
         const opId = url.searchParams.get('op');
         const op = OPERATORS[opId];
-        const fleet = opId === 'kawasaki' ? FLEET_KAWASAKI : FLEET_RINKO;
+        const fleet = opId === 'kawasaki' ? FLEET_KAWASAKI : opId === 'kanto' ? FLEET_KANTO : FLEET_RINKO;
         const running = genericRunningIndex(op);
-        const serialOf = (id) => opId === 'kawasaki' ? id.split('-').pop() : id.slice(-3);
+        const serialOf = (id) => opId === 'kawasaki' ? id.split('-').pop() : opId === 'kanto' ? id.replace(/^[A-Za-z]/, '') : id.slice(-3);
         const cats = {
           eruhaiOld: (info) => /^(QQG|QSG)-/.test(info.model || '') && (info.model || '').includes('LV'),
           eruhaiNew: (info) => (info.model || '').includes('HL2ANBD'),
@@ -1490,6 +1490,7 @@ const server = http.createServer(async (req, res) => {
           kv234l2: (info) => (info.model || '').includes('KV234L2'),
           lv234l3: (info) => (info.model || '').includes('LV234L3'),
           kv234l3: (info) => (info.model || '').includes('KV234L3'),
+          wrapping: (info) => !!info.wrap,
           veteran: (info) => info.year && info.year <= 2014,
           newcar: (info) => info.year === 2026,
         };
@@ -1906,7 +1907,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 async function main() {
-  // 公開事業者の静的GTFSだけを読み込む（非公開の京王・関東は読み込まない）
+  // 公開事業者の静的GTFSだけを読み込む（非公開の京王は読み込まない）
   for (const op of publicOperators()) await loadOperator(op); // メモリピーク抑制のため逐次読み込み
   await Promise.all(publicOperators().map((op) => op.rt.poll()));
   await recordHistory();

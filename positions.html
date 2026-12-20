@@ -151,11 +151,11 @@ function vehBadges(info) {
   if (info.note) badges.push(`<span class="veh-badge badge-note">⭐ ${esc(info.note)}</span>`);
   if (info.makusha) badges.push('<span class="veh-badge badge-makusha">▭ 幕車</span>');
   if (model.includes('LV234Q3')) badges.push('<span class="veh-badge badge-lv234q3">Q尺LV234</span>');
-  if (model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge h2">H₂ 水素（燃料電池）</span>');
+  if (info.hydrogen || model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge h2">H₂ 水素（燃料電池）</span>');
   if (info.ev || info.maker === 'BYD' || info.maker === 'アルファバス' || info.maker === 'EVモーターズ・ジャパン' || model.startsWith('ZAC-')) badges.push('<span class="veh-badge ev">⚡ EV</span>');
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge scania">◆ スカニア</span>');
-  const hb = hybridBadge(model, info.maker); if (hb) badges.push(`<span class="veh-badge ${hb.cls}">${hb.label}</span>`);
-  if (model.includes('KX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
+  const hb = hybridBadge(model, info.maker); if (hb) badges.push(`<span class="veh-badge ${hb.cls}">${hb.label}</span>`); else if (info.hybrid || model.includes('LX525')) badges.push('<span class="veh-badge hybrid-generic">HYBRID</span>');
+  if (info.articulated || model.includes('KX525') || model.includes('LX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
   const wrap = info.wrap || '';
   if (wrap && wrap !== '燃料電池バス' && wrap !== 'EVバス') {
     badges.push(`<span class="veh-badge wrap">🎨 ラッピング：${esc(wrap)}</span>`);
@@ -312,7 +312,7 @@ function photoHtml(info, cls) {
 
 function vehicleHtml(v) {
   const label = vehLabel(v.vehicleId, v.vehicleInfo);
-  const model = v.vehicleInfo ? `（${esc(v.vehicleInfo.model)}）` : '';
+  const model = v.vehicleInfo && v.vehicleInfo.model ? `（${esc(v.vehicleInfo.model)}）` : '';
   const wrapped = !!(v.vehicleInfo && v.vehicleInfo.wrap);
   const icon = busIconFor(v.vehicleInfo && v.vehicleInfo.model, wrapped, v.vehicleInfo && v.vehicleInfo.maker);
   const state = v.state === 'stopped'

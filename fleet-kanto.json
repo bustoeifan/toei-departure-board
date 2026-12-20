@@ -1,0 +1,2566 @@
+{
+ "C157": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "PA-ME17DF",
+  "symbol": "C",
+  "year": 2005
+ },
+ "D354": {
+  "depot": "丸山",
+  "maker": "UDトラックス",
+  "model": "PDG-RM820GAN",
+  "symbol": "D",
+  "year": 2008
+ },
+ "D355": {
+  "depot": "丸山",
+  "maker": "UDトラックス",
+  "model": "PDG-RM820GAN",
+  "symbol": "D",
+  "year": 2008
+ },
+ "E361": {
+  "depot": "五日市街道",
+  "maker": "UDトラックス",
+  "model": "PDG-RM820GAN",
+  "symbol": "E",
+  "year": 2009,
+  "wrap": "どうぞ豊橋へ"
+ },
+ "E362": {
+  "depot": "五日市街道",
+  "maker": "UDトラックス",
+  "model": "PDG-RM820GAN",
+  "symbol": "E",
+  "year": 2009,
+  "wrap": "どうぞ豊橋へ"
+ },
+ "E363": {
+  "depot": "五日市街道",
+  "maker": "UDトラックス",
+  "model": "PDG-RM820GAN",
+  "symbol": "E",
+  "year": 2009,
+  "wrap": "ほの国号で手筒花火発祥の地豊橋へ"
+ },
+ "C1239": {
+  "depot": "青梅街道",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274KAN",
+  "symbol": "C",
+  "year": 2008
+ },
+ "C1244": {
+  "depot": "青梅街道",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274KAN",
+  "symbol": "C",
+  "year": 2008,
+  "wrap": "愛知県豊川市へまってるだリン☆"
+ },
+ "D1245": {
+  "depot": "丸山",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274KAN",
+  "symbol": "D",
+  "year": 2008
+ },
+ "E1252": {
+  "depot": "五日市街道",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274KAN",
+  "symbol": "E",
+  "year": 2009
+ },
+ "D1253": {
+  "depot": "丸山",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274KAN",
+  "symbol": "D",
+  "year": 2009,
+  "wrap": "のりかえよう、モバイルへ。"
+ },
+ "C1254": {
+  "depot": "青梅街道",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274KAN",
+  "symbol": "C",
+  "year": 2009,
+  "wrap": "感謝のセレモニー"
+ },
+ "E1255": {
+  "depot": "五日市街道",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274KAN",
+  "symbol": "E",
+  "year": 2009
+ },
+ "D1256": {
+  "depot": "丸山",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274KAN",
+  "symbol": "D",
+  "year": 2010,
+  "wrap": "ほの国号で手筒花火発祥の地豊橋へ"
+ },
+ "E1257": {
+  "depot": "五日市街道",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274KAN",
+  "symbol": "E",
+  "year": 2010
+ },
+ "E1258": {
+  "depot": "五日市街道",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274KAN",
+  "symbol": "E",
+  "year": 2010
+ },
+ "E1259": {
+  "depot": "五日市街道",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274KAN",
+  "symbol": "E",
+  "year": 2010
+ },
+ "E1260": {
+  "depot": "五日市街道",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274KAN",
+  "symbol": "E",
+  "year": 2010,
+  "wrap": "高井戸ホール"
+ },
+ "C1261": {
+  "depot": "青梅街道",
+  "maker": "UDトラックス",
+  "model": "LKG-AP37FK",
+  "symbol": "C",
+  "year": 2010,
+  "wrap": "愛知県豊川市へまってるだリン☆"
+ },
+ "E1262": {
+  "depot": "五日市街道",
+  "maker": "UDトラックス",
+  "model": "LKG-AP37FK",
+  "symbol": "E",
+  "year": 2010
+ },
+ "E1263": {
+  "depot": "五日市街道",
+  "maker": "UDトラックス",
+  "model": "LKG-AP37FK",
+  "symbol": "E",
+  "year": 2010,
+  "wrap": "日産レンタカー"
+ },
+ "C1264": {
+  "depot": "青梅街道",
+  "maker": "UDトラックス",
+  "model": "LKG-AP37FK",
+  "symbol": "C",
+  "year": 2010,
+  "wrap": "ゆずってくれてありがとう"
+ },
+ "B1302": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274MAN",
+  "symbol": "B",
+  "year": 2009,
+  "wrap": "どうぞ豊橋へ"
+ },
+ "B1303": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274MAN",
+  "symbol": "B",
+  "year": 2009,
+  "wrap": "どうぞ豊橋へ"
+ },
+ "B1304": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274MAN",
+  "symbol": "B",
+  "year": 2009,
+  "wrap": "どうぞ豊橋へ"
+ },
+ "B1305": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274MAN",
+  "symbol": "B",
+  "year": 2009,
+  "wrap": "どうぞ豊橋へ"
+ },
+ "A1306": {
+  "depot": "阿佐谷",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274MAN",
+  "symbol": "A",
+  "year": 2010,
+  "wrap": "どうぞ豊橋へ"
+ },
+ "A1307": {
+  "depot": "阿佐谷",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274MAN",
+  "symbol": "A",
+  "year": 2010,
+  "wrap": "どうぞ豊橋へ"
+ },
+ "B1308": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274MAN",
+  "symbol": "B",
+  "year": 2010
+ },
+ "B1309": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "PKG-RA274MAN",
+  "symbol": "B",
+  "year": 2010
+ },
+ "B1310": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "PKG-AP35UM",
+  "symbol": "B",
+  "year": 2010
+ },
+ "B1311": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "PKG-AP35UM",
+  "symbol": "B",
+  "year": 2010
+ },
+ "B1312": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "PKG-AP35UM",
+  "symbol": "B",
+  "year": 2010
+ },
+ "B1313": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "PKG-AP35UM",
+  "symbol": "B",
+  "year": 2010
+ },
+ "A1314": {
+  "depot": "阿佐谷",
+  "maker": "UDトラックス",
+  "model": "PKG-AP35UM",
+  "symbol": "A",
+  "year": 2010
+ },
+ "A1315": {
+  "depot": "阿佐谷",
+  "maker": "UDトラックス",
+  "model": "PKG-AP35UM",
+  "symbol": "A",
+  "year": 2010
+ },
+ "B1316": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "PKG-AP35UM",
+  "symbol": "B",
+  "year": 2010
+ },
+ "B1317": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "PKG-AP35UM",
+  "symbol": "B",
+  "year": 2010
+ },
+ "B1318": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "LKG-AP35FM",
+  "symbol": "B",
+  "year": 2010,
+  "wrap": "ほの国号/愛知県設楽町"
+ },
+ "B1319": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "LKG-AP35FM",
+  "symbol": "B",
+  "year": 2010,
+  "wrap": "愛知県豊川市へまってるだリン☆"
+ },
+ "C1400": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "PKG-MP35UMVF",
+  "symbol": "C",
+  "year": 2009,
+  "wrap": "大幸住宅・大幸ホーム"
+ },
+ "B1401": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "PKG-MP35UMVF",
+  "symbol": "B",
+  "year": 2009,
+  "wrap": "どうぞ豊橋へ"
+ },
+ "C1403": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "PKG-MP35UMVF",
+  "symbol": "C",
+  "year": 2009
+ },
+ "C1404": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "PKG-MP35UMVF",
+  "symbol": "C",
+  "year": 2009
+ },
+ "C1405": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "PKG-MP35UMVF",
+  "symbol": "C",
+  "year": 2009
+ },
+ "B1406": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "PKG-MP35UMVF",
+  "symbol": "B",
+  "year": 2010
+ },
+ "B1407": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "PKG-MP35UMVF",
+  "symbol": "B",
+  "year": 2010,
+  "wrap": "ほの国号で手筒花火発祥の地豊橋へ"
+ },
+ "B1408": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "PKG-MP35UMVF",
+  "symbol": "B",
+  "year": 2010,
+  "wrap": "ほの国号で手筒花火発祥の地豊橋へ"
+ },
+ "B1409": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FMF",
+  "symbol": "B",
+  "year": 2010
+ },
+ "B1410": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FMF",
+  "symbol": "B",
+  "year": 2010
+ },
+ "C1411": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FMF",
+  "symbol": "C",
+  "year": 2011
+ },
+ "C1412": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FMF",
+  "symbol": "C",
+  "year": 2011
+ },
+ "C1413": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FMF",
+  "symbol": "C",
+  "year": 2011
+ },
+ "B1414": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FMF",
+  "symbol": "B",
+  "year": 2011,
+  "wrap": "ほの国号で手筒花火発祥の地豊橋へ"
+ },
+ "B1415": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FMF",
+  "symbol": "B",
+  "year": 2011
+ },
+ "B1416": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FMF",
+  "symbol": "B",
+  "year": 2011
+ },
+ "B1417": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FMF",
+  "symbol": "B",
+  "year": 2011
+ },
+ "B1418": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FMF",
+  "symbol": "B",
+  "year": 2011
+ },
+ "C1419": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FMF",
+  "symbol": "C",
+  "year": 2011
+ },
+ "A1431": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP35FMF",
+  "symbol": "A",
+  "year": 2011
+ },
+ "B1432": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FMF",
+  "symbol": "B",
+  "year": 2012,
+  "wrap": "愛知県豊川市へまってるだリン☆"
+ },
+ "B1433": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FMF",
+  "symbol": "B",
+  "year": 2012
+ },
+ "B1434": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FMF",
+  "symbol": "B",
+  "year": 2012
+ },
+ "B1435": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FMF",
+  "symbol": "B",
+  "year": 2012
+ },
+ "B1436": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FMF",
+  "symbol": "B",
+  "year": 2012
+ },
+ "B1437": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FMF",
+  "symbol": "B",
+  "year": 2013
+ },
+ "B1438": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FMF",
+  "symbol": "B",
+  "year": 2013
+ },
+ "B1439": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FMF",
+  "symbol": "B",
+  "year": 2013
+ },
+ "B1440": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FMF",
+  "symbol": "B",
+  "year": 2014
+ },
+ "B1441": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FMF",
+  "symbol": "B",
+  "year": 2014,
+  "wrap": "ゆずってくれてありがとう"
+ },
+ "B1443": {
+  "depot": "武蔵野",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP35FMF",
+  "symbol": "B",
+  "year": 2014,
+  "wrap": "ゆずってくれてありがとう"
+ },
+ "E2202": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "PKG-AA274KANRN",
+  "symbol": "E",
+  "year": 2008
+ },
+ "C2208": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "PKG-AA274KANRN",
+  "symbol": "C",
+  "year": 2008
+ },
+ "C2209": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "PKG-AA274KANRN",
+  "symbol": "C",
+  "year": 2008
+ },
+ "C2210": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "PKG-AA274KANRN",
+  "symbol": "C",
+  "year": 2009
+ },
+ "C2211": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "PKG-MP35UKNF",
+  "symbol": "C",
+  "year": 2010,
+  "wrap": "殖産のベスト"
+ },
+ "C2212": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "PKG-MP35UKNF",
+  "symbol": "C",
+  "year": 2010
+ },
+ "C2213": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "PKG-MP35UKNF",
+  "symbol": "C",
+  "year": 2010,
+  "wrap": "どうぞ豊橋へ"
+ },
+ "C2214": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "PKG-MP35UKNF",
+  "symbol": "C",
+  "year": 2010
+ },
+ "C2215": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP37FKF",
+  "symbol": "C",
+  "year": 2011,
+  "wrap": "愛知県豊川市へまってるだリン☆"
+ },
+ "C2216": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP37FKF",
+  "symbol": "C",
+  "year": 2011,
+  "wrap": "愛知県豊川市へまってるだリン☆"
+ },
+ "C2217": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP37FKF",
+  "symbol": "C",
+  "year": 2011
+ },
+ "C2218": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FKF",
+  "symbol": "C",
+  "year": 2012,
+  "wrap": "バス運転士募集中"
+ },
+ "C2219": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FKF",
+  "symbol": "C",
+  "year": 2012,
+  "wrap": "バス運転士募集中"
+ },
+ "E2220": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FKF",
+  "symbol": "E",
+  "year": 2012,
+  "wrap": "BanG Dream!バンドリ!"
+ },
+ "C2221": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FKF",
+  "symbol": "C",
+  "year": 2013
+ },
+ "C2222": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FKF",
+  "symbol": "C",
+  "year": 2013
+ },
+ "C2223": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FKF",
+  "symbol": "C",
+  "year": 2013,
+  "wrap": "西武信用金庫"
+ },
+ "D2401": {
+  "depot": "丸山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKF",
+  "symbol": "D",
+  "year": 2015,
+  "wrap": "リブふわマスク"
+ },
+ "D2402": {
+  "depot": "丸山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKF",
+  "symbol": "D",
+  "year": 2015
+ },
+ "C2403": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKF",
+  "symbol": "C",
+  "year": 2016
+ },
+ "C2404": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKF",
+  "symbol": "C",
+  "year": 2016,
+  "wrap": "べスピハウス"
+ },
+ "C2405": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKF",
+  "symbol": "C",
+  "year": 2016
+ },
+ "C2406": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKF",
+  "symbol": "C",
+  "year": 2016
+ },
+ "C2407": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKF",
+  "symbol": "C",
+  "year": 2016
+ },
+ "E2408": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKF",
+  "symbol": "E",
+  "year": 2016
+ },
+ "E2409": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKF",
+  "symbol": "E",
+  "year": 2016
+ },
+ "E2410": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2016
+ },
+ "E2411": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2016,
+  "wrap": "ヨウコー"
+ },
+ "C2412": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "C",
+  "year": 2016
+ },
+ "C2413": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "C",
+  "year": 2016
+ },
+ "C2414": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "C",
+  "year": 2016
+ },
+ "E2415": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2017
+ },
+ "E2416": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2017
+ },
+ "E2417": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2017
+ },
+ "E2418": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2017
+ },
+ "E2419": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2017
+ },
+ "A2420": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "A",
+  "year": 2017
+ },
+ "E2421": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2017
+ },
+ "E2422": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2017
+ },
+ "E2423": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2017
+ },
+ "E2424": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2017
+ },
+ "D2425": {
+  "depot": "丸山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "D",
+  "year": 2017
+ },
+ "D2426": {
+  "depot": "丸山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "D",
+  "year": 2017,
+  "wrap": "こくみん共済東京推進本部,マイカー共済"
+ },
+ "D2427": {
+  "depot": "丸山",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "D",
+  "year": 2017
+ },
+ "E2428": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2017
+ },
+ "E2429": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2017
+ },
+ "E2430": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "E",
+  "year": 2017,
+  "wrap": "大幸住宅"
+ },
+ "C2431": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "C",
+  "year": 2017
+ },
+ "A2432": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "A",
+  "year": 2017
+ },
+ "A2433": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP38FKFD",
+  "symbol": "A",
+  "year": 2017
+ },
+ "A2434": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "A",
+  "year": 2018
+ },
+ "E2435": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "E",
+  "year": 2018,
+  "wrap": "東進ハイスクール"
+ },
+ "E2436": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "E",
+  "year": 2018
+ },
+ "E2437": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "E",
+  "year": 2018
+ },
+ "E2438": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "E",
+  "year": 2018
+ },
+ "C2439": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "C",
+  "year": 2018
+ },
+ "C2440": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "C",
+  "year": 2018
+ },
+ "C2441": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "C",
+  "year": 2018
+ },
+ "D2443": {
+  "depot": "丸山",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "D",
+  "year": 2019
+ },
+ "D2444": {
+  "depot": "丸山",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "D",
+  "year": 2019
+ },
+ "C2445": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "C",
+  "year": 2019
+ },
+ "C2446": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "C",
+  "year": 2019
+ },
+ "A2447": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "A",
+  "year": 2019
+ },
+ "A2448": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKF",
+  "symbol": "A",
+  "year": 2019
+ },
+ "C2450": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "C",
+  "year": 2019
+ },
+ "C2451": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "C",
+  "year": 2019
+ },
+ "C2452": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "C",
+  "year": 2019
+ },
+ "A2453": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2020
+ },
+ "A2454": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2020
+ },
+ "A2455": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2020
+ },
+ "A2456": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2020
+ },
+ "A2457": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2020
+ },
+ "A2458": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2020
+ },
+ "A2459": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2020
+ },
+ "C2460": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "C",
+  "year": 2020
+ },
+ "C2461": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "C",
+  "year": 2020
+ },
+ "C2462": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "C",
+  "year": 2020
+ },
+ "A2463": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2022
+ },
+ "A2464": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2022
+ },
+ "A2465": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2023
+ },
+ "A2466": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2023
+ },
+ "E2467": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "E",
+  "year": 2023
+ },
+ "E2468": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "E",
+  "year": 2023
+ },
+ "E2469": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "E",
+  "year": 2023
+ },
+ "C2470": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "C",
+  "year": 2023
+ },
+ "C2471": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "C",
+  "year": 2023
+ },
+ "C2472": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "C",
+  "year": 2023
+ },
+ "C2473": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "C",
+  "year": 2023
+ },
+ "C2474": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "C",
+  "year": 2023
+ },
+ "C2475": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "C",
+  "year": 2023
+ },
+ "C2476": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "C",
+  "year": 2023
+ },
+ "E2477": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "E",
+  "year": 2023
+ },
+ "E2478": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "E",
+  "year": 2023
+ },
+ "A2479": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2023
+ },
+ "A2480": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2023
+ },
+ "A2481": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFV",
+  "symbol": "A",
+  "year": 2024
+ },
+ "A2482": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "A",
+  "year": 2024
+ },
+ "A2483": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "A",
+  "year": 2024
+ },
+ "E2484": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "E",
+  "year": 2024
+ },
+ "E2485": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "E",
+  "year": 2024
+ },
+ "C2486": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "C",
+  "year": 2024
+ },
+ "C2487": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "C",
+  "year": 2024
+ },
+ "C2488": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "C",
+  "year": 2024
+ },
+ "A2489": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "A",
+  "year": 2024
+ },
+ "C2490": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "C",
+  "year": 2024
+ },
+ "D2491": {
+  "depot": "丸山",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "D",
+  "year": 2024
+ },
+ "A2492": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "A",
+  "year": 2025
+ },
+ "A2493": {
+  "depot": "阿佐谷",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "A",
+  "year": 2025
+ },
+ "C2494": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "C",
+  "year": 2025
+ },
+ "E2495": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "E",
+  "year": 2025
+ },
+ "E2496": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "E",
+  "year": 2025,
+  "wrap": "殖産ベスト"
+ },
+ "E2497": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "E",
+  "year": 2025,
+  "wrap": "でガ割"
+ },
+ "E2498": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "E",
+  "year": 2025
+ },
+ "C2499": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "C",
+  "year": 2026
+ },
+ "C2500": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "C",
+  "year": 2026
+ },
+ "C2501": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "C",
+  "year": 2026
+ },
+ "C2502": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2PG-MP38FKFW",
+  "symbol": "C",
+  "year": 2026
+ },
+ "C2503": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FKFW",
+  "symbol": "C",
+  "year": 2026
+ },
+ "E2504": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FKFW",
+  "symbol": "E",
+  "year": 2026
+ },
+ "E2505": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "2WG-MP38FKFW",
+  "symbol": "E",
+  "year": 2026
+ },
+ "B3008": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "U-UA440HSN",
+  "symbol": "B",
+  "year": 1995
+ },
+ "B5001": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "KL-UA452PAN",
+  "symbol": "B",
+  "year": 2003
+ },
+ "B5003": {
+  "depot": "武蔵野",
+  "maker": "UDトラックス",
+  "model": "KL-UA452PAN",
+  "symbol": "B",
+  "year": 2004,
+  "wrap": "吉祥ベジ福神"
+ },
+ "E815": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "E",
+  "year": 2012
+ },
+ "E816": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "E",
+  "year": 2012,
+  "wrap": "ほの国号/愛知県東栄町"
+ },
+ "C817": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "C",
+  "year": 2013,
+  "wrap": "愛知県豊川市へまってるだリン☆"
+ },
+ "E818": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "E",
+  "year": 2014,
+  "wrap": "愛知県豊川市へまってるだリン☆"
+ },
+ "E819": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "E",
+  "year": 2014,
+  "wrap": "ゆずってくれてありがとう"
+ },
+ "C820": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "C",
+  "year": 2014
+ },
+ "C821": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "C",
+  "year": 2014
+ },
+ "C822": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "C",
+  "year": 2015
+ },
+ "E823": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "E",
+  "year": 2015,
+  "wrap": "愛知県豊川市へまってるだリン☆"
+ },
+ "E824": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "E",
+  "year": 2015,
+  "wrap": "好きです！きれいな地球"
+ },
+ "E825": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "E",
+  "year": 2015
+ },
+ "E826": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "E",
+  "year": 2015,
+  "wrap": "日産レンタカー"
+ },
+ "E827": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "E",
+  "year": 2015,
+  "wrap": "日産レンタカー"
+ },
+ "E828": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "E",
+  "year": 2015,
+  "wrap": "日産レンタカー"
+ },
+ "E829": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "E",
+  "year": 2015,
+  "wrap": "日産レンタカー"
+ },
+ "E830": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "E",
+  "year": 2015
+ },
+ "E831": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "E",
+  "year": 2016
+ },
+ "C832": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "C",
+  "year": 2016
+ },
+ "C833": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "C",
+  "year": 2016
+ },
+ "C834": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "C",
+  "year": 2016
+ },
+ "C835": {
+  "depot": "青梅街道",
+  "maker": "三菱ふそう",
+  "model": "TKG-MK27FHF",
+  "symbol": "C",
+  "year": 2016
+ },
+ "BN-5": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "PA-ME17DF",
+  "symbol": "E",
+  "year": 2007
+ },
+ "BN-6": {
+  "depot": "五日市街道",
+  "maker": "三菱ふそう",
+  "model": "PA-ME17DF",
+  "symbol": "E",
+  "year": 2007,
+  "wrap": "大幸住宅"
+ },
+ "A1528": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "PKG-LV234L2",
+  "symbol": "A",
+  "year": 2008,
+  "wrap": "ゆずってくれてありがとう"
+ },
+ "A1529": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "PKG-LV234L2",
+  "symbol": "A",
+  "year": 2010,
+  "wrap": "東京車人"
+ },
+ "A1530": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "PKG-LV234L2",
+  "symbol": "A",
+  "year": 2010
+ },
+ "A1531": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "PKG-LV234L2",
+  "symbol": "A",
+  "year": 2010
+ },
+ "A1532": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "LKG-LV234L3",
+  "symbol": "A",
+  "year": 2010
+ },
+ "A1533": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "QPG-LV234L3",
+  "symbol": "A",
+  "year": 2013
+ },
+ "A1534": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "QPG-LV234L3",
+  "symbol": "A",
+  "year": 2013,
+  "wrap": "東進ハイスクール"
+ },
+ "A1535": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "QPG-LV234L3",
+  "symbol": "A",
+  "year": 2013
+ },
+ "A1536": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "QPG-LV234L3",
+  "symbol": "A",
+  "year": 2013,
+  "wrap": "バス運転士募集中"
+ },
+ "A1537": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "QPG-LV234L3",
+  "symbol": "A",
+  "year": 2014,
+  "wrap": "愛知県豊川市へまってるだリン☆"
+ },
+ "A1538": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "QPG-LV234L3",
+  "symbol": "A",
+  "year": 2014,
+  "wrap": "中野区シルバー人材"
+ },
+ "A1539": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "QPG-LV234L3",
+  "symbol": "A",
+  "year": 2014,
+  "wrap": "バス運転士募集中"
+ },
+ "A1540": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "QKG-LV234L3",
+  "symbol": "A",
+  "year": 2015,
+  "wrap": "BanG Dream!バンドリ!"
+ },
+ "A1541": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "QKG-LV234L3",
+  "symbol": "A",
+  "year": 2015,
+  "wrap": "マツザキハウジング"
+ },
+ "A1700": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "PKG-LV234L2",
+  "symbol": "A",
+  "year": 2010
+ },
+ "A1701": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "PKG-LV234L2",
+  "symbol": "A",
+  "year": 2010
+ },
+ "B1801": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QPG-LV234N3",
+  "symbol": "B",
+  "year": 2014
+ },
+ "B1802": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QPG-LV234N3",
+  "symbol": "B",
+  "year": 2014,
+  "wrap": "バス運転士募集中"
+ },
+ "B1803": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QPG-LV234N3",
+  "symbol": "B",
+  "year": 2014,
+  "wrap": "バス運転士募集中"
+ },
+ "B1804": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QPG-LV234N3",
+  "symbol": "B",
+  "year": 2014,
+  "wrap": "MU"
+ },
+ "B1805": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QPG-LV234N3",
+  "symbol": "B",
+  "year": 2015,
+  "wrap": "SEIKEI 100 YEARS!"
+ },
+ "B1901": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "symbol": "B",
+  "year": 2015
+ },
+ "B1902": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "symbol": "B",
+  "year": 2015
+ },
+ "B1903": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "symbol": "B",
+  "year": 2016
+ },
+ "A1904": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "symbol": "A",
+  "year": 2016
+ },
+ "A1905": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "QDG-LV290N1",
+  "symbol": "A",
+  "year": 2016,
+  "wrap": "戸建てのことなら細田工務店"
+ },
+ "A1906": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "symbol": "A",
+  "year": 2023
+ },
+ "A1907": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "symbol": "A",
+  "year": 2023
+ },
+ "A1908": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "symbol": "A",
+  "year": 2023
+ },
+ "A1909": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "symbol": "A",
+  "year": 2025
+ },
+ "A1910": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "symbol": "A",
+  "year": 2025
+ },
+ "A1911": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "symbol": "A",
+  "year": 2026
+ },
+ "A1912": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2RG-LV290N4",
+  "symbol": "A",
+  "year": 2026
+ },
+ "B1951": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QPG-LV290Q1",
+  "symbol": "B",
+  "year": 2016,
+  "wrap": "不動産のご相談は 吉祥寺センター"
+ },
+ "B1952": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QPG-LV290Q1",
+  "symbol": "B",
+  "year": 2016
+ },
+ "B1953": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QPG-LV290Q1",
+  "symbol": "B",
+  "year": 2016
+ },
+ "B1954": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QPG-LV290Q1",
+  "symbol": "B",
+  "year": 2016
+ },
+ "B1955": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QPG-LV290Q1",
+  "symbol": "B",
+  "year": 2017
+ },
+ "B1956": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QPG-LV290Q1",
+  "symbol": "B",
+  "year": 2017
+ },
+ "B1957": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "QPG-LV290Q1",
+  "symbol": "B",
+  "year": 2017,
+  "wrap": "from信州 川上村 レタス生産量日本一"
+ },
+ "B1958": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2PG-LV290Q2",
+  "symbol": "B",
+  "year": 2018
+ },
+ "B1959": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2PG-LV290Q2",
+  "symbol": "B",
+  "year": 2019
+ },
+ "B1960": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2PG-LV290Q2",
+  "symbol": "B",
+  "year": 2019,
+  "wrap": "東京車人"
+ },
+ "B1961": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2PG-LV290Q2",
+  "symbol": "B",
+  "year": 2019,
+  "wrap": "ヨドバシカメラ マルチメディア吉祥寺"
+ },
+ "B1962": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2PG-LV290Q2",
+  "symbol": "B",
+  "year": 2019,
+  "wrap": "ヨドバシカメラ マルチメディア吉祥寺"
+ },
+ "B1963": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2PG-LV290Q2",
+  "symbol": "B",
+  "year": 2019
+ },
+ "B1964": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q3",
+  "symbol": "B",
+  "year": 2020
+ },
+ "B1965": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q3",
+  "symbol": "B",
+  "year": 2020
+ },
+ "B1966": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q3",
+  "symbol": "B",
+  "year": 2022,
+  "wrap": "ヨドバシカメラ マルチメディア吉祥寺"
+ },
+ "B1967": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q3",
+  "symbol": "B",
+  "year": 2022,
+  "wrap": "ヨドバシカメラ マルチメディア吉祥寺"
+ },
+ "B1968": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q3",
+  "symbol": "B",
+  "year": 2022,
+  "wrap": "ヨドバシカメラ マルチメディア吉祥寺"
+ },
+ "B1969": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q4",
+  "symbol": "B",
+  "year": 2023
+ },
+ "B1970": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q4",
+  "symbol": "B",
+  "year": 2024
+ },
+ "B1971": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q4",
+  "symbol": "B",
+  "year": 2025
+ },
+ "B1972": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q4",
+  "symbol": "B",
+  "year": 2025
+ },
+ "B1973": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q4",
+  "symbol": "B",
+  "year": 2025
+ },
+ "B1974": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q4",
+  "symbol": "B",
+  "year": 2025
+ },
+ "B1975": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q4",
+  "symbol": "B",
+  "year": 2025
+ },
+ "B1976": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q4",
+  "symbol": "B",
+  "year": 2026
+ },
+ "B1977": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q4",
+  "symbol": "B",
+  "year": 2026
+ },
+ "B1978": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q4",
+  "symbol": "B",
+  "year": 2026
+ },
+ "B1979": {
+  "depot": "武蔵野",
+  "maker": "いすゞ",
+  "model": "2RG-LV290Q4",
+  "symbol": "B",
+  "year": 2026
+ },
+ "A910": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "SKG-LR290J1",
+  "symbol": "A",
+  "year": 2013
+ },
+ "D911": {
+  "depot": "丸山",
+  "maker": "いすゞ",
+  "model": "SKG-LR290J1",
+  "symbol": "D",
+  "year": 2016
+ },
+ "A921": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "SKG-LR290J2",
+  "symbol": "A",
+  "year": 2016
+ },
+ "A922": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "SKG-LR290J2",
+  "symbol": "A",
+  "year": 2017
+ },
+ "A923": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "SKG-LR290J2",
+  "symbol": "A",
+  "year": 2017
+ },
+ "A924": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "SKG-LR290J2",
+  "symbol": "A",
+  "year": 2017
+ },
+ "C925": {
+  "depot": "青梅街道",
+  "maker": "いすゞ",
+  "model": "SKG-LR290J2",
+  "symbol": "C",
+  "year": 2017
+ },
+ "C926": {
+  "depot": "青梅街道",
+  "maker": "いすゞ",
+  "model": "SKG-LR290J2",
+  "symbol": "C",
+  "year": 2017,
+  "wrap": "ほの国号/愛知県豊根村"
+ },
+ "A927": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J3",
+  "symbol": "A",
+  "year": 2019
+ },
+ "D928": {
+  "depot": "丸山",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J3",
+  "symbol": "D",
+  "year": 2019
+ },
+ "E929": {
+  "depot": "五日市街道",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "symbol": "E",
+  "year": 2023
+ },
+ "E930": {
+  "depot": "五日市街道",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "symbol": "E",
+  "year": 2023
+ },
+ "A931": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "symbol": "A",
+  "year": 2024
+ },
+ "A932": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "symbol": "A",
+  "year": 2024
+ },
+ "A933": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "symbol": "A",
+  "year": 2024
+ },
+ "A934": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "symbol": "A",
+  "year": 2025
+ },
+ "A935": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "symbol": "A",
+  "year": 2025
+ },
+ "A936": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "symbol": "A",
+  "year": 2025,
+  "wrap": "うえだ眼科クリニック"
+ },
+ "A937": {
+  "depot": "阿佐谷",
+  "maker": "いすゞ",
+  "model": "2KG-LR290J5",
+  "symbol": "A",
+  "year": 2025
+ },
+ "A1600": {
+  "depot": "阿佐谷",
+  "maker": "日野",
+  "model": "PKG-KV234L2",
+  "symbol": "A",
+  "year": 2010
+ },
+ "D7104": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "PKG-KV234L2",
+  "symbol": "D",
+  "year": 2008,
+  "wrap": "愛知県豊川市へまってるだリン☆"
+ },
+ "D7105": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "PKG-KV234L2",
+  "symbol": "D",
+  "year": 2008,
+  "wrap": "どうぞ豊橋へ"
+ },
+ "D7106": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "PKG-KV234L2",
+  "symbol": "D",
+  "year": 2008,
+  "wrap": "愛知県豊川市へまってるだリン☆"
+ },
+ "D7107": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "PKG-KV234L2",
+  "symbol": "D",
+  "year": 2010,
+  "wrap": "愛知県豊川市へまってるだリン☆"
+ },
+ "D7108": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "PKG-KV234L2",
+  "symbol": "D",
+  "year": 2010
+ },
+ "A7109": {
+  "depot": "阿佐谷",
+  "maker": "日野",
+  "model": "LKG-KV234L3",
+  "symbol": "A",
+  "year": 2011,
+  "wrap": "かんにゃん。"
+ },
+ "D7110": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "QPG-KV234L3",
+  "symbol": "D",
+  "year": 2014
+ },
+ "D7111": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "QPG-KV234L3",
+  "symbol": "D",
+  "year": 2015,
+  "wrap": "ピーエス・コンストラクション"
+ },
+ "D7112": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "QPG-KV234L3",
+  "symbol": "D",
+  "year": 2015,
+  "wrap": "マツザキハウジング"
+ },
+ "D7113": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "QPG-KV234L3",
+  "symbol": "D",
+  "year": 2015,
+  "wrap": "西武信用金庫"
+ },
+ "D7114": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "QPG-KV234L3",
+  "symbol": "D",
+  "year": 2015
+ },
+ "D7201": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "QDG-KV290N1",
+  "symbol": "D",
+  "year": 2015,
+  "wrap": "BanG Dream!バンドリ!"
+ },
+ "D7202": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "QDG-KV290N1",
+  "symbol": "D",
+  "year": 2015
+ },
+ "D7203": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "QDG-KV290N1",
+  "symbol": "D",
+  "year": 2016
+ },
+ "D7204": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "QDG-KV290N1",
+  "symbol": "D",
+  "year": 2016
+ },
+ "D7205": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "QDG-KV290N1",
+  "symbol": "D",
+  "year": 2016
+ },
+ "D7206": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "QDG-KV290N1",
+  "symbol": "D",
+  "year": 2016
+ },
+ "D7207": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "QDG-KV290N1",
+  "symbol": "D",
+  "year": 2016
+ },
+ "D7208": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "QDG-KV290N1",
+  "symbol": "D",
+  "year": 2016
+ },
+ "D7209": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "2KG-KV290N3",
+  "symbol": "D",
+  "year": 2020
+ },
+ "D7210": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "2RG-KV290N4",
+  "symbol": "D",
+  "year": 2024
+ },
+ "D7211": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "2RG-KV290N4",
+  "symbol": "D",
+  "year": 2024
+ },
+ "D7212": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "2RG-KV290N4",
+  "symbol": "D",
+  "year": 2025
+ },
+ "A7213": {
+  "depot": "阿佐谷",
+  "maker": "日野",
+  "model": "2RG-KV290N4",
+  "symbol": "A",
+  "year": 2025
+ },
+ "A7214": {
+  "depot": "阿佐谷",
+  "maker": "日野",
+  "model": "2RG-KV290N4",
+  "symbol": "A",
+  "year": 2025
+ },
+ "D7215": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "2RG-KV290N4",
+  "symbol": "D",
+  "year": 2025
+ },
+ "D7216": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "2RG-KV290N4",
+  "symbol": "D",
+  "year": 2025
+ },
+ "D7217": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "2RG-KV290N4",
+  "symbol": "D",
+  "year": 2026
+ },
+ "D7218": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "2RG-KV290N4",
+  "symbol": "D",
+  "year": 2026
+ },
+ "D7219": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "2RG-KV290N4",
+  "symbol": "D",
+  "year": 2026
+ },
+ "D7220": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "2RG-KV290N4",
+  "symbol": "D",
+  "year": 2026
+ },
+ "B7251": {
+  "depot": "武蔵野",
+  "maker": "日野",
+  "model": "2RG-KV290Q3",
+  "symbol": "B",
+  "year": 2022,
+  "wrap": "キンシオむさしのバス"
+ },
+ "B7252": {
+  "depot": "武蔵野",
+  "maker": "日野",
+  "model": "2RG-KV290Q3",
+  "symbol": "B",
+  "year": 2022,
+  "wrap": "ヨドバシカメラ マルチメディア吉祥寺"
+ },
+ "B7253": {
+  "depot": "武蔵野",
+  "maker": "日野",
+  "model": "2RG-KV290Q4",
+  "symbol": "B",
+  "year": 2023,
+  "wrap": "ヨドバシカメラ マルチメディア吉祥寺"
+ },
+ "B7254": {
+  "depot": "武蔵野",
+  "maker": "日野",
+  "model": "2RG-KV290Q4",
+  "symbol": "B",
+  "year": 2024
+ },
+ "B7255": {
+  "depot": "武蔵野",
+  "maker": "日野",
+  "model": "2RG-KV290Q4",
+  "symbol": "B",
+  "year": 2024
+ },
+ "B7256": {
+  "depot": "武蔵野",
+  "maker": "日野",
+  "model": "2RG-KV290Q4",
+  "symbol": "B",
+  "year": 2024
+ },
+ "7701": {
+  "depot": "阿佐谷",
+  "maker": "トヨタ",
+  "model": "QDF-GDH223B-LETNY",
+  "symbol": "A",
+  "year": 2019
+ },
+ "7702": {
+  "depot": "阿佐谷",
+  "maker": "トヨタ",
+  "model": "QDF-GDH223B-LETNY",
+  "symbol": "A",
+  "year": 2019
+ },
+ "D8011": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "symbol": "D",
+  "year": 2018
+ },
+ "D8012": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "symbol": "D",
+  "year": 2018
+ },
+ "D8013": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "2SG-HL2ANBP",
+  "symbol": "D",
+  "year": 2018
+ },
+ "E111": {
+  "depot": "五日市街道",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "symbol": "E",
+  "year": 2015,
+  "wrap": "大宮八幡宮"
+ },
+ "E112": {
+  "depot": "五日市街道",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "symbol": "E",
+  "year": 2015,
+  "wrap": "大宮八幡宮"
+ },
+ "D711": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "SKG-KR290J2",
+  "symbol": "D",
+  "year": 2016
+ },
+ "E712": {
+  "depot": "五日市街道",
+  "maker": "日野",
+  "model": "2KG-KR290J5",
+  "symbol": "E",
+  "year": 2024
+ },
+ "E713": {
+  "depot": "五日市街道",
+  "maker": "日野",
+  "model": "2KG-KR290J5",
+  "symbol": "E",
+  "year": 2024
+ },
+ "E714": {
+  "depot": "五日市街道",
+  "maker": "日野",
+  "model": "2KG-KR290J5",
+  "symbol": "E",
+  "year": 2025
+ },
+ "E715": {
+  "depot": "五日市街道",
+  "maker": "日野",
+  "model": "2KG-KR290J5",
+  "symbol": "E",
+  "year": 2025
+ },
+ "C020": {
+  "depot": "青梅街道",
+  "maker": "日野",
+  "model": "ADG-HX6JLAE",
+  "symbol": "C",
+  "year": 2007
+ },
+ "026": {
+  "depot": null,
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "symbol": null,
+  "year": 2013
+ },
+ "027": {
+  "depot": null,
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "symbol": null,
+  "year": 2013
+ },
+ "D029": {
+  "depot": "丸山",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "symbol": "D",
+  "year": 2016
+ },
+ "E030": {
+  "depot": "五日市街道",
+  "maker": "日野",
+  "model": "SDG-HX9JLBE",
+  "symbol": "E",
+  "year": 2016
+ }
+}
