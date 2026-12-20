@@ -930,3 +930,5 @@ button.depot-chip{background:#fff!important;color:#111!important}
 details.yoko-area{background:#fff!important;border-color:#e2e8f0!important}
 .sp-id,.veh-id{color:#111!important}
 .pos-head,.dir-head,.route-head{color:#111!important;background:#fff!important}
+.rm-dir-title,.pos-page-title,.route-title{color:#111!important;text-shadow:none!important}
+.glow-white{color:#111!important;text-shadow:none!important}
