@@ -149,7 +149,7 @@ function vehBadges(info) {
   const hb = hybridBadge(model, info.maker); if (hb) badges.push(`<span class="veh-badge ${hb.cls}">${hb.label}</span>`); else if (info.hybrid || model.includes('LX525')) badges.push('<span class="veh-badge hybrid-generic">HYBRID</span>');
   if (info.articulated || model.includes('KX525') || model.includes('LX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
   const wrap = info.wrap || '';
-  if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') {
+  if (wrap && wrap !== 'EVバス') {
     badges.push(`<span class="veh-badge wrap">🎨 ラッピング：${esc(wrap)}</span>`);
   }
   return badges.join('');
@@ -170,7 +170,7 @@ function vehBadgeText(info) {
   const hb = hybridBadge(model, info.maker); if (hb) parts.push(hb.label); else if (info.hybrid || model.includes('LX525')) parts.push('HYBRID');
   if (info.articulated || model.includes('KX525') || model.includes('LX525')) parts.push('連節バス');
   const wrap = info.wrap || '';
-  if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') parts.push(`ラッピング：${wrap}`);
+  if (wrap && wrap !== 'EVバス') parts.push(`ラッピング：${wrap}`);
   return parts.length ? `［${parts.join('・')}］` : '';
 }
 
