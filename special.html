@@ -203,7 +203,7 @@ function vehBadges(info) {
   if (model.includes('NB4X2')) badges.push('<span class="veh-badge badge-scania">◆ スカニア</span>');
   const hb = hybridBadge(model, info.maker); if (hb) badges.push(`<span class="veh-badge ${hb.cls}">${hb.label}</span>`); else if (info.hybrid || model.includes('LX525')) badges.push('<span class="veh-badge hybrid-generic">HYBRID</span>');
   if (info.articulated || model.includes('KX525') || model.includes('LX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
-  if (info.wrap && !info.wrap.includes('燃料電池') && info.wrap !== 'EVバス') {
+  if (info.wrap && info.wrap !== '燃料電池バス' && info.wrap !== 'EVバス') {
     badges.push(`<span class="veh-badge badge-wrap">🎨 ラッピング：${esc(info.wrap)}</span>`);
   }
   return badges.length ? ` ${badges.join(' ')}` : '';

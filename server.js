@@ -1496,7 +1496,7 @@ const server = http.createServer(async (req, res) => {
         ev: (info) => (info.model || '').includes('ZAC-'),
         hydrogen: (info) => (info.model || '').includes('MUM') || (info.model || '').includes('YV828') || (info.model || '').includes('ZBC-LV828'),
         newcar: (info) => info.year === 2026,
-        wrapping: (info) => !!info.wrap && !info.wrap.includes('燃料電池') && info.wrap !== 'EVバス',
+        wrapping: (info) => !!info.wrap && info.wrap !== '燃料電池バス' && info.wrap !== 'EVバス',
         genV: (info, id) => id[0] === 'V',
         genW: (info, id) => id[0] === 'W',
         genX: (info, id) => id[0] === 'X',

@@ -133,7 +133,7 @@ function vehBadges(info) {
   const hb = hybridBadge(model, info.maker); if (hb) badges.push(`<span class="veh-badge ${hb.cls}">${hb.label}</span>`);
   if (model.includes('KX525')) badges.push('<span class="veh-badge badge-articulated">連節バス</span>');
   const wrap = info.wrap || '';
-  if (wrap && !wrap.includes('燃料電池') && wrap !== 'EVバス') {
+  if (wrap && wrap !== '燃料電池バス' && wrap !== 'EVバス') {
     badges.push(`<span class="veh-badge wrap">🎨 ラッピング：${esc(wrap)}</span>`);
   }
   return badges.join('');
