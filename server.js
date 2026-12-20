@@ -616,6 +616,35 @@ function pickTurnaround(candidates, depMs, used, depRoute) {
   return best ? best.vehicleId : null;
 }
 
+
+// 海01は台場二丁目から東京テレポートへ直通する便と、テレコムセンター経由の便がある。
+// 乗り場番号は停留所ごとに意味が違うため、便の停留所列で判定して行き先に付ける。
+const kai01NoteCache = new Map();
+function kai01Note(op, dep) {
+  if (!dep.route || !dep.route.includes('海０１') || !dep.tripId) return '';
+  const cacheKey = `${op.id}|${dep.tripId}`;
+  if (kai01NoteCache.has(cacheKey)) return kai01NoteCache.get(cacheKey);
+  let note = '';
+  const stops = op.gtfs.tripStopsList(dep.tripId);
+  if (stops) {
+    const parents = stops.map((s) => String(s.stopId).split('-')[0]);
+    if (parents.includes('2327')) {
+      note = '（テレコムセンター経由）';
+    } else {
+      const i = parents.indexOf('2558');
+      const adjacent = i >= 0 && (parents[i - 1] === '2326' || parents[i + 1] === '2326');
+      if (adjacent && dep.headsign !== '台場二丁目') note = '（台場二丁目直通）';
+    }
+  }
+  if (kai01NoteCache.size > 5000) kai01NoteCache.clear();
+  kai01NoteCache.set(cacheKey, note);
+  return note;
+}
+function displayHeadsign(op, dep) {
+  const note = kai01Note(op, dep);
+  return note && !dep.headsign.includes(note) ? dep.headsign + note : dep.headsign;
+}
+
 function buildDepartures(op, stopCfg) {
   const now = Date.now();
   const svc = serviceDateJst();
@@ -627,12 +656,12 @@ function buildDepartures(op, stopCfg) {
   const groupKeyOf = (route, headsign, stopId) => `${route}|${headsign}|${stopId}`;
   const todayGroups = new Map();
   for (const dep of deps) {
-    const key = groupKeyOf(dep.route, dep.headsign, dep.stopId);
+    const key = groupKeyOf(dep.route, displayHeadsign(op, dep), dep.stopId);
     let g = todayGroups.get(key);
     if (!g) {
       g = {
         route: dep.route, routeColor: dep.routeColor || null, routeTextColor: dep.routeTextColor || null,
-        headsign: dep.headsign, direction: dep.direction || '', platform: dep.stopId, platformCode: dep.platformCode || null,
+        headsign: displayHeadsign(op, dep), direction: dep.direction || '', platform: dep.stopId, platformCode: dep.platformCode || null,
         lastDepMs: 0, lastTripId: null, hasRemaining: false,
       };
       todayGroups.set(key, g);
@@ -661,7 +690,7 @@ function buildDepartures(op, stopCfg) {
       route: dep.route,
       routeColor: dep.routeColor || null,
       routeTextColor: dep.routeTextColor || null,
-      headsign: dep.headsign,
+      headsign: displayHeadsign(op, dep),
       direction: dep.direction || '',
       platform: dep.stopId,
       platformCode: dep.platformCode || null,
@@ -675,7 +704,7 @@ function buildDepartures(op, stopCfg) {
       statusKind: st ? st.kind : null,
       delayMin: estimateDelayMin(op, dep, baseMs),
       delayActual: typeof op.rt.delaysByTrip.get(dep.tripId) === 'number',
-      isLast: todayGroups.get(groupKeyOf(dep.route, dep.headsign, dep.stopId)).lastTripId === dep.tripId,
+      isLast: todayGroups.get(groupKeyOf(dep.route, displayHeadsign(op, dep), dep.stopId)).lastTripId === dep.tripId,
     });
     if (result.length >= 300) break;
   }
@@ -684,7 +713,7 @@ function buildDepartures(op, stopCfg) {
   for (const g of todayGroups.values()) {
     lastGroups.push({
       route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
-      headsign: g.headsign + (g.route.includes('海０１') ? (g.platformCode=='5' ? '（台場二丁目直通）' : g.platformCode=='4' ? '（テレコムセンター経由）' : '') : ''), direction: g.direction || '', platform: g.platform, platformCode: g.platformCode || null,
+      headsign: g.headsign, direction: g.direction || '', platform: g.platform, platformCode: g.platformCode || null,
       lastTime: new Date(g.lastDepMs).toISOString(),
       minutesUntil: Math.round((g.lastDepMs - now) / 60000),
       ended: !g.hasRemaining,
@@ -692,7 +721,7 @@ function buildDepartures(op, stopCfg) {
     if (g.hasRemaining) continue;
     endedGroups.push({
       route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
-      headsign: g.headsign + (g.route.includes('海０１') ? (g.platformCode=='5' ? '（台場二丁目直通）' : g.platformCode=='4' ? '（テレコムセンター経由）' : '') : ''), direction: g.direction || '', platform: g.platform, platformCode: g.platformCode || null,
+      headsign: g.headsign, direction: g.direction || '', platform: g.platform, platformCode: g.platformCode || null,
       lastTime: new Date(g.lastDepMs).toISOString(),
     });
   }
@@ -700,10 +729,10 @@ function buildDepartures(op, stopCfg) {
   lastGroups.sort((a, b) => a.lastTime.localeCompare(b.lastTime));
   const suspendedGroups = op.gtfs.stopGroups(stopCfg.parentStopId)
     .filter((g) => !routeFilter || routeFilter.includes(g.route))
-    .filter((g) => !todayGroups.has(groupKeyOf(g.route, g.headsign, g.stopId)))
+    .filter((g) => ![...todayGroups.values()].some((t) => t.route === g.route && t.platform === g.stopId && t.headsign.startsWith(g.headsign)))
     .map((g) => ({
       route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
-      headsign: g.headsign + (g.route.includes('海０１') ? (g.platformCode=='5' ? '（台場二丁目直通）' : g.platformCode=='4' ? '（テレコムセンター経由）' : '') : ''), direction: g.direction || '', platform: g.stopId, platformCode: g.platformCode || null,
+      headsign: g.headsign + (stopCfg.parentStopId === '2326' && g.route.includes('海０１') ? (g.platformCode == '5' ? '（台場二丁目直通）' : g.platformCode == '4' ? '（テレコムセンター経由）' : '') : ''), direction: g.direction || '', platform: g.stopId, platformCode: g.platformCode || null,
     }));
   suspendedGroups.sort((a, b) => a.route.localeCompare(b.route, 'ja') || a.headsign.localeCompare(b.headsign, 'ja'));
   return { departures: result, endedGroups, suspendedGroups, lastGroups };
@@ -1631,12 +1660,12 @@ const server = http.createServer(async (req, res) => {
       }
       const groupsMap = new Map();
       for (const dep of deps) {
-        const key = `${dep.route}|${dep.headsign}|${dep.stopId}`;
+        const key = `${dep.route}|${displayHeadsign(op, dep)}|${dep.stopId}`;
         let g = groupsMap.get(key);
         if (!g) {
           g = {
             route: dep.route, routeColor: dep.routeColor, routeTextColor: dep.routeTextColor,
-            headsign: dep.headsign, platform: dep.stopId, platformCode: dep.platformCode,
+            headsign: displayHeadsign(op, dep), platform: dep.stopId, platformCode: dep.platformCode,
             entries: [],
           };
           groupsMap.set(key, g);
