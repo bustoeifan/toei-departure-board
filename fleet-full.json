@@ -74,7 +74,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "Y",
-  "year": 2015
+  "year": 2015,
+  "wrap": "リブふわ"
  },
  "A580": {
   "depot": "港南",
@@ -9806,7 +9807,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "P",
-  "year": 2014
+  "year": 2014,
+  "wrap": "ケーコーポレーション"
  },
  "Z517": {
   "depot": "巣鴨",
@@ -9878,7 +9880,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "R",
-  "year": 2014
+  "year": 2014,
+  "wrap": "ヨドバシ"
  },
  "Z528": {
   "depot": "臨海",
@@ -10051,14 +10054,16 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "V",
-  "year": 2014
+  "year": 2014,
+  "wrap": "朝日信用金庫"
  },
  "Z554": {
   "depot": "江戸川",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "V",
-  "year": 2014
+  "year": 2014,
+  "wrap": "朝日信用金庫"
  },
  "Z555": {
   "depot": "江戸川",
