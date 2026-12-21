@@ -33,7 +33,7 @@
     <button type="submit">検索</button>
   </form>
   <p class="fleet-entry-link" id="fleetEntryLink"><a href="/fleet.html">車両運用ビュー（営業所・系統ごとの運用状況）を見る →</a></p>
-  <div id="vehResult"></div>
+  <div id="vehHistoryBox"></div><div id="vehResult"></div>
 
   <h2 class="area-title" style="--ac:#ff8ac2">ラッピング車両一覧</h2>
   <p class="lead" id="wrapLead">読み込み中…</p>
@@ -137,6 +137,7 @@ async function searchVehicle(id, push) {
     }
     if (!res.ok) throw new Error('api error');
     const d = await res.json();
+    if (window.VehicleHistory) { window.VehicleHistory.add(currentOp, d.id); renderVehHistory(); }
     const info = d.info;
     const label = vehLabel(d.id, info);
     let meta = '';
@@ -222,7 +223,17 @@ async function loadWrapped() {
   }
 }
 
-renderTabs();
+function renderVehHistory(){
+  const el=document.getElementById('vehHistoryBox');
+  const hist=window.VehicleHistory?window.VehicleHistory.list():[];
+  if(!hist.length){el.innerHTML='';return;}
+  el.innerHTML='<h3 class="area-title" style="--ac:#38e1ff;font-size:1.1rem">車両の検索履歴</h3><p class="lead">'
+    +hist.map(h=>{const i=h.indexOf(':');const op=h.slice(0,i),id=h.slice(i+1);const name=(OPS.find(o=>o[0]===op)||[])[1]||op;
+      return `<a href="/vehicle.html?op=${op}&id=${encodeURIComponent(id)}">${esc(id)}</a>（${esc(name)}）`;}).join('　')
+    +'　<button type="button" id="clearVehHist" style="font:inherit;cursor:pointer">履歴を消す</button></p>';
+  document.getElementById('clearVehHist').addEventListener('click',()=>{window.VehicleHistory.clear();renderVehHistory();});
+}
+renderTabs();renderVehHistory();
 if (currentId) {
   document.getElementById('vehInput').value = currentId;
   searchVehicle(currentId, false);

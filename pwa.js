@@ -124,7 +124,7 @@
     { label: '系統から探す（営業所）', href: '/?op=' + currentOp + '#depotSection', section: 'depotSection' },
     { label: 'エリアから探す', href: '/?op=' + currentOp + '#areaSection', section: 'areaSection' },
     { label: 'マイ発車標', href: '/my.html', match: ['/my.html'] },
-  ].concat([{ label: '路線図', href: '/routemap.html?op=' + currentOp, match: ['/routemap.html'] }, { label: '系統別運用表', href: '/operations.html?op=' + currentOp, match: ['/operations.html'] }, { label: '始発・最終一覧', href: '/firstlast.html?op=' + currentOp, match: ['/firstlast.html'] }, { label: '営業所ページ', href: '/depots.html?op=' + currentOp, match: ['/depots.html'] }, { label: '新車・廃車お知らせ', href: '/fleetnews.html?op=' + currentOp, match: ['/fleetnews.html'] }, { label: '系統別車両一覧', href: '/routevehicles.html?op=' + currentOp, match: ['/routevehicles.html'] }, { label: '遅延マップ', href: '/delaymap.html?op=' + currentOp, match: ['/delaymap.html'] }, { label: '今日の珍しい車両', href: '/raretoday.html?op=' + currentOp, match: ['/raretoday.html'] }, { label: '車両の稼働率', href: '/utilization.html?op=' + currentOp, match: ['/utilization.html'] }, { label: '車両統計グラフ', href: '/stats.html?op=' + currentOp, match: ['/stats.html'] }, { label: '車両走行中マップ', href: '/vehiclemap.html?op=' + currentOp, match: ['/vehiclemap.html'] }, { label: '系統時刻表PDF', href: '/timetablepdf.html?op=' + currentOp, match: ['/timetablepdf.html'] }, { label: 'お気に入り系統', href: '/favorites.html?op=' + currentOp, match: ['/favorites.html'] }, { label: '車両検索・ラッピング', href: '/vehicle.html?op=' + currentOp, match: ['/vehicle.html'] }, { label: '特別車両の運用', href: '/special.html?op=' + currentOp, match: ['/special.html'] }]).concat(currentOp === 'yokohama' ? [{ label: '走行音動画', href: '/videos.html?op=yokohama', match: ['/videos.html'] }] : []).concat([
+  ].concat([{ label: '路線図', href: '/routemap.html?op=' + currentOp, match: ['/routemap.html'] }, { label: '系統別運用表', href: '/operations.html?op=' + currentOp, match: ['/operations.html'] }, { label: '始発・最終一覧', href: '/firstlast.html?op=' + currentOp, match: ['/firstlast.html'] }, { label: '営業所ページ', href: '/depots.html?op=' + currentOp, match: ['/depots.html'] }, { label: '新車・廃車お知らせ', href: '/fleetnews.html?op=' + currentOp, match: ['/fleetnews.html'] }, { label: '系統別車両一覧', href: '/routevehicles.html?op=' + currentOp, match: ['/routevehicles.html'] }, { label: '遅延マップ', href: '/delaymap.html?op=' + currentOp, match: ['/delaymap.html'] }, { label: '今日の珍しい車両', href: '/raretoday.html?op=' + currentOp, match: ['/raretoday.html'] }, { label: '車両の稼働率', href: '/utilization.html?op=' + currentOp, match: ['/utilization.html'] }, { label: '車両統計グラフ', href: '/stats.html?op=' + currentOp, match: ['/stats.html'] }, { label: '車両走行中マップ', href: '/vehiclemap.html?op=' + currentOp, match: ['/vehiclemap.html'] }, { label: '系統時刻表PDF', href: '/timetablepdf.html?op=' + currentOp, match: ['/timetablepdf.html'] }, { label: 'お気に入り系統', href: '/favorites.html?op=' + currentOp, match: ['/favorites.html'] }, { label: '通知センター', href: '/notifications.html?op=' + currentOp, match: ['/notifications.html'] }, { label: '車両検索・ラッピング', href: '/vehicle.html?op=' + currentOp, match: ['/vehicle.html'] }, { label: '特別車両の運用', href: '/special.html?op=' + currentOp, match: ['/special.html'] }]).concat(currentOp === 'yokohama' ? [{ label: '走行音動画', href: '/videos.html?op=yokohama', match: ['/videos.html'] }] : []).concat([
     { label: 'バス位置情報', href: '/positions.html?op=' + currentOp, match: ['/positions.html'] },
     { label: '要望・不具合報告', href: '/feedback.html', match: ['/feedback.html'] },
     { label: 'このサイトについて', href: '/about.html', match: ['/about.html'] },
@@ -151,6 +151,7 @@
     { label: '車両走行中マップ', href: '/vehiclemap.html', match: ['/vehiclemap.html'] },
     { label: '系統時刻表PDF', href: '/timetablepdf.html', match: ['/timetablepdf.html'] },
     { label: 'お気に入り系統', href: '/favorites.html', match: ['/favorites.html'] },
+    { label: '通知センター', href: '/notifications.html', match: ['/notifications.html'] },
     { label: '車両検索・ラッピング', href: '/vehicle.html', match: ['/vehicle.html'] },
     { label: '要望・不具合報告', href: '/feedback.html', match: ['/feedback.html'] },
     { label: 'このサイトについて', href: '/about.html', match: ['/about.html'] },
@@ -310,4 +311,115 @@
   } else {
     build();
   }
+})();
+
+// ===== 車両検索履歴＋通知センター =====
+(function () {
+  function jget(k, d) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  window.VehicleHistory = {
+    list: function () { var v = jget('vehicleHistory', []); return Array.isArray(v) ? v.filter(function (x) { return typeof x === 'string'; }) : []; },
+    add: function (op, id) { if (!op || !id) return; var key = op + ':' + id; jset('vehicleHistory', [key].concat(this.list().filter(function (x) { return x !== key; })).slice(0, 20)); },
+    clear: function () { try { localStorage.removeItem('vehicleHistory'); } catch (e) {} },
+  };
+  var TYPES = ['approach', 'lastbus', 'delay', 'rare', 'newcar', 'retire', 'revision'];
+  window.Notify = {
+    types: TYPES,
+    settings: function () { var s = jget('notifSettings', {}); TYPES.forEach(function (t) { if (typeof s[t] !== 'boolean') s[t] = false; }); return s; },
+    set: function (t, on) { var s = this.settings(); s[t] = !!on; jset('notifSettings', s); if (on) check(true); },
+    list: function () { var v = jget('notifCenter', []); return Array.isArray(v) ? v : []; },
+    unread: function () { return this.list().filter(function (n) { return !n.read; }).length; },
+    markAllRead: function () { jset('notifCenter', this.list().map(function (n) { n.read = true; return n; })); },
+    clear: function () { jset('notifCenter', []); },
+    requestPermission: function () {
+      if (!('Notification' in window)) return Promise.resolve('unsupported');
+      if (Notification.permission !== 'default') return Promise.resolve(Notification.permission);
+      return Notification.requestPermission();
+    },
+    permission: function () { return ('Notification' in window) ? Notification.permission : 'unsupported'; },
+    checkNow: function () { return check(false); },
+  };
+  function push(type, key, title, body, href) {
+    var seen = jget('notifSeen', {});
+    if (seen[key]) return;
+    seen[key] = Date.now();
+    var keys = Object.keys(seen);
+    if (keys.length > 2000) keys.sort(function (a, b) { return seen[a] - seen[b]; }).slice(0, keys.length - 2000).forEach(function (k) { delete seen[k]; });
+    jset('notifSeen', seen);
+    var arr = window.Notify.list();
+    arr.unshift({ id: key, type: type, title: title, body: body, href: href || '/', at: new Date().toISOString(), read: false });
+    jset('notifCenter', arr.slice(0, 100));
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try {
+        var n = new Notification(title, { body: body, icon: '/icon-192.png', tag: key });
+        n.onclick = function () { window.focus(); location.href = href || '/'; };
+      } catch (e) {}
+    }
+  }
+  function seed(keys) { var seen = jget('notifSeen', {}); keys.forEach(function (k) { if (!seen[k]) seen[k] = Date.now(); }); jset('notifSeen', seen); }
+  function seeded(flag) { var s = jget('notifSeeded', {}); if (s[flag]) return true; s[flag] = true; jset('notifSeeded', s); return false; }
+  function getJson(u) { return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+  var checking = false;
+  function check(force) {
+    var s = window.Notify.settings();
+    if (!force && !TYPES.some(function (t) { return s[t]; })) return Promise.resolve();
+    if (checking) return Promise.resolve();
+    checking = true;
+    var jobs = [];
+    if (s.revision) jobs.push(getJson('/api/notices').then(function (d) {
+      if (!d) return;
+      var items = (d.notices || []).map(function (n) { return { key: 'revision:' + n.id, n: n }; });
+      if (!seeded('revision')) { seed(items.map(function (x) { return x.key; })); return; }
+      items.forEach(function (x) { push('revision', x.key, '📅 ' + x.n.title, x.n.body || '', '/notifications.html'); });
+    }));
+    if (s.newcar || s.retire) jobs.push(getJson('/api/fleet-news').then(function (d) {
+      if (!d) return;
+      var items = (d.news || []).filter(function (n) { return (n.type === 'new' && s.newcar) || (n.type === 'retire' && s.retire); })
+        .map(function (n) { return { key: n.type + ':' + n.op + ':' + n.id + ':' + (n.date || n.title), n: n }; });
+      if (!seeded('fleet')) { seed(items.map(function (x) { return x.key; })); return; }
+      items.slice(0, 20).forEach(function (x) {
+        var n = x.n;
+        push(n.type === 'new' ? 'newcar' : 'retire', x.key,
+          (n.type === 'new' ? '✨ 新車 ' : '🚌 廃車・離脱 ') + n.operatorName + ' ' + n.id,
+          (n.info && n.info.model ? n.info.model + '　' : '') + (n.date ? '納車 ' + n.date : n.title),
+          '/vehicle.html?op=' + n.op + '&id=' + encodeURIComponent(n.id));
+      });
+    }));
+    if (s.rare) jobs.push(getJson('/api/rare-today').then(function (d) {
+      if (!d) return;
+      var today = new Date().toDateString();
+      var items = (d.vehicles || []).map(function (v) { return { key: 'rare:' + today + ':' + v.op + ':' + v.id, v: v }; });
+      if (!seeded('rare-' + today)) { seed(items.map(function (x) { return x.key; })); return; }
+      items.slice(0, 10).forEach(function (x) {
+        var v = x.v;
+        push('rare', x.key, '⭐ 珍しい車両 ' + v.operatorName + ' ' + v.id,
+          (v.tags || []).join('・') + (v.route ? '　' + v.route + (v.headsign ? ' ' + v.headsign + 'ゆき' : '') : ''),
+          '/vehicle.html?op=' + v.op + '&id=' + encodeURIComponent(v.id));
+      });
+    }));
+    if (s.approach || s.lastbus || s.delay) {
+      var favs = (window.FavStops ? window.FavStops.list() : []).slice(0, 10);
+      favs.forEach(function (f) {
+        var parts = String(f).split(':');
+        var op = parts.length > 1 ? parts[0] : 'toei';
+        var stop = parts.length > 1 ? parts.slice(1).join(':') : parts[0];
+        jobs.push(getJson('/api/departures?op=' + op + '&stop=' + encodeURIComponent(stop)).then(function (d) {
+          if (!d) return;
+          var stopName = (d.stop && d.stop.name) || stop;
+          (d.departures || []).forEach(function (dep) {
+            var base = op + ':' + stop + ':' + dep.route + ':' + (dep.headsign || '') + ':' + dep.time;
+            if (s.approach && dep.minutes <= 5) push('approach', 'approach:' + base, '🚌 まもなく到着 ' + stopName,
+              dep.route + ' ' + (dep.headsign || '') + 'ゆき あと約' + dep.minutes + '分', '/board.html?op=' + op + '&stop=' + encodeURIComponent(stop));
+            if (s.lastbus && dep.isLast && dep.minutes <= 60) push('lastbus', 'lastbus:' + base, '🌙 最終バス ' + stopName,
+              dep.route + ' ' + (dep.headsign || '') + 'ゆき あと約' + dep.minutes + '分', '/board.html?op=' + op + '&stop=' + encodeURIComponent(stop));
+            if (s.delay && dep.delayMin >= 10) push('delay', 'delay:' + base, '⚠ 遅延 ' + stopName,
+              dep.route + ' ' + (dep.headsign || '') + 'ゆき 約' + dep.delayMin + '分遅れ', '/board.html?op=' + op + '&stop=' + encodeURIComponent(stop));
+          });
+        }));
+      });
+    }
+    return Promise.all(jobs).then(function () { checking = false; }, function () { checking = false; });
+  }
+  setTimeout(function () { check(false); }, 3000);
+  setInterval(function () { if (!document.hidden) check(false); }, 60000);
 })();

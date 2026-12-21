@@ -1280,7 +1280,7 @@ const server = http.createServer(async (req, res) => {
       const base = baseUrl(req);
       const urls = [
         `${base}/`, `${base}/about.html`, `${base}/positions.html`, `${base}/vehicle.html`,
-        `${base}/timetable.html`, `${base}/my.html`, `${base}/fleet.html`, `${base}/transfer.html`, `${base}/routemap.html`, `${base}/operations.html`, `${base}/routevehicles.html`, `${base}/delaymap.html`, `${base}/raretoday.html`, `${base}/utilization.html`, `${base}/fleetnews.html`, `${base}/firstlast.html`, `${base}/depots.html`,
+        `${base}/timetable.html`, `${base}/my.html`, `${base}/fleet.html`, `${base}/transfer.html`, `${base}/routemap.html`, `${base}/operations.html`, `${base}/routevehicles.html`, `${base}/delaymap.html`, `${base}/raretoday.html`, `${base}/utilization.html`, `${base}/fleetnews.html`, `${base}/firstlast.html`, `${base}/depots.html`, `${base}/notifications.html`,
         ...PUBLIC_OPERATORS.filter((id) => id !== 'toei').flatMap((id) => [`${base}/routemap.html?op=${id}`, `${base}/vehicle.html?op=${id}`]),
         ...Object.values(OPERATORS).filter((o) => o.id !== 'toei' && PUBLIC_OPERATORS.includes(o.id)).map((o) => `${base}/positions.html?op=${o.id}`),
         ...config.stops.map((s) => `${base}/board?stop=${encodeURIComponent(s.slug)}`),

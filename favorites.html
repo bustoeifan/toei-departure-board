@@ -33,7 +33,7 @@ table.tbl th{background:#f8fafc}
 <p class="lead">登録した系統の一覧です。位置情報・運用表・路線図・時刻表PDFへすぐ開けます。</p>
 <div class="op-tabs" id="opTabs"></div>
 
-<div id="historyBox"></div><div id="box"><p class="lead">読み込み中…</p></div>
+<div id="historyBox"></div><div id="vehHistoryBox"></div><div id="box"><p class="lead">読み込み中…</p></div>
 <p class="lead"><a href="/" id="topLink">トップページへ戻る</a></p>
 </main>
 <footer class="site"><div>データ出典：各事業者の公式GTFS / GTFS-RT（公共交通オープンデータセンター経由）。車両情報は公開資料をもとにしています。</div>
@@ -75,6 +75,17 @@ function loadHistory(){
     +'</div><button type="button" id="clearHist" style="font:inherit;cursor:pointer">履歴を消す</button>';
   document.getElementById('clearHist').addEventListener('click',()=>{window.RouteHistory.clear();loadHistory();});
 }
-renderTabs(load);load();loadHistory();
+function loadVehHistory(){
+  const hist=window.VehicleHistory?window.VehicleHistory.list():[];
+  const el=document.getElementById('vehHistoryBox');
+  if(!hist.length){el.innerHTML='';return;}
+  el.innerHTML='<h3 class="pos-page-title" style="font-size:1.2rem">車両の検索履歴</h3><div class="grid">'
+    +hist.map(h=>{const i=h.indexOf(':');const op=h.slice(0,i),id=h.slice(i+1);const name=(OPS.find(o=>o[0]===op)||[])[1]||op;
+      return `<div class="card"><div class="big">${esc(id)}</div><div class="sub">${esc(name)}</div>
+      <div class="sub"><a href="/vehicle.html?op=${op}&id=${encodeURIComponent(id)}">車両検索で開く</a></div></div>`;}).join('')
+    +'</div><button type="button" id="clearVehHist" style="font:inherit;cursor:pointer">履歴を消す</button>';
+  document.getElementById('clearVehHist').addEventListener('click',()=>{window.VehicleHistory.clear();loadVehHistory();});
+}
+renderTabs(load);load();loadHistory();loadVehHistory();
 
 </script></body></html>
