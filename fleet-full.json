@@ -4085,7 +4085,7 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
   "year": 2020,
-  "wrap": "燃料電池バス"
+  "wrap": "福島から水素で未来を紡ごう"
  },
  "F143": {
   "depot": "深川",
@@ -4100,7 +4100,8 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2020
+  "year": 2020,
+  "wrap": "岩谷産業"
  },
  "F145": {
   "depot": "深川",
@@ -4656,7 +4657,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "N",
-  "year": 2020
+  "year": 2020,
+  "wrap": "三和シャッター"
  },
  "F596": {
   "depot": "北",
@@ -4940,7 +4942,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "A",
-  "year": 2020
+  "year": 2020,
+  "wrap": "リブふわ"
  },
  "F636": {
   "depot": "品川",
@@ -5003,7 +5006,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "K",
-  "year": 2020
+  "year": 2020,
+  "wrap": "リブふわ"
  },
  "F646": {
   "depot": "南千住",
