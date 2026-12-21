@@ -202,11 +202,14 @@ function depRowHtml(d, isFirst, platformCode) {
     if (d.minutes <= 0) countdown = '<span class="countdown led glow-red blink">まもなく発車</span>';
     else if (d.minutes <= 2) countdown = `<span class="countdown led glow-red blink">あと${d.minutes}分</span>`;
     else countdown = `<span class="countdown led glow-cyan">あと${d.minutes}分</span>`;
-    const delay = d.delayMin ? `<span class="delay led glow-orange">約${d.delayMin}分遅れ${d.delayActual ? '' : '（推定）'}</span>` : '';
-    extra = countdown + delay;
+    extra = countdown;
   }
+  if (d.delayMin) extra += `<span class="delay led glow-orange">約${d.delayMin}分遅れ${d.delayActual ? '' : '（推定）'}</span>`;
+  const expected = d.delayMin && d.expectedTime
+    ? `<span class="dep-expected" title="遅延後の見込み時刻">→ ${fmtTime(d.expectedTime)}見込み</span>`
+    : '';
   return `<div class="dep-row${isFirst ? ' is-first' : ''}">
-    <span class="dep-time led glow-amber dep-click" data-trip="${esc(d.tripId || '')}" data-stop="${esc(d.stopId || '')}" title="停留所一覧を表示">${fmtTime(d.time)}</span>
+    <span class="dep-time led glow-amber dep-click" data-trip="${esc(d.tripId || '')}" data-stop="${esc(d.stopId || '')}" title="停留所一覧を表示">${fmtTime(d.scheduledTime || d.time)}</span>${expected}
     ${platformBadge(platformCode)}${lastBadge}${status}${extra}
     ${veh ? `<span class="dep-veh-wrap">${photoHtml}${veh}</span>` : ''}
   </div>`;
@@ -255,7 +258,9 @@ function routeChipHtml(route, chipStyle) {
 // 運行終了グループのブロック（最終便の時刻つき、控えめな表示）
 function endedHtml(g) {
   const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
-  const last = g.lastTime ? `（最終 ${fmtTime(g.lastTime)}）` : '';
+  const last = g.lastTime
+    ? `（最終 ${fmtTime(g.lastTime)}${g.delayMin && g.lastExpectedTime ? ` → ${fmtTime(g.lastExpectedTime)}見込み・約${g.delayMin}分遅れ${g.delayActual ? '' : '（推定）'}` : ''}）`
+    : '';
   return `<div class="led-block ended" style="--rc:${esc(g.routeColor || '#555')}">
     <div class="block-head">
       ${routeChipHtml(g.route, chipStyle)}
@@ -377,9 +382,10 @@ function renderLastBus() {
   if (count) count.textContent = `（${filtered.length}件）`;
   list.innerHTML = filtered.map((g) => {
     const chipStyle = chipStyleFor(g.route, g.routeColor, g.routeTextColor);
-    const ended = g.ended || (typeof g.minutesUntil === 'number' && g.minutesUntil < 0);
+    const ended = !!g.ended;
     let until;
     if (ended) until = '終了';
+    else if (typeof g.minutesUntil === 'number' && g.minutesUntil < 0) until = '遅れて運行中';
     else if (g.minutesUntil === 0) until = 'まもなく発車';
     else if (typeof g.minutesUntil === 'number') until = `あと${Math.round(g.minutesUntil)}分`;
     else until = '';
@@ -387,7 +393,7 @@ function renderLastBus() {
       ${routeChipHtml(g.route, chipStyle)}
       <span class="lb-headsign">${esc(g.headsign)}<small>ゆき</small></span>
       ${platformBadge(g.platformCode)}
-      <span class="lb-time led glow-amber">${g.lastTime ? fmtTime(g.lastTime) : '--:--'}</span>
+      <span class="lb-time led glow-amber">${g.lastTime ? fmtTime(g.lastTime) : '--:--'}</span>${g.delayMin && g.lastExpectedTime ? `<span class="dep-expected">→ ${fmtTime(g.lastExpectedTime)}見込み・約${esc(g.delayMin)}分遅れ${g.delayActual ? '' : '（推定）'}</span>` : ''}
       <span class="lb-until">${esc(until)}</span>
     </div>`;
   }).join('');
@@ -604,14 +610,18 @@ async function drawShareImage() {
     for (const d of (g.departures || []).slice(0, 3)) {
       ctx.fillStyle = '#ffb000';
       ctx.font = `48px ${LED}`;
-      ctx.fillText(fmtTime(d.time), PAD + 24, y + DEP_H / 2);
+      const timeText = fmtTime(d.scheduledTime || d.time)
+        + (d.delayMin && d.expectedTime ? `→${fmtTime(d.expectedTime)}` : '');
+      ctx.fillText(timeText, PAD + 24, y + DEP_H / 2);
+      const timeWidth = ctx.measureText(timeText).width;
       let note = '';
       if (d.minutes <= 0) note = 'まもなく発車';
       else if (typeof d.minutes === 'number') note = `あと${d.minutes}分`;
+      if (d.delayMin) note += (note ? '・' : '') + `約${d.delayMin}分遅れ${d.delayActual ? '' : '（推定）'}`;
       if (d.isLast) note += (note ? '・' : '') + '最終';
       ctx.fillStyle = '#38e1ff';
       ctx.font = `28px ${SANS}`;
-      ctx.fillText(note, PAD + 210, y + DEP_H / 2);
+      ctx.fillText(note, PAD + 48 + timeWidth, y + DEP_H / 2);
       // 車両表示「S-M453（型式）」。折り返し推定は明記する
       let veh = '';
       if (d.vehicleId) veh = `車両 ${vehLabel(d.vehicleId, d.vehicleInfo)}${d.vehicleInfo && d.vehicleInfo.model ? `（${d.vehicleInfo.model}）` : ''}${vehBadgeText(d.vehicleInfo)}`;

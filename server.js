@@ -703,6 +703,26 @@ function buildDepartures(op, stopCfg) {
   const usedEst = new Set();
   const deps = op.gtfs.departuresFor(stopCfg.parentStopId, svc, routeFilter);
   const groupKeyOf = (route, headsign, stopId) => `${route}|${headsign}|${stopId}`;
+  // 遅延便は予定時刻を過ぎても、車両がこの停留所を発車するまで残す。
+  // 予定時刻（time）はそのまま保持し、遅延を加えた見込み時刻を別に返す。
+  const timingOf = (dep) => {
+    const delayMin = estimateDelayMin(op, dep, baseMs);
+    return {
+      delayMin,
+      delayActual: typeof op.rt.delaysByTrip.get(dep.tripId) === 'number',
+      expectedMs: dep.depMs + (delayMin || 0) * 60000,
+    };
+  };
+  const isStillComing = (dep, st, timing) => {
+    if (st && st.kind === 'departed') return false;
+    // 接近中・到着中と分かっている便は、見込み時刻を過ぎても発車確認まで消さない。
+    // ただしRTが古いまま残った便が一日中残らないよう、予定から3時間で打ち切る。
+    if (st && (st.kind === 'approaching' || st.kind === 'at-stop')) {
+      return dep.depMs >= now - 3 * 3600 * 1000;
+    }
+    // 車両位置が分からない実遅延便は、見込み時刻＋従来の3分猶予まで残す。
+    return timing.expectedMs >= now - 3 * 60 * 1000;
+  };
   const todayGroups = new Map();
   for (const dep of deps) {
     const key = groupKeyOf(dep.route, displayHeadsign(op, dep), dep.stopId);
@@ -711,31 +731,50 @@ function buildDepartures(op, stopCfg) {
       g = {
         route: dep.route, routeColor: dep.routeColor || null, routeTextColor: dep.routeTextColor || null,
         headsign: displayHeadsign(op, dep), direction: dep.direction || '', platform: dep.stopId, platformCode: dep.platformCode || null,
-        lastDepMs: 0, lastTripId: null, hasRemaining: false,
+        lastDepMs: 0, lastExpectedMs: 0, lastDelayMin: null, lastDelayActual: false,
+        lastTripId: null, lastStillComing: false, hasRemaining: false,
       };
       todayGroups.set(key, g);
     }
-    if (dep.depMs >= g.lastDepMs) { g.lastDepMs = dep.depMs; g.lastTripId = dep.tripId; }
-    if (dep.depMs >= now - 3 * 60 * 1000) {
-      const st = op.rt.statusFor(dep);
-      if (!(st && st.kind === 'departed')) g.hasRemaining = true;
+    // 遅延判定は最大90分＋猶予の範囲だけ行い、全便への負荷を避ける。
+    // 接近中便の保持判定のため、予定から3時間以内の便も対象にする。
+    const timing = dep.depMs >= now - 3 * 3600 * 1000 ? timingOf(dep) : null;
+    const stillComing = timing ? isStillComing(dep, op.rt.statusFor(dep), timing) : false;
+    if (dep.depMs >= g.lastDepMs) {
+      g.lastDepMs = dep.depMs;
+      g.lastTripId = dep.tripId;
+      g.lastStillComing = stillComing;
+      // 発車済み便の現在遅延を、この停留所の見込み時刻として残さない。
+      g.lastExpectedMs = timing && stillComing ? timing.expectedMs : dep.depMs;
+      g.lastDelayMin = timing && stillComing ? timing.delayMin : null;
+      g.lastDelayActual = timing && stillComing ? timing.delayActual : false;
     }
+    if (stillComing) g.hasRemaining = true;
   }
   const horizon = now + 3 * 3600 * 1000;
   const result = [];
   for (const dep of deps) {
+    if (dep.depMs > horizon) break;
+    if (dep.depMs < now - 3 * 3600 * 1000) continue;
     const st = op.rt.statusFor(dep);
     if (st && st.kind === 'departed') continue;
-    if (dep.depMs < now - 3 * 60 * 1000) continue;
-    if (dep.depMs > horizon) break;
+    const timing = timingOf(dep);
+    if (!isStillComing(dep, st, timing)) continue;
+    if (timing.expectedMs > horizon && dep.depMs >= now) continue;
     const veh = op.rt.vehiclesByTrip.get(dep.tripId);
     const estId = !(veh && veh.vehicleId) ? pickTurnaround(turnCands, dep.depMs, usedEst, dep.route) : null;
     if (estId) usedEst.add(estId);
     const vehDisp = veh && veh.vehicleId ? op.vehicleDisplay(veh.vehicleId) : null;
     const estDisp = estId ? op.vehicleDisplay(estId) : null;
+    const expectedMinutes = Math.max(0, Math.round((timing.expectedMs - now) / 60000));
     result.push({
       time: new Date(dep.depMs).toISOString(),
-      minutes: Math.max(0, Math.round((dep.depMs - now) / 60000)),
+      scheduledTime: new Date(dep.depMs).toISOString(),
+      expectedTime: timing.delayMin ? new Date(timing.expectedMs).toISOString() : null,
+      // minutes は従来の利用側（カウントダウン・通知）向けに、遅延後の見込みまでの分数。
+      minutes: expectedMinutes,
+      scheduledMinutes: Math.max(0, Math.round((dep.depMs - now) / 60000)),
+      expectedMinutes,
       route: dep.route,
       routeColor: dep.routeColor || null,
       routeTextColor: dep.routeTextColor || null,
@@ -751,8 +790,8 @@ function buildDepartures(op, stopCfg) {
       vehicleEstimateInfo: estDisp ? estDisp.info : null,
       status: st ? st.label : null,
       statusKind: st ? st.kind : null,
-      delayMin: estimateDelayMin(op, dep, baseMs),
-      delayActual: typeof op.rt.delaysByTrip.get(dep.tripId) === 'number',
+      delayMin: timing.delayMin,
+      delayActual: timing.delayActual,
       isLast: todayGroups.get(groupKeyOf(dep.route, displayHeadsign(op, dep), dep.stopId)).lastTripId === dep.tripId,
     });
     if (result.length >= 300) break;
@@ -764,7 +803,12 @@ function buildDepartures(op, stopCfg) {
       route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
       headsign: g.headsign, direction: g.direction || '', platform: g.platform, platformCode: g.platformCode || null,
       lastTime: new Date(g.lastDepMs).toISOString(),
-      minutesUntil: Math.round((g.lastDepMs - now) / 60000),
+      lastExpectedTime: g.lastDelayMin ? new Date(g.lastExpectedMs).toISOString() : null,
+      delayMin: g.lastDelayMin,
+      delayActual: g.lastDelayActual,
+      // 最終バスまでの分数も、遅延している場合は見込み時刻基準にする。
+      minutesUntil: Math.round((g.lastExpectedMs - now) / 60000),
+      scheduledMinutesUntil: Math.round((g.lastDepMs - now) / 60000),
       ended: !g.hasRemaining,
     });
     if (g.hasRemaining) continue;
@@ -772,10 +816,13 @@ function buildDepartures(op, stopCfg) {
       route: g.route, routeColor: g.routeColor, routeTextColor: g.routeTextColor,
       headsign: g.headsign, direction: g.direction || '', platform: g.platform, platformCode: g.platformCode || null,
       lastTime: new Date(g.lastDepMs).toISOString(),
+      lastExpectedTime: g.lastDelayMin ? new Date(g.lastExpectedMs).toISOString() : null,
+      delayMin: g.lastDelayMin,
+      delayActual: g.lastDelayActual,
     });
   }
-  endedGroups.sort((a, b) => b.lastTime.localeCompare(a.lastTime));
-  lastGroups.sort((a, b) => a.lastTime.localeCompare(b.lastTime));
+  endedGroups.sort((a, b) => (b.lastExpectedTime || b.lastTime).localeCompare(a.lastExpectedTime || a.lastTime));
+  lastGroups.sort((a, b) => (a.lastExpectedTime || a.lastTime).localeCompare(b.lastExpectedTime || b.lastTime));
   const suspendedGroups = op.gtfs.stopGroups(stopCfg.parentStopId)
     .filter((g) => !routeFilter || routeFilter.includes(g.route))
     .filter((g) => ![...todayGroups.values()].some((t) => t.route === g.route && t.platform === g.stopId && t.headsign.startsWith(g.headsign)))
@@ -804,7 +851,9 @@ function groupDepartures(op, flat) {
     const g = groups.get(key);
     if (g.departures.length < 5) g.departures.push(dep);
   }
-  return [...groups.values()].sort((a, b) => a.departures[0].time.localeCompare(b.departures[0].time));
+  return [...groups.values()].sort((a, b) =>
+    (a.departures[0].expectedTime || a.departures[0].time)
+      .localeCompare(b.departures[0].expectedTime || b.departures[0].time));
 }
 
 // depSec の配列を「時ごとの分」形式に変換する（時刻表表示用）
@@ -981,11 +1030,15 @@ function buildRoutePositions(op, routeName) {
     }
     if (repIndex === undefined) continue;
     const vehDisp = op.vehicleDisplay(v.vehicleId);
+    const rawDelay = rawDelayMin(op, tripId, baseMsOf(serviceDateJst()));
+    const delayMin = rawDelay === null ? null : Math.round(rawDelay);
     const base = {
       vehicleId: vehDisp.displayId,
       vehicleInfo: vehDisp.info,
       tripId,
       headsign: trip.headsign,
+      delayMin: delayMin !== null && delayMin >= 2 ? delayMin : null,
+      delayActual: typeof op.rt.delaysByTrip.get(tripId) === 'number',
       lat: typeof v.lat === 'number' ? v.lat : null,
       lon: typeof v.lon === 'number' ? v.lon : null,
     };

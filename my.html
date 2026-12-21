@@ -47,6 +47,7 @@
   .my-dep-time { font-size: 1.55rem; line-height: 1.1; flex: none; }
   .my-dep:not(.is-first) .my-dep-time { font-size: 1.2rem; }
   .my-countdown { font-size: 1rem; }
+  .my-expected { color: #d40000; font-size: 1rem; font-weight: 800; white-space: nowrap; }
   .my-status { color: var(--led-cyan); font-size: .9rem; }
   .my-veh-wrap { flex-basis: 100%; }
   .my-veh { color: #c9e9ff; font-size: .9rem; }
@@ -155,8 +156,8 @@ function depHtml(d, isFirst) {
     else countdown = `<span class="my-countdown led glow-cyan">あと${d.minutes}分</span>`;
   }
   return `<div class="my-dep${isFirst ? ' is-first' : ''}">
-    <span class="my-dep-time led glow-amber">${esc(fmtTime(d.time))}</span>
-    ${lastBadge}${countdown}${status}
+    <span class="my-dep-time led glow-amber">${esc(fmtTime(d.scheduledTime || d.time))}</span>${d.delayMin && d.expectedTime ? `<span class="my-expected" title="遅延後の見込み時刻">→ ${esc(fmtTime(d.expectedTime))}見込み</span>` : ''}
+    ${lastBadge}${countdown}${d.delayMin?`<span class="my-delay led glow-orange">約${esc(d.delayMin)}分遅れ${d.delayActual?'':'（推定）'}</span>`:''}${status}
     ${veh ? `<span class="my-veh-wrap">${veh}</span>` : ''}
   </div>`;
 }

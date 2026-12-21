@@ -51,6 +51,7 @@
 }
 .stop-tooltip { font-size: 12px; font-weight: 700; }
 .pos-map-fallback { padding: 18px; color: #333; font-size: 14px; line-height: 1.7; }
+.veh-delay{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#dc2626;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
 </style>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#000000">
@@ -310,6 +311,7 @@ function photoHtml(info, cls) {
     : `<span class="${cls}">${img}</span>`;
 }
 
+function delayHtml(v){return v.delayMin?`<span class="veh-delay">約${v.delayMin}分遅れ${v.delayActual?'':'（推定）'}</span>`:'';}
 function vehicleHtml(v) {
   const label = vehLabel(v.vehicleId, v.vehicleInfo);
   const model = v.vehicleInfo && v.vehicleInfo.model ? `（${esc(v.vehicleInfo.model)}）` : '';
@@ -320,7 +322,7 @@ function vehicleHtml(v) {
     : `次の停留所「${esc(v.nextStopName || '')}」へ走行中`;
   const cls = v.state === 'stopped' ? 'is-stopped' : 'is-moving';
   const badges = vehBadges(v.vehicleInfo);
-  return `<div class="rm-vehicle ${cls}">${photoHtml(v.vehicleInfo, 'veh-photo')}<span class="rm-bus-ico${wrapped ? ' is-wrapped' : ''}" title="${esc(icon.name)}${wrapped ? '（ラッピング車）' : ''}">${icon.svg}</span><span class="rm-veh-main"><span class="rm-veh-label">${esc(label)}${model}${badges}</span><span class="rm-veh-state">${esc(v.headsign)}ゆき・${state}</span></span></div>`;
+  return `<div class="rm-vehicle ${cls}">${photoHtml(v.vehicleInfo, 'veh-photo')}<span class="rm-bus-ico${wrapped ? ' is-wrapped' : ''}" title="${esc(icon.name)}${wrapped ? '（ラッピング車）' : ''}">${icon.svg}</span><span class="rm-veh-main"><span class="rm-veh-label">${esc(label)}${model}${badges}</span><span class="rm-veh-state">${esc(v.headsign)}ゆき・${state}${delayHtml(v)}</span></span></div>`;
 }
 
 function dirHtml(d) {
@@ -425,7 +427,7 @@ function vehiclePopupHtml(v) {
     ? `「${esc(v.atStopName || '')}」に停車中`
     : `次の停留所「${esc(v.nextStopName || '')}」へ走行中`;
   const badges = vehBadges(v.vehicleInfo);
-  return `<div class="veh-popup">${photoHtml(v.vehicleInfo, 'veh-photo veh-photo-lg')}<span class="vp-label">${esc(label)}${model}</span>${badges ? `<br>${badges}` : ''}<br>${esc(v.headsign || '')}ゆき・${state}</div>`;
+  return `<div class="veh-popup">${photoHtml(v.vehicleInfo, 'veh-photo veh-photo-lg')}<span class="vp-label">${esc(label)}${model}</span>${badges ? `<br>${badges}` : ''}<br>${esc(v.headsign || '')}ゆき・${state}${delayHtml(v)}</div>`;
 }
 
 function updateLeafletMap() {
