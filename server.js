@@ -569,7 +569,7 @@ function estimateDelayMin(op, dep, baseMs) {
 function rawDelayMin(op, tripId, baseMs) {
   // TripUpdateの実遅延があればそれを使う（横浜市営）
   const actual = op.rt.delaysByTrip.get(tripId);
-  if (typeof actual === 'number') return actual / 60;
+  if (typeof actual === 'number') { const m = actual / 60; return (m < -15 || m > 90) ? null : m; } // 実遅延も異常値は除外
   const v = op.rt.vehiclesByTrip.get(tripId);
   if (!v || !v.seq) return null;
   const stops = op.gtfs.tripStopsList(tripId);
@@ -840,6 +840,7 @@ function xmlEsc(s) {
 
 // 行き先の英語表記（GTFS translations の停留所英語名から。日本語の下に小さく表示する用）
 const headsignEnCaches = new Map();
+let firstLastCache = { key: null, body: null }; // 始発・最終一覧（全系統計算が重いため事業者×曜日×GTFS読込でキャッシュ）
 function headsignEn(opId, headsign) {
   const op = OPERATORS[opId] || OPERATORS.toei;
   if (!op.gtfs.loadedAt || !headsign) return null;
@@ -873,7 +874,7 @@ function enrichHeadsignEn(node, opId) {
 // 系統の混雑目安（推定）：平均遅延・団子運転（同じ次停留所に複数台）・運行台数から算出
 function congestionOf(op, entries) {
   if (!entries.length) return { level: '不明', score: 0, note: '運行中の車両が確認できません' };
-  const delays = entries.map((e) => op.rt.delaysByTrip.get(e.tripId)).filter((v) => typeof v === 'number').map((v) => v / 60);
+  const delays = entries.map((e) => op.rt.delaysByTrip.get(e.tripId)).filter((v) => typeof v === 'number').map((v) => v / 60).filter((m) => m >= -15 && m <= 90);
   const avgDelay = delays.length ? delays.reduce((a, b) => a + b, 0) / delays.length : null;
   const nextStops = new Map();
   for (const e of entries) {
@@ -1060,12 +1061,24 @@ function resolveVehicle(op, rawInput) {
   if (op.id === 'rinko') { const hit = rinkoBySerial.get(digits.padStart(3, '0').slice(-3)); if (hit && digits) return wrap(hit.number, hit.info); }
   return { displayId: q, info: null };
 }
-function runningByDisplayId(op, displayId) {
-  for (const [tripId, v] of op.rt.vehiclesByTrip) {
+// 運行中車両の索引（表示車番・生ID -> 車両ID）。RT更新ごとに1回だけ作る。
+// 車両ごとにRT全件を走査すると fleet-news 等が数秒かかり発車標APIを塞ぐため。
+function runningIndex(op) {
+  const key = op.rt.updatedAt ? op.rt.updatedAt.getTime() : null;
+  if (op._runningIndex && op._runningIndex.key === key && key !== null) return op._runningIndex.map;
+  const map = new Map();
+  for (const v of op.rt.vehiclesByTrip.values()) {
     if (!v.vehicleId) continue;
-    if (op.vehicleDisplay(v.vehicleId).displayId === displayId || String(v.vehicleId) === displayId) return runningInfoOf(v.vehicleId, op);
+    map.set(String(v.vehicleId), v.vehicleId);
+    const disp = op.vehicleDisplay(v.vehicleId);
+    if (disp && disp.displayId) map.set(disp.displayId, v.vehicleId);
   }
-  return null;
+  op._runningIndex = { key, map };
+  return map;
+}
+function runningByDisplayId(op, displayId) {
+  const vehicleId = runningIndex(op).get(displayId);
+  return vehicleId ? runningInfoOf(vehicleId, op) : null;
 }
 // 過去運行記録の車両キー（都営は従来形式のまま、他事業者は op:車番 で衝突回避）
 function historyVehicleKey(opId, displayId) { return opId === 'toei' ? displayId : `${opId}:${displayId}`; }
@@ -1555,6 +1568,9 @@ const server = http.createServer(async (req, res) => {
         const fleet = FLEET_BY_OP()[op.id] || {};
         for (const [id, info] of Object.entries(fleet)) {
           if (!info) continue;
+          const isNew = info.deliveredDate && (() => { const d = new Date(info.deliveredDate.length === 7 ? `${info.deliveredDate}-15` : info.deliveredDate); return !Number.isNaN(d.getTime()) && d >= cutoff && d <= new Date(now.getTime() + 31 * 86400000); })();
+          const isRetire = info.status && /廃車|離脱|除籍/.test(info.status);
+          if (!isNew && !isRetire) continue;
           const run = runningByDisplayId(op, id);
           const base = { op: op.id, operatorName: op.name, id, info: withPhoto(op.id, id, enrichFleetInfo(info)), running: run ? { route: run.route, headsign: run.headsign } : null };
           if (info.deliveredDate) {
@@ -1578,6 +1594,8 @@ const server = http.createServer(async (req, res) => {
       const dayParam = url.searchParams.get('day');
       const day = ['weekday', 'saturday', 'holiday'].includes(dayParam) ? dayParam : todayDayType(op);
       const routeParam = url.searchParams.get('route') || '';
+      const cacheKey = `${op.id}:${day}:${op.gtfs.loadedAt ? op.gtfs.loadedAt.getTime() : 0}`;
+      if (!routeParam && firstLastCache.key === cacheKey) { sendJson(res, 200, firstLastCache.body); return; }
       const routeNames = routeParam ? [routeParam] : buildRoutesList(op).map((r) => r.route);
       const fmt = (sec) => `${String(Math.floor(sec / 3600) % 24).padStart(2, '0')}:${String(Math.floor((sec % 3600) / 60)).padStart(2, '0')}`;
       const routes = [];
@@ -1593,7 +1611,9 @@ const server = http.createServer(async (req, res) => {
           })),
         });
       }
-      sendJson(res, 200, { op: op.id, operatorName: op.name, day, routes, generatedAt: new Date().toISOString() });
+      const body = { op: op.id, operatorName: op.name, day, routes, generatedAt: new Date().toISOString() };
+      if (!routeParam) firstLastCache = { key: cacheKey, body };
+      sendJson(res, 200, body);
       return;
     }
     if (url.pathname === '/api/depots') {
@@ -1609,11 +1629,13 @@ const server = http.createServer(async (req, res) => {
         byDepot.get(depot).push([id, info]);
       }
       if (!depotParam) {
+        const routesList = buildRoutesList(op);
+        const runningIds = runningIndex(op);
         const depots = [...byDepot.entries()].map(([depot, list]) => ({
           depot, count: list.length,
-          runningCount: list.filter(([id]) => runningByDisplayId(op, id)).length,
+          runningCount: list.filter(([id]) => runningIds.has(id)).length,
           symbol: (list.find(([, i]) => i.symbol) || [null, {}])[1].symbol || '',
-          routes: buildRoutesList(op).filter((r) => (r.offices || []).some((o) => o.name.replace(/営業所$/, '') === depot.replace(/営業所$/, ''))).map((r) => r.route),
+          routes: routesList.filter((r) => (r.offices || []).some((o) => o.name.replace(/営業所$/, '') === depot.replace(/営業所$/, ''))).map((r) => r.route),
         })).sort((a, b) => b.count - a.count);
         sendJson(res, 200, { op: op.id, operatorName: op.name, depots, generatedAt: new Date().toISOString(), rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null });
         return;
@@ -1681,7 +1703,7 @@ const server = http.createServer(async (req, res) => {
         const route = trip ? op.gtfs.routes.get(trip.routeId) : null;
         const disp = op.vehicleDisplay(v.vehicleId);
         const run = runningInfoOf(v.vehicleId, op);
-        vehicles.push({ vehicleId: disp.displayId, vehicleInfo: disp.info, route: route ? route.shortName : null, routeColor: route ? route.color : null, headsign: trip ? trip.headsign : null, delayMin: Math.round(delay), lat: v.lat, lon: v.lon, state: run ? run.state : null, atStopName: run ? run.atStopName : null, nextStopName: run ? run.nextStopName : null });
+        vehicles.push({ vehicleId: disp.displayId, vehicleInfo: disp.info, route: route ? route.shortName : null, routeColor: route ? route.color : null, routeTextColor: route ? route.textColor : null, headsign: trip ? trip.headsign : null, delayMin: Math.round(delay), lat: v.lat, lon: v.lon, state: run ? run.state : null, atStopName: run ? run.atStopName : null, nextStopName: run ? run.nextStopName : null });
       }
       vehicles.sort((a, b) => b.delayMin - a.delayMin);
       sendJson(res, 200, { op: op.id, operatorName: op.name, vehicles: vehicles.slice(0, 500), totalDelayed: vehicles.length, delayActual: op.rt.delaysByTrip.size > 0, generatedAt: new Date().toISOString(), rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null });
@@ -1847,7 +1869,7 @@ const server = http.createServer(async (req, res) => {
           vehicleId: disp.displayId, vehicleInfo: disp.info,
           headsign: trip.headsign, state: run ? run.state : (v.status === 1 ? 'stopped' : 'moving'),
           atStopName: run ? run.atStopName : null, nextStopName: run ? run.nextStopName : null,
-          delayMin: typeof op.rt.delaysByTrip.get(tripId) === 'number' ? Math.round(op.rt.delaysByTrip.get(tripId) / 60) : null,
+          delayMin: (() => { const d = op.rt.delaysByTrip.get(tripId); return (typeof d === 'number' && d / 60 >= -15 && d / 60 <= 90) ? Math.round(d / 60) : null; })(),
         };
       });
       list.sort((a, b) => String(a.headsign).localeCompare(String(b.headsign), 'ja') || a.vehicleId.localeCompare(b.vehicleId));
@@ -2362,6 +2384,9 @@ const server = http.createServer(async (req, res) => {
     if (filePath === '/transfer') filePath = '/transfer.html';
     if (filePath === '/route') filePath = '/route.html';
     const full = path.join(__dirname, path.normalize(filePath).replace(/^([/\\])+/, ''));
+    // 静的配信は公開ファイルのみ（bundle構成では配信ルート直下にサーバーコードや車両データJSONがあるため許可リストで制限）
+    const STATIC_OK = /\.(html|css|png|svg|ico|webmanifest)$/.test(filePath) || ['/board.js', '/pwa.js', '/sw.js', '/manifest.json', '/videos.json'].includes(filePath);
+    if (!STATIC_OK) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Not Found'); return; }
     if (!full.startsWith(path.join(__dirname)) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Not Found');

@@ -52,7 +52,7 @@ function renderTabs(onChange){
   document.getElementById('topLink').href=home.href;
 }
 
-let allRoutes=[],day=params.get('day')||'weekday';
+let allRoutes=[],day=params.get('day')||'weekday',selectedRoute=params.get('route')||'';
 async function load(){
   try{
     const res=await fetch(`/api/routemap?op=${currentOp}`);const d=await res.json();
@@ -66,7 +66,7 @@ function renderRoutes(){
   document.getElementById('routeGrid').innerHTML=list.map(r=>`<button type="button" class="card" data-route="${esc(r.route)}" style="border-left:5px solid ${esc(r.routeColor||'#ffb000')}"><span class="big">${esc(r.route)}</span></button>`).join('');
   document.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>loadTable(b.dataset.route)));
 }
-async function loadTable(route){ if(window.RouteHistory)window.RouteHistory.add(currentOp,route);
+async function loadTable(route){ selectedRoute=route; if(window.RouteHistory)window.RouteHistory.add(currentOp,route);
   history.replaceState(null,'',`/timetablepdf.html?op=${currentOp}&route=${encodeURIComponent(route)}&day=${day}`);
   const box=document.getElementById('box');box.innerHTML='<p class="lead">読み込み中…</p>';
   try{
@@ -83,7 +83,7 @@ async function loadTable(route){ if(window.RouteHistory)window.RouteHistory.add(
     document.getElementById('printBtn').addEventListener('click',()=>window.print());
   }catch(e){box.innerHTML='<p class="lead">取得できませんでした。</p>';}
 }
-document.querySelectorAll('#dayTabs button').forEach(b=>b.addEventListener('click',()=>{day=b.dataset.day;document.querySelectorAll('#dayTabs button').forEach(x=>x.classList.toggle('is-active',x===b));const r=params.get('route');if(r)loadTable(r);}));
+document.querySelectorAll('#dayTabs button').forEach(b=>b.addEventListener('click',()=>{day=b.dataset.day;document.querySelectorAll('#dayTabs button').forEach(x=>x.classList.toggle('is-active',x===b));if(selectedRoute)loadTable(selectedRoute);}));
 document.getElementById('q').addEventListener('input',renderRoutes);
 renderTabs(load);load();
 

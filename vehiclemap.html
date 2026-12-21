@@ -71,7 +71,7 @@ async function load(){
     }
     if(bounds.length)map.fitBounds(bounds,{padding:[30,30],maxZoom:13});
     document.getElementById('box').innerHTML=list.length?`<table class="tbl"><thead><tr><th>遅れ</th><th>系統・行き先</th><th>車番</th><th>現在位置</th></tr></thead><tbody>
-      ${list.slice().sort((a,b)=>(b.delayMin||0)-(a.delayMin||0)).slice(0,100).map(v=>`<tr><td>${v.delayMin!==null&&v.delayMin>=2?`<strong>約${v.delayMin}分</strong>`:'—'}</td><td><span class="route-chip" style="background:${esc(v.routeColor||'#ffb000')}">${esc(v.route||'')}</span> ${esc(v.headsign||'')}ゆき${v.headsignEn?`<span class="hs-en">${esc(v.headsignEn)}</span>`:''}</td>
+      ${list.slice().sort((a,b)=>(b.delayMin||0)-(a.delayMin||0)).slice(0,100).map(v=>`<tr><td>${v.delayMin!==null&&v.delayMin>=2?`<strong>約${v.delayMin}分</strong>`:'—'}</td><td><span class="route-chip" style="background:${esc(v.routeColor||'#ffb000')};color:${esc(v.routeTextColor||'#000')}">${esc(v.route||'')}</span> ${esc(v.headsign||'')}ゆき${v.headsignEn?`<span class="hs-en">${esc(v.headsignEn)}</span>`:''}</td>
       <td><a href="/vehicle.html?op=${currentOp}&id=${encodeURIComponent(v.vehicleId)}">${esc(v.vehicleId)}</a></td>
       <td>${v.state==='stopped'&&v.atStopName?esc(v.atStopName)+' 停車中':(v.nextStopName?'次は '+esc(v.nextStopName):'走行中')}</td></tr>`).join('')}
       </tbody></table>`:'<p class="lead">現在、運行中の車両は確認できません。</p>';
