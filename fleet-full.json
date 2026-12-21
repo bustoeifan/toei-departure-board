@@ -5166,7 +5166,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "R",
-  "year": 2020
+  "year": 2020,
+  "wrap": "ブラックダニエル"
  },
  "F670": {
   "depot": "臨海",
@@ -5288,7 +5289,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2021
+  "year": 2021,
+  "wrap": "リブふわ"
  },
  "G703": {
   "depot": "深川",
@@ -5969,7 +5971,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "P",
-  "year": 2021
+  "year": 2021,
+  "wrap": "リブふわ"
  },
  "G801": {
   "depot": "巣鴨",
@@ -6253,7 +6256,8 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "A",
-  "year": 2021
+  "year": 2021,
+  "wrap": "大井町矯正歯科"
  },
  "H011": {
   "depot": "南千住",
@@ -6999,7 +7003,8 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
-  "year": 2023
+  "year": 2023,
+  "wrap": "福島から水素で未来を紡ごう"
  },
  "K210": {
   "depot": "品川",
