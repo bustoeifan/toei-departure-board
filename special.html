@@ -303,7 +303,7 @@ function render() {
   }).join('');
   grid.querySelectorAll('button.sp-card').forEach((b) => {
     b.addEventListener('click', () => {
-      location.href = `/vehicle.html?id=${encodeURIComponent(b.dataset.id)}`;
+      location.href = `/vehicle.html?op=${currentOp}&id=${encodeURIComponent(b.dataset.id)}`;
     });
   });
 }

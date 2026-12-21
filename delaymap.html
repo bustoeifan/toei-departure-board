@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遅延マップ | バス発車標</title>
+<meta name="description" content="遅れているバスの現在位置を地図上に表示します。全事業者対応。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><circle cx='30' cy='38' r='9' fill='%23ffb000'/><circle cx='52' cy='38' r='9' fill='%233dff6e'/><circle cx='74' cy='38' r='9' fill='%2338e1ff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/style.css">
+<style>
+.op-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.op-tabs button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#111;border-radius:999px;padding:8px 16px}
+.op-tabs button.is-active{background:#ffb000;color:#000;border-color:#ffb000;font-weight:700}
+#delayMap{height:55vh;min-height:340px;border-radius:12px;border:1px solid #e2e8f0;z-index:0}
+.delay-marker{border-radius:50%;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.5);font-size:12px}
+table.tbl{width:100%;border-collapse:collapse;background:#fff;color:#111;margin:12px 0;font-size:14px}
+table.tbl th,table.tbl td{border:1px solid #e2e8f0;padding:8px;text-align:left}
+table.tbl th{background:#f8fafc}
+.hs-en{display:block;font-size:.72em;color:#555}
+</style>
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/icon-192.png"><script src="/pwa.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script></head>
+<body>
+<header class="site"><h1><a href="/" id="homeLink">都営バス発車標</a></h1></header>
+<main>
+<h2 class="pos-page-title led glow-white">遅延マップ</h2>
+<p class="lead">2分以上遅れているバスの現在位置です。数字は遅れ（分）。30秒ごとに自動更新します。</p>
+<div class="op-tabs" id="opTabs"></div>
+<p class="lead" id="summary">読み込み中…</p>
+<div id="delayMap"></div>
+<div id="box"></div>
+<p class="lead"><a href="/" id="topLink">トップページへ戻る</a></p>
+</main>
+<footer class="site"><div>データ出典：各事業者の公式GTFS / GTFS-RT（公共交通オープンデータセンター経由）。遅れは事業者により実遅延または車両位置からの推定です。</div>
+<div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
+<div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div></footer>
+<script>
+const OPS=[['toei','都営バス'],['yokohama','横浜市営バス'],['seibu','西武バス'],['kawasaki','川崎市バス'],['rinko','川崎鶴見臨港バス'],['kanto','関東バス']];
+const params=new URLSearchParams(location.search);
+let currentOp=OPS.some(o=>o[0]===params.get('op'))?params.get('op'):'toei';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function opName(){return (OPS.find(o=>o[0]===currentOp)||[])[1];}
+let map=null,layer=null;
+function ensureMap(){
+  if(map)return;
+  map=L.map('delayMap').setView([35.68,139.75],11);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);
+  layer=L.layerGroup().addTo(map);
+}
+function renderTabs(){
+  document.getElementById('opTabs').innerHTML=OPS.map(([id,name])=>`<button type="button" data-op="${id}" class="${id===currentOp?'is-active':''}">${name}</button>`).join('');
+  document.querySelectorAll('#opTabs button').forEach(b=>b.addEventListener('click',()=>{currentOp=b.dataset.op;history.replaceState(null,'',`/delaymap.html?op=${currentOp}`);renderTabs();load();}));
+  const home=document.getElementById('homeLink');home.textContent=opName()+'発車標';home.href=currentOp==='toei'?'/':'/?op='+currentOp;
+  document.getElementById('topLink').href=home.href;
+}
+async function load(){
+  ensureMap();
+  try{
+    const res=await fetch(`/api/delaymap?op=${currentOp}`);const d=await res.json();
+    const list=d.vehicles||[];
+    document.getElementById('summary').textContent=`${opName()}：2分以上遅れているバス ${d.totalDelayed}台${d.delayActual?'（実遅延）':'（推定）'}`;
+    layer.clearLayers();
+    const bounds=[];
+    for(const v of list){
+      const color=v.delayMin>=10?'#dc2626':v.delayMin>=5?'#f97316':'#eab308';
+      const icon=L.divIcon({className:'',html:`<div class="delay-marker" style="background:${color};width:30px;height:30px">${v.delayMin}</div>`,iconSize:[30,30],iconAnchor:[15,15]});
+      L.marker([v.lat,v.lon],{icon}).addTo(layer)
+        .bindPopup(`<strong>${esc(v.route||'')} ${esc(v.headsign||'')}ゆき</strong><br>約${v.delayMin}分遅れ<br>${esc(v.vehicleId)}<br>${v.state==='stopped'&&v.atStopName?esc(v.atStopName)+' 停車中':(v.nextStopName?'次は '+esc(v.nextStopName):'')}`);
+      bounds.push([v.lat,v.lon]);
+    }
+    if(bounds.length)map.fitBounds(bounds,{padding:[30,30],maxZoom:13});
+    document.getElementById('box').innerHTML=list.length?`<table class="tbl"><thead><tr><th>遅れ</th><th>系統・行き先</th><th>車番</th><th>現在位置</th></tr></thead><tbody>
+      ${list.slice(0,100).map(v=>`<tr><td><strong>約${v.delayMin}分</strong></td><td><span class="route-chip" style="background:${esc(v.routeColor||'#ffb000')}">${esc(v.route||'')}</span> ${esc(v.headsign||'')}ゆき${v.headsignEn?`<span class="hs-en">${esc(v.headsignEn)}</span>`:''}</td>
+      <td><a href="/vehicle.html?op=${currentOp}&id=${encodeURIComponent(v.vehicleId)}">${esc(v.vehicleId)}</a></td>
+      <td>${v.state==='stopped'&&v.atStopName?esc(v.atStopName)+' 停車中':(v.nextStopName?'次は '+esc(v.nextStopName):'走行中')}</td></tr>`).join('')}
+      </tbody></table>`:'<p class="lead">現在、2分以上遅れているバスは確認できません。</p>';
+  }catch(e){document.getElementById('summary').textContent='取得できませんでした。';}
+}
+renderTabs();load();setInterval(load,30000);
+</script></body></html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>車両検索・ラッピング車両一覧 | 都営バス発車標</title>
+<title>車両検索・ラッピング車両一覧 | バス発車標</title>
 <meta name="description" content="都営バスの車両番号から、所属営業所・型式と、今走っている系統・行き先・現在位置付近の停留所をリアルタイムで調べられます。ラッピング車両の一覧つき。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="車両検索 | 都営バス発車標">
@@ -21,16 +21,18 @@
 </head>
 <body>
 <header class="site">
-  <h1><a href="/">都営バス発車標</a></h1>
+  <h1><a href="/" id="homeLink">都営バス発車標</a></h1>
 </header>
 <main>
   <h2 class="pos-page-title led glow-white">車両検索</h2>
-  <p class="lead">車両番号を入れると、所属営業所・型式と、今走っている系統・行き先・現在位置付近の停留所が分かります。「S-M453」のような営業所記号つきでも検索できます。運行状況は30秒ごとに自動更新します。</p>
+  <p class="lead" id="vehLead">事業者を選んで車両番号を入れると、所属営業所・型式と、今走っている系統・行き先・現在位置付近の停留所、過去の運行記録が分かります。運行状況は30秒ごとに自動更新します。</p>
+  <div class="op-tabs" id="opTabs" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0"></div>
+  <style>.op-tabs button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#111;border-radius:999px;padding:8px 16px}.op-tabs button.is-active{background:#ffb000;color:#000;border-color:#ffb000;font-weight:700}</style>
   <form id="vehForm" class="veh-search">
     <input id="vehInput" type="search" placeholder="車番（例：M453、S-M453）" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <button type="submit">検索</button>
   </form>
-  <p class="fleet-entry-link"><a href="/fleet.html">車両運用ビュー（営業所・系統ごとの運用状況）を見る →</a></p>
+  <p class="fleet-entry-link" id="fleetEntryLink"><a href="/fleet.html">車両運用ビュー（営業所・系統ごとの運用状況）を見る →</a></p>
   <div id="vehResult"></div>
 
   <h2 class="area-title" style="--ac:#ff8ac2">ラッピング車両一覧</h2>
@@ -45,13 +47,23 @@
   <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
 </footer>
 <script>
-const _op = new URLSearchParams(location.search).get('op');
-if (_op && _op !== 'toei') location.replace('/?op=' + encodeURIComponent(_op));
+const OPS=[['toei','都営バス','M453、S-M453'],['yokohama','横浜市営バス','8-3909'],['seibu','西武バス','A4-703'],['kawasaki','川崎市バス','S-1017'],['rinko','川崎鶴見臨港バス','1S392'],['kanto','関東バス','C157']];
+let currentOp=OPS.some(o=>o[0]===new URLSearchParams(location.search).get('op'))?new URLSearchParams(location.search).get('op'):'toei';
+function opName(){return (OPS.find(o=>o[0]===currentOp)||[])[1];}
+function renderTabs(){
+  document.getElementById('opTabs').innerHTML=OPS.map(([id,name])=>`<button type="button" data-op="${id}" class="${id===currentOp?'is-active':''}">${name}</button>`).join('');
+  document.querySelectorAll('#opTabs button').forEach(b=>b.addEventListener('click',()=>{currentOp=b.dataset.op;history.replaceState(null,'',`/vehicle.html?op=${currentOp}`);renderTabs();document.getElementById('vehResult').innerHTML='';currentId='';loadWrapped();}));
+  const ex=(OPS.find(o=>o[0]===currentOp)||[])[2];
+  document.getElementById('vehInput').placeholder=`車番（例：${ex}）`;
+  document.title=`車両検索 | ${opName()}発車標`;
+  const home=document.getElementById('homeLink'); home.textContent=`${opName()}発車標`; home.href=currentOp==='toei'?'/':`/?op=${currentOp}`;
+  document.getElementById('fleetEntryLink').hidden=currentOp!=='toei';
+}
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 function vehLabel(id, info) {
-  return info && info.symbol ? `${info.symbol}-${id}` : id;
+  return currentOp==='toei' && info && info.symbol ? `${info.symbol}-${id}` : id;
 }
 function chipStyleFor(route, colorValue, textColorValue) {
   const color = colorValue || '#666666';
@@ -84,14 +96,14 @@ function historyHtml(d) {
     const when = first && last && first !== last ? `${first} 〜 ${last}` : (first || last);
     return `<div class="hist-row">
       <span class="hist-route">${esc(h.route_name || '系統不明')}</span>
-      <span class="hist-headsign">${h.headsign ? `${esc(h.headsign)}ゆき` : ''}</span>
+      <span class="hist-headsign">${h.headsign ? `${esc(h.headsign)}ゆき${h.headsignEn?`<span class="hs-en">${esc(h.headsignEn)}</span>`:''}` : ''}</span>
       <span class="hist-when">${esc(when)}</span>
     </div>`;
   }).join('');
   return `<div class="veh-history">
     <h3>最近の運行記録</h3>
     ${rows}
-    <p class="fleet-entry-link"><a href="/fleet.html">車両運用ビューで他の車両の運用も見る →</a></p>
+    ${currentOp==='toei'?'<p class="fleet-entry-link"><a href="/fleet.html">車両運用ビューで他の車両の運用も見る →</a></p>':''}
   </div>`;
 }
 
@@ -102,7 +114,7 @@ async function modelVideosHtml(info) {
     const res = await fetch('/videos.json', { cache: 'no-store' });
     if (!res.ok) return '';
     const data = await res.json();
-    const list = (data.toei || []).filter(v => v.model === info.model);
+    const list = ((currentOp==='toei'||currentOp==='yokohama') ? (data[currentOp] || []) : []).filter(v => v.model === info.model);
     if (!list.length) return '';
     const cards = list.map(v => `<a class="veh-video-card" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span>${esc(v.title)}</span></a>`).join('');
     return `<div class="veh-videos"><h3>この形式（${esc(info.model)}）の走行音動画（${list.length}本）</h3><div class="veh-video-grid">${cards}</div></div>`;
@@ -116,11 +128,11 @@ async function searchVehicle(id, push) {
   const q = String(id || '').trim();
   if (!q) { box.innerHTML = ''; currentId = ''; return; }
   currentId = q;
-  if (push) history.replaceState(null, '', `/vehicle.html?id=${encodeURIComponent(q)}`);
+  if (push) history.replaceState(null, '', `/vehicle.html?op=${currentOp}&id=${encodeURIComponent(q)}`);
   try {
-    const res = await fetch(`/api/vehicle?id=${encodeURIComponent(q)}`);
+    const res = await fetch(`/api/vehicle?op=${currentOp}&id=${encodeURIComponent(q)}`);
     if (res.status === 404) {
-      box.innerHTML = `<div class="veh-msg">「${esc(q)}」という車両は見つかりませんでした。車番（例：M453）を確認してください。除籍された車両や、他社の車両は表示されません。</div>`;
+      box.innerHTML = `<div class="veh-msg">「${esc(q)}」という車両は${esc(opName())}で見つかりませんでした。車番を確認してください。除籍された車両は表示されません。</div>`;
       return;
     }
     if (!res.ok) throw new Error('api error');
@@ -130,7 +142,7 @@ async function searchVehicle(id, push) {
     let meta = '';
     if (info) {
       const parts = [];
-      if (info.depot) parts.push(`所属：${esc(info.depot)}営業所${info.symbol ? `（${esc(info.symbol)}）` : ''}`);
+      if (info.depot) parts.push(`所属：${esc(info.depot)}${/営業所|研修所|本社|車庫/.test(info.depot)?'':'営業所'}${info.symbol && currentOp==='toei' ? `（${esc(info.symbol)}）` : ''}`);
       if (info.model) parts.push(`型式：${esc(info.model)}`);
       if (info.maker) parts.push(`メーカー：${esc(info.maker)}`);
       if (info.year) parts.push(`年式：${esc(info.year)}年`);
@@ -140,7 +152,8 @@ async function searchVehicle(id, push) {
       if (info.serviceStartDate) meta += `<div class="veh-meta">運行開始：<strong>${fmtDate(info.serviceStartDate)}</strong></div>`;
       if (info.wrap) meta += `<div class="veh-meta">ラッピング：<strong>${esc(info.wrap)}</strong></div>`;
       if (info.status) meta += `<div class="veh-meta">状態：<strong>${esc(info.status)}</strong></div>`;
-      if (info.note) meta += `<div class="veh-meta">特別塗装：<strong>⭐ ${esc(info.note)}</strong></div>`;
+      if (info.note) meta += `<div class="veh-meta">備考：<strong>⭐ ${esc(info.note)}</strong></div>`;
+      if (info.noteText) meta += `<div class="veh-meta">備考：<strong>${esc(info.noteText)}</strong></div>`;
     } else {
       meta = '<div class="veh-meta">車両表に登録のない車両です（所属・型式は不明）。</div>';
     }
@@ -150,9 +163,9 @@ async function searchVehicle(id, push) {
       const chip = run.route
         ? `<span class="route-chip" style="${chipStyleFor(run.route, run.routeColor, run.routeTextColor)}">${esc(run.route)}</span> `
         : '';
-      const dest = run.headsign ? `${esc(run.headsign)}ゆき・` : '';
+      const dest = run.headsign ? `${esc(run.headsign)}ゆき${run.headsignEn?` <small>(${esc(run.headsignEn)})</small>`:''}・` : '';
       const posLink = run.route
-        ? `　<a href="/positions.html?route=${encodeURIComponent(run.route)}">この系統のバス位置情報を見る</a>`
+        ? `　<a href="/positions.html?${currentOp!=='toei'?`op=${currentOp}&`:''}route=${encodeURIComponent(run.route)}">この系統のバス位置情報を見る</a>`
         : '';
       running = `<div class="veh-running">${chip}<strong>運行中</strong>　${dest}${esc(runningText(run))}${posLink}</div>`;
     } else {
@@ -180,12 +193,12 @@ async function loadWrapped() {
   const grid = document.getElementById('wrapGrid');
   const lead = document.getElementById('wrapLead');
   try {
-    const res = await fetch('/api/wrapped');
+    const res = await fetch(`/api/wrapped?op=${currentOp}`);
     if (!res.ok) throw new Error('api error');
     const d = await res.json();
     const list = d.vehicles || [];
     const runningCount = list.filter(v => v.running).length;
-    lead.textContent = `ラッピング車両は ${list.length} 台。そのうち現在運行中なのは ${runningCount} 台です。カードを押すとその車両を検索します。`;
+    lead.textContent = list.length ? `${opName()}のラッピング車両は ${list.length} 台。そのうち現在運行中なのは ${runningCount} 台です。カードを押すとその車両を検索します。` : `${opName()}のラッピング車両データはありません。`;
     grid.innerHTML = '';
     for (const v of list) {
       const info = v.info || {};
@@ -196,7 +209,7 @@ async function loadWrapped() {
         ? `<div class="wrun">運行中：${esc(v.running.route || '系統不明')}${v.running.headsign ? ` ${esc(v.running.headsign)}ゆき` : ''}・${esc(runningText(v.running))}</div>`
         : '<div class="wrun off">現在は運行中で確認できません</div>';
       b.innerHTML = `<div class="wid led glow-white">${esc(vehLabel(v.id, info))}<span class="wrap-badge">ラッピング</span></div>
-        <div class="wmeta">${esc(info.wrap || '')}<br>${esc(info.depot || '')}営業所・${esc(info.model || '')}</div>${run}`;
+        <div class="wmeta">${esc(info.wrap || '')}<br>${esc(info.depot || '')}${info.depot&&!/営業所|研修所|本社|車庫/.test(info.depot)?'営業所':''}・${esc(info.model || '')}</div>${run}`;
       b.addEventListener('click', () => {
         document.getElementById('vehInput').value = v.id;
         searchVehicle(v.id, true);
@@ -209,6 +222,7 @@ async function loadWrapped() {
   }
 }
 
+renderTabs();
 if (currentId) {
   document.getElementById('vehInput').value = currentId;
   searchVehicle(currentId, false);

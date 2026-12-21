@@ -312,14 +312,14 @@ function vehicleHtml(v) {
     + `<span class="rm-veh-state">${esc(v.headsign || '')}ゆき・${state}</span></span>`;
   // 車両検索ページは都営のみ。横浜市営はリンクにしない
   return currentOp === 'toei'
-    ? `<a class="rm-vehicle ${cls}" href="/vehicle.html?id=${encodeURIComponent(v.vehicleId)}">${inner}</a>`
+    ? `<a class="rm-vehicle ${cls}" href="/vehicle.html?op=${currentOp}&id=${encodeURIComponent(v.vehicleId)}">${inner}</a>`
     : `<div class="rm-vehicle ${cls}">${inner}</div>`;
 }
 
 function stopsHtml(directions) {
   return (directions || []).map(d => {
     const stops = d.stops || [];
-    let html = `<div class="rm-dir"><h4 class="rm-dir-title led glow-white">${esc(d.headsign)}<small class="hs-yuki">ゆき</small><span class="rm-count">全${stops.length}停留所</span></h4><div class="rm-map">`;
+    let html = `<div class="rm-dir"><h4 class="rm-dir-title led glow-white"><span>${esc(d.headsign)}<small class="hs-yuki">ゆき</small>${d.headsignEn?`<span class="hs-en">${esc(d.headsignEn)}</span>`:''}</span><span class="rm-count">全${stops.length}停留所</span></h4><div class="rm-map">`;
     stops.forEach((s, i) => {
       const target = s.slug || s.parentId || s.stopId || '';
       const plat = s.platformCode ? `<span class="platform-badge">${esc(s.platformCode)}</span>` : '';
@@ -337,7 +337,7 @@ function timetableHtml(timetable) {
     return '<p class="rt-none">この曜日区分の時刻表はありません。</p>';
   }
   return timetable.map(t => {
-    let html = `<div class="rt-tt-dir"><h4 class="rt-tt-title led glow-white">${esc(t.headsign)}<small class="hs-yuki">ゆき</small>`
+    let html = `<div class="rt-tt-dir"><h4 class="rt-tt-title led glow-white"><span>${esc(t.headsign)}<small class="hs-yuki">ゆき</small>${t.headsignEn?`<span class="hs-en">${esc(t.headsignEn)}</span>`:''}</span>`
       + (t.fromStopName ? `<span class="rt-tt-from">${esc(t.fromStopName)}発</span>` : '') + '</h4>';
     const hours = (t.hours || []).filter(h => h.minutes && h.minutes.length);
     if (!hours.length) {

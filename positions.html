@@ -325,7 +325,7 @@ function vehicleHtml(v) {
 
 function dirHtml(d) {
   const total = d.vehicles.length;
-  let html = `<div class="rm-dir"><h4 class="rm-dir-title led glow-white">${esc(d.headsign)}<small class="hs-yuki">ゆき</small><span class="rm-count">${total}台運行中</span></h4>`;
+  let html = `<div class="rm-dir"><h4 class="rm-dir-title led glow-white"><span>${esc(d.headsign)}<small class="hs-yuki">ゆき</small>${d.headsignEn?`<span class="hs-en">${esc(d.headsignEn)}</span>`:''}</span><span class="rm-count">${total}台運行中</span></h4>`;
   if (total === 0) {
     html += '<p class="rm-none">現在運行中のバスはありません</p>';
   }

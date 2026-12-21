@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>路線図（系統一覧・停留所順図） | 都営バス発車標</title>
+<meta name="description" content="都営バス・横浜市営バス・西武バス・川崎市バス・川崎鶴見臨港バス・関東バスの系統一覧と、方向別の停留所順図（路線図）を表示します。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><circle cx='30' cy='38' r='9' fill='%23ffb000'/><circle cx='52' cy='38' r='9' fill='%233dff6e'/><circle cx='74' cy='38' r='9' fill='%2338e1ff'/><circle cx='30' cy='66' r='9' fill='%23f8f8f2'/><circle cx='52' cy='66' r='9' fill='%23ffb000'/><circle cx='74' cy='66' r='9' fill='%23ff5147'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.op-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.op-tabs button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#111;border-radius:999px;padding:8px 16px}
+.op-tabs button.is-active{background:#ffb000;color:#000;border-color:#ffb000;font-weight:700}
+.rmap-search{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#111}
+.rmap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:14px 0}
+.rmap-route{font:inherit;cursor:pointer;text-align:left;background:#fff;color:#111;border:1px solid #e2e8f0;border-left:5px solid var(--rc,#ffb000);border-radius:8px;padding:10px 12px}
+.rmap-route .rn{font-weight:700;font-size:1.05rem}
+.rmap-route .ro{font-size:.75rem;color:#444}
+.rmap-stop-link{color:#111;text-decoration:none;font-size:14.5px}
+.rmap-stop-link:hover{text-decoration:underline}
+.rmap-terminal{font-weight:700}
+.notice-card{background:#fffbeb;border:1px solid #f59e0b;border-left:5px solid #f59e0b;border-radius:8px;padding:12px 14px;margin:10px 0;color:#111}
+.notice-card .nt2{font-weight:700}
+</style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script src="/pwa.js"></script>
+</head>
+<body>
+<header class="site"><h1><a href="/" id="homeLink">都営バス発車標</a></h1></header>
+<main>
+  <h2 class="pos-page-title led glow-white">路線図</h2>
+  <p class="lead">事業者を選んで系統を押すと、方向別の停留所順図が表示されます。停留所名を押すと発車標が開きます。</p>
+  <div id="notices"></div>
+  <div class="op-tabs" id="opTabs"></div>
+  <input class="rmap-search" id="routeSearch" type="search" placeholder="系統名で絞り込み（例：都01、溝18）" autocomplete="off">
+  <p class="lead" id="routeCount">読み込み中…</p>
+  <div class="rmap-grid" id="routeGrid"></div>
+  <div id="diagram"></div>
+  <p class="lead"><a href="/" id="topLink">トップページへ戻る</a></p>
+</main>
+<footer class="site">
+  <div>データ出典：各事業者の公式GTFS（公共交通オープンデータセンター経由）。停留所の並びは代表的な運行パターンです。系統によっては途中停留所が異なる便があります。</div>
+  <div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
+  <div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div>
+</footer>
+<script>
+const OPS=[['toei','都営バス'],['yokohama','横浜市営バス'],['seibu','西武バス'],['kawasaki','川崎市バス'],['rinko','川崎鶴見臨港バス'],['kanto','関東バス']];
+const params=new URLSearchParams(location.search);
+let currentOp=OPS.some(o=>o[0]===params.get('op'))?params.get('op'):'toei';
+let allRoutes=[];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function opName(){return (OPS.find(o=>o[0]===currentOp)||[])[1];}
+function renderTabs(){
+  document.getElementById('opTabs').innerHTML=OPS.map(([id,name])=>`<button type="button" data-op="${id}" class="${id===currentOp?'is-active':''}">${name}</button>`).join('');
+  document.querySelectorAll('#opTabs button').forEach(b=>b.addEventListener('click',()=>{currentOp=b.dataset.op;history.replaceState(null,'',`/routemap.html?op=${currentOp}`);renderTabs();loadRoutes();document.getElementById('diagram').innerHTML='';}));
+  document.title=`路線図 | ${opName()}発車標`;
+  document.getElementById('homeLink').textContent=`${opName()}発車標`;
+  document.getElementById('homeLink').href=currentOp==='toei'?'/':`/?op=${currentOp}`;
+  document.getElementById('topLink').href=document.getElementById('homeLink').href;
+}
+function renderRoutes(){
+  const q=document.getElementById('routeSearch').value.trim();
+  const list=allRoutes.filter(r=>!q||r.route.includes(q));
+  document.getElementById('routeCount').textContent=`${opName()} 全${allRoutes.length}系統${q?`（${list.length}系統表示中）`:''}`;
+  document.getElementById('routeGrid').innerHTML=list.map(r=>`<button type="button" class="rmap-route" data-route="${esc(r.route)}" style="--rc:${esc(r.routeColor||'#ffb000')}"><span class="rn">${esc(r.route)}</span><br><span class="ro">${esc((r.offices||[]).map(o=>o.name).join('・'))}</span></button>`).join('');
+  document.querySelectorAll('.rmap-route').forEach(b=>b.addEventListener('click',()=>loadDiagram(b.dataset.route)));
+}
+async function loadRoutes(){
+  document.getElementById('routeCount').textContent='読み込み中…';
+  try{
+    const res=await fetch(`/api/routemap?op=${currentOp}`);
+    const d=await res.json(); allRoutes=d.routes||[]; renderRoutes();
+    const route=params.get('route'); if(route) loadDiagram(route);
+  }catch(e){document.getElementById('routeCount').textContent='系統一覧を取得できませんでした。';}
+}
+async function loadDiagram(route){ if(window.RouteHistory)window.RouteHistory.add(currentOp,route);
+  const box=document.getElementById('diagram');
+  box.innerHTML='<p class="lead">読み込み中…</p>';
+  try{
+    const res=await fetch(`/api/routemap?op=${currentOp}&route=${encodeURIComponent(route)}`);
+    if(!res.ok) throw new Error('api');
+    const d=await res.json();
+    const rc=d.routeColor||'#ffb000';
+    const dirs=d.directions.map(dir=>{
+      const stops=dir.stops.map((s,i)=>{
+        const term=i===0||i===dir.stops.length-1;
+        const href=`/board?${currentOp!=='toei'?`op=${currentOp}&`:''}stop=${encodeURIComponent(s.slug||s.parentId)}`;
+        return `<div class="rm-stop"><span class="rm-node"></span><a class="rmap-stop-link ${term?'rmap-terminal':''}" href="${href}">${esc(s.name)}</a>${s.platformCode?`<span class="platform-badge">${esc(s.platformCode)}番のりば</span>`:''}</div>`;
+      }).join('');
+      return `<section class="rm-dir" style="--rc:${esc(rc)}"><h3 class="rm-dir-title"><span>${esc(dir.headsign||'')} <span class="hs-yuki">ゆき</span>${dir.headsignEn?`<span class="hs-en">${esc(dir.headsignEn)}</span>`:''}</span><span class="rm-count">${dir.stops.length}停留所</span></h3><div class="rm-map">${stops}</div></section>`;
+    }).join('');
+    box.innerHTML=`<h3 class="pos-page-title"><span class="route-chip" style="background:${esc(rc)};color:${esc(d.routeTextColor||'#000')}">${esc(d.route)}</span> 路線図</h3><button type="button" id="favBtn" style="font:inherit;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#111;border-radius:999px;padding:6px 14px">${window.FavRoutes&&window.FavRoutes.has(currentOp,d.route)?'★ お気に入り登録済み':'☆ お気に入り登録'}</button>
+      <p class="lead">${esc((d.offices||[]).map(o=>o.name).join('・'))}　<a href="/positions.html?${currentOp!=='toei'?`op=${currentOp}&`:''}route=${encodeURIComponent(d.route)}">バス位置情報を見る</a>　<a href="/route.html?${currentOp!=='toei'?`op=${currentOp}&`:''}route=${encodeURIComponent(d.route)}">系統情報・時刻表を見る</a></p>${dirs}`;
+    const fb=document.getElementById('favBtn');if(fb)fb.addEventListener('click',()=>{const on=window.FavRoutes.toggle(currentOp,d.route);fb.textContent=on?'★ お気に入り登録済み':'☆ お気に入り登録';});
+    box.scrollIntoView({behavior:'smooth'});
+  }catch(e){box.innerHTML='<p class="lead">路線図を取得できませんでした。</p>';}
+}
+async function loadNotices(){
+  try{
+    const res=await fetch('/api/notices'); const d=await res.json();
+    const list=(d.notices||[]).filter(n=>n.op===currentOp);
+    document.getElementById('notices').innerHTML=list.map(n=>`<div class="notice-card"><span class="nt2">📢 ${esc(n.title)}</span><br>${esc(n.body)}</div>`).join('');
+  }catch(e){}
+}
+document.getElementById('routeSearch').addEventListener('input',renderRoutes);
+renderTabs(); loadRoutes(); loadNotices();
+</script>
+</body>
+</html>

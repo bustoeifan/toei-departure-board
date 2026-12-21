@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>始発・最終一覧 | バス発車標</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23000'/><circle cx='30' cy='38' r='9' fill='%23ffb000'/><circle cx='52' cy='38' r='9' fill='%233dff6e'/><circle cx='74' cy='38' r='9' fill='%2338e1ff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<style>
+.op-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.op-tabs button{font:inherit;font-size:14px;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#111;border-radius:999px;padding:8px 16px}
+.op-tabs button.is-active{background:#ffb000;color:#000;border-color:#ffb000;font-weight:700}
+.search{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:14px 0}
+.card{background:#fff;color:#111;border:1px solid #e2e8f0;border-radius:10px;padding:12px;text-align:left;font:inherit}
+button.card{cursor:pointer}
+.card .big{font-weight:700;font-size:1.05rem}
+.card .sub{font-size:.8rem;color:#444;line-height:1.6}
+.card img{width:100%;height:110px;object-fit:cover;border-radius:6px}
+table.tbl{width:100%;border-collapse:collapse;background:#fff;color:#111;margin:12px 0;font-size:14px}
+table.tbl th,table.tbl td{border:1px solid #e2e8f0;padding:8px;text-align:left;vertical-align:top}
+table.tbl th{background:#f8fafc}
+.hs-en{display:block;font-size:.72em;color:#555}
+.badge-new{background:#fef3c7;border:1px solid #f59e0b;border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:700}
+.badge-ret{background:#fee2e2;border:1px solid #ef4444;border-radius:999px;padding:1px 8px;font-size:.75rem;font-weight:700}
+@media(max-width:640px){table.tbl{font-size:12.5px}}
+</style>
+<link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="/icon-192.png"><script src="/pwa.js"></script></head>
+<body>
+<header class="site"><h1><a href="/" id="homeLink">都営バス発車標</a></h1></header>
+<main>
+<h2 class="pos-page-title led glow-white">始発・最終一覧</h2>
+<p class="lead">系統・方向ごとの始発と最終の時刻（始発停留所基準）の一覧です。</p>
+<div class="op-tabs" id="opTabs"></div>
+<div class="op-tabs" id="dayTabs"><button type="button" data-day="weekday">平日</button><button type="button" data-day="saturday">土曜</button><button type="button" data-day="holiday">休日</button></div><input class="search" id="q" type="search" placeholder="系統名で絞り込み" autocomplete="off">
+<div id="box"><p class="lead">読み込み中…</p></div>
+<p class="lead"><a href="/" id="topLink">トップページへ戻る</a></p>
+</main>
+<footer class="site"><div>データ出典：各事業者の公式GTFS / GTFS-RT（公共交通オープンデータセンター経由）。車両情報は公開資料をもとにしています。</div>
+<div class="feedback-link"><a class="feedback-btn" href="/feedback.html">要望・不具合報告はこちら</a></div>
+<div><a href="/about.html">このサイトについて・プライバシーポリシー</a></div></footer>
+<script>
+const OPS=[['toei','都営バス'],['yokohama','横浜市営バス'],['seibu','西武バス'],['kawasaki','川崎市バス'],['rinko','川崎鶴見臨港バス'],['kanto','関東バス']];
+const params=new URLSearchParams(location.search);
+let currentOp=OPS.some(o=>o[0]===params.get('op'))?params.get('op'):'toei';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function opName(){return (OPS.find(o=>o[0]===currentOp)||[])[1];}
+function renderTabs(onChange){
+  document.getElementById('opTabs').innerHTML=OPS.map(([id,name])=>`<button type="button" data-op="${id}" class="${id===currentOp?'is-active':''}">${name}</button>`).join('');
+  document.querySelectorAll('#opTabs button').forEach(b=>b.addEventListener('click',()=>{currentOp=b.dataset.op;history.replaceState(null,'',location.pathname+'?op='+currentOp);renderTabs(onChange);onChange();}));
+  const home=document.getElementById('homeLink');home.textContent=opName()+'発車標';home.href=currentOp==='toei'?'/':'/?op='+currentOp;
+  document.getElementById('topLink').href=home.href;
+}
+
+let day=params.get('day')||'';
+async function load(){
+  const box=document.getElementById('box');
+  try{
+    const res=await fetch(`/api/firstlast?op=${currentOp}${day?`&day=${day}`:''}`);const d=await res.json();
+    day=d.day;
+    document.querySelectorAll('#dayTabs button').forEach(b=>b.classList.toggle('is-active',b.dataset.day===day));
+    const q=(document.getElementById('q').value||'').trim();
+    const routes=(d.routes||[]).filter(r=>!q||r.route.includes(q));
+    box.innerHTML=routes.map(r=>`<h3 class="pos-page-title" style="font-size:1.2rem"><span class="route-chip" style="background:${esc(r.routeColor||'#ffb000')};color:${esc(r.routeTextColor||'#000')}">${esc(r.route)}</span></h3>
+      <table class="tbl"><thead><tr><th>行き先</th><th>始発停留所</th><th>始発</th><th>最終</th><th>本数</th></tr></thead><tbody>
+      ${r.directions.map(dir=>`<tr><td>${esc(dir.headsign)}ゆき${dir.headsignEn?`<span class="hs-en">${esc(dir.headsignEn)}</span>`:''}</td><td>${esc(dir.fromStopName)}${dir.platformCode?` ${esc(dir.platformCode)}番のりば`:''}</td><td><strong>${esc(dir.first)}</strong></td><td><strong>${esc(dir.last)}</strong></td><td>${dir.count}本</td></tr>`).join('')}
+      </tbody></table>`).join('')||'<p class="lead">該当する系統がありません。</p>';
+  }catch(e){box.innerHTML='<p class="lead">取得できませんでした。</p>';}
+}
+document.querySelectorAll('#dayTabs button').forEach(b=>b.addEventListener('click',()=>{day=b.dataset.day;load();}));
+document.getElementById('q').addEventListener('input',load);
+renderTabs(load);load();
+
+</script></body></html>

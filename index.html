@@ -92,10 +92,15 @@
     <div class="nm led glow-white">系統運行状況を見る</div>
     <div class="nt">系統を選ぶと、その系統を今走っているバスの位置が停留所の並びで分かります（リアルタイム）</div>
   </a>
-  <h2 class="area-title toei-only" style="--ac:#ffb000">車両検索・ラッピング車両</h2>
-  <a class="led-panel vehicle-entry toei-only" href="/vehicle.html">
+  <h2 class="area-title" style="--ac:#38e1ff">路線図</h2>
+  <a class="led-panel pos-entry" id="routemapEntry" href="/routemap.html">
+    <div class="nm led glow-white">系統一覧・停留所順図</div>
+    <div class="nt">全系統の一覧と、方向別の停留所の並び（路線図）が見られます。ダイヤ改正のお知らせもこちら</div>
+  </a>
+  <h2 class="area-title" style="--ac:#ffb000">車両検索・ラッピング車両</h2>
+  <a class="led-panel vehicle-entry" id="vehicleEntry" href="/vehicle.html">
     <div class="nm led glow-white">車番から探す</div>
-    <div class="nt">車両番号（例：M453、S-M453）で、所属・型式と今走っている系統が分かります。ラッピング車両の一覧もこちら</div>
+    <div class="nt">車両番号で、所属・型式と今走っている系統、過去の運行記録が分かります。ラッピング車両の一覧もこちら</div>
   </a>
   <div class="ad-slot" id="adSlot">広告スペース</div>
 </main>
@@ -142,6 +147,10 @@ function boardUrl(stop) { return `/board${opQuery({ stop })}`; }
     if (specialEntry) specialEntry.href = `/special.html?op=${currentOp}`;
     const positionsEntry = document.getElementById('positionsEntry');
     if (positionsEntry) positionsEntry.href = `/positions.html?op=${currentOp}`;
+    const routemapEntry = document.getElementById('routemapEntry');
+    if (routemapEntry) routemapEntry.href = `/routemap.html?op=${currentOp}`;
+    const vehicleEntry = document.getElementById('vehicleEntry');
+    if (vehicleEntry) vehicleEntry.href = `/vehicle.html?op=${currentOp}`;
     if (!['yokohama','seibu','kawasaki','rinko','kanto'].includes(currentOp)) {
       const st = document.getElementById('specialTitle');
       if (st) st.hidden = true;

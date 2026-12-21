@@ -169,7 +169,7 @@ function groupHtml(g) {
   return `<div class="my-group">
     <div class="my-group-head">
       <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
-      <span class="headsign led glow-white"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
+      <span class="headsign led glow-white"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small>${g.headsignEn?`<span class="hs-en">${esc(g.headsignEn)}</span>`:''}</span>
       ${platformBadge(g.platformCode)}${delay}
     </div>
     <div class="my-deps">${deps.map((d, i) => depHtml(d, i === 0)).join('')}</div>

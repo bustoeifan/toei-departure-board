@@ -417,11 +417,56 @@ function parseOperator(url) {
   return OPERATORS[v] || null;
 }
 
+// ===== ダイヤ改正お知らせ =====
+// GTFS再取得（6時間ごと）でデータ指紋が変わったら「ダイヤ更新」として記録し、
+// calendar の開始/終了日が近い場合は改正予定として自動表示する。
+const revisionUpdates = []; // {id, op, operatorName, title, body, at}
+const feedFingerprints = new Map();
+function feedFingerprint(op) {
+  const ranges = [...op.gtfs.calendar.values()].map((c) => `${c.start}-${c.end}`).sort().join(',');
+  const raw = `${JSON.stringify(op.gtfs.stats)}|${ranges}|${op.gtfs.calendarDates.size}`;
+  let h = 0; for (let i = 0; i < raw.length; i++) h = ((h * 31) + raw.charCodeAt(i)) >>> 0;
+  return String(h);
+}
+function yyyymmddOf(d) { return `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}`; }
+function fmtYmd(v) { return `${v.slice(0, 4)}年${Number(v.slice(4, 6))}月${Number(v.slice(6, 8))}日`; }
+function buildNotices() {
+  const today = serviceDateJst();
+  const todayStr = yyyymmddOf(today);
+  const limit = new Date(today.getTime() + 45 * 86400000);
+  const limitStr = yyyymmddOf(limit);
+  const notices = [];
+  for (const op of publicOperators()) {
+    if (!op.gtfs.loadedAt) continue;
+    const starts = new Set(); const ends = new Set();
+    for (const c of op.gtfs.calendar.values()) {
+      if (c.start > todayStr && c.start <= limitStr) starts.add(c.start);
+      if (c.end >= todayStr && c.end <= limitStr) ends.add(c.end);
+    }
+    for (const d of [...starts].sort()) notices.push({ id: `${op.id}-start-${d}`, op: op.id, operatorName: op.name, type: 'upcoming', date: d, title: `${op.name} ダイヤ改正予定`, body: `${fmtYmd(d)}から新しいダイヤが始まる予定です（公式データの有効期間より）。` });
+    // 終了日は翌日開始と重なる場合が多いため、開始予定が無い場合のみ出す
+    if (!starts.size) for (const d of [...ends].sort()) notices.push({ id: `${op.id}-end-${d}`, op: op.id, operatorName: op.name, type: 'upcoming', date: d, title: `${op.name} ダイヤ有効期間の終わりが近づいています`, body: `現在のダイヤデータは${fmtYmd(d)}まで有効です。改正がある場合は公式情報をご確認ください。` });
+  }
+  const cutoff = Date.now() - 14 * 86400000;
+  for (const n of revisionUpdates) if (new Date(n.at).getTime() >= cutoff) notices.push(n);
+  notices.sort((a, b) => String(a.date || a.at).localeCompare(String(b.date || b.at)));
+  return notices;
+}
+
 async function loadOperator(op) {
   if (op.loading) return op.loading;
   op.loading = (async () => {
     await op.load();
     console.log(`[gtfs:${op.id}] loaded at ${op.gtfs.loadedAt.toISOString()} stats=${JSON.stringify(op.gtfs.stats)}`);
+    try {
+      const fp = feedFingerprint(op);
+      const prev = feedFingerprints.get(op.id);
+      if (prev && prev !== fp) {
+        revisionUpdates.unshift({ id: `${op.id}-updated-${Date.now()}`, op: op.id, operatorName: op.name, type: 'updated', title: `${op.name} ダイヤデータを更新しました`, body: '公式GTFSデータが新しくなったため、最新のダイヤに切り替えました。', at: new Date().toISOString() });
+        if (revisionUpdates.length > 50) revisionUpdates.length = 50;
+      }
+      feedFingerprints.set(op.id, fp);
+    } catch (e) { /* お知らせ判定の失敗で読み込みを止めない */ }
   })().catch((e) => {
     console.error(`[gtfs:${op.id}] load failed:`, e.message);
   }).finally(() => { op.loading = null; });
@@ -793,7 +838,63 @@ function xmlEsc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+// 行き先の英語表記（GTFS translations の停留所英語名から。日本語の下に小さく表示する用）
+const headsignEnCaches = new Map();
+function headsignEn(opId, headsign) {
+  const op = OPERATORS[opId] || OPERATORS.toei;
+  if (!op.gtfs.loadedAt || !headsign) return null;
+  let cache = headsignEnCaches.get(op.id);
+  if (!cache || cache.loadedAt !== op.gtfs.loadedAt) {
+    const byName = new Map();
+    for (const p of op.gtfs.parentStops) if (p.english && !byName.has(p.name)) byName.set(p.name, p.english);
+    cache = { loadedAt: op.gtfs.loadedAt, byName, memo: new Map() };
+    headsignEnCaches.set(op.id, cache);
+  }
+  if (cache.memo.has(headsign)) return cache.memo.get(headsign);
+  const base = String(headsign).replace(/（[^）]*）/g, '').replace(/ゆき$/, '').trim();
+  let en = cache.byName.get(base) || null;
+  if (!en) { // 「○○駅前」等の部分一致（最長一致）
+    let best = '';
+    for (const [name, e] of cache.byName) if (base.includes(name) && name.length > best.length) { best = name; en = e; }
+  }
+  cache.memo.set(headsign, en);
+  return en;
+}
+function enrichHeadsignEn(node, opId) {
+  if (!node || typeof node !== 'object') return;
+  if (Array.isArray(node)) { for (const v of node) enrichHeadsignEn(v, opId); return; }
+  const curOp = PUBLIC_OPERATORS.includes(node.op) ? node.op : opId;
+  if (typeof node.headsign === 'string' && node.headsign && !node.headsignEn) {
+    const en = headsignEn(curOp || 'toei', node.headsign);
+    if (en) node.headsignEn = en;
+  }
+  for (const v of Object.values(node)) enrichHeadsignEn(v, curOp);
+}
+// 系統の混雑目安（推定）：平均遅延・団子運転（同じ次停留所に複数台）・運行台数から算出
+function congestionOf(op, entries) {
+  if (!entries.length) return { level: '不明', score: 0, note: '運行中の車両が確認できません' };
+  const delays = entries.map((e) => op.rt.delaysByTrip.get(e.tripId)).filter((v) => typeof v === 'number').map((v) => v / 60);
+  const avgDelay = delays.length ? delays.reduce((a, b) => a + b, 0) / delays.length : null;
+  const nextStops = new Map();
+  for (const e of entries) {
+    const run = runningInfoOf(e.v.vehicleId, op);
+    const key = run && (run.nextStopName || run.atStopName);
+    if (key) nextStops.set(key, (nextStops.get(key) || 0) + 1);
+  }
+  const bunched = [...nextStops.values()].filter((n) => n >= 2).length;
+  let score = 0;
+  if (avgDelay !== null) score += Math.min(50, Math.max(0, avgDelay) * 8);
+  score += Math.min(30, bunched * 10);
+  score += Math.min(20, entries.length);
+  const level = score >= 55 ? '混雑' : score >= 30 ? 'やや混雑' : '空いている';
+  const parts = [];
+  if (avgDelay !== null) parts.push(`平均遅延 約${Math.max(0, Math.round(avgDelay))}分`);
+  if (bunched) parts.push(`団子運転 ${bunched}か所`);
+  parts.push(`運行中 ${entries.length}台`);
+  return { level, score: Math.round(score), avgDelayMin: avgDelay === null ? null : Math.round(avgDelay), bunched, note: parts.join('・') };
+}
 function sendJson(res, status, body) {
+  try { enrichHeadsignEn(body, null); } catch (e) { /* 英語表記付与の失敗で応答を止めない */ }
   res.writeHead(status, { 'Content-Type': MIME['.json'], 'Cache-Control': 'no-store' });
   res.end(JSON.stringify(body));
 }
@@ -936,6 +1037,39 @@ function normalizeVehicleId(raw) {
   return s;
 }
 
+// 全事業者車両検索：入力車番 -> { displayId, info, rawId(RT車両ID候補) }
+const FLEET_BY_OP = () => ({ toei: FLEET, yokohama: FLEET_YOKOHAMA, seibu: FLEET_SEIBU, kawasaki: FLEET_KAWASAKI, rinko: FLEET_RINKO, kanto: FLEET_KANTO });
+function resolveVehicle(op, rawInput) {
+  let q = String(rawInput || '').trim().replace(/[Ａ-Ｚａ-ｚ０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).toUpperCase().replace(/[\s　]/g, '');
+  if (!q) return null;
+  const fleet = FLEET_BY_OP()[op.id] || {};
+  const wrap = (displayId, info) => {
+    let inf = info ? enrichFleetInfo(info) : null;
+    if (op.id === 'yokohama' && inf) inf = yokohamaEraInfo(inf);
+    if (op.id === 'kanto' && inf) delete inf.symbol;
+    return { displayId, info: withPhoto(op.id, displayId, inf) };
+  };
+  if (op.id === 'toei') { const id = normalizeVehicleId(q); return FLEET[id] ? wrap(id, FLEET[id]) : { displayId: id, info: null }; }
+  if (fleet[q]) return wrap(q, fleet[q]);
+  // 数字のみ・末尾一致の逆引き
+  const digits = q.replace(/[^0-9]/g, '');
+  if (op.id === 'yokohama') { const hit = yokohamaByTail.get(digits.slice(-4)); if (hit) return wrap(hit.kyokuban, hit.info); }
+  if (op.id === 'seibu') { const hit = seibuBySerial.get(digits.replace(/^0+/, '')) || seibuBySerial.get(digits); if (hit) return wrap(hit.number, hit.info); }
+  if (op.id === 'kawasaki') { const hit = kawasakiByDigits.get(digits.replace(/^0+/, '')) || kawasakiByDigits.get(digits); if (hit) return wrap(hit.number, hit.info); }
+  if (op.id === 'kanto') { const hit = kantoByDigits.get(digits.replace(/^0+/, '')) || kantoByDigits.get(digits); if (hit) return wrap(hit.number, hit.info); }
+  if (op.id === 'rinko') { const hit = rinkoBySerial.get(digits.padStart(3, '0').slice(-3)); if (hit && digits) return wrap(hit.number, hit.info); }
+  return { displayId: q, info: null };
+}
+function runningByDisplayId(op, displayId) {
+  for (const [tripId, v] of op.rt.vehiclesByTrip) {
+    if (!v.vehicleId) continue;
+    if (op.vehicleDisplay(v.vehicleId).displayId === displayId || String(v.vehicleId) === displayId) return runningInfoOf(v.vehicleId, op);
+  }
+  return null;
+}
+// 過去運行記録の車両キー（都営は従来形式のまま、他事業者は op:車番 で衝突回避）
+function historyVehicleKey(opId, displayId) { return opId === 'toei' ? displayId : `${opId}:${displayId}`; }
+
 function runningInfoOf(vehicleId, op = OPERATORS.toei) {
   for (const [tripId, v] of op.rt.vehiclesByTrip) {
     if (!v.vehicleId || v.vehicleId !== vehicleId) continue;
@@ -1062,36 +1196,42 @@ async function supabaseRequest(method, pathAndQuery, body) {
 }
 
 async function recordHistory() {
-  if (!historyEnabled || !gtfs.loadedAt) return;
+  if (!historyEnabled) return;
   try {
     const nowIso = new Date().toISOString();
-    const current = new Map(); // vehicleId -> { tripId, routeName, headsign }
-    for (const [tripId, v] of rt.vehiclesByTrip) {
-      if (!v.vehicleId) continue;
-      const trip = gtfs.trips.get(tripId);
-      const route = trip ? gtfs.routes.get(trip.routeId) : null;
-      current.set(v.vehicleId, {
-        tripId,
-        routeName: route ? route.shortName : null,
-        headsign: trip ? trip.headsign : null,
-      });
+    const current = new Map(); // historyKey -> { tripId, routeName, headsign, vehicleKey }
+    for (const op of publicOperators()) {
+      if (!op.gtfs.loadedAt) continue;
+      for (const [tripId, v] of op.rt.vehiclesByTrip) {
+        if (!v.vehicleId) continue;
+        const trip = op.gtfs.trips.get(tripId);
+        const route = trip ? op.gtfs.routes.get(trip.routeId) : null;
+        const displayId = op.vehicleDisplay(v.vehicleId).displayId;
+        const vehicleKey = historyVehicleKey(op.id, displayId);
+        current.set(vehicleKey, {
+          tripId: op.id === 'toei' ? tripId : `${op.id}:${tripId}`,
+          routeName: route ? route.shortName : null,
+          headsign: trip ? trip.headsign : null,
+          vehicleKey,
+        });
+      }
     }
-    // 終了・変化した充当を閉じる（id の in 条件で一括更新）
+    if (!current.size) return;
     const closeIds = [];
-    for (const [vehicleId, prev] of [...historyState.entries()]) {
-      const cur = current.get(vehicleId);
+    for (const [key, prev] of [...historyState.entries()]) {
+      const cur = current.get(key);
       if (cur && cur.tripId === prev.tripId) continue;
-      historyState.delete(vehicleId);
+      historyState.delete(key);
       if (prev.rowId) closeIds.push(prev.rowId);
     }
-    if (closeIds.length) {
-      await supabaseRequest('PATCH', `vehicle_history?id=in.(${closeIds.join(',')})`, { last_seen: nowIso });
+    for (let i = 0; i < closeIds.length; i += 500) {
+      await supabaseRequest('PATCH', `vehicle_history?id=in.(${closeIds.slice(i, i + 500).join(',')})`, { last_seen: nowIso });
     }
-    // 新しい充当を記録する（配列POSTで一括挿入。初回は運行中全車両分になるため）
-    const newEntries = [...current.entries()].filter(([vehicleId]) => !historyState.has(vehicleId));
-    if (newEntries.length) {
-      const rows = await supabaseRequest('POST', 'vehicle_history', newEntries.map(([vehicleId, cur]) => ({
-        vehicle_id: vehicleId,
+    const newEntries = [...current.entries()].filter(([key]) => !historyState.has(key));
+    for (let i = 0; i < newEntries.length; i += 500) {
+      const chunk = newEntries.slice(i, i + 500);
+      const rows = await supabaseRequest('POST', 'vehicle_history', chunk.map(([, cur]) => ({
+        vehicle_id: cur.vehicleKey,
         route_name: cur.routeName,
         headsign: cur.headsign,
         trip_id: cur.tripId,
@@ -1099,9 +1239,7 @@ async function recordHistory() {
         last_seen: nowIso,
       })));
       const rowByVehicle = new Map((rows || []).map((r) => [r.vehicle_id, r.id]));
-      for (const [vehicleId, cur] of newEntries) {
-        historyState.set(vehicleId, { rowId: rowByVehicle.get(vehicleId) || null, ...cur });
-      }
+      for (const [key, cur] of chunk) historyState.set(key, { rowId: rowByVehicle.get(cur.vehicleKey) || null, ...cur });
     }
   } catch (e) {
     if (!historyErrorLogged) {
@@ -1111,7 +1249,8 @@ async function recordHistory() {
   }
 }
 
-async function fetchVehicleHistory(vehicleId) {
+async function fetchVehicleHistory(vehicleId, opId = 'toei') {
+  vehicleId = historyVehicleKey(opId, vehicleId);
   if (!historyEnabled) return [];
   try {
     const rows = await supabaseRequest(
@@ -1141,7 +1280,8 @@ const server = http.createServer(async (req, res) => {
       const base = baseUrl(req);
       const urls = [
         `${base}/`, `${base}/about.html`, `${base}/positions.html`, `${base}/vehicle.html`,
-        `${base}/timetable.html`, `${base}/my.html`, `${base}/fleet.html`, `${base}/transfer.html`,
+        `${base}/timetable.html`, `${base}/my.html`, `${base}/fleet.html`, `${base}/transfer.html`, `${base}/routemap.html`, `${base}/operations.html`, `${base}/routevehicles.html`, `${base}/delaymap.html`, `${base}/raretoday.html`, `${base}/utilization.html`, `${base}/fleetnews.html`, `${base}/firstlast.html`, `${base}/depots.html`,
+        ...PUBLIC_OPERATORS.filter((id) => id !== 'toei').flatMap((id) => [`${base}/routemap.html?op=${id}`, `${base}/vehicle.html?op=${id}`]),
         ...Object.values(OPERATORS).filter((o) => o.id !== 'toei' && PUBLIC_OPERATORS.includes(o.id)).map((o) => `${base}/positions.html?op=${o.id}`),
         ...config.stops.map((s) => `${base}/board?stop=${encodeURIComponent(s.slug)}`),
         ...Object.values(OPERATORS).filter((o) => o.id !== 'toei' && PUBLIC_OPERATORS.includes(o.id))
@@ -1174,6 +1314,10 @@ const server = http.createServer(async (req, res) => {
         rssMB: Math.round(process.memoryUsage().rss / 1048576),
         historyEnabled,
       });
+      return;
+    }
+    if (url.pathname === '/api/notices') {
+      sendJson(res, 200, { notices: buildNotices(), generatedAt: new Date().toISOString() });
       return;
     }
     if (url.pathname === '/api/stops') {
@@ -1355,42 +1499,385 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     if (url.pathname === '/api/vehicle') {
-      const id = normalizeVehicleId(url.searchParams.get('id') || '');
-      const info = FLEET[id] || null;
-      const running = id ? runningInfoOf(id) : null;
-      if (!info && !running) {
-        sendJson(res, 404, { error: 'unknown vehicle', id });
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const resolved = resolveVehicle(op, url.searchParams.get('id') || '');
+      if (!resolved) { sendJson(res, 404, { error: 'unknown vehicle' }); return; }
+      const running = runningByDisplayId(op, resolved.displayId);
+      if (!resolved.info && !running) {
+        sendJson(res, 404, { error: 'unknown vehicle', id: resolved.displayId, op: op.id });
         return;
       }
       sendJson(res, 200, {
-        id,
-        info: withPhoto('toei', id, info),
+        op: op.id,
+        operatorName: op.name,
+        id: resolved.displayId,
+        info: resolved.info,
         running,
         historyEnabled,
-        history: await fetchVehicleHistory(id),
+        history: await fetchVehicleHistory(resolved.displayId, op.id),
         generatedAt: new Date().toISOString(),
-        rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null,
+        rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null,
       });
       return;
     }
+    if (url.pathname === '/api/routemap') {
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const routeName = url.searchParams.get('route') || '';
+      if (!routeName) {
+        sendJson(res, 200, { op: op.id, operatorName: op.name, routes: op.gtfs.loadedAt ? buildRoutesList(op) : [], gtfsLoaded: !!op.gtfs.loadedAt });
+        return;
+      }
+      if (!op.gtfs.routeIdsByShortName.has(routeName)) { sendJson(res, 404, { error: 'unknown route' }); return; }
+      const route = op.gtfs.routes.get(op.gtfs.routeIdsByShortName.get(routeName)[0]);
+      sendJson(res, 200, {
+        op: op.id, operatorName: op.name, route: routeName,
+        routeColor: route ? route.color : null, routeTextColor: route ? route.textColor : null,
+        offices: op.gtfs.officesForRoute(routeName),
+        directions: op.gtfs.routePatterns(routeName).map((d) => ({
+          direction: d.direction, headsign: d.headsign,
+          stops: d.stops.map((st) => ({ parentId: st.parentId, name: st.name, platformCode: st.platformCode, slug: op.majorByParent.has(st.parentId) ? op.majorByParent.get(st.parentId).slug : null })),
+        })),
+        generatedAt: new Date().toISOString(),
+      });
+      return;
+    }
+    if (url.pathname === '/api/fleet-news') {
+      // 新車・廃車お知らせ：納車日が新しい車両と、廃車予定・離脱ステータスの車両
+      const opParam = url.searchParams.get('op');
+      const ops = opParam ? [parseOperator(url)].filter(Boolean) : publicOperators();
+      if (opParam && !ops.length) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const now = new Date();
+      const cutoff = new Date(now.getTime() - 180 * 86400000);
+      const news = [];
+      for (const op of ops) {
+        const fleet = FLEET_BY_OP()[op.id] || {};
+        for (const [id, info] of Object.entries(fleet)) {
+          if (!info) continue;
+          const run = runningByDisplayId(op, id);
+          const base = { op: op.id, operatorName: op.name, id, info: withPhoto(op.id, id, enrichFleetInfo(info)), running: run ? { route: run.route, headsign: run.headsign } : null };
+          if (info.deliveredDate) {
+            const d = new Date(info.deliveredDate.length === 7 ? `${info.deliveredDate}-15` : info.deliveredDate);
+            if (!Number.isNaN(d.getTime()) && d >= cutoff && d <= new Date(now.getTime() + 31 * 86400000)) {
+              news.push({ ...base, type: 'new', date: info.deliveredDate, title: '新車' });
+            }
+          }
+          if (info.status && /廃車|離脱|除籍/.test(info.status)) {
+            news.push({ ...base, type: 'retire', date: null, title: info.status });
+          }
+        }
+      }
+      news.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || a.op.localeCompare(b.op) || a.id.localeCompare(b.id));
+      sendJson(res, 200, { news: news.slice(0, 300), generatedAt: new Date().toISOString() });
+      return;
+    }
+    if (url.pathname === '/api/firstlast') {
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const dayParam = url.searchParams.get('day');
+      const day = ['weekday', 'saturday', 'holiday'].includes(dayParam) ? dayParam : todayDayType(op);
+      const routeParam = url.searchParams.get('route') || '';
+      const routeNames = routeParam ? [routeParam] : buildRoutesList(op).map((r) => r.route);
+      const fmt = (sec) => `${String(Math.floor(sec / 3600) % 24).padStart(2, '0')}:${String(Math.floor((sec % 3600) / 60)).padStart(2, '0')}`;
+      const routes = [];
+      for (const routeName of routeNames) {
+        const groups = op.gtfs.routeTimetable(routeName, day);
+        if (!groups.length) continue;
+        const routeObj = op.gtfs.routes.get((op.gtfs.routeIdsByShortName.get(routeName) || [])[0]);
+        routes.push({
+          route: routeName, routeColor: routeObj ? routeObj.color : null, routeTextColor: routeObj ? routeObj.textColor : null,
+          directions: groups.map((g) => ({
+            headsign: g.headsign, fromStopName: g.fromStopName, platformCode: g.platformCode,
+            first: fmt(g.depSecs[0]), last: fmt(g.depSecs[g.depSecs.length - 1]), count: g.depSecs.length,
+          })),
+        });
+      }
+      sendJson(res, 200, { op: op.id, operatorName: op.name, day, routes, generatedAt: new Date().toISOString() });
+      return;
+    }
+    if (url.pathname === '/api/depots') {
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const fleet = FLEET_BY_OP()[op.id] || {};
+      const depotParam = url.searchParams.get('depot') || '';
+      const byDepot = new Map();
+      for (const [id, info] of Object.entries(fleet)) {
+        if (!info) continue;
+        const depot = info.depot || '不明';
+        if (!byDepot.has(depot)) byDepot.set(depot, []);
+        byDepot.get(depot).push([id, info]);
+      }
+      if (!depotParam) {
+        const depots = [...byDepot.entries()].map(([depot, list]) => ({
+          depot, count: list.length,
+          runningCount: list.filter(([id]) => runningByDisplayId(op, id)).length,
+          symbol: (list.find(([, i]) => i.symbol) || [null, {}])[1].symbol || '',
+          routes: buildRoutesList(op).filter((r) => (r.offices || []).some((o) => o.name.replace(/営業所$/, '') === depot.replace(/営業所$/, ''))).map((r) => r.route),
+        })).sort((a, b) => b.count - a.count);
+        sendJson(res, 200, { op: op.id, operatorName: op.name, depots, generatedAt: new Date().toISOString(), rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null });
+        return;
+      }
+      const list = (byDepot.get(depotParam) || []).map(([id, info]) => {
+        const run = runningByDisplayId(op, id);
+        return { id, info: withPhoto(op.id, id, enrichFleetInfo(info)), running: run ? { route: run.route, routeColor: run.routeColor, routeTextColor: run.routeTextColor, headsign: run.headsign, state: run.state, atStopName: run.atStopName, nextStopName: run.nextStopName } : null };
+      }).sort((a, b) => a.id.localeCompare(b.id));
+      sendJson(res, 200, { op: op.id, operatorName: op.name, depot: depotParam, vehicles: list, generatedAt: new Date().toISOString(), rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null });
+      return;
+    }
+    if (url.pathname === '/api/route-vehicles') {
+      // 系統別車両一覧：現在運行中＋過去の運行記録に残る車両（型式・営業所別集計つき）
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const routeName = url.searchParams.get('route') || '';
+      if (!routeName) {
+        sendJson(res, 200, { op: op.id, operatorName: op.name, routes: buildRoutesList(op), generatedAt: new Date().toISOString() });
+        return;
+      }
+      const fleet = FLEET_BY_OP()[op.id] || {};
+      const byVehicle = new Map();
+      for (const [tripId, v] of op.rt.vehiclesByTrip) {
+        if (!v.vehicleId) continue;
+        const trip = op.gtfs.trips.get(tripId);
+        const route = trip ? op.gtfs.routes.get(trip.routeId) : null;
+        if (!route || route.shortName !== routeName) continue;
+        const disp = op.vehicleDisplay(v.vehicleId);
+        byVehicle.set(disp.displayId, { id: disp.displayId, info: disp.info, running: true, headsign: trip.headsign, lastSeen: new Date().toISOString(), count: 1 });
+      }
+      if (historyEnabled) {
+        try {
+          const prefix = op.id === 'toei' ? '' : `${op.id}:`;
+          const rows = await supabaseRequest('GET', `vehicle_history?route_name=eq.${encodeURIComponent(routeName)}&select=vehicle_id,headsign,first_seen,last_seen&order=last_seen.desc&limit=1000`);
+          for (const r of rows || []) {
+            if (prefix && !String(r.vehicle_id).startsWith(prefix)) continue;
+            if (!prefix && String(r.vehicle_id).includes(':')) continue;
+            const id = prefix ? String(r.vehicle_id).slice(prefix.length) : r.vehicle_id;
+            const cur = byVehicle.get(id);
+            if (cur) { cur.count++; continue; }
+            byVehicle.set(id, { id, info: withPhoto(op.id, id, fleet[id] ? enrichFleetInfo(fleet[id]) : null), running: false, headsign: r.headsign, lastSeen: r.last_seen, count: 1 });
+          }
+        } catch (e) { /* 記録取得失敗時は現在運行中のみ */ }
+      }
+      const vehicles = [...byVehicle.values()].sort((a, b) => (b.running - a.running) || String(b.lastSeen).localeCompare(String(a.lastSeen)));
+      const byModel = {}; const byDepot = {};
+      for (const v of vehicles) {
+        if (v.info && v.info.model) byModel[v.info.model] = (byModel[v.info.model] || 0) + 1;
+        if (v.info && v.info.depot) byDepot[v.info.depot] = (byDepot[v.info.depot] || 0) + 1;
+      }
+      const routeObj = op.gtfs.routes.get((op.gtfs.routeIdsByShortName.get(routeName) || [])[0]);
+      sendJson(res, 200, { op: op.id, operatorName: op.name, route: routeName, routeColor: routeObj ? routeObj.color : null, routeTextColor: routeObj ? routeObj.textColor : null, vehicles, byModel, byDepot, historyEnabled, generatedAt: new Date().toISOString(), rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null });
+      return;
+    }
+    if (url.pathname === '/api/delaymap') {
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const baseMs = baseMsOf(serviceDateJst());
+      const vehicles = [];
+      for (const [tripId, v] of op.rt.vehiclesByTrip) {
+        if (!v.vehicleId || typeof v.lat !== 'number' || typeof v.lon !== 'number') continue;
+        const delay = rawDelayMin(op, tripId, baseMs);
+        if (delay === null || delay < 2) continue;
+        const trip = op.gtfs.trips.get(tripId);
+        const route = trip ? op.gtfs.routes.get(trip.routeId) : null;
+        const disp = op.vehicleDisplay(v.vehicleId);
+        const run = runningInfoOf(v.vehicleId, op);
+        vehicles.push({ vehicleId: disp.displayId, vehicleInfo: disp.info, route: route ? route.shortName : null, routeColor: route ? route.color : null, headsign: trip ? trip.headsign : null, delayMin: Math.round(delay), lat: v.lat, lon: v.lon, state: run ? run.state : null, atStopName: run ? run.atStopName : null, nextStopName: run ? run.nextStopName : null });
+      }
+      vehicles.sort((a, b) => b.delayMin - a.delayMin);
+      sendJson(res, 200, { op: op.id, operatorName: op.name, vehicles: vehicles.slice(0, 500), totalDelayed: vehicles.length, delayActual: op.rt.delaysByTrip.size > 0, generatedAt: new Date().toISOString(), rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null });
+      return;
+    }
+    if (url.pathname === '/api/rare-today') {
+      // 今日の珍しい車両：現在運行中の古参・水素・EV・スカニア・連節・ラッピング・特別塗装・新車など
+      const opParam = url.searchParams.get('op');
+      const ops = opParam ? [parseOperator(url)].filter(Boolean) : publicOperators();
+      if (opParam && !ops.length) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const rareOf = (op, id, info) => {
+        if (!info) return [];
+        const tags = [];
+        const model = info.model || '';
+        if (info.hydrogen || model.includes('MUM') || model.includes('ZBC-LV828')) tags.push('💧 水素');
+        if (info.ev) tags.push('⚡ EV');
+        if (model.includes('NB4X2')) tags.push('◆ スカニア');
+        if (info.articulated || model.includes('KX525') || model.includes('LX525')) tags.push('連節バス');
+        if (info.wrap && info.wrap !== '燃料電池バス' && info.wrap !== 'EVバス') tags.push(`🎨 ${info.wrap}`);
+        if (info.note) tags.push(`⭐ ${info.note}`);
+        if (model.includes('LV234L2')) tags.push('LV234L2');
+        if (model.includes('KV234L2')) tags.push('KV234L2');
+        if (model.includes('LV234Q3')) tags.push('Q尺LV234');
+        if (/^(QQG|QSG)-/.test(model) && model.includes('LV')) tags.push('エルハイ（旧）');
+        if (model.includes('HU8J')) tags.push('ブルハイ（旧）');
+        if (info.year && info.year <= (op.id === 'toei' ? 2015 : 2014)) tags.push('🕰 古参車');
+        if (info.era === 'veteran') tags.push('🕰 古参車');
+        if (info.year === 2026 || /^[A-Z]?N\d/.test(id) && op.id === 'toei') tags.push('✨ 新車');
+        if (isTraining(info)) tags.push('🎓 研修車');
+        return [...new Set(tags)];
+      };
+      const list = [];
+      for (const op of ops) {
+        for (const [tripId, v] of op.rt.vehiclesByTrip) {
+          if (!v.vehicleId) continue;
+          const disp = op.vehicleDisplay(v.vehicleId);
+          const tags = rareOf(op, disp.displayId, disp.info);
+          if (!tags.length) continue;
+          const trip = op.gtfs.trips.get(tripId);
+          const route = trip ? op.gtfs.routes.get(trip.routeId) : null;
+          const run = runningInfoOf(v.vehicleId, op);
+          list.push({ op: op.id, operatorName: op.name, id: disp.displayId, info: disp.info, tags, route: route ? route.shortName : null, routeColor: route ? route.color : null, routeTextColor: route ? route.textColor : null, headsign: trip ? trip.headsign : null, state: run ? run.state : null, atStopName: run ? run.atStopName : null, nextStopName: run ? run.nextStopName : null });
+        }
+      }
+      list.sort((a, b) => b.tags.length - a.tags.length || a.op.localeCompare(b.op) || a.id.localeCompare(b.id));
+      sendJson(res, 200, { vehicles: list.slice(0, 400), total: list.length, generatedAt: new Date().toISOString() });
+      return;
+    }
+    if (url.pathname === '/api/utilization') {
+      // 車両の稼働率：所属台数に対する現在運行中台数（事業者・営業所・型式別）
+      const opParam = url.searchParams.get('op');
+      const ops = opParam ? [parseOperator(url)].filter(Boolean) : publicOperators();
+      if (opParam && !ops.length) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const result = [];
+      for (const op of ops) {
+        const fleet = FLEET_BY_OP()[op.id] || {};
+        const runningIds = new Set();
+        for (const v of op.rt.vehiclesByTrip.values()) if (v.vehicleId) runningIds.add(op.vehicleDisplay(v.vehicleId).displayId);
+        const agg = (keyOf) => {
+          const m = new Map();
+          for (const [id, info] of Object.entries(fleet)) {
+            const key = keyOf(id, info || {});
+            if (!key) continue;
+            if (!m.has(key)) m.set(key, { name: key, total: 0, running: 0 });
+            const e = m.get(key); e.total++; if (runningIds.has(id)) e.running++;
+          }
+          return [...m.values()].map((e) => ({ ...e, rate: e.total ? Math.round((e.running / e.total) * 1000) / 10 : 0 }))
+            .sort((a, b) => b.total - a.total);
+        };
+        const total = Object.keys(fleet).length;
+        const running = Object.keys(fleet).filter((id) => runningIds.has(id)).length;
+        result.push({
+          op: op.id, operatorName: op.name, total, running,
+          rate: total ? Math.round((running / total) * 1000) / 10 : 0,
+          byDepot: agg((id, info) => info.depot || '不明'),
+          byModel: agg((id, info) => info.model || null).slice(0, 30),
+        });
+      }
+      sendJson(res, 200, { operators: result, generatedAt: new Date().toISOString() });
+      return;
+    }
+    if (url.pathname === '/api/stats') {
+      // 形式別台数・営業所別稼働台数・車両の年齢分布
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const fleet = FLEET_BY_OP()[op.id] || {};
+      const runningIds = new Set();
+      for (const v of op.rt.vehiclesByTrip.values()) if (v.vehicleId) runningIds.add(op.vehicleDisplay(v.vehicleId).displayId);
+      const byModel = new Map(); const byDepot = new Map(); const byYear = new Map(); const byMaker = new Map(); const byFuel = new Map();
+      const thisYear = new Date().getFullYear();
+      for (const [id, info] of Object.entries(fleet)) {
+        if (!info) continue;
+        const running = runningIds.has(id);
+        const bump = (m, key) => { if (!key) return; if (!m.has(key)) m.set(key, { name: key, total: 0, running: 0 }); const e = m.get(key); e.total++; if (running) e.running++; };
+        bump(byModel, info.model || '不明');
+        bump(byDepot, info.depot || '不明');
+        bump(byMaker, info.maker || '不明');
+        const enriched = enrichFleetInfo(info);
+        const fuel = enriched.hydrogen || (info.model || '').includes('MUM') || (info.model || '').includes('ZBC-LV828') ? '水素（燃料電池）'
+          : enriched.ev ? '電気（EV）'
+          : enriched.hybrid ? 'ハイブリッド' : 'ディーゼル';
+        bump(byFuel, fuel);
+        let year = info.year || null;
+        if (!year && info.deliveredDate) year = Number(String(info.deliveredDate).slice(0, 4)) || null;
+        if (year) bump(byYear, String(year));
+      }
+      const finish = (m) => [...m.values()].map((e) => ({ ...e, rate: e.total ? Math.round((e.running / e.total) * 1000) / 10 : 0 }));
+      sendJson(res, 200, {
+        op: op.id, operatorName: op.name,
+        total: Object.keys(fleet).length,
+        running: Object.keys(fleet).filter((id) => runningIds.has(id)).length,
+        byModel: finish(byModel).sort((a, b) => b.total - a.total),
+        byDepot: finish(byDepot).sort((a, b) => b.running - a.running),
+        byYear: finish(byYear).sort((a, b) => a.name.localeCompare(b.name)).map((e) => ({ ...e, age: thisYear - Number(e.name) })),
+        byMaker: finish(byMaker).sort((a, b) => b.total - a.total),
+        byFuel: finish(byFuel).sort((a, b) => b.total - a.total),
+        generatedAt: new Date().toISOString(), rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null,
+      });
+      return;
+    }
+    if (url.pathname === '/api/vehiclemap') {
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const baseMs = baseMsOf(serviceDateJst());
+      const vehicles = [];
+      for (const [tripId, v] of op.rt.vehiclesByTrip) {
+        if (!v.vehicleId || typeof v.lat !== 'number' || typeof v.lon !== 'number') continue;
+        const trip = op.gtfs.trips.get(tripId);
+        const route = trip ? op.gtfs.routes.get(trip.routeId) : null;
+        const disp = op.vehicleDisplay(v.vehicleId);
+        const run = runningInfoOf(v.vehicleId, op);
+        const delay = rawDelayMin(op, tripId, baseMs);
+        vehicles.push({ vehicleId: disp.displayId, vehicleInfo: disp.info, route: route ? route.shortName : null, routeColor: route ? route.color : null, routeTextColor: route ? route.textColor : null, headsign: trip ? trip.headsign : null, lat: v.lat, lon: v.lon, delayMin: delay === null ? null : Math.round(delay), state: run ? run.state : null, atStopName: run ? run.atStopName : null, nextStopName: run ? run.nextStopName : null });
+      }
+      sendJson(res, 200, { op: op.id, operatorName: op.name, vehicles, total: vehicles.length, generatedAt: new Date().toISOString(), rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null });
+      return;
+    }
+    if (url.pathname === '/api/operations') {
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const routeName = url.searchParams.get('route') || '';
+      // 系統別の運行中車両数を集計
+      const byRoute = new Map();
+      for (const [tripId, v] of op.rt.vehiclesByTrip) {
+        if (!v.vehicleId) continue;
+        const trip = op.gtfs.trips.get(tripId);
+        if (!trip) continue;
+        const route = op.gtfs.routes.get(trip.routeId);
+        if (!route) continue;
+        if (!byRoute.has(route.shortName)) byRoute.set(route.shortName, []);
+        byRoute.get(route.shortName).push({ tripId, v, trip, route });
+      }
+      if (!routeName) {
+        const routes = buildRoutesList(op).map((r) => ({ ...r, runningCount: (byRoute.get(r.route) || []).length, congestion: congestionOf(op, byRoute.get(r.route) || []) }));
+        routes.sort((a, b) => b.runningCount - a.runningCount || a.route.localeCompare(b.route, 'ja'));
+        sendJson(res, 200, { op: op.id, operatorName: op.name, routes, totalRunning: [...byRoute.values()].reduce((n, a) => n + a.length, 0), generatedAt: new Date().toISOString(), rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null });
+        return;
+      }
+      const list = (byRoute.get(routeName) || []).map(({ tripId, v, trip, route }) => {
+        const run = runningInfoOf(v.vehicleId, op);
+        const disp = op.vehicleDisplay(v.vehicleId);
+        return {
+          vehicleId: disp.displayId, vehicleInfo: disp.info,
+          headsign: trip.headsign, state: run ? run.state : (v.status === 1 ? 'stopped' : 'moving'),
+          atStopName: run ? run.atStopName : null, nextStopName: run ? run.nextStopName : null,
+          delayMin: typeof op.rt.delaysByTrip.get(tripId) === 'number' ? Math.round(op.rt.delaysByTrip.get(tripId) / 60) : null,
+        };
+      });
+      list.sort((a, b) => String(a.headsign).localeCompare(String(b.headsign), 'ja') || a.vehicleId.localeCompare(b.vehicleId));
+      const routeObj = op.gtfs.routes.get((op.gtfs.routeIdsByShortName.get(routeName) || [])[0]);
+      sendJson(res, 200, { op: op.id, operatorName: op.name, route: routeName, routeColor: routeObj ? routeObj.color : null, routeTextColor: routeObj ? routeObj.textColor : null, vehicles: list, congestion: congestionOf(op, byRoute.get(routeName) || []), generatedAt: new Date().toISOString(), rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null });
+      return;
+    }
     if (url.pathname === '/api/wrapped') {
-      const vehicles = Object.keys(FLEET)
-        .filter((id) => FLEET[id] && FLEET[id].wrap)
+      const op = parseOperator(url);
+      if (!op) { sendJson(res, 404, { error: 'unknown operator' }); return; }
+      const fleet = FLEET_BY_OP()[op.id] || {};
+      const vehicles = Object.keys(fleet)
+        .filter((id) => fleet[id] && fleet[id].wrap)
         .sort()
         .map((id) => {
-          const run = runningInfoOf(id);
+          const run = runningByDisplayId(op, id);
+          let info = enrichFleetInfo(fleet[id]);
+          if (op.id === 'yokohama') info = yokohamaEraInfo(info);
           return {
             id,
-            info: withPhoto('toei', id, FLEET[id]),
+            info: withPhoto(op.id, id, info),
             running: run
               ? { route: run.route, routeColor: run.routeColor, routeTextColor: run.routeTextColor, headsign: run.headsign, state: run.state, atStopName: run.atStopName, nextStopName: run.nextStopName }
               : null,
           };
         });
       sendJson(res, 200, {
-        vehicles,
+        op: op.id, operatorName: op.name, vehicles,
         generatedAt: new Date().toISOString(),
-        rtUpdatedAt: rt.updatedAt ? rt.updatedAt.toISOString() : null,
+        rtUpdatedAt: op.rt.updatedAt ? op.rt.updatedAt.toISOString() : null,
       });
       return;
     }

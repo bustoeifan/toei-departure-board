@@ -66,6 +66,38 @@
   function save(arr) {
     try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (e) { /* 保存できない環境では何もしない */ }
   }
+  // ===== お気に入り系統（localStorage: favRoutes、"op:系統名"） =====
+  const RKEY = 'favRoutes';
+  function rlist() {
+    try { const v = JSON.parse(localStorage.getItem(RKEY) || '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []; }
+    catch (e) { return []; }
+  }
+  window.FavRoutes = {
+    list: rlist,
+    has(op, route) { return rlist().includes(op + ':' + route); },
+    toggle(op, route) {
+      const key = op + ':' + route; const arr = rlist(); const i = arr.indexOf(key);
+      if (i >= 0) arr.splice(i, 1); else arr.push(key);
+      try { localStorage.setItem(RKEY, JSON.stringify(arr)); } catch (e) {}
+      return i < 0;
+    },
+  };
+  // ===== 系統の検索履歴（localStorage: routeHistory、"op:系統名" 新しい順・最大20件） =====
+  const HKEY = 'routeHistory';
+  function hlist() {
+    try { const v = JSON.parse(localStorage.getItem(HKEY) || '[]'); return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []; }
+    catch (e) { return []; }
+  }
+  window.RouteHistory = {
+    list: hlist,
+    add(op, route) {
+      if (!op || !route) return;
+      const key = op + ':' + route;
+      const arr = [key, ...hlist().filter((x) => x !== key)].slice(0, 20);
+      try { localStorage.setItem(HKEY, JSON.stringify(arr)); } catch (e) {}
+    },
+    clear() { try { localStorage.removeItem(HKEY); } catch (e) {} },
+  };
   window.FavStops = {
     list,
     has(stop) { return list().includes(String(stop)); },
@@ -92,7 +124,7 @@
     { label: '系統から探す（営業所）', href: '/?op=' + currentOp + '#depotSection', section: 'depotSection' },
     { label: 'エリアから探す', href: '/?op=' + currentOp + '#areaSection', section: 'areaSection' },
     { label: 'マイ発車標', href: '/my.html', match: ['/my.html'] },
-  ].concat([{ label: '特別車両の運用', href: '/special.html?op=' + currentOp, match: ['/special.html'] }]).concat(currentOp === 'yokohama' ? [{ label: '走行音動画', href: '/videos.html?op=yokohama', match: ['/videos.html'] }] : []).concat([
+  ].concat([{ label: '路線図', href: '/routemap.html?op=' + currentOp, match: ['/routemap.html'] }, { label: '系統別運用表', href: '/operations.html?op=' + currentOp, match: ['/operations.html'] }, { label: '始発・最終一覧', href: '/firstlast.html?op=' + currentOp, match: ['/firstlast.html'] }, { label: '営業所ページ', href: '/depots.html?op=' + currentOp, match: ['/depots.html'] }, { label: '新車・廃車お知らせ', href: '/fleetnews.html?op=' + currentOp, match: ['/fleetnews.html'] }, { label: '系統別車両一覧', href: '/routevehicles.html?op=' + currentOp, match: ['/routevehicles.html'] }, { label: '遅延マップ', href: '/delaymap.html?op=' + currentOp, match: ['/delaymap.html'] }, { label: '今日の珍しい車両', href: '/raretoday.html?op=' + currentOp, match: ['/raretoday.html'] }, { label: '車両の稼働率', href: '/utilization.html?op=' + currentOp, match: ['/utilization.html'] }, { label: '車両統計グラフ', href: '/stats.html?op=' + currentOp, match: ['/stats.html'] }, { label: '車両走行中マップ', href: '/vehiclemap.html?op=' + currentOp, match: ['/vehiclemap.html'] }, { label: '系統時刻表PDF', href: '/timetablepdf.html?op=' + currentOp, match: ['/timetablepdf.html'] }, { label: 'お気に入り系統', href: '/favorites.html?op=' + currentOp, match: ['/favorites.html'] }, { label: '車両検索・ラッピング', href: '/vehicle.html?op=' + currentOp, match: ['/vehicle.html'] }, { label: '特別車両の運用', href: '/special.html?op=' + currentOp, match: ['/special.html'] }]).concat(currentOp === 'yokohama' ? [{ label: '走行音動画', href: '/videos.html?op=yokohama', match: ['/videos.html'] }] : []).concat([
     { label: 'バス位置情報', href: '/positions.html?op=' + currentOp, match: ['/positions.html'] },
     { label: '要望・不具合報告', href: '/feedback.html', match: ['/feedback.html'] },
     { label: 'このサイトについて', href: '/about.html', match: ['/about.html'] },
@@ -106,6 +138,19 @@
     { label: '特別車両の運用', href: '/special.html', match: ['/special.html'] },
     { label: '走行音動画', href: '/videos.html', match: ['/videos.html'] },
     { label: 'バス位置情報', href: '/positions.html', match: ['/positions.html'] },
+    { label: '路線図', href: '/routemap.html', match: ['/routemap.html'] },
+    { label: '系統別運用表', href: '/operations.html', match: ['/operations.html'] },
+    { label: '始発・最終一覧', href: '/firstlast.html', match: ['/firstlast.html'] },
+    { label: '営業所ページ', href: '/depots.html', match: ['/depots.html'] },
+    { label: '新車・廃車お知らせ', href: '/fleetnews.html', match: ['/fleetnews.html'] },
+    { label: '系統別車両一覧', href: '/routevehicles.html', match: ['/routevehicles.html'] },
+    { label: '遅延マップ', href: '/delaymap.html', match: ['/delaymap.html'] },
+    { label: '今日の珍しい車両', href: '/raretoday.html', match: ['/raretoday.html'] },
+    { label: '車両の稼働率', href: '/utilization.html', match: ['/utilization.html'] },
+    { label: '車両統計グラフ', href: '/stats.html', match: ['/stats.html'] },
+    { label: '車両走行中マップ', href: '/vehiclemap.html', match: ['/vehiclemap.html'] },
+    { label: '系統時刻表PDF', href: '/timetablepdf.html', match: ['/timetablepdf.html'] },
+    { label: 'お気に入り系統', href: '/favorites.html', match: ['/favorites.html'] },
     { label: '車両検索・ラッピング', href: '/vehicle.html', match: ['/vehicle.html'] },
     { label: '要望・不具合報告', href: '/feedback.html', match: ['/feedback.html'] },
     { label: 'このサイトについて', href: '/about.html', match: ['/about.html'] },
@@ -202,6 +247,32 @@
 
     document.body.appendChild(nav);
     document.body.classList.add('has-side-menu');
+    // ダイヤ改正お知らせバナー（トップページのみ、閉じたらそのお知らせは再表示しない）
+    if (path === '/' || path === '/index.html') {
+      fetch('/api/notices').then(function (r) { return r.json(); }).then(function (d) {
+        var dismissed = [];
+        try { dismissed = JSON.parse(localStorage.getItem('dismissedNotices') || '[]'); } catch (e) {}
+        var list = (d.notices || []).filter(function (n) { return dismissed.indexOf(n.id) < 0; });
+        if (!list.length) return;
+        var main = document.querySelector('main');
+        if (!main) return;
+        list.slice(0, 3).forEach(function (n) {
+          var card = document.createElement('div');
+          card.style.cssText = 'background:#fffbeb;border:1px solid #f59e0b;border-left:5px solid #f59e0b;border-radius:8px;padding:12px 14px;margin:10px 0;color:#111;position:relative';
+          var t = document.createElement('div'); t.style.fontWeight = '700'; t.textContent = '📢 ' + n.title;
+          var b = document.createElement('div'); b.textContent = n.body;
+          var x = document.createElement('button');
+          x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'お知らせを閉じる');
+          x.style.cssText = 'position:absolute;top:6px;right:10px;border:none;background:none;font-size:18px;cursor:pointer;color:#111';
+          x.addEventListener('click', function () {
+            card.remove();
+            try { dismissed.push(n.id); localStorage.setItem('dismissedNotices', JSON.stringify(dismissed.slice(-50))); } catch (e) {}
+          });
+          card.appendChild(t); card.appendChild(b); card.appendChild(x);
+          main.insertBefore(card, main.firstChild);
+        });
+      }).catch(function () {});
+    }
 
     function syncFont() {
       var v = window.FontSettings ? window.FontSettings.get() : 100;

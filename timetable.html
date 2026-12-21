@@ -232,7 +232,7 @@ function groupHtml(g) {
   return `<div class="tt-group" style="--rc:${esc(color)}">
     <div class="tt-group-head">
       <span class="route-chip" style="${chipStyle}">${esc(g.route)}</span>
-      <span class="headsign led glow-white"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
+      <span class="headsign led glow-white"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small>${g.headsignEn?`<span class="hs-en">${esc(g.headsignEn)}</span>`:''}</span>
       ${platformName}${platformBadge(g.platformCode)}
     </div>
     <div class="tt-hours">${hours || '<div class="tt-msg">この日の発車はありません</div>'}</div>
@@ -332,7 +332,7 @@ async function showTrip(tripId, fromStopId) {
     body.innerHTML = `
       <div class="trip-head">
         <span class="route-chip" style="${chipStyle}">${esc(d.route)}</span>
-        <span class="headsign led glow-white">${esc(d.headsign)}<small style="font-size:.6em"> ゆき</small></span>
+        <span class="headsign led glow-white">${esc(d.headsign)}<small style="font-size:.6em"> ゆき</small>${d.headsignEn?`<span class="hs-en">${esc(d.headsignEn)}</span>`:''}</span>
       </div>
       ${veh}${photoHtml(d.vehicleInfo || d.vehicleEstimateInfo, 'veh-photo veh-photo-lg')}
       ${d.isLast ? '<div class="trip-last">この便は本日の最終バスです</div>' : ''}

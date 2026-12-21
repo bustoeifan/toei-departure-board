@@ -226,7 +226,7 @@ function lineHtml(g) {
   return `<div class="led-block" style="--rc:${esc(color)}">
     <div class="block-head">
       ${routeChipHtml(g.route, chipStyle)}
-      <span class="headsign led glow-white"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
+      <span class="headsign led glow-white"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small>${g.headsignEn?`<span class="hs-en">${esc(g.headsignEn)}</span>`:''}</span>
       ${delayBadge}
       ${platformBadge(g.platformCode)}
     </div>
@@ -259,7 +259,7 @@ function endedHtml(g) {
   return `<div class="led-block ended" style="--rc:${esc(g.routeColor || '#555')}">
     <div class="block-head">
       ${routeChipHtml(g.route, chipStyle)}
-      <span class="headsign led"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
+      <span class="headsign led"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small>${g.headsignEn?`<span class="hs-en">${esc(g.headsignEn)}</span>`:''}</span>
       ${platformBadge(g.platformCode)}
     </div>
     <div class="ended-msg">本日の運行は終了しました${last}</div>
@@ -272,7 +272,7 @@ function suspendedHtml(g) {
   return `<div class="led-block suspended" style="--rc:${esc(g.routeColor || '#555')}">
     <div class="block-head">
       ${routeChipHtml(g.route, chipStyle)}
-      <span class="headsign led"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small></span>
+      <span class="headsign led"><span class="hs-name">${esc(g.headsign)}</span><small class="hs-yuki">ゆき</small>${g.headsignEn?`<span class="hs-en">${esc(g.headsignEn)}</span>`:''}</span>
       ${platformBadge(g.platformCode)}
     </div>
     <div class="ended-msg">本日は運休しています</div>
@@ -843,7 +843,7 @@ async function showTrip(tripId, fromStopId) {
     body.innerHTML = `
       <div class="trip-head">
         <span class="route-chip" style="${chipStyle}">${esc(d.route)}</span>
-        <span class="headsign led glow-white">${esc(d.headsign)}<small style="font-size:.6em"> ゆき</small></span>
+        <span class="headsign led glow-white">${esc(d.headsign)}<small style="font-size:.6em"> ゆき</small>${d.headsignEn?`<span class="hs-en">${esc(d.headsignEn)}</span>`:''}</span>
       </div>
       ${veh}
       ${d.isLast ? '<div class="trip-last">この便は本日の最終バスです</div>' : ''}
