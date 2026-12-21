@@ -10387,7 +10387,7 @@
   "model": "2WG-MP38FK",
   "symbol": "B",
   "year": 2026,
-  "deliveredDate": "2026-11"
+  "deliveredDate": "2026-11-12"
  },
  "N515": {
   "depot": "渋谷",
@@ -10395,7 +10395,7 @@
   "model": "2WG-MP38FK",
   "symbol": "B",
   "year": 2026,
-  "deliveredDate": "2026-11"
+  "deliveredDate": "2026-11-12"
  },
  "N516": {
   "depot": "渋谷",
@@ -10403,7 +10403,7 @@
   "model": "2WG-MP38FK",
   "symbol": "B",
   "year": 2026,
-  "deliveredDate": "2026-11"
+  "deliveredDate": "2026-11-12"
  },
  "N528": {
   "depot": "巣鴨",
@@ -10458,21 +10458,24 @@
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "N",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-12"
  },
  "N535": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "N",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-12"
  },
  "N536": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "N",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-12"
  },
  "N544": {
   "depot": "千住",
@@ -10562,7 +10565,8 @@
   "model": "ZBC-LV828LA",
   "symbol": "V",
   "year": 2026,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2026-12"
  },
  "N210": {
   "depot": "江戸川",
@@ -10570,7 +10574,8 @@
   "model": "ZBC-LV828LA",
   "symbol": "V",
   "year": 2026,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2026-12"
  },
  "N211": {
   "depot": "江戸川",
@@ -10578,7 +10583,8 @@
   "model": "ZBC-LV828LA",
   "symbol": "V",
   "year": 2026,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2026-12"
  },
  "H999": {
   "depot": "研修所",
@@ -10638,27 +10644,31 @@
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "B",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-12"
  },
  "N518": {
   "depot": "渋谷",
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "B",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-12"
  },
  "N555": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "L",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-12"
  },
  "N556": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "L",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-12"
  }
 }
