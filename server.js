@@ -99,7 +99,7 @@ for (const [number, info] of Object.entries(FLEET_RINKO)) {
 }
 // バッジ判定用フラグ付与と、⭐特別塗装バッジに適さない備考の整理。
 // note は特別塗装等の表示用に残し、それ以外は noteText に退避する。
-function withPhoto(op, id, info) { const ph = PHOTOS[op] && PHOTOS[op][id]; return ph ? { ...(info||{}), photo: ph.url, photoPost: ph.post } : info; }
+function withPhoto(op, id, info) { const base = info && op==='toei' && info.year && info.year<=2015 ? {...info, era:'veteran'} : info; const ph = PHOTOS[op] && PHOTOS[op][id]; return ph ? { ...(base||{}), photo: ph.url, photoPost: ph.post } : base; }
 // 研修車（教習車・訓練車）判定：fleet の note / status で判定する
 function isTraining(info) {
   return !!info && /教習|研修|訓練/.test(`${info.note || ''} ${info.status || ''}`);
@@ -161,7 +161,7 @@ const OPERATORS = {
     majorStops: config.stops,
     // RT車両ID -> { displayId, info }
     vehicleDisplay(rawId) {
-      const info = FLEET[rawId] ? { ...FLEET[rawId] } : null;
+      const info = FLEET[rawId] ? { ...FLEET[rawId], ...(FLEET[rawId].year<=2015?{era:'veteran'}:{}) } : null;
       const ph = PHOTOS.toei && PHOTOS.toei[rawId];
       if (ph) return { displayId: rawId, info: { ...(info||{}), photo: ph.url, photoPost: ph.post } };
       return { displayId: rawId, info };
