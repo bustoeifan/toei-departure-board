@@ -10345,7 +10345,8 @@
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "A",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-11"
  },
  "N502": {
   "depot": "品川",
@@ -10359,7 +10360,8 @@
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "A",
-  "year": 2026
+  "year": 2026,
+  "serviceStartDate": "2026-12-13"
  },
  "N504": {
   "depot": "品川",
@@ -10387,14 +10389,16 @@
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "B",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-11"
  },
  "N516": {
   "depot": "渋谷",
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "B",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-11"
  },
  "N528": {
   "depot": "巣鴨",
@@ -10467,14 +10471,16 @@
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "H",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-11"
  },
  "N545": {
   "depot": "千住",
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "H",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-11"
  },
  "N548": {
   "depot": "南千住",
@@ -10488,7 +10494,8 @@
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "K",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-11"
  },
  "N551": {
   "depot": "南千住",
@@ -10509,14 +10516,16 @@
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "L",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-11"
  },
  "N554": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "L",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-11"
  },
  "N567": {
   "depot": "江戸川",
