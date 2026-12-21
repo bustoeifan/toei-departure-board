@@ -100,6 +100,10 @@ for (const [number, info] of Object.entries(FLEET_RINKO)) {
 // バッジ判定用フラグ付与と、⭐特別塗装バッジに適さない備考の整理。
 // note は特別塗装等の表示用に残し、それ以外は noteText に退避する。
 function withPhoto(op, id, info) { const ph = PHOTOS[op] && PHOTOS[op][id]; return ph ? { ...(info||{}), photo: ph.url, photoPost: ph.post } : info; }
+// 研修車（教習車・訓練車）判定：fleet の note / status で判定する
+function isTraining(info) {
+  return !!info && /教習|研修|訓練/.test(`${info.note || ''} ${info.status || ''}`);
+}
 function enrichFleetInfo(info) {
   if (!info) return null;
   const out = { ...info };
@@ -112,7 +116,7 @@ function enrichFleetInfo(info) {
     out.note = out.wrap;
     delete out.wrap;
   }
-  if (out.note && /ハイブリッド|電気バス|^EV|燃料電池|専用車|特定|教習|中乗り|SORA|要確認/.test(out.note)) {
+  if (out.note && /ハイブリッド|電気バス|^EV|燃料電池|専用車|特定|教習|訓練|研修|中乗り|SORA|要確認/.test(out.note)) {
     out.noteText = out.note;
     delete out.note;
   }
@@ -1408,6 +1412,7 @@ const server = http.createServer(async (req, res) => {
           lv234l3: (info) => (info.model || '').includes('LV234L3'),
           kv234l3: (info) => (info.model || '').includes('KV234L3'),
           lv234q3: (info) => (info.model || '').includes('LV234Q3'),
+          training: (info) => isTraining(info),
         };
         const categories = {};
         for (const [key, match] of Object.entries(cats)) {
@@ -1446,6 +1451,7 @@ const server = http.createServer(async (req, res) => {
           lv234l3: (info) => (info.model || '').includes('LV234L3'),
           veteran: (info) => info.year && info.year <= 2014,
           newcar: (info) => info.year === 2026,
+          training: (info) => isTraining(info),
         };
         const categories = {};
         for (const [key, match] of Object.entries(cats)) {
@@ -1493,6 +1499,7 @@ const server = http.createServer(async (req, res) => {
           wrapping: (info) => !!info.wrap,
           veteran: (info) => info.year && info.year <= 2014,
           newcar: (info) => info.year === 2026,
+          training: (info) => isTraining(info),
         };
         const categories = {};
         for (const [key, match] of Object.entries(cats)) {
@@ -1544,7 +1551,8 @@ const server = http.createServer(async (req, res) => {
         genL: (info, id) => id[0] === 'L',
         genM: (info, id) => id[0] === 'M',
         genN: (info, id) => id[0] === 'N',
-        custom: (info) => !!info.note,
+        custom: (info) => !!info.note && !isTraining(info),
+        training: (info) => isTraining(info),
       };
       const categories = {};
       for (const [key, match] of Object.entries(cats)) {

@@ -51,7 +51,7 @@
 <body>
 <header class="site-head">
   <h1 class="site-title led glow-white">特別車両の運用</h1>
-  <p class="site-sub" id="spSub">エルハイ・スカニア・EV・水素・新車・ラッピング・古参車（V〜A代）が、今どの系統に入っているか</p>
+  <p class="site-sub" id="spSub">エルハイ・スカニア・EV・水素・新車・ラッピング・古参車（V〜A代）・特別塗装・研修車が、今どの系統に入っているか</p>
 </header>
 <main>
   <div class="sp-tabs" id="spTabs"></div>
@@ -91,6 +91,7 @@ const CATS_TOEI = [
   { key: 'genM', label: 'M代' },
   { key: 'genN', label: 'N代' },
   { key: 'custom', label: '⭐ 特別塗装' },
+  { key: 'training', label: '🎓 研修車' },
 ];
 const CATS_YOKOHAMA = [
   { key: 'eruhaiOld', label: 'エルハイ（旧）' },
@@ -116,6 +117,7 @@ const CATS_SEIBU = [
   { key: 'lv234l3', label: 'LV234L3' },
   { key: 'veteran', label: '🕰 古参車' },
   { key: 'newcar', label: '✨ 新車' },
+  { key: 'training', label: '🎓 研修車' },
 ];
 const CATS_KAWASAKI = [
   { key: 'eruhaiOld', label: 'エルハイ（旧）' },
@@ -167,7 +169,7 @@ if (currentOp === 'yokohama') {
 }
 if (currentOp === 'seibu') {
   document.title = '特別車両の運用 | 西武バス発車標';
-  document.getElementById('spSub').textContent = '西武バスのエルハイ（新）・ブルハイ（新旧）・EV・MP35・MP37・LV234L3・古参車・新車が、今どの系統に入っているか';
+  document.getElementById('spSub').textContent = '西武バスのエルハイ（新）・ブルハイ（新旧）・EV・MP35・MP37・LV234L3・古参車・新車・研修車が、今どの系統に入っているか';
   document.getElementById('spLead').textContent = '30秒ごとに自動更新します。';
   document.getElementById('spSource').textContent = 'データ出典：西武バス「西武バス GTFS / GTFS-RT」（公共交通オープンデータセンター経由、公共交通オープンデータ基本ライセンス）。車両の型式・所属営業所データは公開資料を参考に作成しています。';
   document.getElementById('spBack').href = '/?op=seibu';
@@ -214,7 +216,9 @@ function vehBadges(info) {
   const badges = [];
   if (info.year === 2026 || info.era === 'new') badges.push(`<span class="veh-badge badge-new"${info.eraEstimated ? ' title="型式からの推定"' : ''}>✨ 新車</span>`);
   if ((info.year && info.year <= 2014) || info.era === 'veteran') badges.push(`<span class="veh-badge badge-veteran"${info.eraEstimated ? ' title="型式からの推定"' : ''}>🕰 古参車</span>`);
-  if (info.note) badges.push(`<span class="veh-badge badge-note">⭐ ${esc(info.note)}</span>`);
+  const isTrainingVeh = /教習|研修|訓練/.test(`${info.note || ''} ${info.noteText || ''} ${info.status || ''}`);
+  if (info.note && !isTrainingVeh) badges.push(`<span class="veh-badge badge-note">⭐ ${esc(info.note)}</span>`);
+  if (isTrainingVeh) badges.push('<span class="veh-badge badge-note">🎓 研修車</span>');
   if (info.makusha) badges.push('<span class="veh-badge badge-makusha">▭ 幕車</span>');
   if (model.includes('LV234Q3')) badges.push('<span class="veh-badge badge-lv234q3">Q尺LV234</span>');
   if (info.hydrogen || model.includes('MUM') || model.includes('YV828') || model.includes('ZBC-LV828')) badges.push('<span class="veh-badge badge-h2">H₂ 水素（燃料電池）</span>');
@@ -291,7 +295,7 @@ function render() {
     return `<${tag}${typeAttr} class="sp-card${v.running ? '' : ' is-off'}" data-id="${esc(v.id)}">
       ${info.photo ? `<img class="sp-photo" src="${esc(info.photo)}" alt="車両写真" loading="lazy">` : ''}
       <div class="sp-id led glow-white">${esc(vehLabel(v.id, info))}${vehBadges(info)}</div>
-      <div class="sp-model">${info.depot ? `${esc(info.depot)}営業所・` : (info.maker ? `${esc(info.maker)}・` : '')}${esc(info.model || '型式不明')}</div>
+      <div class="sp-model">${info.depot ? `${esc(info.depot)}${/(所|社)$/.test(info.depot) ? '' : '営業所'}・` : (info.maker ? `${esc(info.maker)}・` : '')}${esc(info.model || '型式不明')}</div>
       ${runHtml}
     </${tag}>`;
   }).join('');
