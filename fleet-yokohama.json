@@ -1,3343 +1,4985 @@
 {
  "0-1001": {
   "maker": "いすゞ",
-  "model": "2TG-RU1ASDJ改"
+  "model": "2TG-RU1ASDJ改",
+  "deliveredDate": "2020-09",
+  "deliveredEstimated": true
  },
  "0-1002": {
   "maker": "いすゞ",
-  "model": "2TG-RU1ASDJ"
+  "model": "2TG-RU1ASDJ",
+  "deliveredDate": "2020-09",
+  "deliveredEstimated": true
  },
  "0-1683": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1684": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1685": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1686": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1687": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1688": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1689": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1690": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1691": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1692": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1693": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1694": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1695": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1696": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1697": {
   "maker": "いすゞ",
   "model": "PKG-LV234L2",
-  "wrap": "ヨドバシ"
+  "wrap": "ヨドバシ",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1698": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1699": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1700": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1701": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1702": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1703": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1704": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-08",
+  "deliveredEstimated": true
  },
  "0-1705": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1706": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1707": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1708": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1709": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1710": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1711": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1712": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1713": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1714": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1715": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1716": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1717": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1718": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1719": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1720": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1721": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1722": {
   "maker": "いすゞ",
   "model": "PKG-LV234L2",
-  "wrap": "東進"
+  "wrap": "東進",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1723": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1724": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1725": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1726": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-09",
+  "deliveredEstimated": true
  },
  "0-1727": {
   "maker": "いすゞ",
   "model": "PKG-LV234L2",
-  "wrap": "東進"
+  "wrap": "東進",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1728": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1729": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1730": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1731": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1732": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1733": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1734": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1735": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1736": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1737": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1738": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1739": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1740": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1741": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1743": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1744": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1745": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1746": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1747": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1748": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1750": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-1918": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-05",
+  "deliveredEstimated": true
  },
  "0-1919": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-05",
+  "deliveredEstimated": true
  },
  "0-1920": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-05",
+  "deliveredEstimated": true
  },
  "0-1921": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-05",
+  "deliveredEstimated": true
  },
  "0-1922": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-05",
+  "deliveredEstimated": true
  },
  "0-1923": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-05",
+  "deliveredEstimated": true
  },
  "0-1924": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-05",
+  "deliveredEstimated": true
  },
  "0-1925": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-05",
+  "deliveredEstimated": true
  },
  "0-1926": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-05",
+  "deliveredEstimated": true
  },
  "0-1927": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-05",
+  "deliveredEstimated": true
  },
  "0-1928": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-05",
+  "deliveredEstimated": true
  },
  "0-1929": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-05",
+  "deliveredEstimated": true
  },
  "0-1930": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-06",
+  "deliveredEstimated": true
  },
  "0-1931": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-06",
+  "deliveredEstimated": true
  },
  "0-1932": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-06",
+  "deliveredEstimated": true
  },
  "0-1933": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-06",
+  "deliveredEstimated": true
  },
  "0-1934": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-06",
+  "deliveredEstimated": true
  },
  "0-1935": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-06",
+  "deliveredEstimated": true
  },
  "0-1936": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-06",
+  "deliveredEstimated": true
  },
  "0-1937": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-06",
+  "deliveredEstimated": true
  },
  "0-1938": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-06",
+  "deliveredEstimated": true
  },
  "0-1939": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-06",
+  "deliveredEstimated": true
  },
  "0-1940": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2020-06",
+  "deliveredEstimated": true
  },
  "0-1941": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N3"
+  "model": "2RG-LV290N3",
+  "deliveredDate": "2020-10",
+  "deliveredEstimated": true
  },
  "0-1943": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N3"
+  "model": "2RG-LV290N3",
+  "deliveredDate": "2020-10",
+  "deliveredEstimated": true
  },
  "0-1944": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2020-10",
+  "deliveredEstimated": true
  },
  "0-1945": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N3"
+  "model": "2RG-LV290N3",
+  "deliveredDate": "2020-10",
+  "deliveredEstimated": true
  },
  "0-1946": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N3"
+  "model": "2RG-LV290N3",
+  "deliveredDate": "2020-10",
+  "deliveredEstimated": true
  },
  "0-3012": {
   "maker": "日野",
-  "model": "PKG-KV234Q2"
+  "model": "PKG-KV234Q2",
+  "deliveredDate": "2010-07",
+  "deliveredEstimated": true
  },
  "0-3301": {
   "maker": "日野",
-  "model": "LJG-HU8JLGP"
+  "model": "LJG-HU8JLGP",
+  "deliveredDate": "2010-12",
+  "deliveredEstimated": true
  },
  "0-3303": {
   "maker": "日野",
-  "model": "LJG-HU8JLGP"
+  "model": "LJG-HU8JLGP",
+  "deliveredDate": "2010-12",
+  "deliveredEstimated": true
  },
  "0-3304": {
   "maker": "日野",
-  "model": "LJG-HU8JLGP"
+  "model": "LJG-HU8JLGP",
+  "deliveredDate": "2010-12",
+  "deliveredEstimated": true
  },
  "0-3306": {
   "maker": "日野",
-  "model": "LJG-HU8JLGP"
+  "model": "LJG-HU8JLGP",
+  "deliveredDate": "2010-12",
+  "deliveredEstimated": true
  },
  "0-3307": {
   "maker": "日野",
-  "model": "PDG-KR234J2"
+  "model": "PDG-KR234J2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-3308": {
   "maker": "日野",
-  "model": "PDG-KR234J2"
+  "model": "PDG-KR234J2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-3309": {
   "maker": "日野",
-  "model": "PDG-KR234J2"
+  "model": "PDG-KR234J2",
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "0-3535": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-11",
+  "deliveredEstimated": true
  },
  "0-3536": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-11",
+  "deliveredEstimated": true
  },
  "0-3537": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-11",
+  "deliveredEstimated": true
  },
  "0-3538": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-11",
+  "deliveredEstimated": true
  },
  "0-3539": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-11",
+  "deliveredEstimated": true
  },
  "0-3540": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-11",
+  "deliveredEstimated": true
  },
  "0-3541": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-11",
+  "deliveredEstimated": true
  },
  "0-3543": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-11",
+  "deliveredEstimated": true
  },
  "0-3544": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-11",
+  "deliveredEstimated": true
  },
  "0-3545": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-11",
+  "deliveredEstimated": true
  },
  "0-3546": {
   "maker": "日野",
   "model": "2SG-HL2ANBP",
-  "wrap": "EXPO2027"
+  "wrap": "EXPO2027",
+  "deliveredDate": "2020-12",
+  "deliveredEstimated": true
  },
  "0-3547": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-12",
+  "deliveredEstimated": true
  },
  "0-3548": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-12",
+  "deliveredEstimated": true
  },
  "0-3550": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-12",
+  "deliveredEstimated": true
  },
  "0-3551": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-12",
+  "deliveredEstimated": true
  },
  "0-3552": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-12",
+  "deliveredEstimated": true
  },
  "0-3553": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-12",
+  "deliveredEstimated": true
  },
  "0-3554": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-12",
+  "deliveredEstimated": true
  },
  "0-3555": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-12",
+  "deliveredEstimated": true
  },
  "0-3556": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2020-12",
+  "deliveredEstimated": true
  },
  "0-3997": {
   "maker": "日野",
-  "model": "LJG-HU8JLGP"
+  "model": "LJG-HU8JLGP",
+  "deliveredDate": "2010-12",
+  "deliveredEstimated": true
  },
  "0-3998": {
   "maker": "日野",
-  "model": "LJG-HU8JLGP"
+  "model": "LJG-HU8JLGP",
+  "deliveredDate": "2010-12",
+  "deliveredEstimated": true
  },
  "0-3999": {
   "maker": "日野",
-  "model": "LJG-HU8JLGP"
+  "model": "LJG-HU8JLGP",
+  "deliveredDate": "2010-12",
+  "deliveredEstimated": true
  },
  "1-2001": {
   "maker": "三菱",
-  "model": "QTG-MS96VP"
+  "model": "QTG-MS96VP",
+  "deliveredDate": "2021-09",
+  "deliveredEstimated": true
  },
  "1-2002": {
   "maker": "三菱",
-  "model": "2TG-MS06GP"
+  "model": "2TG-MS06GP",
+  "deliveredDate": "2021-09",
+  "deliveredEstimated": true
  },
  "1-2003": {
   "maker": "三菱",
-  "model": "2TG-MS06GP"
+  "model": "2TG-MS06GP",
+  "deliveredDate": "2021-09",
+  "deliveredEstimated": true
  },
  "1-2667": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2668": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2669": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2670": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2671": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2672": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2673": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2674": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2675": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2676": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2677": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2678": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2679": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2680": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2681": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2682": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2683": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2684": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2685": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2686": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-08",
+  "deliveredEstimated": true
  },
  "1-2687": {
   "maker": "三菱",
   "model": "LKG-MP37FK",
-  "wrap": "めんたいパーク"
+  "wrap": "めんたいパーク",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2688": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2689": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2690": {
   "maker": "三菱",
   "model": "LKG-MP37FK",
-  "note": "あかいくつ"
+  "note": "あかいくつ",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2691": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2692": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2693": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2694": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2695": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2696": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2697": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2698": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2699": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2700": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2701": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2702": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2703": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2704": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2705": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2706": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-2707": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2708": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2709": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2710": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2711": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2712": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2713": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2714": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2715": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2716": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2717": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2718": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2719": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2720": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2721": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2722": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2723": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2724": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2725": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-2726": {
   "maker": "三菱",
-  "model": "LKG-MP37FK"
+  "model": "LKG-MP37FK",
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1-3013": {
   "maker": "日野",
-  "model": "LKG-RU1ESBA"
+  "model": "LKG-RU1ESBA",
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "1-3310": {
   "maker": "日野",
-  "model": "LJG-HU8JLGP"
+  "model": "LJG-HU8JLGP",
+  "deliveredDate": "2011-12",
+  "deliveredEstimated": true
  },
  "1-3313": {
   "maker": "日野",
-  "model": "LJG-HU8JLGP"
+  "model": "LJG-HU8JLGP",
+  "deliveredDate": "2011-12",
+  "deliveredEstimated": true
  },
  "1-3316": {
   "maker": "日野",
-  "model": "LJG-HU8JLGP"
+  "model": "LJG-HU8JLGP",
+  "deliveredDate": "2011-12",
+  "deliveredEstimated": true
  },
  "1-3317": {
   "maker": "日野",
-  "model": "LJG-HU8JLGP"
+  "model": "LJG-HU8JLGP",
+  "deliveredDate": "2011-12",
+  "deliveredEstimated": true
  },
  "1-3318": {
   "maker": "日野",
-  "model": "LJG-HU8JLGP"
+  "model": "LJG-HU8JLGP",
+  "deliveredDate": "2011-12",
+  "deliveredEstimated": true
  },
  "1-3319": {
   "maker": "日野",
-  "model": "LJG-HU8JLGP"
+  "model": "LJG-HU8JLGP",
+  "deliveredDate": "2011-12",
+  "deliveredEstimated": true
  },
  "1-3557": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2021-11",
+  "deliveredEstimated": true
  },
  "1-3558": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2021-11",
+  "deliveredEstimated": true
  },
  "1-3559": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2021-11",
+  "deliveredEstimated": true
  },
  "1-3560": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2021-11",
+  "deliveredEstimated": true
  },
  "1-3561": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2021-11",
+  "deliveredEstimated": true
  },
  "1-3562": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2021-12",
+  "deliveredEstimated": true
  },
  "1-3563": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2021-12",
+  "deliveredEstimated": true
  },
  "1-3564": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2021-12",
+  "deliveredEstimated": true
  },
  "1-3565": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2021-12",
+  "deliveredEstimated": true
  },
  "1-3566": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2021-12",
+  "deliveredEstimated": true
  },
  "2-3320": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3321": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3322": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3323": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3324": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3325": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3326": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3327": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3328": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3329": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3330": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3331": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3332": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3333": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-08",
+  "deliveredEstimated": true
  },
  "2-3334": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3335": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3336": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3337": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3338": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3339": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3340": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3341": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3344": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3345": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3346": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3347": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3348": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3350": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "2-3351": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3352": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3353": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3354": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3355": {
   "maker": "日野",
-  "model": "QPG-LV234L3"
+  "model": "QPG-LV234L3",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3356": {
   "maker": "日野",
-  "model": "QPG-LV234L3"
+  "model": "QPG-LV234L3",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3357": {
   "maker": "日野",
-  "model": "QPG-LV234L3"
+  "model": "QPG-LV234L3",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3358": {
   "maker": "日野",
-  "model": "QPG-LV234L3"
+  "model": "QPG-LV234L3",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3359": {
   "maker": "日野",
-  "model": "QPG-LV234L3"
+  "model": "QPG-LV234L3",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3360": {
   "maker": "日野",
-  "model": "QPG-LV234L3"
+  "model": "QPG-LV234L3",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3361": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3362": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3363": {
   "maker": "日野",
   "model": "QPG-KV234L3",
   "makusha": true,
-  "note": "あかいくつ"
+  "note": "あかいくつ",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3365": {
   "maker": "日野",
-  "model": "SKG-HX9JLBE"
+  "model": "SKG-HX9JLBE",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3366": {
   "maker": "日野",
-  "model": "SKG-HX9JLAE"
+  "model": "SKG-HX9JLAE",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3367": {
   "maker": "日野",
-  "model": "SKG-HX9JLAE"
+  "model": "SKG-HX9JLAE",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-3368": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  },
  "2-3369": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  },
  "2-3370": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  },
  "2-3371": {
   "maker": "日野",
   "model": "LNG-HU8JLGP",
-  "wrap": "ぶらり三渓園BUS"
+  "wrap": "ぶらり三渓園BUS",
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  },
  "2-3372": {
   "maker": "日野",
   "model": "LNG-HU8JLGP",
-  "wrap": "ぶらり三渓園BUS"
+  "wrap": "ぶらり三渓園BUS",
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  },
  "2-3373": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  },
  "2-3374": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  },
  "2-3375": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  },
  "2-3376": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  },
  "2-3377": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  },
  "2-3437": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2012-10",
+  "deliveredEstimated": true
  },
  "2-6302": {
   "maker": "トヨタ",
-  "model": "ZBC-MUM1NAE"
+  "model": "ZBC-MUM1NAE",
+  "deliveredDate": "2022-10",
+  "deliveredEstimated": true
  },
  "2-6303": {
   "maker": "トヨタ",
-  "model": "ZBC-MUM1NAE"
+  "model": "ZBC-MUM1NAE",
+  "deliveredDate": "2022-10",
+  "deliveredEstimated": true
  },
  "3-1761": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-08",
+  "deliveredEstimated": true
  },
  "3-1762": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-08",
+  "deliveredEstimated": true
  },
  "3-1763": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-08",
+  "deliveredEstimated": true
  },
  "3-1764": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-08",
+  "deliveredEstimated": true
  },
  "3-1765": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-08",
+  "deliveredEstimated": true
  },
  "3-1766": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-08",
+  "deliveredEstimated": true
  },
  "3-1767": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-08",
+  "deliveredEstimated": true
  },
  "3-1768": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-08",
+  "deliveredEstimated": true
  },
  "3-1769": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-09",
+  "deliveredEstimated": true
  },
  "3-1770": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-09",
+  "deliveredEstimated": true
  },
  "3-1771": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-09",
+  "deliveredEstimated": true
  },
  "3-1772": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-09",
+  "deliveredEstimated": true
  },
  "3-1773": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-09",
+  "deliveredEstimated": true
  },
  "3-1774": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-09",
+  "deliveredEstimated": true
  },
  "3-1775": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-09",
+  "deliveredEstimated": true
  },
  "3-1776": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2013-09",
+  "deliveredEstimated": true
  },
  "3-1777": {
   "maker": "いすゞ",
-  "model": "QQG-LV234L3"
+  "model": "QQG-LV234L3",
+  "deliveredDate": "2013-12",
+  "deliveredEstimated": true
  },
  "3-1778": {
   "maker": "いすゞ",
-  "model": "QQG-LV234L3"
+  "model": "QQG-LV234L3",
+  "deliveredDate": "2013-12",
+  "deliveredEstimated": true
  },
  "3-1779": {
   "maker": "いすゞ",
-  "model": "QQG-LV234L3"
+  "model": "QQG-LV234L3",
+  "deliveredDate": "2013-12",
+  "deliveredEstimated": true
  },
  "3-1780": {
   "maker": "いすゞ",
-  "model": "QQG-LV234L3"
+  "model": "QQG-LV234L3",
+  "deliveredDate": "2013-12",
+  "deliveredEstimated": true
  },
  "3-1782": {
   "maker": "いすゞ",
-  "model": "QQG-LV234L3"
+  "model": "QQG-LV234L3",
+  "deliveredDate": "2013-12",
+  "deliveredEstimated": true
  },
  "3-1783": {
   "maker": "いすゞ",
-  "model": "QQG-LV234L3"
+  "model": "QQG-LV234L3",
+  "deliveredDate": "2013-12",
+  "deliveredEstimated": true
  },
  "3-1784": {
   "maker": "いすゞ",
-  "model": "QQG-LV234L3"
+  "model": "QQG-LV234L3",
+  "deliveredDate": "2013-12",
+  "deliveredEstimated": true
  },
  "3-1785": {
   "maker": "いすゞ",
-  "model": "QQG-LV234L3"
+  "model": "QQG-LV234L3",
+  "deliveredDate": "2013-12",
+  "deliveredEstimated": true
  },
  "3-1786": {
   "maker": "いすゞ",
-  "model": "QQG-LV234L3"
+  "model": "QQG-LV234L3",
+  "deliveredDate": "2013-12",
+  "deliveredEstimated": true
  },
  "3-1947": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1948": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1950": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1951": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1952": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1953": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1954": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1955": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1956": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1957": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1958": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1959": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1960": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1961": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-11",
+  "deliveredEstimated": true
  },
  "3-1962": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-12",
+  "deliveredEstimated": true
  },
  "3-1963": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-12",
+  "deliveredEstimated": true
  },
  "3-1964": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-12",
+  "deliveredEstimated": true
  },
  "3-1965": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-12",
+  "deliveredEstimated": true
  },
  "3-1966": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-12",
+  "deliveredEstimated": true
  },
  "3-1967": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-12",
+  "deliveredEstimated": true
  },
  "3-1968": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-12",
+  "deliveredEstimated": true
  },
  "3-1969": {
   "maker": "いすゞ",
   "model": "2SG-HL2ANBD",
-  "wrap": "EXPO2027"
+  "wrap": "EXPO2027",
+  "deliveredDate": "2023-12",
+  "deliveredEstimated": true
  },
  "3-1970": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-12",
+  "deliveredEstimated": true
  },
  "3-1971": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-12",
+  "deliveredEstimated": true
  },
  "3-1972": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-12",
+  "deliveredEstimated": true
  },
  "3-1973": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-12",
+  "deliveredEstimated": true
  },
  "3-1974": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2023-12",
+  "deliveredEstimated": true
  },
  "3-1975": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2024-01",
+  "deliveredEstimated": true
  },
  "3-1976": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2024-01",
+  "deliveredEstimated": true
  },
  "3-1977": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2024-01",
+  "deliveredEstimated": true
  },
  "3-1978": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2024-01",
+  "deliveredEstimated": true
  },
  "3-1979": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2024-01",
+  "deliveredEstimated": true
  },
  "3-1980": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2024-01",
+  "deliveredEstimated": true
  },
  "3-1981": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2024-01",
+  "deliveredEstimated": true
  },
  "3-1982": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2024-01",
+  "deliveredEstimated": true
  },
  "3-1983": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2024-01",
+  "deliveredEstimated": true
  },
  "3-1984": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2024-01",
+  "deliveredEstimated": true
  },
  "3-1985": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2024-01",
+  "deliveredEstimated": true
  },
  "3-1986": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2024-01",
+  "deliveredEstimated": true
  },
  "3-1987": {
   "maker": "いすゞ",
-  "model": "2SG-HL2ANBD"
+  "model": "2SG-HL2ANBD",
+  "deliveredDate": "2024-01",
+  "deliveredEstimated": true
  },
  "3-3015": {
   "maker": "日野",
-  "model": "QRG-RU1ASCA"
+  "model": "QRG-RU1ASCA",
+  "deliveredDate": "2013-09",
+  "deliveredEstimated": true
  },
  "3-3378": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2013-09",
+  "deliveredEstimated": true
  },
  "3-3379": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2013-09",
+  "deliveredEstimated": true
  },
  "3-3380": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2013-09",
+  "deliveredEstimated": true
  },
  "3-3381": {
   "maker": "日野",
-  "model": "QPG-KV234L3"
+  "model": "QPG-KV234L3",
+  "deliveredDate": "2013-09",
+  "deliveredEstimated": true
  },
  "3-3382": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2013-10",
+  "deliveredEstimated": true
  },
  "3-3383": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-10",
+  "deliveredEstimated": true
  },
  "3-3384": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-10",
+  "deliveredEstimated": true
  },
  "3-3385": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-10",
+  "deliveredEstimated": true
  },
  "3-3386": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-10",
+  "deliveredEstimated": true
  },
  "3-3387": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-10",
+  "deliveredEstimated": true
  },
  "3-3388": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-10",
+  "deliveredEstimated": true
  },
  "3-3389": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-10",
+  "deliveredEstimated": true
  },
  "3-3390": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-10",
+  "deliveredEstimated": true
  },
  "3-3391": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-10",
+  "deliveredEstimated": true
  },
  "3-3392": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-10",
+  "deliveredEstimated": true
  },
  "3-3393": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-11",
+  "deliveredEstimated": true
  },
  "3-3394": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-11",
+  "deliveredEstimated": true
  },
  "3-3395": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-11",
+  "deliveredEstimated": true
  },
  "3-3396": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-11",
+  "deliveredEstimated": true
  },
  "3-3397": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-11",
+  "deliveredEstimated": true
  },
  "3-3398": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-11",
+  "deliveredEstimated": true
  },
  "3-3399": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-11",
+  "deliveredEstimated": true
  },
  "3-3400": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-11",
+  "deliveredEstimated": true
  },
  "3-3401": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-11",
+  "deliveredEstimated": true
  },
  "3-3402": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-11",
+  "deliveredEstimated": true
  },
  "3-3403": {
   "maker": "日野",
-  "model": "SKG-KR290J1"
+  "model": "SKG-KR290J1",
+  "deliveredDate": "2013-11",
+  "deliveredEstimated": true
  },
  "3-3567": {
   "maker": "日野",
   "model": "2SG-HL2ANBP",
-  "note": "あかいくつ"
+  "note": "あかいくつ",
+  "deliveredDate": "2024-02",
+  "deliveredEstimated": true
  },
  "3-3568": {
   "maker": "日野",
   "model": "2SG-HL2ANBP",
-  "note": "あかいくつ"
+  "note": "あかいくつ",
+  "deliveredDate": "2024-02",
+  "deliveredEstimated": true
  },
  "4-1787": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2014-09",
+  "deliveredEstimated": true
  },
  "4-1788": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2014-09",
+  "deliveredEstimated": true
  },
  "4-1789": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2014-09",
+  "deliveredEstimated": true
  },
  "4-1790": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2014-09",
+  "deliveredEstimated": true
  },
  "4-1791": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2014-09",
+  "deliveredEstimated": true
  },
  "4-1792": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2014-09",
+  "deliveredEstimated": true
  },
  "4-1793": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2014-09",
+  "deliveredEstimated": true
  },
  "4-1794": {
   "maker": "いすゞ",
-  "model": "QPG-LV234Q3"
+  "model": "QPG-LV234Q3",
+  "deliveredDate": "2014-09",
+  "deliveredEstimated": true
  },
  "4-1795": {
   "maker": "いすゞ",
-  "model": "SDG-LR290J1"
+  "model": "SDG-LR290J1",
+  "deliveredDate": "2014-10",
+  "deliveredEstimated": true
  },
  "4-1796": {
   "maker": "いすゞ",
-  "model": "SDG-LR290J1"
+  "model": "SDG-LR290J1",
+  "deliveredDate": "2014-10",
+  "deliveredEstimated": true
  },
  "4-1797": {
   "maker": "いすゞ",
-  "model": "SDG-LR290J1"
+  "model": "SDG-LR290J1",
+  "deliveredDate": "2014-10",
+  "deliveredEstimated": true
  },
  "4-1798": {
   "maker": "いすゞ",
-  "model": "SDG-LR290J1"
+  "model": "SDG-LR290J1",
+  "deliveredDate": "2014-10",
+  "deliveredEstimated": true
  },
  "4-1799": {
   "maker": "いすゞ",
-  "model": "SDG-LR290J1"
+  "model": "SDG-LR290J1",
+  "deliveredDate": "2014-10",
+  "deliveredEstimated": true
  },
  "4-1800": {
   "maker": "いすゞ",
-  "model": "SDG-LR290J1"
+  "model": "SDG-LR290J1",
+  "deliveredDate": "2014-10",
+  "deliveredEstimated": true
  },
  "4-1801": {
   "maker": "いすゞ",
-  "model": "SDG-LR290J1"
+  "model": "SDG-LR290J1",
+  "deliveredDate": "2014-10",
+  "deliveredEstimated": true
  },
  "4-3404": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "deliveredDate": "2014-12",
+  "deliveredEstimated": true
  },
  "4-3405": {
   "maker": "日野",
   "model": "LNG-HU8JLGP",
-  "wrap": "旧塗装風"
+  "wrap": "旧塗装風",
+  "deliveredDate": "2014-12",
+  "deliveredEstimated": true
  },
  "4-3406": {
   "maker": "日野",
   "model": "LNG-HU8JLGP",
-  "wrap": "ヨドバシ"
+  "wrap": "ヨドバシ",
+  "deliveredDate": "2014-12",
+  "deliveredEstimated": true
  },
  "4-3407": {
   "maker": "日野",
   "model": "LNG-HU8JLGP",
-  "wrap": "ヨドバシ"
+  "wrap": "ヨドバシ",
+  "deliveredDate": "2014-12",
+  "deliveredEstimated": true
  },
  "4-3408": {
   "maker": "日野",
   "model": "LNG-HU8JLGP",
-  "wrap": "ヨドバシ"
+  "wrap": "ヨドバシ",
+  "deliveredDate": "2014-12",
+  "deliveredEstimated": true
  },
  "4-3409": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "deliveredDate": "2014-12",
+  "deliveredEstimated": true
  },
  "4-3410": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "deliveredDate": "2014-12",
+  "deliveredEstimated": true
  },
  "4-3411": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "deliveredDate": "2014-12",
+  "deliveredEstimated": true
  },
  "4-3412": {
   "maker": "日野",
-  "model": "LNG-HU8JLGP"
+  "model": "LNG-HU8JLGP",
+  "deliveredDate": "2014-12",
+  "deliveredEstimated": true
  },
  "4-3569": {
   "maker": "日野",
   "model": "2SG-HL2ANBP",
-  "note": "あかいくつ"
+  "note": "あかいくつ",
+  "deliveredDate": "2025-02",
+  "deliveredEstimated": true
  },
  "4-3570": {
   "maker": "日野",
   "model": "2SG-HL2ANBP",
-  "note": "あかいくつ"
+  "note": "あかいくつ",
+  "deliveredDate": "2025-02",
+  "deliveredEstimated": true
  },
  "4-3772": {
   "maker": "日野",
   "model": "PB-HR7JHAE改",
   "makusha": true,
-  "note": "あかいくつ"
+  "note": "あかいくつ",
+  "deliveredDate": "2005-03",
+  "deliveredEstimated": true
  },
  "5-1300": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-06",
+  "deliveredEstimated": true
  },
  "5-1301": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-06",
+  "deliveredEstimated": true
  },
  "5-1302": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-06",
+  "deliveredEstimated": true
  },
  "5-1303": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-06",
+  "deliveredEstimated": true
  },
  "5-1304": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-07",
+  "deliveredEstimated": true
  },
  "5-1305": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-07",
+  "deliveredEstimated": true
  },
  "5-1306": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-07",
+  "deliveredEstimated": true
  },
  "5-1307": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-07",
+  "deliveredEstimated": true
  },
  "5-1308": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-07",
+  "deliveredEstimated": true
  },
  "5-1309": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-07",
+  "deliveredEstimated": true
  },
  "5-1310": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-07",
+  "deliveredEstimated": true
  },
  "5-1311": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-07",
+  "deliveredEstimated": true
  },
  "5-1312": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-08",
+  "deliveredEstimated": true
  },
  "5-1313": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-08",
+  "deliveredEstimated": true
  },
  "5-1314": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-08",
+  "deliveredEstimated": true
  },
  "5-1315": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-08",
+  "deliveredEstimated": true
  },
  "5-1316": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-08",
+  "deliveredEstimated": true
  },
  "5-1317": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-08",
+  "deliveredEstimated": true
  },
  "5-1318": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-08",
+  "deliveredEstimated": true
  },
  "5-1319": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-09",
+  "deliveredEstimated": true
  },
  "5-1320": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-09",
+  "deliveredEstimated": true
  },
  "5-1321": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-09",
+  "deliveredEstimated": true
  },
  "5-1322": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-09",
+  "deliveredEstimated": true
  },
  "5-1323": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-09",
+  "deliveredEstimated": true
  },
  "5-1324": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-09",
+  "deliveredEstimated": true
  },
  "5-1325": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-09",
+  "deliveredEstimated": true
  },
  "5-1326": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-09",
+  "deliveredEstimated": true
  },
  "5-1327": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-10",
+  "deliveredEstimated": true
  },
  "5-1328": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-10",
+  "deliveredEstimated": true
  },
  "5-1329": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-10",
+  "deliveredEstimated": true
  },
  "5-1330": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-10",
+  "deliveredEstimated": true
  },
  "5-1331": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-10",
+  "deliveredEstimated": true
  },
  "5-1332": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-10",
+  "deliveredEstimated": true
  },
  "5-1333": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-10",
+  "deliveredEstimated": true
  },
  "5-1334": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-10",
+  "deliveredEstimated": true
  },
  "5-1335": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-11",
+  "deliveredEstimated": true
  },
  "5-1336": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-11",
+  "deliveredEstimated": true
  },
  "5-1337": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-11",
+  "deliveredEstimated": true
  },
  "5-1338": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-11",
+  "deliveredEstimated": true
  },
  "5-1339": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-11",
+  "deliveredEstimated": true
  },
  "5-1340": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-11",
+  "deliveredEstimated": true
  },
  "5-1341": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-11",
+  "deliveredEstimated": true
  },
  "5-1343": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-11",
+  "deliveredEstimated": true
  },
  "5-1344": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-12",
+  "deliveredEstimated": true
  },
  "5-1345": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-12",
+  "deliveredEstimated": true
  },
  "5-1346": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-12",
+  "deliveredEstimated": true
  },
  "5-1347": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-12",
+  "deliveredEstimated": true
  },
  "5-1348": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-12",
+  "deliveredEstimated": true
  },
  "5-1350": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-12",
+  "deliveredEstimated": true
  },
  "5-1351": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-12",
+  "deliveredEstimated": true
  },
  "5-1802": {
   "maker": "いすゞ",
-  "model": "QSG-LV234L3"
+  "model": "QSG-LV234L3",
+  "deliveredDate": "2015-09",
+  "deliveredEstimated": true
  },
  "5-1803": {
   "maker": "いすゞ",
-  "model": "QSG-LV234L3"
+  "model": "QSG-LV234L3",
+  "deliveredDate": "2015-09",
+  "deliveredEstimated": true
  },
  "5-1804": {
   "maker": "いすゞ",
-  "model": "QSG-LV234L3"
+  "model": "QSG-LV234L3",
+  "deliveredDate": "2015-09",
+  "deliveredEstimated": true
  },
  "5-1805": {
   "maker": "いすゞ",
-  "model": "QSG-LV234L3"
+  "model": "QSG-LV234L3",
+  "deliveredDate": "2015-09",
+  "deliveredEstimated": true
  },
  "5-1806": {
   "maker": "いすゞ",
-  "model": "QSG-LV234L3"
+  "model": "QSG-LV234L3",
+  "deliveredDate": "2015-09",
+  "deliveredEstimated": true
  },
  "5-1807": {
   "maker": "いすゞ",
-  "model": "SDG-LR290J1"
+  "model": "SDG-LR290J1",
+  "deliveredDate": "2015-09",
+  "deliveredEstimated": true
  },
  "5-1808": {
   "maker": "いすゞ",
-  "model": "SDG-LR290J1"
+  "model": "SDG-LR290J1",
+  "deliveredDate": "2015-09",
+  "deliveredEstimated": true
  },
  "5-1988": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-05",
+  "deliveredEstimated": true
  },
  "5-1989": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-05",
+  "deliveredEstimated": true
  },
  "5-1990": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-05",
+  "deliveredEstimated": true
  },
  "5-1991": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-05",
+  "deliveredEstimated": true
  },
  "5-1992": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-05",
+  "deliveredEstimated": true
  },
  "5-1993": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-05",
+  "deliveredEstimated": true
  },
  "5-1994": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-05",
+  "deliveredEstimated": true
  },
  "5-1995": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-05",
+  "deliveredEstimated": true
  },
  "5-1996": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-06",
+  "deliveredEstimated": true
  },
  "5-1997": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-06",
+  "deliveredEstimated": true
  },
  "5-1998": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-06",
+  "deliveredEstimated": true
  },
  "5-1999": {
   "maker": "いすゞ",
-  "model": "2RG-LV290N4"
+  "model": "2RG-LV290N4",
+  "deliveredDate": "2025-06",
+  "deliveredEstimated": true
  },
  "5-2102": {
   "maker": "三菱",
-  "model": "2RG-BE740G"
+  "model": "2RG-BE740G",
+  "deliveredDate": "2025-09",
+  "deliveredEstimated": true
  },
  "5-3016": {
   "maker": "日野",
-  "model": "2PG-RU1ASDA改"
+  "model": "2PG-RU1ASDA改",
+  "deliveredDate": "2015-09",
+  "deliveredEstimated": true
  },
  "5-3413": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2015-10",
+  "deliveredEstimated": true
  },
  "5-3414": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2015-10",
+  "deliveredEstimated": true
  },
  "5-3415": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2015-10",
+  "deliveredEstimated": true
  },
  "5-3416": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2015-10",
+  "deliveredEstimated": true
  },
  "5-3417": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-02",
+  "deliveredEstimated": true
  },
  "5-3418": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-02",
+  "deliveredEstimated": true
  },
  "5-3419": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-02",
+  "deliveredEstimated": true
  },
  "5-3420": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-02",
+  "deliveredEstimated": true
  },
  "5-3421": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-02",
+  "deliveredEstimated": true
  },
  "5-3422": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-02",
+  "deliveredEstimated": true
  },
  "5-3423": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-02",
+  "deliveredEstimated": true
  },
  "5-3424": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-02",
+  "deliveredEstimated": true
  },
  "5-3425": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-02",
+  "deliveredEstimated": true
  },
  "5-3426": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-02",
+  "deliveredEstimated": true
  },
  "5-3427": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-03",
+  "deliveredEstimated": true
  },
  "5-3428": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-03",
+  "deliveredEstimated": true
  },
  "5-3429": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-03",
+  "deliveredEstimated": true
  },
  "5-3430": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-03",
+  "deliveredEstimated": true
  },
  "5-3431": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-03",
+  "deliveredEstimated": true
  },
  "5-3432": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-03",
+  "deliveredEstimated": true
  },
  "5-3433": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-03",
+  "deliveredEstimated": true
  },
  "5-3434": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-03",
+  "deliveredEstimated": true
  },
  "5-3435": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-03",
+  "deliveredEstimated": true
  },
  "5-3436": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-03",
+  "deliveredEstimated": true
  },
  "5-3571": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2026-03",
+  "deliveredEstimated": true
  },
  "5-3572": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2026-03",
+  "deliveredEstimated": true
  },
  "5-3573": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2026-03",
+  "deliveredEstimated": true
  },
  "5-3574": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2026-03",
+  "deliveredEstimated": true
  },
  "5-3575": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2026-03",
+  "deliveredEstimated": true
  },
  "5-3576": {
   "maker": "いすゞ",
   "model": "2RG-KV290N4",
-  "note": "あかいくつ"
+  "note": "あかいくつ",
+  "deliveredDate": "2026-03",
+  "deliveredEstimated": true
  },
  "5-3577": {
   "maker": "いすゞ",
   "model": "2RG-KV290N4",
-  "note": "あかいくつ"
+  "note": "あかいくつ",
+  "deliveredDate": "2026-03",
+  "deliveredEstimated": true
  },
  "6-1352": {
   "maker": "いすゞ",
-  "model": "2WG-LV290Q5"
+  "model": "2WG-LV290Q5",
+  "deliveredDate": "2026-10",
+  "deliveredEstimated": true
  },
  "6-1353": {
   "maker": "いすゞ",
-  "model": "2WG-LV290Q5"
+  "model": "2WG-LV290Q5",
+  "deliveredDate": "2026-10",
+  "deliveredEstimated": true
  },
  "6-1354": {
   "maker": "いすゞ",
-  "model": "2WG-LV290Q5"
+  "model": "2WG-LV290Q5",
+  "deliveredDate": "2026-10",
+  "deliveredEstimated": true
  },
  "6-1355": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-10",
+  "deliveredEstimated": true
  },
  "6-1356": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-10",
+  "deliveredEstimated": true
  },
  "6-1357": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-10",
+  "deliveredEstimated": true
  },
  "6-1358": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-10",
+  "deliveredEstimated": true
  },
  "6-1359": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-10",
+  "deliveredEstimated": true
  },
  "6-1360": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-11",
+  "deliveredEstimated": true
  },
  "6-1361": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-11",
+  "deliveredEstimated": true
  },
  "6-1362": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-11",
+  "deliveredEstimated": true
  },
  "6-1363": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-11",
+  "deliveredEstimated": true
  },
  "6-1364": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-11",
+  "deliveredEstimated": true
  },
  "6-1365": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-11",
+  "deliveredEstimated": true
  },
  "6-1366": {
   "maker": "いすゞ",
-  "model": "2WG-LV290Q5"
+  "model": "2WG-LV290Q5",
+  "deliveredDate": "2026-11",
+  "deliveredEstimated": true
  },
  "6-1367": {
   "maker": "いすゞ",
-  "model": "2WG-LV290Q5"
+  "model": "2WG-LV290Q5",
+  "deliveredDate": "2026-11",
+  "deliveredEstimated": true
  },
  "6-1368": {
   "maker": "いすゞ",
-  "model": "2WG-LV290Q5"
+  "model": "2WG-LV290Q5",
+  "deliveredDate": "2026-12",
+  "deliveredEstimated": true
  },
  "6-1369": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-12",
+  "deliveredEstimated": true
  },
  "6-1370": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-12",
+  "deliveredEstimated": true
  },
  "6-1371": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-12",
+  "deliveredEstimated": true
  },
  "6-1372": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-12",
+  "deliveredEstimated": true
  },
  "6-1373": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-12",
+  "deliveredEstimated": true
  },
  "6-1374": {
   "maker": "いすゞ",
-  "model": "2WG-LV290N5"
+  "model": "2WG-LV290N5",
+  "deliveredDate": "2026-12",
+  "deliveredEstimated": true
  },
  "6-3438": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3439": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3440": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3441": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3443": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "いわき"
+  "wrap": "いわき",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3444": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3445": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3446": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3447": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3448": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3450": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3451": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3452": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3453": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3454": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "ピアライン"
+  "wrap": "ピアライン",
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "6-3455": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "ピアライン"
+  "wrap": "ピアライン",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3456": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3457": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3458": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3459": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3460": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3461": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3462": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "note": "あかいくつ"
+  "note": "あかいくつ",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3463": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3464": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3465": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3466": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3467": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "ピアライン"
+  "wrap": "ピアライン",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3468": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "ピアライン"
+  "wrap": "ピアライン",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3469": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "シグマスタッフ"
+  "wrap": "シグマスタッフ",
+  "deliveredDate": "2016-10",
+  "deliveredEstimated": true
  },
  "6-3470": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3471": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3472": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3473": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3474": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3475": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "ピアライン"
+  "wrap": "ピアライン",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3476": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3477": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3478": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3479": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3480": {
   "maker": "日野",
   "model": "QDG-KV290N1",
-  "wrap": "クルーズ船送迎"
+  "wrap": "クルーズ船送迎",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3481": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3482": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3483": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3484": {
   "maker": "日野",
-  "model": "QDG-KV290N1"
+  "model": "QDG-KV290N1",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3485": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3486": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3487": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3488": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3489": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "6-3490": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2016-12",
+  "deliveredEstimated": true
  },
  "6-3491": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2016-12",
+  "deliveredEstimated": true
  },
  "6-3492": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2016-12",
+  "deliveredEstimated": true
  },
  "6-3493": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2016-12",
+  "deliveredEstimated": true
  },
  "6-3494": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2016-12",
+  "deliveredEstimated": true
  },
  "6-3495": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2017-01",
+  "deliveredEstimated": true
  },
  "6-3496": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2017-01",
+  "deliveredEstimated": true
  },
  "6-3497": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2017-01",
+  "deliveredEstimated": true
  },
  "6-3498": {
   "maker": "日野",
-  "model": "SDG-HX9JLBE"
+  "model": "SDG-HX9JLBE",
+  "deliveredDate": "2017-01",
+  "deliveredEstimated": true
  },
  "6-3499": {
   "maker": "日野",
   "model": "QDG-KV290N1",
   "makusha": true,
-  "note": "あかいくつ"
+  "note": "あかいくつ",
+  "deliveredDate": "2017-02",
+  "deliveredEstimated": true
  },
  "7-1809": {
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "wrap": "エディオン"
+  "wrap": "エディオン",
+  "deliveredDate": "2017-08",
+  "deliveredEstimated": true
  },
  "7-1810": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-08",
+  "deliveredEstimated": true
  },
  "7-1811": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-08",
+  "deliveredEstimated": true
  },
  "7-1812": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-08",
+  "deliveredEstimated": true
  },
  "7-1813": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-08",
+  "deliveredEstimated": true
  },
  "7-1814": {
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "wrap": "カエディア"
+  "wrap": "カエディア",
+  "deliveredDate": "2017-08",
+  "deliveredEstimated": true
  },
  "7-1815": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-08",
+  "deliveredEstimated": true
  },
  "7-1816": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-08",
+  "deliveredEstimated": true
  },
  "7-1817": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-08",
+  "deliveredEstimated": true
  },
  "7-1818": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-08",
+  "deliveredEstimated": true
  },
  "7-1819": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1820": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1821": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1822": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1823": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1824": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1825": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1826": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1827": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1828": {
   "maker": "いすゞ",
-  "model": "QDG-LV290N1"
+  "model": "QDG-LV290N1",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1829": {
   "maker": "いすゞ",
-  "model": "SKG-LR290J2"
+  "model": "SKG-LR290J2",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1830": {
   "maker": "いすゞ",
-  "model": "SKG-LR290J2"
+  "model": "SKG-LR290J2",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1831": {
   "maker": "いすゞ",
-  "model": "SKG-LR290J2"
+  "model": "SKG-LR290J2",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1832": {
   "maker": "いすゞ",
-  "model": "SKG-LR290J2"
+  "model": "SKG-LR290J2",
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "7-1833": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1834": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1835": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1836": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1837": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1838": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1839": {
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "wrap": "市電保存館"
+  "wrap": "市電保存館",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1840": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1841": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1843": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1844": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1845": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1846": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1847": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1848": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1850": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-10",
+  "deliveredEstimated": true
  },
  "7-1851": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1852": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1853": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1854": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1855": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1856": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1857": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1858": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1859": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1860": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1861": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1862": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1863": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1864": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-1865": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-3500": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2017-12",
+  "deliveredEstimated": true
  },
  "7-3501": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2017-12",
+  "deliveredEstimated": true
  },
  "7-3502": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2017-12",
+  "deliveredEstimated": true
  },
  "7-3503": {
   "maker": "日野",
   "model": "2SG-HL2ANBP",
-  "wrap": "EXPO2027"
+  "wrap": "EXPO2027",
+  "deliveredDate": "2017-12",
+  "deliveredEstimated": true
  },
  "7-3504": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2017-12",
+  "deliveredEstimated": true
  },
  "7-3505": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "7-3506": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "8-1866": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1867": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1868": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1869": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1870": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1871": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1872": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1873": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1874": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1875": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1876": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1877": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1878": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1879": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1880": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "8-1881": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1882": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1883": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1884": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1885": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1886": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1887": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1888": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1889": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1890": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1891": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1892": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1893": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1894": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1895": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-10",
+  "deliveredEstimated": true
  },
  "8-1896": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1897": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1898": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1899": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1900": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1901": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1902": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1903": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1904": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1905": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1906": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1907": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1908": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1909": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-1910": {
   "maker": "いすゞ",
-  "model": "2DG-LV290N2"
+  "model": "2DG-LV290N2",
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "8-3010": {
   "maker": "日野",
-  "model": "PKG-RU1ESAA改"
+  "model": "PKG-RU1ESAA改",
+  "deliveredDate": "2008-12",
+  "deliveredEstimated": true
  },
  "8-3011": {
   "maker": "日野",
-  "model": "PKG-RU1ESAA改"
+  "model": "PKG-RU1ESAA改",
+  "deliveredDate": "2008-12",
+  "deliveredEstimated": true
  },
  "8-3507": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2018-12",
+  "deliveredEstimated": true
  },
  "8-3508": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2018-12",
+  "deliveredEstimated": true
  },
  "8-3509": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2018-12",
+  "deliveredEstimated": true
  },
  "8-3510": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2018-12",
+  "deliveredEstimated": true
  },
  "8-3511": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2018-12",
+  "deliveredEstimated": true
  },
  "8-3512": {
   "maker": "日野",
   "model": "2DG-KV290N2",
   "makusha": true,
-  "note": "あかいくつ"
+  "note": "あかいくつ",
+  "deliveredDate": "2019-02",
+  "deliveredEstimated": true
  },
  "8-3905": {
   "maker": "日野",
   "model": "BDG-HR7JPBE",
   "makusha": true,
-  "note": "あかいくつ"
+  "note": "あかいくつ",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3906": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3907": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3908": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3909": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3910": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3911": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3913": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3914": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3915": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3916": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3917": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3919": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3920": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3921": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3923": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3924": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3925": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-08",
+  "deliveredEstimated": true
  },
  "8-3926": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3927": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3928": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3929": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3930": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3931": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3932": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3933": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3934": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3935": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3936": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3937": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3938": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3939": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3940": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3941": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3943": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-09",
+  "deliveredEstimated": true
  },
  "8-3945": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3946": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3947": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3948": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3950": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3951": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3952": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3953": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3954": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3955": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3956": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3957": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3958": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3959": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3960": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3961": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3962": {
   "maker": "日野",
-  "model": "PKG-KV234L2"
+  "model": "PKG-KV234L2",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3963": {
   "maker": "日野",
-  "model": "BDG-HX6JLAE"
+  "model": "BDG-HX6JLAE",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3964": {
   "maker": "日野",
-  "model": "BDG-HX6JLAE"
+  "model": "BDG-HX6JLAE",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3967": {
   "maker": "日野",
-  "model": "BDG-HX6JLAE"
+  "model": "BDG-HX6JLAE",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3970": {
   "maker": "日野",
-  "model": "BDG-HX6JLAE"
+  "model": "BDG-HX6JLAE",
+  "deliveredDate": "2008-10",
+  "deliveredEstimated": true
  },
  "8-3971": {
   "maker": "日野",
-  "model": "BDG-HX6JLAE"
+  "model": "BDG-HX6JLAE",
+  "deliveredDate": "2008-11",
+  "deliveredEstimated": true
  },
  "8-3972": {
   "maker": "日野",
-  "model": "BDG-HX6JLAE"
+  "model": "BDG-HX6JLAE",
+  "deliveredDate": "2008-11",
+  "deliveredEstimated": true
  },
  "8-3973": {
   "maker": "日野",
-  "model": "BDG-HX6JLAE"
+  "model": "BDG-HX6JLAE",
+  "deliveredDate": "2008-11",
+  "deliveredEstimated": true
  },
  "8-3974": {
   "maker": "日野",
-  "model": "BDG-HX6JLAE"
+  "model": "BDG-HX6JLAE",
+  "deliveredDate": "2008-11",
+  "deliveredEstimated": true
  },
  "9-1633": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1634": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1635": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1636": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1637": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1638": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1639": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1640": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1641": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1643": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1644": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1645": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1647": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1648": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1651": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-08",
+  "deliveredEstimated": true
  },
  "9-1652": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1653": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1654": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1655": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1656": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1657": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1658": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1659": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1660": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1661": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1662": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1663": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1664": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1665": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1666": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-09",
+  "deliveredEstimated": true
  },
  "9-1667": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1668": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1669": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1670": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1671": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1672": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1673": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1674": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1675": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1676": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1677": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1678": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1679": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1680": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1681": {
   "maker": "いすゞ",
-  "model": "PKG-LV234L2"
+  "model": "PKG-LV234L2",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-1911": {
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
-  "wrap": "EXPO2027"
+  "wrap": "EXPO2027",
+  "deliveredDate": "2019-09",
+  "deliveredEstimated": true
  },
  "9-1912": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2019-09",
+  "deliveredEstimated": true
  },
  "9-1913": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2019-09",
+  "deliveredEstimated": true
  },
  "9-1914": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2019-09",
+  "deliveredEstimated": true
  },
  "9-1915": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2019-09",
+  "deliveredEstimated": true
  },
  "9-1916": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2019-09",
+  "deliveredEstimated": true
  },
  "9-1917": {
   "maker": "いすゞ",
-  "model": "2PG-LV290N3"
+  "model": "2PG-LV290N3",
+  "deliveredDate": "2019-09",
+  "deliveredEstimated": true
  },
  "9-3513": {
   "maker": "日野",
-  "model": "KX525Z1"
+  "model": "KX525Z1",
+  "deliveredDate": "2020-02",
+  "deliveredEstimated": true
  },
  "9-3514": {
   "maker": "日野",
-  "model": "KX525Z1"
+  "model": "KX525Z1",
+  "deliveredDate": "2020-02",
+  "deliveredEstimated": true
  },
  "9-3515": {
   "maker": "日野",
-  "model": "KX525Z1"
+  "model": "KX525Z1",
+  "deliveredDate": "2020-03",
+  "deliveredEstimated": true
  },
  "9-3516": {
   "maker": "日野",
-  "model": "KX525Z1"
+  "model": "KX525Z1",
+  "deliveredDate": "2020-03",
+  "deliveredEstimated": true
  },
  "9-3517": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "9-3518": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "9-3519": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "9-3520": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "9-3521": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "9-3522": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "9-3523": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "9-3524": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "9-3525": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "9-3526": {
   "maker": "日野",
-  "model": "2SG-HL2ANBP"
+  "model": "2SG-HL2ANBP",
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "9-3527": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2019-11",
+  "deliveredEstimated": true
  },
  "9-3528": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2019-11",
+  "deliveredEstimated": true
  },
  "9-3529": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2019-11",
+  "deliveredEstimated": true
  },
  "9-3530": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2019-11",
+  "deliveredEstimated": true
  },
  "9-3531": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2019-11",
+  "deliveredEstimated": true
  },
  "9-3532": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2019-11",
+  "deliveredEstimated": true
  },
  "9-3533": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2019-11",
+  "deliveredEstimated": true
  },
  "9-3534": {
   "maker": "日野",
-  "model": "2DG-HX9JLCE"
+  "model": "2DG-HX9JLCE",
+  "deliveredDate": "2019-11",
+  "deliveredEstimated": true
  },
  "9-3985": {
   "maker": "日野",
-  "model": "BDG-HX6JLAE"
+  "model": "BDG-HX6JLAE",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  },
  "9-3986": {
   "maker": "日野",
-  "model": "BDG-HX6JLAE"
+  "model": "BDG-HX6JLAE",
+  "deliveredDate": "2009-10",
+  "deliveredEstimated": true
  }
 }

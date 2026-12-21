@@ -3,1404 +3,1845 @@
   "depot": "塩浜",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
-  "year": 2021
+  "year": 2021,
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "1A649": {
   "depot": "塩浜",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
-  "year": 2021
+  "year": 2021,
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "1A671": {
   "depot": "塩浜",
   "maker": "いすゞ",
   "model": "2RG-LV290Q3",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-07",
+  "deliveredEstimated": true
  },
  "1A672": {
   "depot": "塩浜",
   "maker": "いすゞ",
   "model": "2RG-LV290Q3",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-07",
+  "deliveredEstimated": true
  },
  "1A673": {
   "depot": "塩浜",
   "maker": "いすゞ",
   "model": "2RG-LV290Q3",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-07",
+  "deliveredEstimated": true
  },
  "1A674": {
   "depot": "塩浜",
   "maker": "いすゞ",
   "model": "2RG-LV290Q3",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-07",
+  "deliveredEstimated": true
  },
  "1A675": {
   "depot": "塩浜",
   "maker": "いすゞ",
   "model": "2RG-LV290Q3",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2023-07",
+  "deliveredEstimated": true
  },
  "1H422": {
   "depot": "浜川崎",
   "maker": "いすゞ",
   "model": "PDG-LR234J2",
-  "year": 2010
+  "year": 2010,
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "1H423": {
   "depot": "浜川崎",
   "maker": "いすゞ",
   "model": "PDG-LR234J2",
-  "year": 2010
+  "year": 2010,
+  "deliveredDate": "2010-10",
+  "deliveredEstimated": true
  },
  "1H427": {
   "depot": "浜川崎",
   "maker": "いすゞ",
   "model": "PDG-LR234J2",
-  "year": 2011
+  "year": 2011,
+  "deliveredDate": "2011-02",
+  "deliveredEstimated": true
  },
  "1S392": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2009
+  "year": 2009,
+  "deliveredDate": "2009-11",
+  "deliveredEstimated": true
  },
  "1S416": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "PKG-LV234L2",
-  "year": 2010
+  "year": 2010,
+  "deliveredDate": "2010-03",
+  "deliveredEstimated": true
  },
  "1S418": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "PKG-LV234L2",
-  "year": 2010
+  "year": 2010,
+  "deliveredDate": "2010-03",
+  "deliveredEstimated": true
  },
  "1S419": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "PKG-LV234L2",
-  "year": 2010
+  "year": 2010,
+  "deliveredDate": "2010-03",
+  "deliveredEstimated": true
  },
  "1S435": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "LKG-LV234L3",
-  "year": 2011
+  "year": 2011,
+  "deliveredDate": "2011-10",
+  "deliveredEstimated": true
  },
  "1S461": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QKG-LV234L3",
-  "year": 2012
+  "year": 2012,
+  "deliveredDate": "2012-11",
+  "deliveredEstimated": true
  },
  "1S462": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QKG-LV234L3",
-  "year": 2012
+  "year": 2012,
+  "deliveredDate": "2012-11",
+  "deliveredEstimated": true
  },
  "1S482": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QKG-LV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-05",
+  "deliveredEstimated": true
  },
  "1S483": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-05",
+  "deliveredEstimated": true
  },
  "1S484": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-05",
+  "deliveredEstimated": true
  },
  "1S485": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-05",
+  "deliveredEstimated": true
  },
  "1S486": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QKG-LV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-05",
+  "deliveredEstimated": true
  },
  "1S487": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QKG-LV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-05",
+  "deliveredEstimated": true
  },
  "1S523": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QKG-LV234L3",
-  "year": 2015
+  "year": 2015,
+  "deliveredDate": "2015-10",
+  "deliveredEstimated": true
  },
  "1S525": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QKG-LV234L3",
-  "year": 2015
+  "year": 2015,
+  "deliveredDate": "2015-10",
+  "deliveredEstimated": true
  },
  "1S542": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-04",
+  "deliveredEstimated": true
  },
  "1S545": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-04",
+  "deliveredEstimated": true
  },
  "1S549": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-04",
+  "deliveredEstimated": true
  },
  "1S550": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-04",
+  "deliveredEstimated": true
  },
  "1S571": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-04"
  },
  "1S572": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-04"
  },
  "1S573": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-05",
+  "deliveredEstimated": true
  },
  "1S578": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-05",
+  "deliveredEstimated": true
  },
  "1S602": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-02",
+  "deliveredEstimated": true
  },
  "1S603": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-02",
+  "deliveredEstimated": true
  },
  "1S604": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-02",
+  "deliveredEstimated": true
  },
  "1S605": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-02",
+  "deliveredEstimated": true
  },
  "1S606": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-02",
+  "deliveredEstimated": true
  },
  "1S607": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-02",
+  "deliveredEstimated": true
  },
  "1S608": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-02",
+  "deliveredEstimated": true
  },
  "1S609": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-02",
+  "deliveredEstimated": true
  },
  "1S610": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-02",
+  "deliveredEstimated": true
  },
  "1S631": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N3",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2020-02",
+  "deliveredEstimated": true
  },
  "1S632": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N3",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2020-02",
+  "deliveredEstimated": true
  },
  "1S633": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N3",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2020-02",
+  "deliveredEstimated": true
  },
  "1S634": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N3",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2020-02",
+  "deliveredEstimated": true
  },
  "1S635": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N3",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2020-02",
+  "deliveredEstimated": true
  },
  "1S636": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N3",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2020-02",
+  "deliveredEstimated": true
  },
  "1S637": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N3",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2020-02",
+  "deliveredEstimated": true
  },
  "1S638": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2DG-LV290N3",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2020-02",
+  "deliveredEstimated": true
  },
  "1S657": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N3",
-  "year": 2022
+  "year": 2022,
+  "deliveredDate": "2022-12",
+  "deliveredEstimated": true
  },
  "1S658": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N3",
-  "year": 2022
+  "year": 2022,
+  "deliveredDate": "2022-12",
+  "deliveredEstimated": true
  },
  "1S659": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N3",
-  "year": 2022
+  "year": 2022,
+  "deliveredDate": "2022-12",
+  "deliveredEstimated": true
  },
  "1S668": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N3",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-06",
+  "deliveredEstimated": true
  },
  "1S669": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N3",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-06",
+  "deliveredEstimated": true
  },
  "1S670": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N3",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-06",
+  "deliveredEstimated": true
  },
  "1S682": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2023-10"
  },
  "1S683": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2023-10"
  },
  "1S684": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2023-10"
  },
  "1S685": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-02"
  },
  "1S686": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-02"
  },
  "1S687": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-02"
  },
  "1S697": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-01",
+  "deliveredEstimated": true
  },
  "1S698": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-01",
+  "deliveredEstimated": true
  },
  "1S699": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-01",
+  "deliveredEstimated": true
  },
  "1S705": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09",
+  "deliveredEstimated": true
  },
  "1S708": {
   "depot": "神明町",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "1T474": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-01",
+  "deliveredEstimated": true
  },
  "1T475": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-01",
+  "deliveredEstimated": true
  },
  "1T495": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2014-02",
+  "deliveredEstimated": true
  },
  "1T496": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2014-02",
+  "deliveredEstimated": true
  },
  "1T497": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2014-02",
+  "deliveredEstimated": true
  },
  "1T498": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2014-02",
+  "deliveredEstimated": true
  },
  "1T509": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2014-11",
+  "deliveredEstimated": true
  },
  "1T532": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2015
+  "year": 2015,
+  "deliveredDate": "2015-09",
+  "deliveredEstimated": true
  },
  "1T533": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2015
+  "year": 2015,
+  "deliveredDate": "2015-09",
+  "deliveredEstimated": true
  },
  "1T534": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2015
+  "year": 2015,
+  "deliveredDate": "2015-09",
+  "deliveredEstimated": true
  },
  "1T535": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
-  "year": 2015
+  "year": 2015,
+  "deliveredDate": "2015-09",
+  "deliveredEstimated": true
  },
  "1T559": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "1T560": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "1T561": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "1T562": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-11",
+  "deliveredEstimated": true
  },
  "1T564": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2017-02",
+  "deliveredEstimated": true
  },
  "1T589": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-11",
+  "deliveredEstimated": true
  },
  "1T593": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "year": 2018
+  "year": 2018,
+  "deliveredDate": "2018-02",
+  "deliveredEstimated": true
  },
  "1T619": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-09",
+  "deliveredEstimated": true
  },
  "1T625": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2019-10",
+  "deliveredEstimated": true
  },
  "1T647": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
-  "year": 2021
+  "year": 2021,
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "1T651": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
-  "year": 2021
+  "year": 2021,
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "1T665": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2RG-LV290N3",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-06",
+  "deliveredEstimated": true
  },
  "1T666": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2RG-LV290N3",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-06",
+  "deliveredEstimated": true
  },
  "1T667": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2RG-LV290N3",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-06",
+  "deliveredEstimated": true
  },
  "1T688": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-11"
  },
  "1T689": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-11"
  },
  "1T690": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-11"
  },
  "1T691": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-11"
  },
  "1T692": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-11"
  },
  "1T715": {
   "depot": "鶴見",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12",
+  "deliveredEstimated": true
  },
  "2001": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "KX525Z1",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2022-12",
+  "deliveredEstimated": true
  },
  "2002": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "KX525Z1",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2022-12",
+  "deliveredEstimated": true
  },
  "2003": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "KX525Z1",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2022-12",
+  "deliveredEstimated": true
  },
  "2004": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "KX525Z1",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-01",
+  "deliveredEstimated": true
  },
  "2005": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "KX525Z1",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-01",
+  "deliveredEstimated": true
  },
  "2006": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "KX525Z1",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-02"
  },
  "2007": {
   "depot": "塩浜",
   "maker": "いすゞ",
   "model": "LX525Z1",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-02"
  },
  "2008": {
   "depot": "塩浜",
   "maker": "いすゞ",
   "model": "LX525Z1",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-02"
  },
  "2009": {
   "depot": "塩浜",
   "maker": "いすゞ",
   "model": "LX525Z1",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-03",
+  "deliveredEstimated": true
  },
  "2010": {
   "depot": "塩浜",
   "maker": "いすゞ",
   "model": "LX525Z1",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-03",
+  "deliveredEstimated": true
  },
  "2A424": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "PKG-KV234L2",
-  "year": 2010
+  "year": 2010,
+  "deliveredDate": "2010-11",
+  "deliveredEstimated": true
  },
  "2A425": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "PKG-KV234L2",
-  "year": 2010
+  "year": 2010,
+  "deliveredDate": "2010-11",
+  "deliveredEstimated": true
  },
  "2A441": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "LKG-KV234L3",
-  "year": 2011
+  "year": 2011,
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "2A444": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "LKG-KV234L3",
-  "year": 2011
+  "year": 2011,
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "2A445": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "LKG-KV234L3",
-  "year": 2011
+  "year": 2011,
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "2A465": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QDG-KV234L3",
-  "year": 2012
+  "year": 2012,
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  },
  "2A467": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QDG-KV234L3",
-  "year": 2012
+  "year": 2012,
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  },
  "2A468": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QDG-KV234L3",
-  "year": 2012
+  "year": 2012,
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  },
  "2A477": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QKG-KV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-02",
+  "deliveredEstimated": true
  },
  "2A478": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QKG-KV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-02",
+  "deliveredEstimated": true
  },
  "2A488": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QKG-KV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-03",
+  "deliveredEstimated": true
  },
  "2A489": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QKG-KV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-03",
+  "deliveredEstimated": true
  },
  "2A490": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QKG-KV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-03",
+  "deliveredEstimated": true
  },
  "2A491": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QKG-KV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-03",
+  "deliveredEstimated": true
  },
  "2A504": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QKG-KV234L3",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2014-10",
+  "deliveredEstimated": true
  },
  "2A505": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QKG-KV234L3",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2014-10",
+  "deliveredEstimated": true
  },
  "2A506": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QKG-KV234L3",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2014-10",
+  "deliveredEstimated": true
  },
  "2A507": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QKG-KV234L3",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2014-10",
+  "deliveredEstimated": true
  },
  "2A508": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QKG-KV234L3",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2014-10",
+  "deliveredEstimated": true
  },
  "2A526": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QKG-KV234L3",
-  "year": 2015
+  "year": 2015,
+  "deliveredDate": "2015-10",
+  "deliveredEstimated": true
  },
  "2A552": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QPG-KV290Q1",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "2A553": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QPG-KV290Q1",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "2A555": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QSG-HL2ASAP",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "2A558": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "QSG-HL2ASAP",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-09",
+  "deliveredEstimated": true
  },
  "2A579": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2SG-HL2ASBP",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "2A580": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2SG-HL2ASBP",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "2A581": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2SG-HL2ASBP",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "2A582": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2SG-HL2ASBP",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "2A583": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2SG-HL2ASBP",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "2A584": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2SG-HL2ASBP",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "2A585": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2SG-HL2ASBP",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "2A586": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2SG-HL2ASBP",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "2A587": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2SG-HL2ASBP",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-09",
+  "deliveredEstimated": true
  },
  "2A611": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2PG-KV290Q2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "2A612": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2PG-KV290Q2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "2A613": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2PG-KV290Q2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "2A614": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2PG-KV290Q2",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2018-11",
+  "deliveredEstimated": true
  },
  "2A615": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2SG-HL2ASBP",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-04",
+  "deliveredEstimated": true
  },
  "2A616": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2SG-HL2ASBP",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-04",
+  "deliveredEstimated": true
  },
  "2A617": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2SG-HL2ASBP",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-04",
+  "deliveredEstimated": true
  },
  "2A618": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2SG-HL2ASBP",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-04",
+  "deliveredEstimated": true
  },
  "2A639": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2PG-KV290Q3",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "2A640": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2PG-KV290Q3",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "2A641": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2PG-KV290Q3",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "2A642": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2PG-KV290Q3",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "2A643": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2PG-KV290Q3",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "2A644": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2PG-KV290Q3",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "2A645": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2PG-KV290Q3",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2019-12",
+  "deliveredEstimated": true
  },
  "2A660": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2RG-KV290Q3",
-  "year": 2022
+  "year": 2022,
+  "deliveredDate": "2022-12",
+  "deliveredEstimated": true
  },
  "2A661": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2RG-KV290Q3",
-  "year": 2022
+  "year": 2022,
+  "deliveredDate": "2022-12",
+  "deliveredEstimated": true
  },
  "2A662": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2RG-KV290Q3",
-  "year": 2022
+  "year": 2022,
+  "deliveredDate": "2022-12",
+  "deliveredEstimated": true
  },
  "2A663": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2RG-KV290Q3",
-  "year": 2022
+  "year": 2022,
+  "deliveredDate": "2022-12",
+  "deliveredEstimated": true
  },
  "2A700": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2RG-KV290Q4",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-02",
+  "deliveredEstimated": true
  },
  "2A701": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2RG-KV290Q4",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-02",
+  "deliveredEstimated": true
  },
  "2A702": {
   "depot": "塩浜",
   "maker": "日野",
   "model": "2RG-KV290Q4",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-02",
+  "deliveredEstimated": true
  },
  "3H410": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "PKG-MP35UK",
-  "year": 2010
+  "year": 2010,
+  "deliveredDate": "2010-05",
+  "deliveredEstimated": true
  },
  "3H411": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "PKG-MP35UK",
-  "year": 2010
+  "year": 2010,
+  "deliveredDate": "2010-05",
+  "deliveredEstimated": true
  },
  "3H414": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "PKG-MP35UK",
-  "year": 2010
+  "year": 2010,
+  "deliveredDate": "2010-05",
+  "deliveredEstimated": true
  },
  "3H430": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "LKG-MP37FK",
-  "year": 2011
+  "year": 2011,
+  "deliveredDate": "2011-11",
+  "deliveredEstimated": true
  },
  "3H432": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "LKG-MP37FK",
-  "year": 2011
+  "year": 2011,
+  "deliveredDate": "2011-11",
+  "deliveredEstimated": true
  },
  "3H452": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP37FK",
-  "year": 2012
+  "year": 2012,
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "3H453": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP37FK",
-  "year": 2012
+  "year": 2012,
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "3H454": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP37FK",
-  "year": 2012
+  "year": 2012,
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "3H456": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP37FK",
-  "year": 2012
+  "year": 2012,
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "3H460": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP37FK",
-  "year": 2012
+  "year": 2012,
+  "deliveredDate": "2012-09",
+  "deliveredEstimated": true
  },
  "3H479": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP37FKF",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-03",
+  "deliveredEstimated": true
  },
  "3H480": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP37FKF",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-03",
+  "deliveredEstimated": true
  },
  "3H481": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP37FKF",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2013-03",
+  "deliveredEstimated": true
  },
  "3H499": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP38FK",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2015-01",
+  "deliveredEstimated": true
  },
  "3H501": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP38FK",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2015-01",
+  "deliveredEstimated": true
  },
  "3H502": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP38FK",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2015-01",
+  "deliveredEstimated": true
  },
  "3H503": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP38FK",
-  "year": 2014
+  "year": 2014,
+  "deliveredDate": "2015-01",
+  "deliveredEstimated": true
  },
  "3H516": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP38FK",
-  "year": 2015
+  "year": 2015,
+  "deliveredDate": "2016-02",
+  "deliveredEstimated": true
  },
  "3H517": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP38FK",
-  "year": 2015
+  "year": 2015,
+  "deliveredDate": "2016-02",
+  "deliveredEstimated": true
  },
  "3H518": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP38FK",
-  "year": 2015
+  "year": 2015,
+  "deliveredDate": "2016-02",
+  "deliveredEstimated": true
  },
  "3H541": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "QKG-MP38FK",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-03",
+  "deliveredEstimated": true
  },
  "3H566": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2016
+  "year": 2016,
+  "deliveredDate": "2016-12",
+  "deliveredEstimated": true
  },
  "3H567": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-03",
+  "deliveredEstimated": true
  },
  "3H568": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-03",
+  "deliveredEstimated": true
  },
  "3H569": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-03",
+  "deliveredEstimated": true
  },
  "3H570": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2017
+  "year": 2017,
+  "deliveredDate": "2017-03",
+  "deliveredEstimated": true
  },
  "3H596": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2018
+  "year": 2018,
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "3H597": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2018
+  "year": 2018,
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "3H598": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2018
+  "year": 2018,
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "3H599": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2018
+  "year": 2018,
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "3H600": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2018
+  "year": 2018,
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "3H601": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2018
+  "year": 2018,
+  "deliveredDate": "2018-09",
+  "deliveredEstimated": true
  },
  "3H626": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2019-11",
+  "deliveredEstimated": true
  },
  "3H627": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2019-11",
+  "deliveredEstimated": true
  },
  "3H628": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FKF",
-  "year": 2019
+  "year": 2019,
+  "deliveredDate": "2019-11",
+  "deliveredEstimated": true
  },
  "3H629": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FMF",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2019-11",
+  "deliveredEstimated": true
  },
  "3H630": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FMF",
-  "year": 2020
+  "year": 2020,
+  "deliveredDate": "2019-11",
+  "deliveredEstimated": true
  },
  "3H653": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
-  "year": 2021
+  "year": 2021,
+  "deliveredDate": "2022-10",
+  "deliveredEstimated": true
  },
  "3H654": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
-  "year": 2021
+  "year": 2021,
+  "deliveredDate": "2022-10",
+  "deliveredEstimated": true
  },
  "3H655": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
-  "year": 2021
+  "year": 2021,
+  "deliveredDate": "2022-10",
+  "deliveredEstimated": true
  },
  "3H656": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
-  "year": 2022
+  "year": 2022,
+  "deliveredDate": "2022-10",
+  "deliveredEstimated": true
  },
  "3H676": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FM",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2023-09",
+  "deliveredEstimated": true
  },
  "3H677": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FM",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2023-09",
+  "deliveredEstimated": true
  },
  "3H678": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FM",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2023-09",
+  "deliveredEstimated": true
  },
  "3H679": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FM",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2023-09",
+  "deliveredEstimated": true
  },
  "3H680": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FM",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-09",
+  "deliveredEstimated": true
  },
  "3H681": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FM",
-  "year": 2023
+  "year": 2023,
+  "deliveredDate": "2023-09",
+  "deliveredEstimated": true
  },
  "3H693": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FM",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-11",
+  "deliveredEstimated": true
  },
  "3H694": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FM",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2024-11",
+  "deliveredEstimated": true
  },
  "3H695": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FM",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-11",
+  "deliveredEstimated": true
  },
  "3H696": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FM",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2024-11",
+  "deliveredEstimated": true
  },
  "3H716": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2WG-MP38FM",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-06",
+  "deliveredEstimated": true
  },
  "3H717": {
   "depot": "浜川崎",
   "maker": "三菱ふそう",
   "model": "2WG-MP38FM",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-06",
+  "deliveredEstimated": true
  },
  "5A004": {
   "depot": "塩浜",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-03"
  },
  "5A005": {
   "depot": "塩浜",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-03"
  },
  "5A006": {
   "depot": "塩浜",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-03"
  },
  "5A007": {
   "depot": "塩浜",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-03"
  },
  "5A015": {
   "depot": "塩浜",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-06",
+  "deliveredEstimated": true
  },
  "5A016": {
   "depot": "塩浜",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-06",
+  "deliveredEstimated": true
  },
  "5A017": {
   "depot": "塩浜",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-06",
+  "deliveredEstimated": true
  },
  "5H001": {
   "depot": "浜川崎",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-03"
  },
  "5S002": {
   "depot": "神明町",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-03"
  },
  "5S003": {
   "depot": "神明町",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-03",
+  "deliveredEstimated": true
  },
  "5T008": {
   "depot": "鶴見",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-02"
  },
  "5T009": {
   "depot": "鶴見",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-02"
  },
  "5T010": {
   "depot": "鶴見",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-02"
  },
  "5T011": {
   "depot": "鶴見",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-02"
  },
  "5T018": {
   "depot": "鶴見",
   "maker": "BYD",
   "model": "B10A01",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-06",
+  "deliveredEstimated": true
  },
  "2T439": {
   "depot": "鶴見",
   "maker": "日野",
   "model": "LKG-KV234L3",
-  "year": 2011
+  "year": 2011,
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "2T440": {
   "depot": "鶴見",
   "maker": "日野",
   "model": "LKG-KV234L3",
-  "year": 2011
+  "year": 2011,
+  "deliveredDate": "2011-09",
+  "deliveredEstimated": true
  },
  "2T471": {
   "depot": "鶴見",
   "maker": "日野",
   "model": "QKG-KV234L3",
-  "year": 2013
+  "year": 2013,
+  "deliveredDate": "2012-12",
+  "deliveredEstimated": true
  }
 }
