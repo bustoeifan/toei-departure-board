@@ -3659,7 +3659,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "S",
-  "year": 2019
+  "year": 2019,
+  "wrap": "かね貞"
  },
  "E481": {
   "depot": "江戸川",
@@ -4090,8 +4091,7 @@
   "maker": "トヨタ",
   "model": "ZBC-MUM1NAE",
   "symbol": "S",
-  "year": 2020,
-  "wrap": "岩谷産業"
+  "year": 2020
  },
  "F145": {
   "depot": "深川",
@@ -5060,7 +5060,8 @@
   "maker": "いすゞ",
   "model": "2PG-LV290N3",
   "symbol": "S",
-  "year": 2020
+  "year": 2020,
+  "wrap": "月島ホールディングス"
  },
  "F657": {
   "depot": "江戸川",
@@ -5260,8 +5261,7 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2021,
-  "wrap": "東京AMHクリニック銀座"
+  "year": 2021
  },
  "G701": {
   "depot": "深川",
@@ -5275,15 +5275,15 @@
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2021,
-  "wrap": "リブふわ"
+  "year": 2021
  },
  "G703": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2021
+  "year": 2021,
+  "wrap": "リブふわ"
  },
  "G704": {
   "depot": "深川",
