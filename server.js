@@ -350,7 +350,7 @@ const OPERATORS = {
     ],
     vehicleDisplay(rawId) {
       const hit = kawasakiByDigits.get(String(rawId).replace(/^0+/, '') || String(rawId)) || kawasakiByDigits.get(String(rawId));
-      if (hit) return { displayId: hit.number, info: enrichFleetInfo(hit.info) };
+      if (hit) return { displayId: hit.number, info: withPhoto('kawasaki', hit.number, enrichFleetInfo(hit.info)) };
       return { displayId: rawId, info: null };
     },
     loading: null,
@@ -381,10 +381,10 @@ const OPERATORS = {
     ],
     vehicleDisplay(rawId) {
       const raw = String(rawId);
-      if (FLEET_RINKO[raw]) return { displayId: raw, info: enrichFleetInfo(FLEET_RINKO[raw]) };
+      if (FLEET_RINKO[raw]) return { displayId: raw, info: withPhoto('rinko', raw, enrichFleetInfo(FLEET_RINKO[raw])) };
       const serial = raw.padStart(3, '0').slice(-3);
       const hit = rinkoBySerial.get(serial);
-      if (hit) return { displayId: hit.number, info: enrichFleetInfo(hit.info) };
+      if (hit) return { displayId: hit.number, info: withPhoto('rinko', hit.number, enrichFleetInfo(hit.info)) };
       return { displayId: rawId, info: null };
     },
     loading: null,
@@ -1511,7 +1511,7 @@ const server = http.createServer(async (req, res) => {
               const run = running.get(serial) || running.get(serial.replace(/^0+/, '')) || running.get(serial.padStart(4, '0')) || null;
               return {
                 id,
-                info: enrichFleetInfo(fleet[id]),
+                info: withPhoto(opId, id, enrichFleetInfo(fleet[id])),
                 running: run
                   ? { route: run.route, routeColor: run.routeColor, routeTextColor: run.routeTextColor, headsign: run.headsign, state: run.state, atStopName: run.atStopName, nextStopName: run.nextStopName }
                   : null,

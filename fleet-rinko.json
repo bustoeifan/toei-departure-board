@@ -1843,5 +1843,42 @@
   "year": 2013,
   "deliveredDate": "2012-12",
   "deliveredEstimated": true
+ },
+ "1S437": {
+  "depot": "神明町",
+  "maker": "いすゞ",
+  "model": "LKG-LV234L3",
+  "year": 2012,
+  "note": "教習車"
+ },
+ "2A446": {
+  "depot": "塩浜",
+  "maker": "日野",
+  "model": "LKG-KV234L3",
+  "year": 2012
+ },
+ "3H431": {
+  "depot": "浜川崎",
+  "maker": "三菱ふそう",
+  "model": "LKG-MP37FK",
+  "year": 2011
+ },
+ "3H459": {
+  "depot": "浜川崎",
+  "maker": "三菱ふそう",
+  "model": "QKG-MP37FK",
+  "year": 2013
+ },
+ "1S393": {
+  "depot": "神明町",
+  "maker": "いすゞ",
+  "model": "PKG-LV234L2",
+  "year": 2009
+ },
+ "1S415": {
+  "depot": "神明町",
+  "maker": "いすゞ",
+  "model": "PKG-LV234L2",
+  "year": 2010
  }
 }
