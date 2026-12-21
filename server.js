@@ -1153,8 +1153,11 @@ function runningInfoOf(vehicleId, op = OPERATORS.toei) {
         if (v.status === 1) atStopName = name; else nextStopName = name;
       }
     }
+    const rawDelay = rawDelayMin(op, tripId, baseMsOf(serviceDateJst()));
     return {
       tripId,
+      delayMin: rawDelay !== null && Math.round(rawDelay) >= 2 ? Math.round(rawDelay) : null,
+      delayActual: typeof op.rt.delaysByTrip.get(tripId) === 'number',
       route: route ? route.shortName : null,
       routeColor: route ? route.color : null,
       routeTextColor: route ? route.textColor : null,
@@ -1171,16 +1174,16 @@ function runningInfoOf(vehicleId, op = OPERATORS.toei) {
 }
 
 // 運行中車両の索引（vehicleId -> runningInfo）。車両運用ビュー用にRT更新ごとに作る。
-let runningIndexCache = { rtUpdatedAt: null, map: new Map() };
-function runningIndex() {
+let toeiRunningInfoCache = { rtUpdatedAt: null, map: new Map() };
+function toeiRunningInfoIndex() {
   const rtKey = rt.updatedAt ? rt.updatedAt.getTime() : null;
-  if (runningIndexCache.rtUpdatedAt === rtKey && rtKey !== null) return runningIndexCache.map;
+  if (toeiRunningInfoCache.rtUpdatedAt === rtKey && rtKey !== null) return toeiRunningInfoCache.map;
   const map = new Map();
   for (const v of rt.vehiclesByTrip.values()) {
     if (v.vehicleId && !map.has(v.vehicleId)) map.set(v.vehicleId, null);
   }
   for (const vehicleId of map.keys()) map.set(vehicleId, runningInfoOf(vehicleId));
-  runningIndexCache = { rtUpdatedAt: rtKey, map };
+  toeiRunningInfoCache = { rtUpdatedAt: rtKey, map };
   return map;
 }
 
@@ -1525,6 +1528,8 @@ const server = http.createServer(async (req, res) => {
           nextStopName: run ? run.nextStopName : null,
           lat: typeof v.lat === 'number' ? v.lat : null,
           lon: typeof v.lon === 'number' ? v.lon : null,
+          delayMin: (() => { const d = rawDelayMin(op, tripId, baseMsOf(serviceDateJst())); return d !== null && Math.round(d) >= 2 ? Math.round(d) : null; })(),
+          delayActual: typeof op.rt.delaysByTrip.get(tripId) === 'number',
         });
       }
       vehicles.sort((a, b) => a.vehicleId.localeCompare(b.vehicleId));
@@ -1922,7 +1927,8 @@ const server = http.createServer(async (req, res) => {
           vehicleId: disp.displayId, vehicleInfo: disp.info,
           headsign: trip.headsign, state: run ? run.state : (v.status === 1 ? 'stopped' : 'moving'),
           atStopName: run ? run.atStopName : null, nextStopName: run ? run.nextStopName : null,
-          delayMin: (() => { const d = op.rt.delaysByTrip.get(tripId); return (typeof d === 'number' && d / 60 >= -15 && d / 60 <= 90) ? Math.round(d / 60) : null; })(),
+          delayMin: (() => { const d = rawDelayMin(op, tripId, baseMsOf(serviceDateJst())); return d !== null && Math.round(d) >= 2 ? Math.round(d) : null; })(),
+          delayActual: typeof op.rt.delaysByTrip.get(tripId) === 'number',
         };
       });
       list.sort((a, b) => String(a.headsign).localeCompare(String(b.headsign), 'ja') || a.vehicleId.localeCompare(b.vehicleId));
@@ -2088,7 +2094,7 @@ const server = http.createServer(async (req, res) => {
         });
         return;
       }
-      const running = runningIndex();
+      const running = toeiRunningInfoIndex();
       const cats = {
         eruhai: (info) => (info.model || '').includes('QQG-'),
         scania: (info) => (info.model || '').includes('NB4X2'),
@@ -2141,7 +2147,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === '/api/fleet') {
       const depotParam = (url.searchParams.get('depot') || '').replace(/(営業所|支所)$/, '');
-      const running = runningIndex();
+      const running = toeiRunningInfoIndex();
       if (!depotParam) {
         const byDepot = new Map();
         for (const [id, info] of Object.entries(FLEET)) {

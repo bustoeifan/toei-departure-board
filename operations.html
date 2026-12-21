@@ -91,7 +91,7 @@ async function loadTable(route){ if(window.RouteHistory)window.RouteHistory.add(
       return `<tr><td><a href="/vehicle.html?op=${currentOp}&id=${encodeURIComponent(v.vehicleId)}"><strong>${esc(label)}</strong></a>${badges?`<br>${badges}`:''}</td>
         <td>${esc(info.model||'')}<br>${esc(info.depot||'')}${info.depot&&!/営業所|研修所|本社|車庫/.test(info.depot)?'営業所':''}</td>
         <td>${esc(v.headsign||'')}ゆき${v.headsignEn?`<span class="hs-en">${esc(v.headsignEn)}</span>`:''}</td>
-        <td>${where}${typeof v.delayMin==='number'&&v.delayMin>=1?`<br>約${v.delayMin}分遅れ`:''}</td></tr>`;
+        <td>${where}${typeof v.delayMin==='number'&&v.delayMin>=2?`<br><strong style="color:#dc2626">約${v.delayMin}分遅れ${v.delayActual?'':'（推定）'}</strong>`:''}</td></tr>`;
     }).join('');
     box.innerHTML=`<button type="button" id="favBtn" style="font:inherit;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#111;border-radius:999px;padding:6px 14px">${window.FavRoutes&&window.FavRoutes.has(currentOp,d.route)?'★ お気に入り登録済み':'☆ お気に入り登録'}</button>${d.congestion?`<p class="lead">混雑目安：<strong>${esc(d.congestion.level)}</strong>（${esc(d.congestion.note)}）※遅延・団子運転からの推定です</p>`:''}<h3 class="pos-page-title"><span class="route-chip" style="background:${esc(d.routeColor||'#ffb000')};color:${esc(d.routeTextColor||'#000')}">${esc(d.route)}</span> 運用表（運行中 ${(d.vehicles||[]).length}台）</h3>
       ${(d.vehicles||[]).length?`<table class="ops-table"><thead><tr><th>車番</th><th>型式・所属</th><th>行き先</th><th>現在位置</th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="lead">現在、運行中の車両は確認できません。</p>'}

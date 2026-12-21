@@ -168,7 +168,8 @@ async function searchVehicle(id, push) {
       const posLink = run.route
         ? `　<a href="/positions.html?${currentOp!=='toei'?`op=${currentOp}&`:''}route=${encodeURIComponent(run.route)}">この系統のバス位置情報を見る</a>`
         : '';
-      running = `<div class="veh-running">${chip}<strong>運行中</strong>　${dest}${esc(runningText(run))}${posLink}</div>`;
+      const delay = run.delayMin ? `　<strong style="color:#dc2626">約${run.delayMin}分遅れ${run.delayActual ? '' : '（推定）'}</strong>` : '';
+      running = `<div class="veh-running">${chip}<strong>運行中</strong>　${dest}${esc(runningText(run))}${delay}${posLink}</div>`;
     } else {
       running = '<div class="veh-not-running">現在、運行中の便では確認できません（車庫にいるか、回送・休車中の可能性があります）。</div>';
     }

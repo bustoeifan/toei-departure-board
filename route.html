@@ -309,7 +309,7 @@ function vehicleHtml(v) {
   const badges = vehBadges(v.vehicleInfo);
   const inner = `<span class="rm-bus-ico${wrapped ? ' is-wrapped' : ''}" title="${esc(icon.name)}${wrapped ? '（ラッピング車）' : ''}">${icon.svg}</span>`
     + `<span class="rm-veh-main"><span class="rm-veh-label">${esc(label)}${model}${badges}</span>`
-    + `<span class="rm-veh-state">${esc(v.headsign || '')}ゆき・${state}</span></span>`;
+    + `<span class="rm-veh-state">${esc(v.headsign || '')}ゆき・${state}${v.delayMin ? `・<strong style="color:#dc2626">約${v.delayMin}分遅れ${v.delayActual ? '' : '（推定）'}</strong>` : ''}</span></span>`;
   // 車両検索ページは都営のみ。横浜市営はリンクにしない
   return currentOp === 'toei'
     ? `<a class="rm-vehicle ${cls}" href="/vehicle.html?op=${currentOp}&id=${encodeURIComponent(v.vehicleId)}">${inner}</a>`
