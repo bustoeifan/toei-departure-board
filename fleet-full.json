@@ -655,7 +655,8 @@
   "maker": "いすゞ",
   "model": "QPG-LV234L3",
   "symbol": "R",
-  "year": 2015
+  "year": 2015,
+  "wrap": "新鎌ヶ谷クリニック"
  },
  "A663": {
   "depot": "深川",
@@ -917,7 +918,8 @@
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
   "symbol": "T",
-  "year": 2016
+  "year": 2016,
+  "wrap": "リブふわ"
  },
  "B730": {
   "depot": "青梅",
@@ -1187,7 +1189,8 @@
   "maker": "いすゞ",
   "model": "QDG-LV290N1",
   "symbol": "R",
-  "year": 2016
+  "year": 2016,
+  "wrap": "ヨドバシ"
  },
  "B770": {
   "depot": "臨海",
@@ -1436,7 +1439,8 @@
   "maker": "いすゞ",
   "model": "2DG-LV290N2",
   "symbol": "Y",
-  "year": 2017
+  "year": 2017,
+  "wrap": "リブふわ"
  },
  "C205": {
   "depot": "新宿",
@@ -2603,232 +2607,203 @@
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "P",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D902": {
   "depot": "巣鴨",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "P",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D903": {
   "depot": "巣鴨",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "P",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D904": {
   "depot": "巣鴨",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "P",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D905": {
   "depot": "巣鴨",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "P",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D906": {
   "depot": "千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "H",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D907": {
   "depot": "有明",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "J",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D908": {
   "depot": "深川",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "S",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D909": {
   "depot": "深川",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "S",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D910": {
   "depot": "深川",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "S",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D911": {
   "depot": "小滝橋",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "E",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D912": {
   "depot": "小滝橋",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "E",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D913": {
   "depot": "小滝橋",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "E",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D914": {
   "depot": "小滝橋",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "E",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D915": {
   "depot": "小滝橋",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "E",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D916": {
   "depot": "千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "H",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D917": {
   "depot": "千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "H",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D918": {
   "depot": "江戸川",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "V",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D919": {
   "depot": "江戸川",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "V",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D920": {
   "depot": "有明",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "J",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D921": {
   "depot": "有明",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "J",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D922": {
   "depot": "杉並",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "D",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D923": {
   "depot": "杉並",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "D",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D924": {
   "depot": "杉並",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "D",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D925": {
   "depot": "杉並",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "D",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D926": {
   "depot": "南千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "K",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D927": {
   "depot": "南千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "K",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D928": {
   "depot": "南千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "K",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "D929": {
   "depot": "南千住",
   "maker": "スカニア",
   "model": "2DG-NB4X2BVJ",
   "symbol": "K",
-  "year": 2018,
-  "wrap": "フルフラットバス"
+  "year": 2018
  },
  "E007": {
   "depot": "南千住",
