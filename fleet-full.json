@@ -7575,7 +7575,8 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
   "year": 2024,
-  "wrap": "運転士募集"
+  "wrap": "運転士募集",
+  "deliveredDate": "2025-01"
  },
  "L184": {
   "depot": "有明",
@@ -7583,7 +7584,8 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
   "year": 2024,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2025-01"
  },
  "L185": {
   "depot": "有明",
@@ -7591,7 +7593,8 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
   "year": 2024,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2025-02"
  },
  "L186": {
   "depot": "有明",
@@ -7599,7 +7602,8 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
   "year": 2024,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2025-02"
  },
  "L187": {
   "depot": "有明",
@@ -7607,49 +7611,56 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
   "year": 2024,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2025-02"
  },
  "L300": {
   "depot": "品川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "A",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-09"
  },
  "L301": {
   "depot": "品川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "A",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-09"
  },
  "L302": {
   "depot": "品川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "A",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-10"
  },
  "L303": {
   "depot": "品川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "A",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-10"
  },
  "L304": {
   "depot": "品川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "A",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-12"
  },
  "L305": {
   "depot": "品川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "A",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-12"
  },
  "L306": {
   "depot": "港南",
@@ -7657,7 +7668,8 @@
   "model": "2RG-LV290N4",
   "symbol": "Y",
   "year": 2024,
-  "wrap": "東京物流ビズ"
+  "wrap": "東京物流ビズ",
+  "deliveredDate": "2024-12"
  },
  "L307": {
   "depot": "港南",
@@ -7665,238 +7677,272 @@
   "model": "2RG-LV290N4",
   "symbol": "Y",
   "year": 2024,
-  "wrap": "銀座リプロ外科"
+  "wrap": "銀座リプロ外科",
+  "deliveredDate": "2024-12"
  },
  "L308": {
   "depot": "新宿",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "C",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-01"
  },
  "L309": {
   "depot": "新宿",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "C",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-01"
  },
  "L310": {
   "depot": "小滝橋",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "E",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-01"
  },
  "L311": {
   "depot": "小滝橋",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "E",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-01"
  },
  "L312": {
   "depot": "渋谷",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "B",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-10"
  },
  "L313": {
   "depot": "渋谷",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "B",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-11"
  },
  "L314": {
   "depot": "渋谷",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "B",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-11"
  },
  "L315": {
   "depot": "渋谷",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "B",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-02"
  },
  "L316": {
   "depot": "渋谷",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "B",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-02"
  },
  "L317": {
   "depot": "杉並",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "D",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-10"
  },
  "L318": {
   "depot": "杉並",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "D",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-10"
  },
  "L319": {
   "depot": "早稲田",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "T",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-10"
  },
  "L320": {
   "depot": "早稲田",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "T",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-10"
  },
  "L321": {
   "depot": "巣鴨",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "P",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-09"
  },
  "L322": {
   "depot": "巣鴨",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "P",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-09"
  },
  "L323": {
   "depot": "巣鴨",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "P",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-11"
  },
  "L324": {
   "depot": "巣鴨",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "P",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-11"
  },
  "L325": {
   "depot": "北",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "N",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-07"
  },
  "L326": {
   "depot": "北",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "N",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-07"
  },
  "L327": {
   "depot": "北",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "N",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-09"
  },
  "L328": {
   "depot": "北",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "N",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-09"
  },
  "L329": {
   "depot": "北",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "N",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-09"
  },
  "L330": {
   "depot": "練馬",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "F",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-11"
  },
  "L331": {
   "depot": "練馬",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "F",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-11"
  },
  "L332": {
   "depot": "練馬",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "F",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-01"
  },
  "L333": {
   "depot": "千住",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "H",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-09"
  },
  "L334": {
   "depot": "千住",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "H",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-10"
  },
  "L335": {
   "depot": "千住",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "H",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-10"
  },
  "L336": {
   "depot": "南千住",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "K",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-11"
  },
  "L337": {
   "depot": "南千住",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "K",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-11"
  },
  "L338": {
   "depot": "南千住",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "K",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-01"
  },
  "L339": {
   "depot": "青戸",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "Z",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-08"
  },
  "L340": {
   "depot": "青戸",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "Z",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-08"
  },
  "L343": {
   "depot": "江東",
@@ -7904,182 +7950,208 @@
   "model": "2RG-LV290N4",
   "symbol": "L",
   "year": 2024,
-  "wrap": "すしざんまい"
+  "wrap": "すしざんまい",
+  "deliveredDate": "2024-08"
  },
  "L344": {
   "depot": "江東",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "L",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-08"
  },
  "L345": {
   "depot": "江東",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "L",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-09"
  },
  "L346": {
   "depot": "江東",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "L",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-09"
  },
  "L347": {
   "depot": "江東",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "L",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-12"
  },
  "L348": {
   "depot": "江東",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "L",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-12"
  },
  "L350": {
   "depot": "江東",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "L",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-10"
  },
  "L351": {
   "depot": "江東",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "L",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-10"
  },
  "L352": {
   "depot": "臨海",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "R",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-01"
  },
  "L353": {
   "depot": "臨海",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "R",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-01"
  },
  "L354": {
   "depot": "臨海",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "R",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-01"
  },
  "L355": {
   "depot": "深川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "S",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-10"
  },
  "L356": {
   "depot": "深川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "S",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-10"
  },
  "L357": {
   "depot": "深川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "S",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-11"
  },
  "L358": {
   "depot": "深川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "S",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-11"
  },
  "L359": {
   "depot": "深川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "S",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-01"
  },
  "L360": {
   "depot": "深川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "S",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-01"
  },
  "L361": {
   "depot": "江戸川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "V",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-08"
  },
  "L362": {
   "depot": "江戸川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "V",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-08"
  },
  "L363": {
   "depot": "江戸川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "V",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-09"
  },
  "L364": {
   "depot": "江戸川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "V",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-09"
  },
  "L365": {
   "depot": "江戸川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "V",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-12"
  },
  "L366": {
   "depot": "江戸川",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "V",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-12"
  },
  "L367": {
   "depot": "有明",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "J",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-08"
  },
  "L368": {
   "depot": "有明",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "J",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2024-08"
  },
  "L369": {
   "depot": "有明",
   "maker": "いすゞ",
   "model": "2RG-LV290N4",
   "symbol": "J",
-  "year": 2024
+  "year": 2024,
+  "deliveredDate": "2025-01"
  },
  "M100": {
   "depot": "北",
@@ -8087,7 +8159,9 @@
   "model": "ZAC-LV828L1",
   "symbol": "N",
   "year": 2025,
-  "wrap": "EVバス"
+  "wrap": "江戸紫EV",
+  "deliveredDate": "2025-04",
+  "serviceStartDate": "2025-06-10"
  },
  "M101": {
   "depot": "北",
@@ -8095,7 +8169,9 @@
   "model": "ZAC-LV828L1",
   "symbol": "N",
   "year": 2025,
-  "wrap": "EVバス"
+  "wrap": "江戸紫EV",
+  "deliveredDate": "2025-04",
+  "serviceStartDate": "2025-06-10"
  },
  "M188": {
   "depot": "有明",
@@ -8103,7 +8179,8 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
   "year": 2025,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2025-12"
  },
  "M189": {
   "depot": "有明",
@@ -8111,7 +8188,8 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
   "year": 2025,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2025-12"
  },
  "M190": {
   "depot": "有明",
@@ -8119,7 +8197,8 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
   "year": 2025,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2026-01"
  },
  "M191": {
   "depot": "有明",
@@ -8127,7 +8206,8 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
   "year": 2025,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2026-01"
  },
  "M192": {
   "depot": "有明",
@@ -8135,7 +8215,8 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
   "year": 2025,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2026-01"
  },
  "M193": {
   "depot": "有明",
@@ -8143,7 +8224,8 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
   "year": 2025,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2026-01"
  },
  "M194": {
   "depot": "有明",
@@ -8151,728 +8233,832 @@
   "model": "ZBC-MUM1NAE",
   "symbol": "J",
   "year": 2025,
-  "wrap": "燃料電池バス"
+  "wrap": "燃料電池バス",
+  "deliveredDate": "2026-01"
  },
  "M370": {
   "depot": "品川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "A",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M371": {
   "depot": "品川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "A",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M372": {
   "depot": "品川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "A",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M373": {
   "depot": "品川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "A",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M374": {
   "depot": "品川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "A",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M375": {
   "depot": "品川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "A",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2026-02"
  },
  "M376": {
   "depot": "品川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "A",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2026-02"
  },
  "M377": {
   "depot": "港南",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "Y",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M378": {
   "depot": "港南",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "Y",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M379": {
   "depot": "小滝橋",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "E",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M380": {
   "depot": "小滝橋",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "E",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M381": {
   "depot": "杉並",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "D",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M382": {
   "depot": "杉並",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "D",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M383": {
   "depot": "杉並",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "D",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M384": {
   "depot": "早稲田",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "T",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M385": {
   "depot": "早稲田",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "T",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M386": {
   "depot": "早稲田",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "T",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M387": {
   "depot": "早稲田",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "T",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M388": {
   "depot": "早稲田",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "T",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M389": {
   "depot": "巣鴨",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "P",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M390": {
   "depot": "巣鴨",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "P",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M391": {
   "depot": "巣鴨",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "P",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M392": {
   "depot": "巣鴨",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "P",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M393": {
   "depot": "巣鴨",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "P",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M394": {
   "depot": "巣鴨",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "P",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2026-02"
  },
  "M395": {
   "depot": "巣鴨",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "P",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2026-02"
  },
  "M396": {
   "depot": "渋谷",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "B",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M397": {
   "depot": "渋谷",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "B",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M398": {
   "depot": "渋谷",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "B",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M399": {
   "depot": "渋谷",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "B",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M400": {
   "depot": "渋谷",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "B",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M401": {
   "depot": "渋谷",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "B",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M402": {
   "depot": "渋谷",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "B",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M403": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "N",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M404": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "N",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M405": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "N",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M406": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "N",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M407": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "N",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M408": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "N",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M409": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "N",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M410": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "N",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M411": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "N",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M412": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "N",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M413": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "N",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M414": {
   "depot": "千住",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "H",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-07"
  },
  "M415": {
   "depot": "千住",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "H",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-07"
  },
  "M416": {
   "depot": "千住",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "H",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M417": {
   "depot": "千住",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "H",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M418": {
   "depot": "千住",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "H",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M419": {
   "depot": "千住",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "H",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2026-01"
  },
  "M420": {
   "depot": "千住",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "H",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2026-01"
  },
  "M421": {
   "depot": "練馬",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "F",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M422": {
   "depot": "練馬",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "F",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M423": {
   "depot": "練馬",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "F",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M424": {
   "depot": "練馬",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "F",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M425": {
   "depot": "練馬",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "F",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M426": {
   "depot": "練馬",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "F",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M427": {
   "depot": "練馬",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "F",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M428": {
   "depot": "南千住",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "K",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-07"
  },
  "M429": {
   "depot": "南千住",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "K",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-07"
  },
  "M430": {
   "depot": "南千住",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "K",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-07"
  },
  "M431": {
   "depot": "青戸",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "Z",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M432": {
   "depot": "青戸",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "Z",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M433": {
   "depot": "南千住",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "K",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M434": {
   "depot": "南千住",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "K",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M435": {
   "depot": "南千住",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "K",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M436": {
   "depot": "渋谷",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "B",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M437": {
   "depot": "渋谷",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "B",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M438": {
   "depot": "臨海",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "R",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M439": {
   "depot": "臨海",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "R",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M440": {
   "depot": "臨海",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "R",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M441": {
   "depot": "臨海",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "R",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M443": {
   "depot": "臨海",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "R",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M444": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-07"
  },
  "M445": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-07"
  },
  "M446": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-07"
  },
  "M447": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M448": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M450": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M451": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M452": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M453": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-08"
  },
  "M454": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M455": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M456": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M457": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M458": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2026-02"
  },
  "M459": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2026-02"
  },
  "M460": {
   "depot": "深川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "S",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2026-02"
  },
  "M461": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "L",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M462": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "L",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M463": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "L",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-09"
  },
  "M464": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "L",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M465": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "L",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-10"
  },
  "M466": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "L",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M467": {
   "depot": "江東",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "L",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-11"
  },
  "M468": {
   "depot": "江戸川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "V",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-07-16"
  },
  "M469": {
   "depot": "江戸川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "V",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-07-16"
  },
  "M470": {
   "depot": "江戸川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "V",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2025-12"
  },
  "M471": {
   "depot": "江戸川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "V",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2026-01"
  },
  "M472": {
   "depot": "江戸川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "V",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2026-01"
  },
  "M473": {
   "depot": "江戸川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "V",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2026-01"
  },
  "M474": {
   "depot": "江戸川",
   "maker": "三菱ふそう",
   "model": "2PG-MP38FK",
   "symbol": "V",
-  "year": 2025
+  "year": 2025,
+  "deliveredDate": "2026-02"
  },
  "V311": {
   "depot": "深川",
@@ -10236,21 +10422,24 @@
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "N",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-11"
  },
  "N532": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "N",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-11"
  },
  "N533": {
   "depot": "北",
   "maker": "三菱ふそう",
   "model": "2WG-MP38FK",
   "symbol": "N",
-  "year": 2026
+  "year": 2026,
+  "deliveredDate": "2026-11"
  },
  "N534": {
   "depot": "北",

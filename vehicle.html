@@ -135,6 +135,9 @@ async function searchVehicle(id, push) {
       if (info.maker) parts.push(`メーカー：${esc(info.maker)}`);
       if (info.year) parts.push(`年式：${esc(info.year)}年`);
       meta = `<div class="veh-meta">${parts.join('　')}</div>`;
+      const fmtDate = (d) => { const m = String(d).match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/); return m ? `${m[1]}年${Number(m[2])}月${m[3] ? Number(m[3]) + '日' : ''}` : esc(d); };
+      if (info.deliveredDate) meta += `<div class="veh-meta">納車：<strong>${fmtDate(info.deliveredDate)}</strong></div>`;
+      if (info.serviceStartDate) meta += `<div class="veh-meta">運行開始：<strong>${fmtDate(info.serviceStartDate)}</strong></div>`;
       if (info.wrap) meta += `<div class="veh-meta">ラッピング：<strong>${esc(info.wrap)}</strong></div>`;
       if (info.status) meta += `<div class="veh-meta">状態：<strong>${esc(info.status)}</strong></div>`;
       if (info.note) meta += `<div class="veh-meta">特別塗装：<strong>⭐ ${esc(info.note)}</strong></div>`;

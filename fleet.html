@@ -116,6 +116,7 @@ function renderDepots() {
   if (!depots.length) wrap.innerHTML = '<p class="lead">営業所一覧を取得できませんでした。</p>';
 }
 
+const fmtYm = (d) => { const m = String(d||'').match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/); return m ? `${m[1]}年${Number(m[2])}月${m[3] ? Number(m[3]) + '日' : ''}` : ''; };
 function vehicleCardHtml(v) {
   const info = v.info || {};
   const label = vehLabel(v.id, info);
@@ -136,6 +137,7 @@ function vehicleCardHtml(v) {
   return `<button type="button" class="fleet-card${v.running ? '' : ' is-off'}" data-id="${esc(v.id)}">
     <div class="fleet-id led glow-white">${esc(label)}${wrap}</div>
     <div class="fleet-model">${esc(info.model || '型式不明')}</div>
+    ${info.deliveredDate ? `<div class="fleet-model">納車：${fmtYm(info.deliveredDate)}${info.serviceStartDate ? `・運行開始：${fmtYm(info.serviceStartDate)}` : ''}</div>` : ''}
     ${runHtml}
   </button>`;
 }

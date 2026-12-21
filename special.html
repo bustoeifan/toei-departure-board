@@ -264,6 +264,7 @@ function renderTabs() {
   });
 }
 
+const fmtYm = (d) => { const m = String(d||'').match(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/); return m ? `${m[1]}年${Number(m[2])}月${m[3] ? Number(m[3]) + '日' : ''}` : ''; };
 function render() {
   renderTabs();
   const grid = document.getElementById('spGrid');
@@ -296,6 +297,7 @@ function render() {
       ${info.photo ? `<img class="sp-photo" src="${esc(info.photo)}" alt="車両写真" loading="lazy">` : ''}
       <div class="sp-id led glow-white">${esc(vehLabel(v.id, info))}${vehBadges(info)}</div>
       <div class="sp-model">${info.depot ? `${esc(info.depot)}${/(所|社)$/.test(info.depot) ? '' : '営業所'}・` : (info.maker ? `${esc(info.maker)}・` : '')}${esc(info.model || '型式不明')}</div>
+      ${info.deliveredDate ? `<div class="sp-model">納車：${fmtYm(info.deliveredDate)}${info.serviceStartDate ? `・運行開始：${fmtYm(info.serviceStartDate)}` : ''}</div>` : ''}
       ${runHtml}
     </${tag}>`;
   }).join('');
