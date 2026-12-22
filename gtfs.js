@@ -1019,6 +1019,16 @@ class GtfsData {
     return out;
   }
 
+  // 経由違いの注記（東16月島四丁目経由のみ。便の停留所列の親停留所で判定）
+  variantNote(shortName, start, end) {
+    if (!String(shortName).includes('東１６')) return '';
+    for (let p = start; p < end; p++) {
+      const stopId = this.stopIds[this.tsStopIdx[p]];
+      if ((this.parentOf.get(stopId) || stopId) === '0938') return '（月島四丁目経由）';
+    }
+    return '';
+  }
+
   // 系統の方向ごとの代表停留所列＋代表shape。
   // 停留所列パターンを方向ごとに集計し、最も便数の多いパターン（同数なら停留所数の多い方）を代表とする。
   routePatterns(shortName) {
@@ -1065,6 +1075,8 @@ class GtfsData {
       for (const p of d.patterns) {
         let h = ''; let hc = -1;
         for (const [hh, c] of p.headsigns) { if (c > hc) { hc = c; h = hh; } }
+        // 経由違い（東16月島四丁目経由）は別方向として代表パターンを選ぶ
+        h = h + this.variantNote(shortName, p.start, p.start + p.length);
         const cur = bestByHeadsign.get(h);
         if (!cur || p.count > cur.count || (p.count === cur.count && p.length > cur.length)) bestByHeadsign.set(h, p);
       }
@@ -1168,12 +1180,14 @@ class GtfsData {
       const end = this.tripStopStart[ti + 1];
       if (end - start < 2) continue;
       const firstStopId = this.stopIds[this.tsStopIdx[start]];
-      const key = `${trip.direction}|${trip.headsign}|${firstStopId}`;
+      const dispHeadsign = trip.headsign + this.variantNote(shortName, start, end);
+      const key = `${trip.direction}|${dispHeadsign}|${firstStopId}`;
       let g = groups.get(key);
       if (!g) {
         g = {
           direction: trip.direction || '',
-          headsign: trip.headsign,
+          headsign: dispHeadsign,
+          baseHeadsign: trip.headsign,
           fromStopId: firstStopId,
           fromStopName: this.stopNames.get(firstStopId) || firstStopId,
           platformCode: this.platformCodes.get(firstStopId) || null,

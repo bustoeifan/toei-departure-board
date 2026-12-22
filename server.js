@@ -667,17 +667,23 @@ function pickTurnaround(candidates, depMs, used, depRoute) {
 
 
 // 海01は台場二丁目から東京テレポートへ直通する便と、テレコムセンター経由の便がある。
+// 東16は深川車庫発着のみ月島四丁目経由の便がある（通常便は新月島公園前経由）。
 // 乗り場番号は停留所ごとに意味が違うため、便の停留所列で判定して行き先に付ける。
-const kai01NoteCache = new Map();
-function kai01Note(op, dep) {
-  if (!dep.route || !dep.route.includes('海０１') || !dep.tripId) return '';
+const routeNoteCache = new Map();
+function routeNote(op, dep) {
+  if (!dep.route || !dep.tripId) return '';
+  const isKai01 = dep.route.includes('海０１');
+  const isHigashi16 = dep.route.includes('東１６');
+  if (!isKai01 && !isHigashi16) return '';
   const cacheKey = `${op.id}|${dep.tripId}`;
-  if (kai01NoteCache.has(cacheKey)) return kai01NoteCache.get(cacheKey);
+  if (routeNoteCache.has(cacheKey)) return routeNoteCache.get(cacheKey);
   let note = '';
   const stops = op.gtfs.tripStopsList(dep.tripId);
   if (stops) {
     const parents = stops.map((s) => String(s.stopId).split('-')[0]);
-    if (parents.includes('2327')) {
+    if (isHigashi16) {
+      if (parents.includes('0938')) note = '（月島四丁目経由）';
+    } else if (parents.includes('2327')) {
       note = '（テレコムセンター経由）';
     } else {
       const i = parents.indexOf('2558');
@@ -685,12 +691,12 @@ function kai01Note(op, dep) {
       if (adjacent && dep.headsign !== '台場二丁目') note = '（台場二丁目直通）';
     }
   }
-  if (kai01NoteCache.size > 5000) kai01NoteCache.clear();
-  kai01NoteCache.set(cacheKey, note);
+  if (routeNoteCache.size > 5000) routeNoteCache.clear();
+  routeNoteCache.set(cacheKey, note);
   return note;
 }
 function displayHeadsign(op, dep) {
-  const note = kai01Note(op, dep);
+  const note = routeNote(op, dep);
   return note && !dep.headsign.includes(note) ? dep.headsign + note : dep.headsign;
 }
 
@@ -724,6 +730,13 @@ function buildDepartures(op, stopCfg) {
     return timing.expectedMs >= now - 3 * 60 * 1000;
   };
   const todayGroups = new Map();
+  // 最終バス判定は経由注記なしの行先基準（月島四丁目経由の最終便に最終バッジを付けない）
+  const rawLastTripByKey = new Map();
+  for (const dep of deps) {
+    const rawKey = groupKeyOf(dep.route, dep.headsign, dep.stopId);
+    const cur = rawLastTripByKey.get(rawKey);
+    if (!cur || dep.depMs >= cur.depMs) rawLastTripByKey.set(rawKey, { depMs: dep.depMs, tripId: dep.tripId });
+  }
   for (const dep of deps) {
     const key = groupKeyOf(dep.route, displayHeadsign(op, dep), dep.stopId);
     let g = todayGroups.get(key);
@@ -792,7 +805,7 @@ function buildDepartures(op, stopCfg) {
       statusKind: st ? st.kind : null,
       delayMin: timing.delayMin,
       delayActual: timing.delayActual,
-      isLast: todayGroups.get(groupKeyOf(dep.route, displayHeadsign(op, dep), dep.stopId)).lastTripId === dep.tripId,
+      isLast: rawLastTripByKey.get(groupKeyOf(dep.route, dep.headsign, dep.stopId)).tripId === dep.tripId,
     });
     if (result.length >= 300) break;
   }
@@ -857,9 +870,9 @@ function groupDepartures(op, flat) {
 }
 
 // depSec の配列を「時ごとの分」形式に変換する（時刻表表示用）
-function hoursOf(depSecs, extraOf) {
+function hoursOf(depSecs, extraOf, lastSecOverride) {
   const sorted = [...depSecs].sort((a, b) => a - b);
-  const last = sorted.length ? sorted[sorted.length - 1] : null;
+  const last = lastSecOverride !== undefined ? lastSecOverride : (sorted.length ? sorted[sorted.length - 1] : null);
   const byHour = new Map();
   for (const sec of sorted) {
     const hour = Math.floor(sec / 3600);
@@ -1001,7 +1014,8 @@ function buildRoutePositions(op, routeName) {
     if (!v.vehicleId) continue;
     const trip = op.gtfs.trips.get(tripId);
     if (!trip || !routeIds.has(trip.routeId)) continue;
-    let dir = dirByKey.get((trip.direction || '') + '|' + trip.headsign) || dirs.find((d) => d.direction === (trip.direction || ''));
+    const dispHeadsign = displayHeadsign(op, { route: routeName, tripId, headsign: trip.headsign });
+    let dir = dirByKey.get((trip.direction || '') + '|' + dispHeadsign) || dirs.find((d) => d.direction === (trip.direction || '') && d.headsign === dispHeadsign);
     const stops = op.gtfs.tripStopsList(tripId);
     if (!stops || stops.length === 0) continue;
     let target = null;
@@ -1018,7 +1032,7 @@ function buildRoutePositions(op, routeName) {
       // 方向推定できなかった便（循環・途中始発等）は、行き先が一致する方向、
       // 無ければ現在位置の親停留所を含む方向へ配置する
       const parentId = op.gtfs.parentOf.get(target.stopId) || target.stopId;
-      dir = dirs.find((d) => d.headsign === trip.headsign)
+      dir = dirs.find((d) => d.headsign === dispHeadsign)
         || dirs.find((d) => d.indexByParentId.has(parentId))
         || null;
       if (!dir) continue;
@@ -1036,7 +1050,7 @@ function buildRoutePositions(op, routeName) {
       vehicleId: vehDisp.displayId,
       vehicleInfo: vehDisp.info,
       tripId,
-      headsign: trip.headsign,
+      headsign: dispHeadsign,
       delayMin: delayMin !== null && delayMin >= 2 ? delayMin : null,
       delayActual: typeof op.rt.delaysByTrip.get(tripId) === 'number',
       lat: typeof v.lat === 'number' ? v.lat : null,
@@ -1161,7 +1175,7 @@ function runningInfoOf(vehicleId, op = OPERATORS.toei) {
       route: route ? route.shortName : null,
       routeColor: route ? route.color : null,
       routeTextColor: route ? route.textColor : null,
-      headsign: trip ? trip.headsign : null,
+      headsign: trip ? displayHeadsign(op, { route: route ? route.shortName : '', tripId, headsign: trip.headsign }) : null,
       state: v.status === 1 ? 'stopped' : 'moving',
       atStopName,
       nextStopName,
@@ -1504,12 +1518,19 @@ const server = http.createServer(async (req, res) => {
           lon: s.lon,
         })),
       }));
-      const timetable = op.gtfs.routeTimetable(routeName, day).map((g) => ({
+      const routeTtGroups = op.gtfs.routeTimetable(routeName, day);
+      const routeTtRawLast = new Map();
+      for (const g of routeTtGroups) {
+        const k = `${g.direction}|${g.baseHeadsign || g.headsign}|${g.fromStopName}`;
+        const mx = g.depSecs.length ? g.depSecs[g.depSecs.length - 1] : null;
+        if (mx !== null && (routeTtRawLast.get(k) === undefined || mx > routeTtRawLast.get(k))) routeTtRawLast.set(k, mx);
+      }
+      const timetable = routeTtGroups.map((g) => ({
         direction: g.direction,
         headsign: g.headsign,
         fromStopName: g.fromStopName,
         platformCode: g.platformCode,
-        hours: hoursOf(g.depSecs),
+        hours: hoursOf(g.depSecs, null, routeTtRawLast.get(`${g.direction}|${g.baseHeadsign || g.headsign}|${g.fromStopName}`)),
       }));
       const routeIds = new Set(op.gtfs.routeIdsByShortName.get(routeName));
       const vehicles = [];
@@ -1522,7 +1543,7 @@ const server = http.createServer(async (req, res) => {
         vehicles.push({
           vehicleId: vehDisp.displayId,
           vehicleInfo: vehDisp.info,
-          headsign: trip.headsign,
+          headsign: displayHeadsign(op, { route: routeName, tripId, headsign: trip.headsign }),
           state: run ? run.state : (v.status === 1 ? 'stopped' : 'moving'),
           atStopName: run ? run.atStopName : null,
           nextStopName: run ? run.nextStopName : null,
@@ -2242,12 +2263,17 @@ const server = http.createServer(async (req, res) => {
         if (!g) {
           g = {
             route: dep.route, routeColor: dep.routeColor, routeTextColor: dep.routeTextColor,
-            headsign: displayHeadsign(op, dep), platform: dep.stopId, platformCode: dep.platformCode,
+            headsign: displayHeadsign(op, dep), baseHeadsign: dep.headsign, platform: dep.stopId, platformCode: dep.platformCode,
             entries: [],
           };
           groupsMap.set(key, g);
         }
         g.entries.push(dep);
+      }
+      const ttRawLast = new Map();
+      for (const g of groupsMap.values()) {
+        const k = `${g.route}|${g.baseHeadsign}|${g.platform}`;
+        for (const e of g.entries) if (ttRawLast.get(k) === undefined || e.depSec > ttRawLast.get(k)) ttRawLast.set(k, e.depSec);
       }
       const groups = [...groupsMap.values()]
         .sort((a, b) => a.route.localeCompare(b.route, 'ja') || a.headsign.localeCompare(b.headsign, 'ja'))
@@ -2275,7 +2301,7 @@ const server = http.createServer(async (req, res) => {
                 }
               }
               return entry;
-            }),
+            }, ttRawLast.get(`${g.route}|${g.baseHeadsign}|${g.platform}`)),
           };
         });
       sendJson(res, 200, {
@@ -2410,7 +2436,7 @@ const server = http.createServer(async (req, res) => {
         route: detail.route,
         routeColor: detail.routeColor,
         routeTextColor: detail.routeTextColor,
-        headsign: detail.headsign,
+        headsign: displayHeadsign(op, { route: detail.route, tripId, headsign: detail.headsign }),
         isLast,
         vehicleId: veh && veh.vehicleId ? op.vehicleDisplay(veh.vehicleId).displayId : null,
         vehicleInfo: veh && veh.vehicleId ? op.vehicleDisplay(veh.vehicleId).info : null,
