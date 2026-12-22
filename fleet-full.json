@@ -11888,7 +11888,8 @@
   "model": "2WG-MP38FK",
   "symbol": "L",
   "year": 2026,
-  "deliveredDate": "2026-12"
+  "deliveredDate": "2026-12",
+  "serviceStartDate": "2026-12-22"
  },
  "N556": {
   "depot": "江東",
@@ -11896,6 +11897,7 @@
   "model": "2WG-MP38FK",
   "symbol": "L",
   "year": 2026,
-  "deliveredDate": "2026-12"
+  "deliveredDate": "2026-12",
+  "serviceStartDate": "2026-12-22"
  }
 }
