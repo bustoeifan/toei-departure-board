@@ -766,7 +766,7 @@ function buildDepartures(op, stopCfg) {
   }
   const horizon = now + 3 * 3600 * 1000;
   const result = [];
-  const seenGroups = new Set();
+  const seenGroups = new Map();
   for (const dep of deps) {
     if (dep.depMs < now - 3 * 3600 * 1000) continue;
     const st = op.rt.statusFor(dep);
@@ -774,10 +774,9 @@ function buildDepartures(op, stopCfg) {
     const timing = timingOf(dep);
     if (!isStillComing(dep, st, timing)) continue;
     const gKey = groupKeyOf(dep.route, displayHeadsign(op, dep), dep.stopId);
-    const isFirstOfGroup = !seenGroups.has(gKey);
-    if (dep.depMs > horizon && !isFirstOfGroup) continue;
-    if (timing.expectedMs > horizon && dep.depMs >= now && !isFirstOfGroup) continue;
-    seenGroups.add(gKey);
+    const seenCount = seenGroups.get(gKey) || 0;
+    if (seenCount >= 5) continue;
+    seenGroups.set(gKey, seenCount + 1);
     const veh = op.rt.vehiclesByTrip.get(dep.tripId);
     const estId = !(veh && veh.vehicleId) ? pickTurnaround(turnCands, dep.depMs, usedEst, dep.route) : null;
     if (estId) usedEst.add(estId);
@@ -811,7 +810,7 @@ function buildDepartures(op, stopCfg) {
       delayActual: timing.delayActual,
       isLast: rawLastTripByKey.get(groupKeyOf(dep.route, dep.headsign, dep.stopId)).tripId === dep.tripId,
     });
-    if (result.length >= 300) break;
+    if (result.length >= 2000) break;
   }
   const endedGroups = [];
   const lastGroups = [];
