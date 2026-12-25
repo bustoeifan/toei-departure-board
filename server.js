@@ -766,14 +766,18 @@ function buildDepartures(op, stopCfg) {
   }
   const horizon = now + 3 * 3600 * 1000;
   const result = [];
+  const seenGroups = new Set();
   for (const dep of deps) {
-    if (dep.depMs > horizon) break;
     if (dep.depMs < now - 3 * 3600 * 1000) continue;
     const st = op.rt.statusFor(dep);
     if (st && st.kind === 'departed') continue;
     const timing = timingOf(dep);
     if (!isStillComing(dep, st, timing)) continue;
-    if (timing.expectedMs > horizon && dep.depMs >= now) continue;
+    const gKey = groupKeyOf(dep.route, displayHeadsign(op, dep), dep.stopId);
+    const isFirstOfGroup = !seenGroups.has(gKey);
+    if (dep.depMs > horizon && !isFirstOfGroup) continue;
+    if (timing.expectedMs > horizon && dep.depMs >= now && !isFirstOfGroup) continue;
+    seenGroups.add(gKey);
     const veh = op.rt.vehiclesByTrip.get(dep.tripId);
     const estId = !(veh && veh.vehicleId) ? pickTurnaround(turnCands, dep.depMs, usedEst, dep.route) : null;
     if (estId) usedEst.add(estId);
